@@ -1,0 +1,61 @@
+name: Update skills and publish Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # 09:23 in China (UTC+8).
+    - cron: "23 1 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: skill-room-pages
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Collect GitHub skill repositories
+        id: collect
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 site/update_trending.py
+      - name: Build static pages
+        run: python3 site/build.py
+      - name: Save refreshed catalog and star snapshots
+        if: steps.collect.outcome == 'success'
+        run: |
+          git add data docs
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Update weekly GitHub skills'
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

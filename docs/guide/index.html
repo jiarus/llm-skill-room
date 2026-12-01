@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="中文 AI 技能目录与 GitHub 周榜，支持直接下载技能包。">
+<meta name="theme-color" content="#f7f8fc">
+<title>安装指南 · 大模型技能小屋</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能小屋</a>
+<nav class="site-nav" aria-label="主导航"><a href="../">技能目录</a><a href="../trending/">GitHub 周榜</a><a href="../guide/" aria-current="page">安装指南</a></nav>
+<button class="button button-outline link-launch" type="button" data-open-links><span aria-hidden="true">⌘</span> GitHub 链接</button>
+</div></header>
+<main id="main"><div class="wrap narrow content-page">
+<a class="back" href="../">返回技能目录</a>
+<section class="detail-head">
+<p class="eyebrow"><span></span> 开始使用</p>
+<h1>安装技能</h1>
+<p class="lede">技能包是一组给 AI 的操作说明。先在详情页下载 ZIP，再按你的工具选择导入方式。</p>
+</section>
+<section class="panel">
+<h2>工具提供「上传技能」</h2>
+<ol class="steps">
+<li>打开 AI 工具的技能管理页，找到「上传技能」或「导入技能」。</li>
+<li>选择下载的 ZIP。如果工具要求选择文件夹，先解压，再选含 <code>SKILL.md</code> 的文件夹。</li>
+<li>回到对话，粘贴技能详情里的示例指令，换成你自己的素材。</li>
+</ol>
+<p class="muted">上传入口取决于客户端和账户权限。可以先在工具的设置里确认是否支持自定义技能。</p>
+</section>
+<section class="panel">
+<h2>在 Codex 项目中使用</h2>
+<ol class="steps">
+<li>解压 ZIP，保留里面的整个技能文件夹。</li>
+<li>在项目根目录创建 <code>.agents/skills/</code>，把解压的技能文件夹复制进去。</li>
+<li>在项目里新开一个 Codex 会话，在对话中提到技能名称和任务。</li>
+</ol>
+<p><a href="https://developers.openai.com/api/reference/cli">查看 Codex 手动安装文档</a></p>
+</section>
+</div>
+</main>
+<footer class="footer"><div class="wrap footer-inner">
+<a class="brand" href="../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能小屋</a>
+<a href="https://github.com/jiarus/llm-skill-room">查看项目源码</a>
+</div></footer>
+<dialog id="link-dialog" aria-labelledby="link-title">
+<div class="dialog-inner">
+<button class="close-button" aria-label="关闭" type="button" data-close-links>×</button>
+<h2 id="link-title">查找 GitHub 技能</h2>
+<p>粘贴 GitHub 仓库或技能目录的链接，查找本站已有的下载包。</p>
+<form id="link-form">
+<label class="sr-only" for="github-link">GitHub 链接</label>
+<input type="text" id="github-link" inputmode="url" autocomplete="off" placeholder="https://github.com/作者/仓库" required>
+<button class="button button-primary" type="submit">查找技能</button>
+</form>
+<div id="link-result" class="link-result" aria-live="polite"></div>
+</div>
+</dialog>
+</body></html>

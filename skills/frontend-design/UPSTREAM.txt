@@ -1,0 +1,2 @@
+Source: https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/frontend-design
+Upstream SKILL.md and LICENSE.txt are included unmodified.

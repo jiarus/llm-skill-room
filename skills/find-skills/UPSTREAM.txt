@@ -1,0 +1,2 @@
+Source: https://github.com/vercel-labs/skills/tree/204afa81a6c726b402cf6631a8058af824b96837/skills/find-skills
+Upstream SKILL.md and repository LICENSE are included unmodified.

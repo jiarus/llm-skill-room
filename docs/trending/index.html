@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="中文 AI 技能目录与 GitHub 周榜，支持直接下载技能包。">
+<meta name="theme-color" content="#f7f8fc">
+<title>GitHub 周榜 · 大模型技能小屋</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能小屋</a>
+<nav class="site-nav" aria-label="主导航"><a href="../">技能目录</a><a href="../trending/" aria-current="page">GitHub 周榜</a><a href="../guide/">安装指南</a></nav>
+<button class="button button-outline link-launch" type="button" data-open-links><span aria-hidden="true">⌘</span> GitHub 链接</button>
+</div></header>
+<main id="main"><div class="wrap narrow content-page">
+<a class="back" href="../">返回技能目录</a>
+<section class="detail-head trend-head">
+<p class="eyebrow"><span></span> GitHub</p><h1>技能周榜</h1>
+<p class="lede">每天发现包含 Agent Skills 的公开仓库。榜单按来源仓库近 7 天的净增 Star 排序，每个仓库展示一个技能。</p>
+</section>
+<section class="trend-section"><h2>近 7 天热度</h2><div class="empty"><h3>正在累计 7 天数据</h3><p>每天记录一次 GitHub Star 数。积累满 7 天后，这里会显示净增榜单。</p></div></section>
+<section class="trend-section"><h2>近期收录</h2><p class="muted">点击名称可查看 GitHub 上的原始技能目录。</p><ul class="trend-list"><li class="trend-item"><span class="skill-icon blue" aria-hidden="true">⌘</span><div class="trend-body">
+<a href="https://github.com/anthropics/skills/tree/main/skills/frontend-design">frontend-design</a><span>anthropics/skills</span><p>为网页和组件生成鲜明、一致的设计。</p></div>
+<div class="trend-stars"><small>待采集</small></div></li><li class="trend-item"><span class="skill-icon blue" aria-hidden="true">⌘</span><div class="trend-body">
+<a href="https://github.com/obra/superpowers/tree/main/skills/brainstorming">brainstorming</a><span>obra/superpowers</span><p>从初始想法出发，讨论选项并形成设计方案。</p></div>
+<div class="trend-stars"><small>待采集</small></div></li><li class="trend-item"><span class="skill-icon blue" aria-hidden="true">⌘</span><div class="trend-body">
+<a href="https://github.com/vercel-labs/skills/tree/main/skills/find-skills">find-skills</a><span>vercel-labs/skills</span><p>根据任务查找能安装的技能。</p></div>
+<div class="trend-stars"><small>待采集</small></div></li></ul></section>
+</div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<a class="brand" href="../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能小屋</a>
+<a href="https://github.com/jiarus/llm-skill-room">查看项目源码</a>
+</div></footer>
+<dialog id="link-dialog" aria-labelledby="link-title">
+<div class="dialog-inner">
+<button class="close-button" aria-label="关闭" type="button" data-close-links>×</button>
+<h2 id="link-title">查找 GitHub 技能</h2>
+<p>粘贴 GitHub 仓库或技能目录的链接，查找本站已有的下载包。</p>
+<form id="link-form">
+<label class="sr-only" for="github-link">GitHub 链接</label>
+<input type="text" id="github-link" inputmode="url" autocomplete="off" placeholder="https://github.com/作者/仓库" required>
+<button class="button button-primary" type="submit">查找技能</button>
+</form>
+<div id="link-result" class="link-result" aria-live="polite"></div>
+</div>
+</dialog>
+</body></html>

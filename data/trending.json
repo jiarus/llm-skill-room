@@ -1,0 +1,27 @@
+{
+  "updated": null,
+  "ranking": [],
+  "candidates": [
+    {
+      "repo": "anthropics/skills",
+      "title": "frontend-design",
+      "description": "为网页和组件生成鲜明、一致的设计。",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+      "stars": null
+    },
+    {
+      "repo": "obra/superpowers",
+      "title": "brainstorming",
+      "description": "从初始想法出发，讨论选项并形成设计方案。",
+      "url": "https://github.com/obra/superpowers/tree/main/skills/brainstorming",
+      "stars": null
+    },
+    {
+      "repo": "vercel-labs/skills",
+      "title": "find-skills",
+      "description": "根据任务查找能安装的技能。",
+      "url": "https://github.com/vercel-labs/skills/tree/main/skills/find-skills",
+      "stars": null
+    }
+  ]
+}
