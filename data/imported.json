@@ -1,1 +1,1478 @@
-{ "sources": {}, "skills": {} }
+{
+  "sources": {
+    "https://github.com/mattpocock/skills/tree/main/skills/engineering/ask-matt": {
+      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "ids": [
+        "github-ask-matt-a629a3fc82"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/obra/superpowers/tree/main/skills/brainstorming": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "ids": [
+        "github-brainstorming-d5ce24201c"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/anthropics/skills/tree/main/skills/frontend-design": {
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "ids": [
+        "github-frontend-design-96d2e2b9cc"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/dietrichgebert/ponytail/tree/main/skills/ponytail-audit": {
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "ids": [
+        "github-ponytail-audit-caf02f324b"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/juliusbrussee/caveman/tree/main/skills/cavecrew": {
+      "commit": "41d4d9afb04a62a4ced3285326998b44895493b1",
+      "ids": [
+        "github-cavecrew-7652c7c099"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/leonxlnx/taste-skill/tree/main/skills/taste-skill": {
+      "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "ids": [
+        "github-design-taste-frontend-04703c0e78"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/addyosmani/agent-skills/tree/main/skills/accessibility-engineering": {
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "ids": [
+        "github-accessibility-engineering-490da3b83f"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/career-ops-hq/career-ops/tree/main/.agents/skills/career-ops": {
+      "commit": "1f05e435f931a4f791f88116ab101aeaa60a6543",
+      "ids": [
+        "github-career-ops-327ebeb71f"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/cloudflare/security-audit-skill/tree/main/skills/security-audit": {
+      "commit": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+      "ids": [
+        "github-security-audit-97457a012c"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/composiohq/awesome-claude-skills/tree/master/artifacts-builder": {
+      "commit": "be2a406907dbc61b73e6827ded415c96139d13a2",
+      "ids": [
+        "github-artifacts-builder-41d318fe50"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/mvanhorn/last30days-skill/tree/main/skills/last30days": {
+      "commit": "28fc8d4f40f8a9b53278e562075b78fe333ee417",
+      "ids": [
+        "github-last30days-09c614f017"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/cathrynlavery/diagram-design/tree/main/skills/diagram-design": {
+      "commit": "c2ca51da4add9bb0ab0e4f3acecb96567cfb93b2",
+      "ids": [
+        "github-diagram-design-7a5834a858"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/blader/humanizer/blob/main/SKILL.md": {
+      "commit": "a32f24407364c74c812b43c15926d638bee1e072",
+      "ids": [
+        "github-humanizer-a7705ef11b"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/coreyhaines31/marketingskills/tree/main/skills/ab-testing": {
+      "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "ids": [
+        "github-ab-testing-a05e285848"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/ayghri/i-have-adhd/tree/main/skills/i-have-adhd": {
+      "commit": "e2b7b78789e132c286d11f104dcb2bb7038bd403",
+      "ids": [
+        "github-i-have-adhd-cc28808f56"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/emilkowalski/skills/tree/main/skills/animate-expo": {
+      "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+      "ids": [
+        "github-animate-expo-479834838a"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/alibaba/open-code-review/tree/main/skills/open-code-review-delegate": {
+      "commit": "979e4eb8ad04794f5bac32baad45667f70c90fb4",
+      "ids": [
+        "github-open-code-review-delegate-11d4d7c647"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/obsidianmd/obsidian-skills/tree/main/plugins/obsidian/skills/defuddle": {
+      "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
+      "ids": [
+        "github-defuddle-931480b504"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/zhayujie/cowagent/tree/master/skills/image-generation": {
+      "commit": "48037811f3164fb32d261f6aaa9645511a7c3445",
+      "ids": [
+        "github-image-generation-67e564caea"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/librechat-ai/librechat/tree/main/.claude/skills/codebase-design": {
+      "commit": "b59574c6a65270b08475bd3abaa23d1dcabb312d",
+      "ids": [
+        "github-codebase-design-b41ee653a6"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/wshobson/agents/tree/main/plugins/accessibility-compliance/skills/screen-reader-testing": {
+      "commit": "c96b5f6552dba32e4492307493ee613581430715",
+      "ids": [
+        "github-screen-reader-testing-9b94c10b6f"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/donchitos/claude-code-game-studios/tree/main/.claude/skills/adopt": {
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "ids": [
+        "github-adopt-dfa7c2a3b1"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/vercel-labs/skills/tree/main/skills/find-skills": {
+      "commit": "6de9f49a6025650df82d05dabae7a0a5c3f254ad",
+      "ids": [
+        "github-find-skills-3f70a05bd3"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/virgiliojr94/book-to-skill/blob/master/SKILL.md": {
+      "commit": "79b3fa66d249635453f8e9bc517fe033ac9d5a91",
+      "ids": [
+        "github-book-to-skill-0f73b4294c"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/langfuse/langfuse/tree/main/.agents/skills/add-model-price": {
+      "commit": "f5f478eddb5aec62472744442d1ed3c5aaae7892",
+      "ids": [
+        "github-add-model-price-1c4428d013"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/mukul975/anthropic-cybersecurity-skills/tree/main/skills/abusing-dpapi-for-credential-access": {
+      "commit": "54a798831d2266a3ca61ce68a7acb80b81160d57",
+      "ids": [
+        "github-abusing-dpapi-for-credential-access-9c5d29f4ee"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "ids": [
+        "github-vercel-composition-patterns-732bc226fa"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/agricidaniel/claude-seo/tree/main/skills/seo-agentic": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "ids": [
+        "github-seo-agentic-3c090dd093"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/zarazhangrui/frontend-slides/blob/main/SKILL.md": {
+      "commit": "9906a34d640d2111f724544cbc50f7f130569ae1",
+      "ids": [
+        "github-frontend-slides-f3374f15cc"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/googleworkspace/cli/tree/main/skills/gws-admin-reports": {
+      "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
+      "ids": [
+        "github-gws-admin-reports-15fbaacdd5"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/elementalsouls/claude-bughunter/tree/main/skills/apk-redteam-pipeline": {
+      "commit": "04abf749b2d0d04ef7d5a96e14a88bd1955a721e",
+      "ids": [
+        "github-apk-redteam-pipeline-22cfe3d747"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/alirezarezvani/claude-skills/tree/main/loop-library": {
+      "commit": "b0f2dfc1c27038155a910f7bc045d68b6e583a93",
+      "ids": [
+        "github-loop-library-d1aae31adc"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/op7418/guizang-ppt-skill/blob/main/SKILL.md": {
+      "commit": "93d21bf4a73a851907a6eb00acbf30618236667a",
+      "ids": [
+        "github-guizang-ppt-skill-b843ea430f"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/wheresryan22/anatomy/blob/main/SKILL.md": {
+      "commit": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
+      "ids": [
+        "github-anatomy-6e706ecb26"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/phuryn/pm-skills/tree/main/pm-ai-shipping/skills/code-review": {
+      "commit": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+      "ids": [
+        "github-code-review-c805d56420"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/nvidia/skillspector/tree/main/skills/skill-inspector": {
+      "commit": "aadffa3c4284877924df1b63e559ec3e8318281c",
+      "ids": [
+        "github-skill-inspector-de0c2a9650"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/othmanadi/planning-with-files/tree/master/skills/planning-with-files": {
+      "commit": "fcd8e8c6657043b540e92665af2dff56237aa221",
+      "ids": [
+        "github-planning-with-files-613f88ae42"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/jimliu/baoyu-skills/tree/main/skills/baoyu-article-illustrator": {
+      "commit": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "ids": [
+        "github-baoyu-article-illustrator-f07e0ddc5d"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/titanwings/distilly/blob/dot-skill/SKILL.md": {
+      "commit": "0afc45c29c360ba7bc8260f1bb0bf34e9155f4fa",
+      "ids": [
+        "github-distilly-17afd3fa08"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/citrolabs/ego-lite/tree/main/skills/ego-browser": {
+      "commit": "56589ea8b98fd3b17a5d2316bfd8ff7b803d3293",
+      "ids": [
+        "github-ego-browser-58c32a4d22"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/google/skills/tree/main/skills/ads/data-manager-api-audience-ingestion": {
+      "commit": "35474caa2b668a8b6900fedb2049e613955efe56",
+      "ids": [
+        "github-data-manager-api-audience-ingestion-5171d3fbe7"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/google/elephant-goldfish-model/tree/main/skills/egm-bootstrap": {
+      "commit": "d306fb1fe813115d2ee5da11abb3fc949f4962ee",
+      "ids": [
+        "github-egm-bootstrap-e4aa84c2d6"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/kkkkhazix/khazix-skills/tree/main/aihot": {
+      "commit": "76fc0f8e8245b40a809d8eed89b27f04cbcf81bb",
+      "ids": [
+        "github-aihot-7fc080c9a4"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/eclipse-theia/theia/tree/master/.agents/skills/update-default-models": {
+      "commit": "d77a4dda495fcf884066b72e338cd9f69a283bfe",
+      "ids": [
+        "github-update-default-models-6cd960e334"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/teng-lin/notebooklm-py/blob/main/SKILL.md": {
+      "commit": "159414513d6ce2bfcc22401b3f7c3ab9e7d9ccc1",
+      "ids": [
+        "github-notebooklm-ac63544574"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/wanshuiyin/auto-claude-code-research-in-sleep/tree/main/skills/ablation-planner": {
+      "commit": "5e7ab20680dccef733e4209d7bcae29e93f6f8b7",
+      "ids": [
+        "github-ablation-planner-9a500e647d"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/tanweai/pua/tree/main/skills/ding": {
+      "commit": "e6e6cd237ad17750d179674bff52f8184abea8fd",
+      "ids": [
+        "github-ding-6a4e7fd590"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/microsoft/skillopt/tree/main/plugins/openclaw": {
+      "commit": "bd8a3bb7591afa6c1e923bc263417c33a5a09909",
+      "ids": [
+        "github-skillopt-sleep-2c71080c3a"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/greensock/gsap-skills/tree/main/skills/gsap-core": {
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "ids": [
+        "github-gsap-core-564abd3322"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/muratcankoylan/agent-skills-for-context-engineering/blob/main/SKILL.md": {
+      "commit": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
+      "ids": [
+        "github-context-engineering-collection-c4f1e735c4"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/larksuite/cli/tree/main/skills/lark-approval": {
+      "commit": "c5fbf1a52df77d5cb9cac2b1501770b2fb9af7d2",
+      "ids": [
+        "github-lark-approval-132c6f6fae"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/dreammis/social-auto-upload/tree/main/skills/alipay-upload": {
+      "commit": "ea113097bd14956975129f0008ecccd221d02218",
+      "ids": [
+        "github-alipay-upload-19a3901fb0"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/agricidaniel/claude-obsidian/tree/main/skills/autoresearch": {
+      "commit": "2e545563172f97f02ecaaaab376ceea1246a0583",
+      "ids": [
+        "github-autoresearch-893213fe0f"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/eigent-ai/eigent/tree/main/resources/example-skills/docx": {
+      "commit": "aebffc0ef4d080232688876b1e6515646c049b05",
+      "ids": [
+        "github-docx-baf772994f"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/google-labs-code/stitch-skills/tree/main/plugins/stitch-build/skills/react-components": {
+      "commit": "73941662988b4a04752ad0fe9f44d6a29a42bd3f",
+      "ids": [
+        "github-react-components-e0eb24d73f"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/orchestra-research/ai-research-skills/tree/main/0-autoresearch-skill": {
+      "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+      "ids": [
+        "github-autoresearch-efa61f3393"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/nevamind-ai/memu/blob/main/SKILL.md": {
+      "commit": "4d5167a513014b9743b0113b2f218633c41863d1",
+      "ids": [
+        "github-install-memu-dfbf800c07"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/kangarooking/cangjie-skill/blob/main/SKILL.md": {
+      "commit": "a28de55ba881b9928956a55048f743f7a9e3b23e",
+      "ids": [
+        "github-cangjie-skill-ec854c467e"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/jakubkrehel/skills/tree/main/skills/afk": {
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "ids": [
+        "github-afk-1c4a8ae569"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/janestreet/agent_skills/tree/master/socratic-tutor": {
+      "commit": "45a7e47ad18b692e0df94df5619bc38b482f3d51",
+      "ids": [
+        "github-socratic-tutor-4f6632214f"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/jeffallan/claude-skills/tree/main/plugin/skills/angular-architect": {
+      "commit": "111c923e6f2dd4ce293265af55662f1c36deb823",
+      "ids": [
+        "github-angular-architect-1727fbbcf4"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/ai-behavior-trees-utility-ai": {
+      "commit": "93d39af1870675611f2542b4aa417cd42b2314a0",
+      "ids": [
+        "github-ai-behavior-trees-utility-ai-b2b4fb8590"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/memtensor/memos/tree/main/apps/memos-local-openclaw/site/public": {
+      "commit": "3a16e5fe3048a209f722806f4123fa2e533588fd",
+      "ids": [
+        "github-memos-local-d64b93bbf4"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/erkamyaman/rust-anything/tree/main/skills/rust-anything": {
+      "commit": "63d9199d0571f87016c71a14c0ed9003193594fe",
+      "ids": [
+        "github-rust-anything-618d6d0e4f"
+      ],
+      "checked": "2026-12-01T09:19Z",
+      "pinned": false,
+      "automatic": true
+    }
+  },
+  "skills": {
+    "github-ask-matt-a629a3fc82": {
+      "id": "github-ask-matt-a629a3fc82",
+      "name": "ask-matt",
+      "title": "Ask Matt",
+      "summary": "Ask which skill or flow fits your situation. A router over the skills in this repo.",
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/ask-matt",
+      "ref": "",
+      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "license": "MIT",
+      "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/ask-matt",
+      "default_branch": "main",
+      "archive": "github-ask-matt-a629a3fc82-fe3b143d813e.zip"
+    },
+    "github-brainstorming-d5ce24201c": {
+      "id": "github-brainstorming-d5ce24201c",
+      "name": "brainstorming",
+      "title": "Brainstorming",
+      "summary": "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation).",
+      "repo": "obra/superpowers",
+      "path": "skills/brainstorming",
+      "ref": "",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "license": "MIT",
+      "url": "https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming",
+      "default_branch": "main",
+      "archive": "github-brainstorming-d5ce24201c-22f0b463e7a5.zip"
+    },
+    "github-frontend-design-96d2e2b9cc": {
+      "id": "github-frontend-design-96d2e2b9cc",
+      "name": "frontend-design",
+      "title": "Frontend Design",
+      "summary": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
+      "repo": "anthropics/skills",
+      "path": "skills/frontend-design",
+      "ref": "",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "license": "Apache-2.0",
+      "url": "https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/frontend-design",
+      "default_branch": "main",
+      "archive": "github-frontend-design-96d2e2b9cc-e4bb5d960d87.zip"
+    },
+    "github-ponytail-audit-caf02f324b": {
+      "id": "github-ponytail-audit-caf02f324b",
+      "name": "ponytail-audit",
+      "title": "ponytail-audit",
+      "summary": "查看 GitHub 上的技能说明、依赖和适用场景。",
+      "repo": "DietrichGebert/ponytail",
+      "path": "skills/ponytail-audit",
+      "ref": "",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "license": "MIT",
+      "url": "https://github.com/dietrichgebert/ponytail/tree/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/skills/ponytail-audit",
+      "default_branch": "main",
+      "archive": "github-ponytail-audit-caf02f324b-ebd8654c2c62.zip"
+    },
+    "github-cavecrew-7652c7c099": {
+      "id": "github-cavecrew-7652c7c099",
+      "name": "cavecrew",
+      "title": "cavecrew",
+      "summary": "查看 GitHub 上的技能说明、依赖和适用场景。",
+      "repo": "JuliusBrussee/caveman",
+      "path": "skills/cavecrew",
+      "ref": "",
+      "commit": "41d4d9afb04a62a4ced3285326998b44895493b1",
+      "license": "Apache-2.0",
+      "url": "https://github.com/juliusbrussee/caveman/tree/41d4d9afb04a62a4ced3285326998b44895493b1/skills/cavecrew",
+      "default_branch": "main",
+      "archive": "github-cavecrew-7652c7c099-41d4d9afb04a.zip"
+    },
+    "github-design-taste-frontend-04703c0e78": {
+      "id": "github-design-taste-frontend-04703c0e78",
+      "name": "design-taste-frontend",
+      "title": "tasteskill 2.5",
+      "summary": "查看 GitHub 上的技能说明、依赖和适用场景。",
+      "repo": "Leonxlnx/taste-skill",
+      "path": "skills/taste-skill",
+      "ref": "",
+      "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "license": "MIT",
+      "url": "https://github.com/leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill",
+      "default_branch": "main",
+      "link_reason": "这个技能包的文件结构或大小超出镜像范围。"
+    },
+    "github-accessibility-engineering-490da3b83f": {
+      "id": "github-accessibility-engineering-490da3b83f",
+      "name": "accessibility-engineering",
+      "title": "Accessibility Engineering",
+      "summary": "Audits existing interfaces for WCAG 2.2 AA conformance and remediates the violations found. Use when auditing a page or component for accessibility, running axe-core or pa11y, triaging a11y violations, or checking screen",
+      "repo": "addyosmani/agent-skills",
+      "path": "skills/accessibility-engineering",
+      "ref": "",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "license": "MIT",
+      "url": "https://github.com/addyosmani/agent-skills/tree/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/accessibility-engineering",
+      "default_branch": "main",
+      "archive": "github-accessibility-engineering-490da3b83f-e997ac5b9a74.zip"
+    },
+    "github-career-ops-327ebeb71f": {
+      "id": "github-career-ops-327ebeb71f",
+      "name": "career-ops",
+      "title": "career-ops: open-source AI job search agent",
+      "summary": "Open-source AI job search agent -- evaluate offers, generate CVs, scan portals, track applications. Use when the user pastes a job URL or JD, asks to scan portals, generate a CV/PDF, track applications, prepare for inter",
+      "repo": "career-ops-hq/career-ops",
+      "path": ".agents/skills/career-ops",
+      "ref": "",
+      "commit": "1f05e435f931a4f791f88116ab101aeaa60a6543",
+      "license": "MIT",
+      "url": "https://github.com/career-ops-hq/career-ops/tree/1f05e435f931a4f791f88116ab101aeaa60a6543/.agents/skills/career-ops",
+      "default_branch": "main",
+      "archive": "github-career-ops-327ebeb71f-1f05e435f931.zip"
+    },
+    "github-security-audit-97457a012c": {
+      "id": "github-security-audit-97457a012c",
+      "name": "security-audit",
+      "title": "Security Audit",
+      "summary": "Security guidance and vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons. Use for security questions, focused reviews, vulnerability research, security audits, or pen tests. Run the com",
+      "repo": "cloudflare/security-audit-skill",
+      "path": "skills/security-audit",
+      "ref": "",
+      "commit": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+      "license": "MIT",
+      "url": "https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8/skills/security-audit",
+      "default_branch": "main",
+      "archive": "github-security-audit-97457a012c-c1c8a8c14710.zip"
+    },
+    "github-artifacts-builder-41d318fe50": {
+      "id": "github-artifacts-builder-41d318fe50",
+      "name": "artifacts-builder",
+      "title": "Artifacts Builder",
+      "summary": "Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or s",
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "path": "artifacts-builder",
+      "ref": "",
+      "commit": "be2a406907dbc61b73e6827ded415c96139d13a2",
+      "license": "Apache-2.0",
+      "url": "https://github.com/composiohq/awesome-claude-skills/tree/be2a406907dbc61b73e6827ded415c96139d13a2/artifacts-builder",
+      "default_branch": "master",
+      "archive": "github-artifacts-builder-41d318fe50-be2a406907db.zip"
+    },
+    "github-last30days-09c614f017": {
+      "id": "github-last30days-09c614f017",
+      "name": "last30days",
+      "title": "last30days v4.8.1: Research Any Topic from the Last 30 Days",
+      "summary": "Research the last 30 days; doctor diagnoses broken sources.",
+      "repo": "mvanhorn/last30days-skill",
+      "path": "skills/last30days",
+      "ref": "",
+      "commit": "28fc8d4f40f8a9b53278e562075b78fe333ee417",
+      "license": "MIT",
+      "url": "https://github.com/mvanhorn/last30days-skill/tree/28fc8d4f40f8a9b53278e562075b78fe333ee417/skills/last30days",
+      "default_branch": "main",
+      "link_reason": "这个技能包的文件结构或大小超出镜像范围。"
+    },
+    "github-diagram-design-7a5834a858": {
+      "id": "github-diagram-design-7a5834a858",
+      "name": "diagram-design",
+      "title": "Diagram Design",
+      "summary": "Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, steps, timeline, git graph, swimlane, quadrant, radar/spider, polar chart (polar/radial lollipop), loo",
+      "repo": "cathrynlavery/diagram-design",
+      "path": "skills/diagram-design",
+      "ref": "",
+      "commit": "c2ca51da4add9bb0ab0e4f3acecb96567cfb93b2",
+      "license": "MIT",
+      "url": "https://github.com/cathrynlavery/diagram-design/tree/c2ca51da4add9bb0ab0e4f3acecb96567cfb93b2/skills/diagram-design",
+      "default_branch": "main",
+      "link_reason": "这个技能包的文件结构或大小超出镜像范围。"
+    },
+    "github-humanizer-a7705ef11b": {
+      "id": "github-humanizer-a7705ef11b",
+      "name": "humanizer",
+      "title": "Humanizer: remove AI writing patterns",
+      "summary": "查看 GitHub 上的技能说明、依赖和适用场景。",
+      "repo": "blader/humanizer",
+      "path": "",
+      "ref": "",
+      "commit": "a32f24407364c74c812b43c15926d638bee1e072",
+      "license": "MIT",
+      "url": "https://github.com/blader/humanizer/tree/a32f24407364c74c812b43c15926d638bee1e072",
+      "default_branch": "main",
+      "archive": "github-humanizer-a7705ef11b-a32f24407364.zip"
+    },
+    "github-ab-testing-a05e285848": {
+      "id": "github-ab-testing-a05e285848",
+      "name": "ab-testing",
+      "title": "A/B Test Setup",
+      "summary": "When the user wants to plan, run, or read A/B tests, or asks a judgement call on one: is the result real, can we stop, which version won, is this worth testing at all: sample size, duration, significance, hypotheses, and",
+      "repo": "coreyhaines31/marketingskills",
+      "path": "skills/ab-testing",
+      "ref": "",
+      "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "license": "MIT",
+      "url": "https://github.com/coreyhaines31/marketingskills/tree/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/ab-testing",
+      "default_branch": "main",
+      "archive": "github-ab-testing-a05e285848-2bf95edb4ebd.zip"
+    },
+    "github-i-have-adhd-cc28808f56": {
+      "id": "github-i-have-adhd-cc28808f56",
+      "name": "i-have-adhd",
+      "title": "i-have-adhd",
+      "summary": "Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible. Invoke with /i-have-adhd; stays on u",
+      "repo": "ayghri/i-have-adhd",
+      "path": "skills/i-have-adhd",
+      "ref": "",
+      "commit": "e2b7b78789e132c286d11f104dcb2bb7038bd403",
+      "license": "MIT",
+      "url": "https://github.com/ayghri/i-have-adhd/tree/e2b7b78789e132c286d11f104dcb2bb7038bd403/skills/i-have-adhd",
+      "default_branch": "main",
+      "archive": "github-i-have-adhd-cc28808f56-e2b7b78789e1.zip"
+    },
+    "github-animate-expo-479834838a": {
+      "id": "github-animate-expo-479834838a",
+      "name": "animate-expo",
+      "title": "Building Animations in Expo",
+      "summary": "Build animations in React Native and Expo, making the decisions in the order that determines whether they feel right — should it animate, which thread it runs on, which properties, spring or timing, how the gesture hands",
+      "repo": "emilkowalski/skills",
+      "path": "skills/animate-expo",
+      "ref": "",
+      "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+      "license": "MIT",
+      "url": "https://github.com/emilkowalski/skills/tree/cdc447ac47ade70daa931b5134a56f9ba0b26e95/skills/animate-expo",
+      "default_branch": "main",
+      "archive": "github-animate-expo-479834838a-cdc447ac47ad.zip"
+    },
+    "github-open-code-review-delegate-11d4d7c647": {
+      "id": "github-open-code-review-delegate-11d4d7c647",
+      "name": "open-code-review-delegate",
+      "title": "Open Code Review — Delegation Mode",
+      "summary": "查看 GitHub 上的技能说明、依赖和适用场景。",
+      "repo": "alibaba/open-code-review",
+      "path": "skills/open-code-review-delegate",
+      "ref": "",
+      "commit": "979e4eb8ad04794f5bac32baad45667f70c90fb4",
+      "license": "Apache-2.0",
+      "url": "https://github.com/alibaba/open-code-review/tree/979e4eb8ad04794f5bac32baad45667f70c90fb4/skills/open-code-review-delegate",
+      "default_branch": "main",
+      "archive": "github-open-code-review-delegate-11d4d7c647-979e4eb8ad04.zip"
+    },
+    "github-defuddle-931480b504": {
+      "id": "github-defuddle-931480b504",
+      "name": "defuddle",
+      "title": "Defuddle",
+      "summary": "Extract clean Markdown from HTML pages with Defuddle CLI.",
+      "repo": "obsidianmd/obsidian-skills",
+      "path": "plugins/obsidian/skills/defuddle",
+      "ref": "",
+      "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
+      "license": "MIT",
+      "url": "https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/defuddle",
+      "default_branch": "main",
+      "archive": "github-defuddle-931480b504-9c9560a870fd.zip"
+    },
+    "github-image-generation-67e564caea": {
+      "id": "github-image-generation-67e564caea",
+      "name": "image-generation",
+      "title": "Image Generation",
+      "summary": "Generate or edit images from text prompts. Use when the user asks to create, draw, design, or edit an image, illustration, photo, icon, poster, or any visual content.",
+      "repo": "zhayujie/CowAgent",
+      "path": "skills/image-generation",
+      "ref": "",
+      "commit": "48037811f3164fb32d261f6aaa9645511a7c3445",
+      "license": "MIT",
+      "url": "https://github.com/zhayujie/cowagent/tree/48037811f3164fb32d261f6aaa9645511a7c3445/skills/image-generation",
+      "default_branch": "master",
+      "archive": "github-image-generation-67e564caea-48037811f316.zip"
+    },
+    "github-codebase-design-b41ee653a6": {
+      "id": "github-codebase-design-b41ee653a6",
+      "name": "codebase-design",
+      "title": "Codebase Design",
+      "summary": "Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when an",
+      "repo": "LibreChat-AI/LibreChat",
+      "path": ".claude/skills/codebase-design",
+      "ref": "",
+      "commit": "b59574c6a65270b08475bd3abaa23d1dcabb312d",
+      "license": "MIT",
+      "url": "https://github.com/librechat-ai/librechat/tree/b59574c6a65270b08475bd3abaa23d1dcabb312d/.claude/skills/codebase-design",
+      "default_branch": "main",
+      "archive": "github-codebase-design-b41ee653a6-b59574c6a652.zip"
+    },
+    "github-screen-reader-testing-9b94c10b6f": {
+      "id": "github-screen-reader-testing-9b94c10b6f",
+      "name": "screen-reader-testing",
+      "title": "Screen Reader Testing",
+      "summary": "Test web applications with screen readers including VoiceOver, NVDA, and JAWS. Use when validating screen reader compatibility, debugging accessibility issues, or ensuring assistive technology support.",
+      "repo": "wshobson/agents",
+      "path": "plugins/accessibility-compliance/skills/screen-reader-testing",
+      "ref": "",
+      "commit": "c96b5f6552dba32e4492307493ee613581430715",
+      "license": "MIT",
+      "url": "https://github.com/wshobson/agents/tree/c96b5f6552dba32e4492307493ee613581430715/plugins/accessibility-compliance/skills/screen-reader-testing",
+      "default_branch": "main",
+      "archive": "github-screen-reader-testing-9b94c10b6f-c96b5f6552db.zip"
+    },
+    "github-adopt-dfa7c2a3b1": {
+      "id": "github-adopt-dfa7c2a3b1",
+      "name": "adopt",
+      "title": "Adopt — Brownfield Template Adoption",
+      "summary": "Brownfield audit — do existing artifacts actually work? Numbered migration plan. Unlike /project-stage-detect, checks compliance not existence.",
+      "repo": "Donchitos/Claude-Code-Game-Studios",
+      "path": ".claude/skills/adopt",
+      "ref": "",
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "license": "MIT",
+      "url": "https://github.com/donchitos/claude-code-game-studios/tree/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/skills/adopt",
+      "default_branch": "main",
+      "archive": "github-adopt-dfa7c2a3b1-abc0de79d6ce.zip"
+    },
+    "github-find-skills-3f70a05bd3": {
+      "id": "github-find-skills-3f70a05bd3",
+      "name": "find-skills",
+      "title": "Find Skills",
+      "summary": "Helps users discover and install agent skills when they ask questions like \"how do I do X\", \"find a skill for X\", \"is there a skill that can...\", or express interest in extending capabilities. This skill should be used w",
+      "repo": "vercel-labs/skills",
+      "path": "skills/find-skills",
+      "ref": "",
+      "commit": "6de9f49a6025650df82d05dabae7a0a5c3f254ad",
+      "license": "MIT",
+      "url": "https://github.com/vercel-labs/skills/tree/6de9f49a6025650df82d05dabae7a0a5c3f254ad/skills/find-skills",
+      "default_branch": "main",
+      "archive": "github-find-skills-3f70a05bd3-6de9f49a6025.zip"
+    },
+    "github-book-to-skill-0f73b4294c": {
+      "id": "github-book-to-skill-0f73b4294c",
+      "name": "book-to-skill",
+      "title": "Book-to-Skill Converter",
+      "summary": "Converts books and documents into structured agent skills from local files (PDF, EPUB, DOCX, HTML, Markdown, TXT, RTF, MOBI/AZW) or remote MCP book search (`/book-to-skill search <query>`), extracting frameworks, mental ",
+      "repo": "virgiliojr94/book-to-skill",
+      "path": "",
+      "ref": "",
+      "commit": "79b3fa66d249635453f8e9bc517fe033ac9d5a91",
+      "license": "MIT",
+      "url": "https://github.com/virgiliojr94/book-to-skill/tree/79b3fa66d249635453f8e9bc517fe033ac9d5a91",
+      "default_branch": "master",
+      "archive": "github-book-to-skill-0f73b4294c-79b3fa66d249.zip"
+    },
+    "github-add-model-price-1c4428d013": {
+      "id": "github-add-model-price-1c4428d013",
+      "name": "add-model-price",
+      "title": "Add Model Price",
+      "summary": "Use when editing worker/src/constants/default-model-prices.json, packages/shared/src/server/llm/types.ts, pricing tiers, tokenizer IDs, or matchPattern regexes for OpenAI, Anthropic, Bedrock, Vertex, Azure, or Gemini mod",
+      "repo": "langfuse/langfuse",
+      "path": ".agents/skills/add-model-price",
+      "ref": "",
+      "commit": "f5f478eddb5aec62472744442d1ed3c5aaae7892",
+      "license": "MIT",
+      "url": "https://github.com/langfuse/langfuse/tree/f5f478eddb5aec62472744442d1ed3c5aaae7892/.agents/skills/add-model-price",
+      "default_branch": "main",
+      "archive": "github-add-model-price-1c4428d013-f5f478eddb5a.zip"
+    },
+    "github-abusing-dpapi-for-credential-access-9c5d29f4ee": {
+      "id": "github-abusing-dpapi-for-credential-access-9c5d29f4ee",
+      "name": "abusing-dpapi-for-credential-access",
+      "title": "Abusing DPAPI for Credential Access",
+      "summary": "Extract and decrypt Windows DPAPI-protected secrets (Credential Manager, browser logins/cookies, Wi-Fi credentials, KeePass keys) online or offline using SharpDPAPI, SharpChrome, Mimikatz, or Impacket's dpapi.py, includi",
+      "repo": "mukul975/Anthropic-Cybersecurity-Skills",
+      "path": "skills/abusing-dpapi-for-credential-access",
+      "ref": "",
+      "commit": "54a798831d2266a3ca61ce68a7acb80b81160d57",
+      "license": "Apache-2.0",
+      "url": "https://github.com/mukul975/anthropic-cybersecurity-skills/tree/54a798831d2266a3ca61ce68a7acb80b81160d57/skills/abusing-dpapi-for-credential-access",
+      "default_branch": "main",
+      "archive": "github-abusing-dpapi-for-credential-access-9c5d29f4ee-54a798831d22.zip"
+    },
+    "github-vercel-composition-patterns-732bc226fa": {
+      "id": "github-vercel-composition-patterns-732bc226fa",
+      "name": "vercel-composition-patterns",
+      "title": "React Composition Patterns",
+      "summary": "查看 GitHub 上的技能说明、依赖和适用场景。",
+      "repo": "vercel-labs/agent-skills",
+      "path": "skills/composition-patterns",
+      "ref": "",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "license": null,
+      "url": "https://github.com/vercel-labs/agent-skills/tree/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/composition-patterns",
+      "default_branch": "main",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。"
+    },
+    "github-seo-agentic-3c090dd093": {
+      "id": "github-seo-agentic-3c090dd093",
+      "name": "seo-agentic",
+      "title": "Agentic Browsing Readiness",
+      "summary": "查看 GitHub 上的技能说明、依赖和适用场景。",
+      "repo": "AgriciDaniel/claude-seo",
+      "path": "skills/seo-agentic",
+      "ref": "",
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "license": null,
+      "url": "https://github.com/agricidaniel/claude-seo/tree/b209a0976b2bf5b1363c537c2505a53c2680316f/skills/seo-agentic",
+      "default_branch": "main",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。"
+    },
+    "github-frontend-slides-f3374f15cc": {
+      "id": "github-frontend-slides-f3374f15cc",
+      "name": "frontend-slides",
+      "title": "Frontend Slides",
+      "summary": "Create stunning, animation-rich HTML presentations from scratch or by converting PowerPoint files. Use when the user wants to build a presentation, convert a PPT/PPTX to web, or create slides for a talk/pitch. Helps non-",
+      "repo": "zarazhangrui/frontend-slides",
+      "path": "",
+      "ref": "",
+      "commit": "9906a34d640d2111f724544cbc50f7f130569ae1",
+      "license": "MIT",
+      "url": "https://github.com/zarazhangrui/frontend-slides/tree/9906a34d640d2111f724544cbc50f7f130569ae1",
+      "default_branch": "main",
+      "archive": "github-frontend-slides-f3374f15cc-9906a34d640d.zip"
+    },
+    "github-gws-admin-reports-15fbaacdd5": {
+      "id": "github-gws-admin-reports-15fbaacdd5",
+      "name": "gws-admin-reports",
+      "title": "admin-reports (reports_v1)",
+      "summary": "Google Workspace Admin SDK: Audit logs and usage reports.",
+      "repo": "googleworkspace/cli",
+      "path": "skills/gws-admin-reports",
+      "ref": "",
+      "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
+      "license": "Apache-2.0",
+      "url": "https://github.com/googleworkspace/cli/tree/8e945eed02a8230af122ec6247cc218d28c1f1ce/skills/gws-admin-reports",
+      "default_branch": "main",
+      "archive": "github-gws-admin-reports-15fbaacdd5-8e945eed02a8.zip"
+    },
+    "github-apk-redteam-pipeline-22cfe3d747": {
+      "id": "github-apk-redteam-pipeline-22cfe3d747",
+      "name": "apk-redteam-pipeline",
+      "title": "Find developer page from the target's brand name",
+      "summary": "End-to-end Android APK red-team pipeline — automated APK acquisition (Play Store + apkpure + apkmirror fallback), jadx decompilation, secret/URL/JWT/Firebase grep, pinned-cert extraction, exported-component enumeration, ",
+      "repo": "elementalsouls/Claude-BugHunter",
+      "path": "skills/apk-redteam-pipeline",
+      "ref": "",
+      "commit": "04abf749b2d0d04ef7d5a96e14a88bd1955a721e",
+      "license": "MIT",
+      "url": "https://github.com/elementalsouls/claude-bughunter/tree/04abf749b2d0d04ef7d5a96e14a88bd1955a721e/skills/apk-redteam-pipeline",
+      "default_branch": "main",
+      "archive": "github-apk-redteam-pipeline-22cfe3d747-04abf749b2d0.zip"
+    },
+    "github-loop-library-d1aae31adc": {
+      "id": "github-loop-library-d1aae31adc",
+      "name": "loop-library",
+      "title": "Loop Library",
+      "summary": "Discover, find, compare, audit, repair, adapt, and design repeatable AI-agent loops with explicit triggers, actions, verification, stopping conditions, guardrails, and handoffs. Use when a user asks to analyze a codebase",
+      "repo": "alirezarezvani/claude-skills",
+      "path": "loop-library",
+      "ref": "",
+      "commit": "b0f2dfc1c27038155a910f7bc045d68b6e583a93",
+      "license": "MIT",
+      "url": "https://github.com/alirezarezvani/claude-skills/tree/b0f2dfc1c27038155a910f7bc045d68b6e583a93/loop-library",
+      "default_branch": "main",
+      "archive": "github-loop-library-d1aae31adc-b0f2dfc1c270.zip"
+    },
+    "github-guizang-ppt-skill-b843ea430f": {
+      "id": "github-guizang-ppt-skill-b843ea430f",
+      "name": "guizang-ppt-skill",
+      "title": "Magazine Web Ppt",
+      "summary": "生成横向翻页网页 PPT（单 HTML 文件），含 WebGL 背景、演讲者视图、观众屏同步、讲稿备注、章节幕封、数据大字报、图片网格等模板。提供两种风格：① \"电子杂志 × 电子墨水\"（衬线 + 流体背景 + 暖色） ② \"瑞士国际主义\"（无衬线 + 网格点阵 + IKB/柠檬黄/柠檬绿/安全橙高亮）。当用户需要制作分享 / 演讲 / 发布会风格的网页 PPT，或提到\"杂志风 PPT\"、\"瑞士风 PPT\"、\"Swiss Style\"、",
+      "repo": "op7418/guizang-ppt-skill",
+      "path": "",
+      "ref": "",
+      "commit": "93d21bf4a73a851907a6eb00acbf30618236667a",
+      "license": null,
+      "url": "https://github.com/op7418/guizang-ppt-skill/tree/93d21bf4a73a851907a6eb00acbf30618236667a",
+      "default_branch": "main",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。"
+    },
+    "github-anatomy-6e706ecb26": {
+      "id": "github-anatomy-6e706ecb26",
+      "name": "anatomy",
+      "title": "Anatomy",
+      "summary": "Build crafted, highly detailed, interactive isometric SVG figures that explain a technical idea as a real physical object (a test rig, a dial gauge, a cabinet of drawers, a plotter, a lock), with many small precise solid",
+      "repo": "wheresryan22/anatomy",
+      "path": "",
+      "ref": "",
+      "commit": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
+      "license": "MIT",
+      "url": "https://github.com/wheresryan22/anatomy/tree/1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
+      "default_branch": "main",
+      "link_reason": "这个技能包的文件结构或大小超出镜像范围。"
+    },
+    "github-code-review-c805d56420": {
+      "id": "github-code-review-c805d56420",
+      "name": "code-review",
+      "title": "Code Review has moved",
+      "summary": "Moved to phuryn/product-engineering, where it is maintained in the ai-shipping plugin; this copy says where it went and how to install it. Use when asked to review changes, find bugs, audit a codebase, or check whether a",
+      "repo": "phuryn/pm-skills",
+      "path": "pm-ai-shipping/skills/code-review",
+      "ref": "",
+      "commit": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+      "license": "MIT",
+      "url": "https://github.com/phuryn/pm-skills/tree/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-ai-shipping/skills/code-review",
+      "default_branch": "main",
+      "archive": "github-code-review-c805d56420-9af7bfd0bc47.zip"
+    },
+    "github-skill-inspector-de0c2a9650": {
+      "id": "github-skill-inspector-de0c2a9650",
+      "name": "skill-inspector",
+      "title": "Skill Inspector",
+      "summary": "Review AI agent skills before installation using NVIDIA SkillSpector and source-aware semantic review. Use when asked whether a skill or downloaded skill folder is safe, trustworthy, installable, over-permissioned, or ma",
+      "repo": "NVIDIA/SkillSpector",
+      "path": "skills/skill-inspector",
+      "ref": "",
+      "commit": "aadffa3c4284877924df1b63e559ec3e8318281c",
+      "license": "Apache-2.0",
+      "url": "https://github.com/nvidia/skillspector/tree/aadffa3c4284877924df1b63e559ec3e8318281c/skills/skill-inspector",
+      "default_branch": "main",
+      "archive": "github-skill-inspector-de0c2a9650-aadffa3c4284.zip"
+    },
+    "github-planning-with-files-613f88ae42": {
+      "id": "github-planning-with-files-613f88ae42",
+      "name": "planning-with-files",
+      "title": "Planning with Files",
+      "summary": "Persistent file-based planning for multi-step AI-agent work. Keeps task_plan.md, findings.md, and progress.md on disk; lifecycle hooks inject selected project planning context. Automatic recovery reads project planning f",
+      "repo": "OthmanAdi/planning-with-files",
+      "path": "skills/planning-with-files",
+      "ref": "",
+      "commit": "fcd8e8c6657043b540e92665af2dff56237aa221",
+      "license": "MIT",
+      "url": "https://github.com/othmanadi/planning-with-files/tree/fcd8e8c6657043b540e92665af2dff56237aa221/skills/planning-with-files",
+      "default_branch": "master",
+      "archive": "github-planning-with-files-613f88ae42-fcd8e8c66570.zip"
+    },
+    "github-baoyu-article-illustrator-f07e0ddc5d": {
+      "id": "github-baoyu-article-illustrator-f07e0ddc5d",
+      "name": "baoyu-article-illustrator",
+      "title": "Article Illustrator",
+      "summary": "Analyzes article structure, identifies positions requiring visual aids, generates illustrations with Type × Style × Palette three-dimension approach. Use when user asks to \"illustrate article\", \"add images\", \"generate im",
+      "repo": "JimLiu/baoyu-skills",
+      "path": "skills/baoyu-article-illustrator",
+      "ref": "",
+      "commit": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "license": "MIT",
+      "url": "https://github.com/jimliu/baoyu-skills/tree/bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c/skills/baoyu-article-illustrator",
+      "default_branch": "main",
+      "archive": "github-baoyu-article-illustrator-f07e0ddc5d-bf1ff076e25f.zip"
+    },
+    "github-distilly-17afd3fa08": {
+      "id": "github-distilly-17afd3fa08",
+      "name": "distilly",
+      "title": "Distilly Creator",
+      "summary": "Set up the owner profile so a personal agent knows who it works for (first-run setup, \\\"get to know me\\\"), or distill colleague, relationship, or celebrity source material into reusable Person Profiles for agents.",
+      "repo": "titanwings/distilly",
+      "path": "",
+      "ref": "",
+      "commit": "0afc45c29c360ba7bc8260f1bb0bf34e9155f4fa",
+      "license": "MIT",
+      "url": "https://github.com/titanwings/distilly/tree/0afc45c29c360ba7bc8260f1bb0bf34e9155f4fa",
+      "default_branch": "dot-skill",
+      "archive": "github-distilly-17afd3fa08-0afc45c29c36.zip"
+    },
+    "github-ego-browser-58c32a4d22": {
+      "id": "github-ego-browser-58c32a4d22",
+      "name": "ego-browser",
+      "title": "ego-browser",
+      "summary": "When you need a browser, read this Skill by default. Use it to open and operate websites, fill forms, click buttons, take screenshots, extract page data, sign in, and perform other browser automation tasks, as well as we",
+      "repo": "citrolabs/ego-lite",
+      "path": "skills/ego-browser",
+      "ref": "",
+      "commit": "56589ea8b98fd3b17a5d2316bfd8ff7b803d3293",
+      "license": "MIT",
+      "url": "https://github.com/citrolabs/ego-lite/tree/56589ea8b98fd3b17a5d2316bfd8ff7b803d3293/skills/ego-browser",
+      "default_branch": "main",
+      "archive": "github-ego-browser-58c32a4d22-56589ea8b98f.zip"
+    },
+    "github-data-manager-api-audience-ingestion-5171d3fbe7": {
+      "id": "github-data-manager-api-audience-ingestion-5171d3fbe7",
+      "name": "data-manager-api-audience-ingestion",
+      "title": "Data Manager API Audience Ingestion",
+      "summary": "查看 GitHub 上的技能说明、依赖和适用场景。",
+      "repo": "google/skills",
+      "path": "skills/ads/data-manager-api-audience-ingestion",
+      "ref": "",
+      "commit": "35474caa2b668a8b6900fedb2049e613955efe56",
+      "license": "Apache-2.0",
+      "url": "https://github.com/google/skills/tree/35474caa2b668a8b6900fedb2049e613955efe56/skills/ads/data-manager-api-audience-ingestion",
+      "default_branch": "main",
+      "archive": "github-data-manager-api-audience-ingestion-5171d3fbe7-35474caa2b66.zip"
+    },
+    "github-egm-bootstrap-e4aa84c2d6": {
+      "id": "github-egm-bootstrap-e4aa84c2d6",
+      "name": "egm-bootstrap",
+      "title": "EGM Peanuts and Hay Bootstrap (`egm-bootstrap`)",
+      "summary": "Bootstrap directory README.md files across a repository subtree.",
+      "repo": "google/elephant-goldfish-model",
+      "path": "skills/egm-bootstrap",
+      "ref": "",
+      "commit": "d306fb1fe813115d2ee5da11abb3fc949f4962ee",
+      "license": "Apache-2.0",
+      "url": "https://github.com/google/elephant-goldfish-model/tree/d306fb1fe813115d2ee5da11abb3fc949f4962ee/skills/egm-bootstrap",
+      "default_branch": "main",
+      "archive": "github-egm-bootstrap-e4aa84c2d6-d306fb1fe813.zip"
+    },
+    "github-aihot-7fc080c9a4": {
+      "id": "github-aihot-7fc080c9a4",
+      "name": "aihot",
+      "title": "AIHOT",
+      "summary": "查询 AIHOT（aihot.news）的中文 AI 资讯。用户问今天或最近 AI 圈发生了什么、AI 新闻和 AI 日报、大模型与 AI 产品发布、OpenAI／Anthropic／Google 等公司或某个 AI 话题的最新消息、当前最热的 AI 事件及来龙去脉、AI 模型排行、Codex 额度重置，或其它 AI 行业动态时使用。必须实时查询 AIHOT，不凭训练记忆回答新闻；匿名只读，无需 API Key。",
+      "repo": "KKKKhazix/khazix-skills",
+      "path": "aihot",
+      "ref": "",
+      "commit": "76fc0f8e8245b40a809d8eed89b27f04cbcf81bb",
+      "license": null,
+      "url": "https://github.com/kkkkhazix/khazix-skills/tree/76fc0f8e8245b40a809d8eed89b27f04cbcf81bb/aihot",
+      "default_branch": "main",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。"
+    },
+    "github-update-default-models-6cd960e334": {
+      "id": "github-update-default-models-6cd960e334",
+      "name": "update-default-models",
+      "title": "Update default models",
+      "summary": "Monthly refresh of the default LLM models of Theia's language model aliases (Anthropic, OpenAI, Google), including the per-model capability tables that cannot be auto-discovered. Use when asked to update the default mode",
+      "repo": "eclipse-theia/theia",
+      "path": ".agents/skills/update-default-models",
+      "ref": "",
+      "commit": "d77a4dda495fcf884066b72e338cd9f69a283bfe",
+      "license": null,
+      "url": "https://github.com/eclipse-theia/theia/tree/d77a4dda495fcf884066b72e338cd9f69a283bfe/.agents/skills/update-default-models",
+      "default_branch": "master",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。"
+    },
+    "github-notebooklm-ac63544574": {
+      "id": "github-notebooklm-ac63544574",
+      "name": "notebooklm",
+      "title": "Gemini Notebook Automation",
+      "summary": "Install, authenticate, troubleshoot, and operate Gemini Notebook through the notebooklm-py CLI or typed async Python API. Use for notebook and source management, grounded chat and research, and artifact generation or dow",
+      "repo": "teng-lin/notebooklm-py",
+      "path": "",
+      "ref": "",
+      "commit": "159414513d6ce2bfcc22401b3f7c3ab9e7d9ccc1",
+      "license": "MIT",
+      "url": "https://github.com/teng-lin/notebooklm-py/tree/159414513d6ce2bfcc22401b3f7c3ab9e7d9ccc1",
+      "default_branch": "main",
+      "archive": "github-notebooklm-ac63544574-159414513d6c.zip"
+    },
+    "github-ablation-planner-9a500e647d": {
+      "id": "github-ablation-planner-9a500e647d",
+      "name": "ablation-planner",
+      "title": "Ablation Planner",
+      "summary": "Use when main results pass result-to-claim (claim_supported=yes or partial) and ablation studies are needed for paper submission.",
+      "repo": "wanshuiyin/Auto-claude-code-research-in-sleep",
+      "path": "skills/ablation-planner",
+      "ref": "",
+      "commit": "5e7ab20680dccef733e4209d7bcae29e93f6f8b7",
+      "license": "MIT",
+      "url": "https://github.com/wanshuiyin/auto-claude-code-research-in-sleep/tree/5e7ab20680dccef733e4209d7bcae29e93f6f8b7/skills/ablation-planner",
+      "default_branch": "main",
+      "archive": "github-ablation-planner-9a500e647d-5e7ab20680dc.zip"
+    },
+    "github-ding-6a4e7fd590": {
+      "id": "github-ding-6a4e7fd590",
+      "name": "ding",
+      "title": "📌 钉内/钉外味 — 置身钉内/钉外提醒 Agent",
+      "summary": "Use for Ding-style (钉内/钉外) workplace reminders rooted in the 7.5万字 essay 《置身钉内》 and VP response 《置身钉外》. Triggers include: 钉味, 钉内, 钉外, 无招, 老板体感, 周报, 口径, 每日一包, 薛定谔的用户, 病态敏捷, 已读恐怖主义, 望舒行动, 全景监狱, 温室数据, 发心, 捆柴, 手感, 做错事, 打工人提醒",
+      "repo": "tanweai/pua",
+      "path": "skills/ding",
+      "ref": "",
+      "commit": "e6e6cd237ad17750d179674bff52f8184abea8fd",
+      "license": null,
+      "url": "https://github.com/tanweai/pua/tree/e6e6cd237ad17750d179674bff52f8184abea8fd/skills/ding",
+      "default_branch": "main",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。"
+    },
+    "github-skillopt-sleep-2c71080c3a": {
+      "id": "github-skillopt-sleep-2c71080c3a",
+      "name": "skillopt-sleep",
+      "title": "SkillOpt-Sleep OpenClaw reference adaptation",
+      "summary": "Reference-only OpenClaw adaptation of SkillOpt-Sleep. Use it to study or port the contributed DeepSeek wrapper, not as a ready-to-run installation.",
+      "repo": "microsoft/SkillOpt",
+      "path": "plugins/openclaw",
+      "ref": "",
+      "commit": "bd8a3bb7591afa6c1e923bc263417c33a5a09909",
+      "license": "MIT",
+      "url": "https://github.com/microsoft/skillopt/tree/bd8a3bb7591afa6c1e923bc263417c33a5a09909/plugins/openclaw",
+      "default_branch": "main",
+      "archive": "github-skillopt-sleep-2c71080c3a-bd8a3bb7591a.zip"
+    },
+    "github-gsap-core-564abd3322": {
+      "id": "github-gsap-core-564abd3322",
+      "name": "gsap-core",
+      "title": "GSAP Core",
+      "summary": "Official GSAP skill for the core API — gsap.to(), from(), fromTo(), easing, duration, stagger, defaults, gsap.matchMedia() (responsive, prefers-reduced-motion). Use when the user asks for a JavaScript animation library, ",
+      "repo": "greensock/gsap-skills",
+      "path": "skills/gsap-core",
+      "ref": "",
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "license": "MIT",
+      "url": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-core",
+      "default_branch": "main",
+      "archive": "github-gsap-core-564abd3322-aed9cfd32777.zip"
+    },
+    "github-context-engineering-collection-c4f1e735c4": {
+      "id": "github-context-engineering-collection-c4f1e735c4",
+      "name": "context-engineering-collection",
+      "title": "Agent Skills for Context Engineering",
+      "summary": "A comprehensive collection of Agent Skills for context engineering, harness engineering, multi-agent architectures, and production agent systems. Use when building, optimizing, evaluating, or debugging agent systems that",
+      "repo": "muratcankoylan/Agent-Skills-for-Context-Engineering",
+      "path": "",
+      "ref": "",
+      "commit": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
+      "license": "MIT",
+      "url": "https://github.com/muratcankoylan/agent-skills-for-context-engineering/tree/9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
+      "default_branch": "main",
+      "link_reason": "这个技能包的文件结构或大小超出镜像范围。"
+    },
+    "github-lark-approval-132c6f6fae": {
+      "id": "github-lark-approval-132c6f6fae",
+      "name": "lark-approval",
+      "title": "lark-approval",
+      "summary": "飞书审批：查询和处理审批待办/已办/实例，搜索可发起审批定义、查看定义详情并发起原生审批实例。当用户要处理审批任务、查看审批实例、搜索或发起审批时使用。审批待办不是飞书任务；非审批类待办走 lark-task。不负责创建审批定义；三方审批定义不走原生提单。",
+      "repo": "larksuite/cli",
+      "path": "skills/lark-approval",
+      "ref": "",
+      "commit": "c5fbf1a52df77d5cb9cac2b1501770b2fb9af7d2",
+      "license": "MIT",
+      "url": "https://github.com/larksuite/cli/tree/c5fbf1a52df77d5cb9cac2b1501770b2fb9af7d2/skills/lark-approval",
+      "default_branch": "main",
+      "archive": "github-lark-approval-132c6f6fae-c5fbf1a52df7.zip"
+    },
+    "github-alipay-upload-19a3901fb0": {
+      "id": "github-alipay-upload-19a3901fb0",
+      "name": "alipay-upload",
+      "title": "支付宝生活号视频发布",
+      "summary": "使用 social-auto-upload 的 `sau alipay` 登录支付宝生活号并发布视频。Use when 用户要向支付宝生活号发布视频或检查创作账号状态。",
+      "repo": "dreammis/social-auto-upload",
+      "path": "skills/alipay-upload",
+      "ref": "",
+      "commit": "ea113097bd14956975129f0008ecccd221d02218",
+      "license": null,
+      "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/alipay-upload",
+      "default_branch": "main",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。"
+    },
+    "github-autoresearch-893213fe0f": {
+      "id": "github-autoresearch-893213fe0f",
+      "name": "autoresearch",
+      "title": "Bounded autoresearch",
+      "summary": "Run a bounded, source-grounded research loop, draft a cited dossier, and optionally propose a separately reviewed canonical vault merge. Use when the user wants autonomous or deep research that may access the public web.",
+      "repo": "AgriciDaniel/claude-obsidian",
+      "path": "skills/autoresearch",
+      "ref": "",
+      "commit": "2e545563172f97f02ecaaaab376ceea1246a0583",
+      "license": "MIT",
+      "url": "https://github.com/agricidaniel/claude-obsidian/tree/2e545563172f97f02ecaaaab376ceea1246a0583/skills/autoresearch",
+      "default_branch": "main",
+      "archive": "github-autoresearch-893213fe0f-2e545563172f.zip"
+    },
+    "github-docx-baf772994f": {
+      "id": "github-docx-baf772994f",
+      "name": "docx",
+      "title": "DOCX creation, editing, and analysis",
+      "summary": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files). Triggers include: any mention of \\\"Word doc\\\", \\\"word document\\\", \\\".docx\\\", or requests to produce professional d",
+      "repo": "eigent-ai/eigent",
+      "path": "resources/example-skills/docx",
+      "ref": "",
+      "commit": "aebffc0ef4d080232688876b1e6515646c049b05",
+      "license": null,
+      "url": "https://github.com/eigent-ai/eigent/tree/aebffc0ef4d080232688876b1e6515646c049b05/resources/example-skills/docx",
+      "default_branch": "main",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。"
+    },
+    "github-react-components-e0eb24d73f": {
+      "id": "github-react-components-e0eb24d73f",
+      "name": "react-components",
+      "title": "Stitch to React Components",
+      "summary": "查看 GitHub 上的技能说明、依赖和适用场景。",
+      "repo": "google-labs-code/stitch-skills",
+      "path": "plugins/stitch-build/skills/react-components",
+      "ref": "",
+      "commit": "73941662988b4a04752ad0fe9f44d6a29a42bd3f",
+      "license": "Apache-2.0",
+      "url": "https://github.com/google-labs-code/stitch-skills/tree/73941662988b4a04752ad0fe9f44d6a29a42bd3f/plugins/stitch-build/skills/react-components",
+      "default_branch": "main",
+      "archive": "github-react-components-e0eb24d73f-73941662988b.zip"
+    },
+    "github-autoresearch-efa61f3393": {
+      "id": "github-autoresearch-efa61f3393",
+      "name": "autoresearch",
+      "title": "Autoresearch",
+      "summary": "Orchestrates end-to-end autonomous AI research projects using a two-loop architecture. The inner loop runs rapid experiment iterations with clear optimization targets. The outer loop synthesizes results, identifies patte",
+      "repo": "Orchestra-Research/AI-Research-SKILLs",
+      "path": "0-autoresearch-skill",
+      "ref": "",
+      "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+      "license": "MIT",
+      "url": "https://github.com/orchestra-research/ai-research-skills/tree/773a52944ba4747a18bd4ae9ade53fff041adcbc/0-autoresearch-skill",
+      "default_branch": "main",
+      "archive": "github-autoresearch-efa61f3393-773a52944ba4.zip"
+    },
+    "github-install-memu-dfbf800c07": {
+      "id": "github-install-memu-dfbf800c07",
+      "name": "install-memu",
+      "title": "Install memU",
+      "summary": "Install or uninstall memU for whatever agent you are — identify your host, print its packaged guide, and follow it to wire (or unwire) both seams (record and inject). Use when the user asks to install, set up, integrate,",
+      "repo": "NevaMind-AI/memU",
+      "path": "",
+      "ref": "",
+      "commit": "4d5167a513014b9743b0113b2f218633c41863d1",
+      "license": "Apache-2.0",
+      "url": "https://github.com/nevamind-ai/memu/tree/4d5167a513014b9743b0113b2f218633c41863d1",
+      "default_branch": "main",
+      "link_reason": "这个技能包的文件结构或大小超出镜像范围。"
+    },
+    "github-cangjie-skill-ec854c467e": {
+      "id": "github-cangjie-skill-ec854c467e",
+      "name": "cangjie-skill",
+      "title": "cangjie-skill — 把一本书蒸馏成一组可执行 skills 的元 skill",
+      "summary": "Distill a book, long-video transcript, podcast, course, or interview into a coherent set of executable skills. Use when the user asks to \"拆书\" / \"蒸馏一本书\" / \"把 XX 书做成 skill\" / \"把这个视频/播客/课程蒸馏成 skill\" / \"turn a book or video ",
+      "repo": "kangarooking/cangjie-skill",
+      "path": "",
+      "ref": "",
+      "commit": "a28de55ba881b9928956a55048f743f7a9e3b23e",
+      "license": "MIT",
+      "url": "https://github.com/kangarooking/cangjie-skill/tree/a28de55ba881b9928956a55048f743f7a9e3b23e",
+      "default_branch": "main",
+      "link_reason": "这个技能包的文件结构或大小超出镜像范围。"
+    },
+    "github-afk-1c4a8ae569": {
+      "id": "github-afk-1c4a8ae569",
+      "name": "afk",
+      "title": "AFK",
+      "summary": "Works through a project while you're away, finding improvements and new ideas, building the best of them on a local branch and leaving a report for when you're back.",
+      "repo": "jakubkrehel/skills",
+      "path": "skills/afk",
+      "ref": "",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "license": "MIT",
+      "url": "https://github.com/jakubkrehel/skills/tree/672ae44ace6aaed65b86cbb1e2fd6fbea0e79578/skills/afk",
+      "default_branch": "main",
+      "archive": "github-afk-1c4a8ae569-672ae44ace6a.zip"
+    },
+    "github-socratic-tutor-4f6632214f": {
+      "id": "github-socratic-tutor-4f6632214f",
+      "name": "socratic-tutor",
+      "title": "Socratic Tutor",
+      "summary": "Structured Socratic tutoring when the user explicitly asks to be taught, quizzed, or drilled to mastery on a topic: diagnostic placement, a skill map with levels 0-5, spaced review, and a final assessment. Trigger phrase",
+      "repo": "janestreet/agent_skills",
+      "path": "socratic-tutor",
+      "ref": "",
+      "commit": "45a7e47ad18b692e0df94df5619bc38b482f3d51",
+      "license": "MIT",
+      "url": "https://github.com/janestreet/agent_skills/tree/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor",
+      "default_branch": "master",
+      "archive": "github-socratic-tutor-4f6632214f-45a7e47ad18b.zip"
+    },
+    "github-angular-architect-1727fbbcf4": {
+      "id": "github-angular-architect-1727fbbcf4",
+      "name": "angular-architect",
+      "title": "Angular Architect",
+      "summary": "Generates Angular 21+ standalone components, configures advanced routing with lazy loading and guards, implements NgRx state management, applies RxJS patterns, and optimizes bundle performance. Use when building Angular ",
+      "repo": "Jeffallan/claude-skills",
+      "path": "plugin/skills/angular-architect",
+      "ref": "",
+      "commit": "111c923e6f2dd4ce293265af55662f1c36deb823",
+      "license": "MIT",
+      "url": "https://github.com/jeffallan/claude-skills/tree/111c923e6f2dd4ce293265af55662f1c36deb823/plugin/skills/angular-architect",
+      "default_branch": "main",
+      "archive": "github-angular-architect-1727fbbcf4-111c923e6f2d.zip"
+    },
+    "github-ai-behavior-trees-utility-ai-b2b4fb8590": {
+      "id": "github-ai-behavior-trees-utility-ai-b2b4fb8590",
+      "name": "ai-behavior-trees-utility-ai",
+      "title": "Behavior trees and Utility AI",
+      "summary": "查看 GitHub 上的技能说明、依赖和适用场景。",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "path": "skills/disciplines/ai-behavior-trees-utility-ai",
+      "ref": "",
+      "commit": "93d39af1870675611f2542b4aa417cd42b2314a0",
+      "license": "Apache-2.0",
+      "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/ai-behavior-trees-utility-ai",
+      "default_branch": "main",
+      "archive": "github-ai-behavior-trees-utility-ai-b2b4fb8590-93d39af18706.zip"
+    },
+    "github-memos-local-d64b93bbf4": {
+      "id": "github-memos-local-d64b93bbf4",
+      "name": "memos-local",
+      "title": "MemOS",
+      "summary": "查看 GitHub 上的技能说明、依赖和适用场景。",
+      "repo": "MemTensor/MemOS",
+      "path": "apps/memos-local-openclaw/site/public",
+      "ref": "",
+      "commit": "3a16e5fe3048a209f722806f4123fa2e533588fd",
+      "license": "Apache-2.0",
+      "url": "https://github.com/memtensor/memos/tree/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-openclaw/site/public",
+      "default_branch": "main",
+      "archive": "github-memos-local-d64b93bbf4-3a16e5fe3048.zip"
+    },
+    "github-rust-anything-618d6d0e4f": {
+      "id": "github-rust-anything-618d6d0e4f",
+      "name": "rust-anything",
+      "title": "Migration to Rust with rust-anything",
+      "summary": "Port or migrate TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP, C#, PowerShell and Swift to Rust with the rust-anything CLI or MCP tools, from one hot function up to a whole app rewritten as a pure Rust ap",
+      "repo": "erkamyaman/rust-anything",
+      "path": "skills/rust-anything",
+      "ref": "",
+      "commit": "63d9199d0571f87016c71a14c0ed9003193594fe",
+      "license": null,
+      "url": "https://github.com/erkamyaman/rust-anything/tree/63d9199d0571f87016c71a14c0ed9003193594fe/skills/rust-anything",
+      "default_branch": "main",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。"
+    }
+  }
+}
