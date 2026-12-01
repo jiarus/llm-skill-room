@@ -184,3 +184,12 @@ dialog::backdrop { background: #151b39a3; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
 }
+
+.catalog-more { display: flex; justify-content: center; margin-top: 18px; }
+.catalog-more:has([hidden]) { display: none; }
+.repo-filter { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; overflow-wrap: anywhere; }
+.sync-note { margin-top: 9px; color: var(--muted); font-size: .88rem; }
+.link-result .sync-matches { max-height: min(34vh, 246px); overflow-y: auto; padding-right: 8px; overflow-wrap: anywhere; }
+.sync-matches li + li { margin-top: 4px; }
+.sync-collection { margin-top: 12px; }
+.skill-card h3, .skill-card p, .card-foot span { overflow-wrap: anywhere; }

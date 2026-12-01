@@ -6,7 +6,14 @@ on:
   schedule:
     # 09:23 in China (UTC+8).
     - cron: "23 1 * * *"
+  issues:
+    types: [opened, edited]
   workflow_dispatch:
+    inputs:
+      skill_url:
+        description: Optional GitHub repository or skill URL to synchronize
+        required: false
+        type: string
 
 concurrency:
   group: skill-room-pages
@@ -16,32 +23,46 @@ permissions: {}
 
 jobs:
   update:
+    if: github.event_name != 'issues' || github.event.issue.title == '自动收录技能' || github.event.issue.title == '技能收录建议'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
       contents: write
+      issues: write
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
       - name: Collect GitHub skill repositories
-        id: collect
+        if: github.event_name != 'issues'
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 site/update_trending.py
+      - name: Synchronize submitted GitHub skills
+        id: sync
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SKILL_IMPORT_URL: ${{ inputs.skill_url }}
+        run: python3 site/import_skills.py "$RUNNER_TEMP/skill-sync-results.json"
       - name: Build static pages
         run: python3 site/build.py
       - name: Save refreshed catalog and star snapshots
-        if: steps.collect.outcome == 'success'
         run: |
           git add data docs
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Update weekly GitHub skills'
+            git commit -m 'Synchronize GitHub skills and weekly ranking'
             git push origin HEAD:main
           fi
+      - name: Report results on import requests
+        if: steps.sync.outcome == 'success'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 site/import_skills.py --report "$RUNNER_TEMP/skill-sync-results.json"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs

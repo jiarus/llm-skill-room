@@ -3,6 +3,7 @@ import hashlib
 import json
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -10,7 +11,7 @@ OUT = ROOT / "docs"
 REPOSITORY = "https://github.com/jiarus/llm-skill-room"
 BRAND = "大模型技能小屋"
 ICONS = {"video": "▷", "notes": "☷", "idea": "✧", "picture": "▧", "layout": "▤", "code": "⌘"}
-CATEGORY_ORDER = ("内容创作", "办公效率", "设计视觉", "开发工具")
+CATEGORY_ORDER = ("内容创作", "办公效率", "设计视觉", "开发工具", "GitHub 同步")
 
 
 def load(relative):
@@ -78,7 +79,7 @@ def page(title, root, content, active="", description="中文 AI 技能目录与
 <div class="dialog-inner">
 <button class="close-button" aria-label="关闭" type="button" data-close-links>×</button>
 <h2 id="link-title">查找 GitHub 技能</h2>
-<p>粘贴 GitHub 仓库或技能目录的链接，查找本站已有的下载包。</p>
+<p>粘贴 GitHub 仓库或技能目录链接。已有技能可以直接下载，缺少的技能可以提交自动同步。</p>
 <form id="link-form">
 <label class="sr-only" for="github-link">GitHub 链接</label>
 <input type="text" id="github-link" inputmode="url" autocomplete="off" placeholder="https://github.com/作者/仓库" required>
@@ -95,19 +96,22 @@ def card(skill):
     title = escape(skill["title"])
     label = escape(skill["category"])
     keywords = " ".join([skill["title"], skill["summary"], skill["author"], slug, *skill["keywords"]])
-    upstream = ""
-    if "repo" in skill:
-        upstream = f' data-repo="{skill["repo"]}" data-source-path="{skill["path"]}"'
-    return f"""<article class="skill-card" data-category="{label}" data-search="{escape(keywords, quote=True)}">
+    repo = escape(skill.get("repo", "").lower(), quote=True)
+    download = ""
+    if skill.get("archive"):
+        download = f'<a class="download-link" href="downloads/{skill["archive"]}" download aria-label="下载 {title}"><span aria-hidden="true">↓</span> 下载 ZIP</a>'
+    else:
+        download = f'<a class="download-link" href="skills/{slug}/">查看来源</a>'
+    return f"""<article class="skill-card" data-category="{label}" data-repo="{repo}" data-search="{escape(keywords, quote=True)}">
 <div class="card-top">
 <span class="skill-icon {skill['color']}" aria-hidden="true">{ICONS[skill['icon']]}</span>
 <span class="card-category">{label}</span>
 </div>
-<h3><a href="skills/{slug}/"{upstream}>{title}</a></h3>
+<h3><a href="skills/{slug}/">{title}</a></h3>
 <p>{escape(skill['summary'])}</p>
 <div class="card-foot">
 <span>{escape(skill['author'])}</span>
-<a class="download-link" href="downloads/{skill['archive']}" download aria-label="下载 {title}"><span aria-hidden="true">↓</span> 下载 ZIP</a>
+{download}
 </div></article>"""
 
 
@@ -123,7 +127,7 @@ def homepage(skills, trend):
 <div class="hero-copy">
 <p class="eyebrow"><span></span> AI 技能库</p>
 <h1>你想让 AI<br><em>帮你做什么？</em></h1>
-<p class="hero-description">用中文找到合适的技能，下载后导入你常用的 AI 工具。从口播脚本到会议纪要，每份技能都有示例。</p>
+<p class="hero-description">用中文找到合适的技能，下载后导入你常用的 AI 工具。精选技能附使用示例，GitHub 同步技能保留作者的说明和来源。</p>
 <form id="skill-search" class="search" role="search" action="#catalog">
 <label for="search-input" class="sr-only">搜索技能</label><span class="search-icon" aria-hidden="true"></span>
 <input id="search-input" type="search" placeholder="试试「口播脚本」或「做封面」" autocomplete="off">
@@ -140,7 +144,9 @@ def homepage(skills, trend):
 <section class="catalog wrap" id="catalog" aria-labelledby="catalog-heading">
 <div class="section-heading"><h2 id="catalog-heading" tabindex="-1">浏览技能</h2><p id="result-count" aria-live="polite">共 {len(skills)} 个技能</p></div>
 <div class="filters" aria-label="按分类筛选"><button type="button" class="filter" data-filter="" aria-pressed="true">全部技能</button>{filters}</div>
+<div id="repo-filter" class="repo-filter" hidden><p></p><button class="button button-outline" type="button" data-clear-repo>清除仓库筛选</button></div>
 <div class="grid" id="skill-grid">{''.join(card(skill) for skill in skills)}</div>
+<div class="catalog-more"><button class="button button-outline" id="show-more" type="button" hidden>显示更多技能</button></div>
 <div class="empty" id="search-empty" hidden><h3>没有找到匹配的技能</h3><p>试试更短的关键词，或者换一个分类。</p><button class="button button-outline" type="button" data-reset>查看全部技能</button></div>
 </section>
 <section class="wrap handrail">
@@ -186,6 +192,37 @@ def detail(skill):
 </div>"""
 
 
+def imported_detail(skill):
+    title = escape(skill["title"])
+    url = escape(skill["url"], quote=True)
+    download = ""
+    verification = ""
+    if skill.get("archive"):
+        download = f'<a class="button button-primary" download href="../../downloads/{skill["archive"]}">下载技能包 <small>{skill["size"]}</small></a>'
+        verification = f'<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 {skill["checksum"]}</code></details>'
+    source_filter = f'../../?repo={quote(skill["repo"].lower(), safe="")}#catalog'
+    reason = f'<p>{escape(skill["link_reason"])}</p>' if skill.get("link_reason") else ""
+    return f"""
+<div class="wrap narrow content-page">
+<a class="back" href="{source_filter}">浏览同仓库技能</a>
+<section class="detail-head">
+<p class="eyebrow"><span></span> GitHub 同步</p>
+<h1>{title}</h1>
+<p class="lede">{escape(skill["summary"])}</p>
+<div class="detail-actions">{download}<a class="button button-outline" href="{url}">在 GitHub 查看原文</a></div>
+</section>
+<section class="panel">
+<h2>技能来源</h2>
+{reason}
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="{url}">{escape(skill["repo"])}</a></dd>
+<dt>技能名称</dt><dd><code>{escape(skill["name"])}</code></dd>
+<dt>源版本</dt><dd><code>{escape(skill["commit"][:12])}</code></dd>
+<dt>许可</dt><dd>{escape(skill.get("license") or "见作者原仓库")}</dd></dl>
+{verification}
+<p><a href="../../guide/">查看安装指南</a></p>
+</section></div>"""
+
+
 def trend_row(item, rank=None):
     title = escape(item["title"])
     repo = escape(item["repo"])
@@ -229,14 +266,37 @@ def main():
     trend = load("data/trending.json")
     for skill in skills:
         package(skill)
-    current_archives = {skill["archive"] for skill in skills}
+    imported = load("data/imported.json")["skills"]
+    for item in imported.values():
+        skill = dict(item, category="GitHub 同步", color="teal", icon="code",
+                     author=item["repo"], keywords=[item["repo"], item["name"]], imported=True)
+        if skill.get("archive"):
+            content = (OUT / "downloads" / skill["archive"]).read_bytes()
+            skill["checksum"] = hashlib.sha256(content).hexdigest()
+            skill["size"] = f"{len(content) / 1024:.1f} KB"
+        skills.append(skill)
+    current_archives = {skill["archive"] for skill in skills if skill.get("archive")}
+    current_ids = {skill["id"] for skill in skills}
     for file in (OUT / "downloads").glob("*.zip"):
         if file.name not in current_archives:
             file.unlink()
+    for file in (OUT / "skills").glob("github-*/index.html"):
+        if file.parent.name not in current_ids:
+            file.unlink()
+            file.parent.rmdir()
     write(".nojekyll", "")
     write("index.html", page(BRAND, "./", homepage(skills, trend), "skills"))
+    matches = []
     for skill in skills:
-        write(f"skills/{skill['id']}/index.html", page(f"{skill['title']} · {BRAND}", "../../", detail(skill), description=skill["summary"]))
+        content = imported_detail(skill) if skill.get("imported") else detail(skill)
+        write(f"skills/{skill['id']}/index.html", page(f"{skill['title']} · {BRAND}", "../../", content, description=skill["summary"]))
+        if "repo" in skill:
+            matches.append({
+                "id": skill["id"], "title": skill["title"], "repo": skill["repo"].lower(),
+                "path": skill["path"], "ref": skill.get("ref", ""),
+                "commit": skill["commit"], "default_branch": skill.get("default_branch", "main"),
+            })
+    write("skills-index.json", json.dumps(matches, ensure_ascii=False, separators=(",", ":")) + "\n")
     write("trending/index.html", page(f"GitHub 周榜 · {BRAND}", "../", trending(trend), "trending"))
     guide = (ROOT / "site" / "guide.html").read_text(encoding="utf-8")
     write("guide/index.html", page(f"安装指南 · {BRAND}", "../", guide, "guide"))

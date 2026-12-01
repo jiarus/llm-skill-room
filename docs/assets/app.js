@@ -3,6 +3,9 @@ const catalogUrl = new URL("../", scriptDirectory);
 const skillCards = [...document.querySelectorAll("[data-category]")];
 const input = document.querySelector("#search-input");
 const categoryButtons = [...document.querySelectorAll("[data-filter]")];
+const batchSize = 12;
+let visibleLimit = batchSize;
+let selectedRepo = new URL(location.href).searchParams.get("repo")?.toLowerCase() || "";
 
 function normalize(value) {
   return value.normalize("NFKC").toLocaleLowerCase("zh-CN").trim();
@@ -13,15 +16,32 @@ function applyFilters(category) {
   let count = 0;
   for (const card of skillCards) {
     const matches = (!category || card.dataset.category === category)
+      && (!selectedRepo || card.dataset.repo === selectedRepo)
       && terms.every((term) => normalize(card.dataset.search).includes(term));
-    card.hidden = !matches;
     if (matches) count++;
+    card.hidden = !matches || count > visibleLimit;
   }
   for (const button of categoryButtons) {
     button.setAttribute("aria-pressed", String(button.dataset.filter === category));
   }
   document.querySelector("#result-count").textContent = `共 ${count} 个技能`;
   document.querySelector("#search-empty").hidden = count > 0;
+  document.querySelector("#show-more").hidden = count <= visibleLimit;
+  const repoFilter = document.querySelector("#repo-filter");
+  repoFilter.hidden = !selectedRepo;
+  repoFilter.querySelector("p").textContent = selectedRepo ? `仓库：${selectedRepo}` : "";
+}
+
+function resetLimit(category) {
+  visibleLimit = batchSize;
+  applyFilters(category);
+}
+
+function clearRepo() {
+  selectedRepo = "";
+  const url = new URL(location.href);
+  url.searchParams.delete("repo");
+  history.replaceState(null, "", url);
 }
 
 function focusResults() {
@@ -30,27 +50,38 @@ function focusResults() {
 
 if (input) {
   const activeCategory = () => document.querySelector('[data-filter][aria-pressed="true"]').dataset.filter;
-  input.addEventListener("input", () => applyFilters(activeCategory()));
+  input.addEventListener("input", () => resetLimit(activeCategory()));
+  document.querySelector("#show-more").addEventListener("click", () => {
+    visibleLimit += batchSize;
+    applyFilters(activeCategory());
+  });
+  document.querySelector("[data-clear-repo]").addEventListener("click", () => {
+    clearRepo();
+    resetLimit(activeCategory());
+  });
   document.querySelector("#skill-search").addEventListener("submit", (event) => {
     event.preventDefault();
     applyFilters(activeCategory());
     focusResults();
   });
   for (const button of categoryButtons) {
-    button.addEventListener("click", () => applyFilters(button.dataset.filter));
+    button.addEventListener("click", () => resetLimit(button.dataset.filter));
   }
   for (const button of document.querySelectorAll("[data-query]")) {
     button.addEventListener("click", () => {
       input.value = button.dataset.query;
-      applyFilters("");
+      clearRepo();
+      resetLimit("");
       focusResults();
     });
   }
   document.querySelector("[data-reset]").addEventListener("click", () => {
     input.value = "";
-    applyFilters("");
+    clearRepo();
+    resetLimit("");
     focusResults();
   });
+  applyFilters("");
 }
 
 const dialog = document.querySelector("#link-dialog");
@@ -72,19 +103,34 @@ function parseGitHubLink(value) {
     throw new Error("Invalid GitHub URL");
   }
   const repo = `${parts[0]}/${parts[1].replace(/\.git$/i, "")}`.toLowerCase();
-  const path = parts.slice(4).join("/").toLowerCase();
-  if (parts.length > 2 && (!["tree", "blob"].includes(parts[2]) || !path)) {
+  const suffix = parts.slice(2);
+  if (suffix.length && (!["tree", "blob"].includes(suffix[0]) || suffix.length < 2
+      || (suffix[0] === "blob" && suffix.at(-1) !== "SKILL.md")
+      || suffix.slice(1).some((part) => part.includes("/") || part.includes("\\") || part === "." || part === ".."))) {
     throw new Error("Only repository and skill URLs are supported");
   }
-  return { repo, path, url: url.href };
+  return {repo, suffix, url: `https://github.com/${[repo, ...suffix.map(encodeURIComponent)].join("/")}`};
 }
 
 async function listedSkills() {
-  if (input) return [...document.querySelectorAll("[data-repo]")];
-  const response = await fetch(catalogUrl);
+  const response = await fetch(new URL("skills-index.json", catalogUrl));
   if (!response.ok) throw new Error("Could not load catalog");
-  const page = new DOMParser().parseFromString(await response.text(), "text/html");
-  return [...page.querySelectorAll("[data-repo]")];
+  return response.json();
+}
+
+function matchesSource(item, parsed) {
+  if (item.repo !== parsed.repo) return false;
+  if (!parsed.suffix.length) return true;
+  const [kind, ...rest] = parsed.suffix;
+  if (kind === "blob") rest.pop();
+  const remote = rest.join("/");
+  const refs = [item.ref || item.default_branch, item.commit];
+  return refs.some((ref) => {
+    if (remote === ref) return true;
+    if (!remote.startsWith(`${ref}/`)) return false;
+    const path = remote.slice(ref.length + 1);
+    return path === item.path || item.path.startsWith(`${path}/`) || path.startsWith(`${item.path}/`);
+  });
 }
 
 function link(text, href) {
@@ -108,30 +154,37 @@ document.querySelector("#link-form").addEventListener("submit", async (event) =>
   }
   linkResult.textContent = "正在查找…";
   try {
-    const matches = (await listedSkills()).filter((item) => {
-      const path = item.dataset.sourcePath.toLowerCase();
-      return item.dataset.repo.toLowerCase() === parsed.repo
-        && (!parsed.path || parsed.path === path || parsed.path.startsWith(`${path}/`));
-    });
+    const matches = (await listedSkills()).filter((item) => matchesSource(item, parsed));
     if (request !== lookup) return;
     if (!matches.length) {
       const message = document.createElement("p");
-      message.textContent = "本站还没有收录这个技能，暂时没有可下载的镜像包。";
-      linkResult.replaceChildren(
-        message,
-        link("在 GitHub 查看原链接", parsed.url),
-        document.createTextNode(" · "),
-        link("建议收录", `https://github.com/jiarus/llm-skill-room/issues/new?title=${encodeURIComponent("技能收录建议")}&body=${encodeURIComponent(parsed.url)}`),
-      );
+      message.textContent = "这个链接还没有收录。提交后会自动查找技能，并为符合镜像条件的文件生成 ZIP。";
+      const note = document.createElement("p");
+      note.className = "sync-note";
+      note.textContent = "提交需要 GitHub 登录。完成后会在提交页回复收录结果。";
+      const submit = link("提交自动同步", `https://github.com/jiarus/llm-skill-room/issues/new?title=${encodeURIComponent("自动收录技能")}&body=${encodeURIComponent(parsed.url)}`);
+      submit.className = "button button-primary";
+      linkResult.replaceChildren(message, submit, note);
       return;
     }
+    const caption = document.createElement("p");
+    caption.textContent = `找到 ${matches.length} 个技能`;
     const list = document.createElement("ul");
+    list.className = "sync-matches";
     for (const match of matches) {
       const item = document.createElement("li");
-      item.append(link(match.textContent, new URL(match.getAttribute("href"), catalogUrl)));
+      item.append(link(match.title, new URL(`skills/${match.id}/`, catalogUrl)));
       list.append(item);
     }
-    linkResult.replaceChildren(list);
+    linkResult.replaceChildren(caption, list);
+    if (matches.length > 6 && parsed.suffix.length === 0) {
+      const collectionUrl = new URL(catalogUrl);
+      collectionUrl.searchParams.set("repo", parsed.repo);
+      collectionUrl.hash = "catalog";
+      const all = link("浏览整个仓库", collectionUrl);
+      all.className = "button button-outline sync-collection";
+      linkResult.append(all);
+    }
   } catch {
     if (request === lookup) linkResult.textContent = "技能目录加载失败，请稍后再试。";
   }
