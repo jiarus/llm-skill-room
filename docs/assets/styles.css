@@ -276,7 +276,7 @@ dialog::backdrop { background: #203a4872; backdrop-filter: blur(2px); }
 .weekly-heading > a { white-space: nowrap; }
 .weekly-note { margin-block: 7px 12px; font-size: .8rem; }
 .pick-list { margin: 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
-.pick-row { display: grid; grid-template-columns: 34px minmax(0, 1.3fr) minmax(190px, .75fr) auto; align-items: center; gap: 14px; padding-block: 13px; }
+.pick-row { display: grid; grid-template-columns: 34px minmax(0, 1.15fr) minmax(260px, 1fr) auto; align-items: center; gap: 14px; padding-block: 13px; }
 .pick-row + .pick-row { border-top: 1px solid var(--line); }
 .pick-rank { align-self: start; padding-top: 2px; color: #75837e; font: 500 .86rem/1.5 var(--serif); }
 .pick-story { min-width: 0; }
@@ -289,15 +289,14 @@ dialog::backdrop { background: #203a4872; backdrop-filter: blur(2px); }
 .pick-title:hover { color: var(--accent-dark); text-decoration: underline; }
 .pick-summary { margin-top: 2px; font-size: .84rem; line-height: 1.55; }
 .pick-source { margin-top: 3px; font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; }
-.pick-chart { min-width: 0; }
-.pick-chart-visual { display: block; width: 100%; height: 68px; color: inherit; }
-.pick-chart-visual svg, .pick-chart-visual img { display: block; width: 100%; height: 68px; object-fit: contain; overflow: visible; }
-.pick-chart-track { stroke: #dce5e1; stroke-width: 1; stroke-dasharray: 2 5; }
-.pick-chart-line { fill: none; stroke: #639d91; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.pick-chart-dot { fill: #397d73; stroke: var(--paper); stroke-width: 2; }
-.pick-chart-caption { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 10px; line-height: 1.4; }
-.pick-chart-caption a { color: var(--accent-dark); text-decoration: none; white-space: nowrap; }
-.pick-chart-caption a:hover { text-decoration: underline; }
+.pick-chart { min-width: 0; width: 100%; }
+.pick-chart svg { display: block; width: 100%; height: 88px; overflow: visible; }
+.pick-chart-grid { fill: none; stroke: #e6eeea; stroke-width: 1; }
+.pick-chart-track { fill: none; stroke: #b8ccc4; stroke-width: 1.5; stroke-dasharray: 3 6; }
+.pick-chart-area { stroke: none; }
+.pick-chart-line { fill: none; stroke: #397d73; stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round; }
+.pick-chart-dot-halo { fill: var(--page); stroke: #9fc3b8; stroke-width: 3; }
+.pick-chart-dot { fill: #286d63; stroke: var(--paper); stroke-width: 1.6; }
 .pick-action { 
   display: inline-flex;
   min-height: 42px;
@@ -362,10 +361,9 @@ dialog::backdrop { background: #203a4872; backdrop-filter: blur(2px); }
   .weekly-heading h2 { font-size: 1.3rem; }
   .weekly-note { margin-block: 5px 8px; font-size: 12px; }
   .pick-row { grid-template-columns: 23px minmax(0, 1fr) auto; gap: 6px; padding-block: 11px; }
-  .pick-chart { grid-column: 2; grid-row: 2; width: min(100%, 240px); }
+  .pick-chart { grid-column: 2 / 4; grid-row: 2; width: 100%; }
   .pick-controls { grid-column: 3; grid-row: 1; align-self: center; }
-  .pick-chart-visual, .pick-chart-visual svg, .pick-chart-visual img { height: 48px; }
-  .pick-chart-caption { font-size: 9px; }
+  .pick-chart svg { height: 58px; }
   .pick-rank { font-size: 12px; }
   .pick-row h3 { font-size: .98rem; }
   .pick-summary { font-size: 12px; }

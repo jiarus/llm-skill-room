@@ -1,7 +1,7 @@
 """Build the static site and its versioned skill archives."""
 import hashlib
 import json
-from datetime import date, datetime
+from datetime import datetime
 from functools import cache
 from html import escape
 from pathlib import Path
@@ -53,9 +53,13 @@ def chinese_summary(repo, *candidates):
     override = WEEKLY_ZH.get((repo or "").lower())
     if override:
         return override["summary"]
-    for candidate in candidates:
+    usable = [" ".join(str(candidate).split()) for candidate in candidates if candidate]
+    usable = [candidate for candidate in usable if candidate not in {">", ">-", "|", "|-"}]
+    for candidate in usable:
         if candidate and any("\u4e00" <= char <= "\u9fff" for char in candidate):
             return candidate
+    if usable:
+        return usable[0]
     return "暂无中文介绍，点开详情查看原作者说明。"
 
 
@@ -165,51 +169,17 @@ def card(skill):
 </div></article>"""
 
 
-def star_chart(repo, history):
-    repo_key = repo.casefold()
-    points = []
-    for day, snapshot in sorted(history.items()):
-        value = next((stars for name, stars in snapshot.items() if name.casefold() == repo_key), None)
-        if value is not None:
-            points.append((date.fromisoformat(day), value))
-
-    chart_url = f"https://star-history.com/#{repo}&Date"
-    chart_name = repo.replace("/", "--").casefold() + ".svg"
-    chart_path = OUT / "assets" / "star-history" / chart_name
-    if chart_path.is_file():
-        chart_hash = hashlib.sha256(chart_path.read_bytes()).hexdigest()[:10]
-        line = f'<img src="assets/star-history/{chart_name}?v={chart_hash}" alt="{escape(repo)} 的 GitHub Star 历史趋势">'
-        label = "GitHub Star 历史走势"
-    elif len(points) < 2:
-        if points:
-            line = '<line class="pick-chart-track" x1="8" y1="44" x2="232" y2="44"/><circle class="pick-chart-dot" cx="226" cy="26" r="3.4"/>'
-            label = f"已记录 {len(points)} 天 · 趋势积累中"
-        else:
-            line = '<line class="pick-chart-track" x1="8" y1="44" x2="232" y2="44"/>'
-            label = "趋势数据积累中"
-    else:
-        first_day, last_day = points[0][0], points[-1][0]
-        span = max(1, (last_day - first_day).days)
-        values = [value for _, value in points]
-        low, high = min(values), max(values)
-        spread = max(1, high - low)
-        coordinates = [
-            (8 + 224 * (day - first_day).days / span, 41 - 30 * (value - low) / spread)
-            for day, value in points
-        ]
-        path = " ".join(("M" if index == 0 else "L") + f"{x:.1f},{y:.1f}" for index, (x, y) in enumerate(coordinates))
-        last_x, last_y = coordinates[-1]
-        line = f'<path class="pick-chart-line" d="{path}"/><circle class="pick-chart-dot" cx="{last_x:.1f}" cy="{last_y:.1f}" r="3.4"/>'
-        label = f"近 {span} 天 · {compact_count(values[0])} → {compact_count(values[-1])}"
-
-    visual = line if line.startswith("<img ") else f'<svg viewBox="0 0 240 54" role="img" aria-label="{escape(repo)} GitHub Star 趋势">{line}</svg>'
-    return f'''<div class="pick-chart">
-<a class="pick-chart-visual" href="{chart_url}" target="_blank" rel="noopener" aria-label="在 Star History 查看 {escape(repo)} 的完整 Star 趋势">
-{visual}
-</a><div class="pick-chart-caption"><span>{label}</span><a href="{chart_url}" target="_blank" rel="noopener">完整趋势 ↗</a></div></div>'''
+def star_chart(repo):
+    chart_key = hashlib.sha1(repo.casefold().encode()).hexdigest()[:8]
+    return f'''<div class="pick-chart" data-star-history="{escape(repo, quote=True)}">
+<svg viewBox="0 0 360 92" preserveAspectRatio="none" role="img" aria-label="{escape(repo)} GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-{chart_key}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-grid" d="M9 29H351 M9 53H351 M9 78H351"/>
+<path class="pick-chart-track" d="M9 53H351"/>
+</svg></div>'''
 
 
-def weekly_picks(trending_data, skills, history):
+def weekly_picks(trending_data, skills):
     ranking = trending_data.get("ranking", [])
     discovered = trending_data.get("candidates", [])
     items = []
@@ -249,7 +219,7 @@ def weekly_picks(trending_data, skills, history):
             action = f'<a class="pick-action" download href="downloads/{skill["archive"]}">下载技能包</a>'
         else:
             action = f'<a class="pick-action" href="{destination}">查看技能</a>'
-        chart = star_chart(source["repo"], history)
+        chart = star_chart(source["repo"])
         rows.append(
             f"""<li class="pick-row">
 <span class="pick-rank" aria-hidden="true">{index:02}</span>
@@ -266,7 +236,7 @@ def weekly_picks(trending_data, skills, history):
     return "".join(rows)
 
 
-def homepage(skills, trending_data, history):
+def homepage(skills, trending_data):
     updated = trending_data.get("updated", "")
     published = updated[:10].replace("-", ".") if updated else ""
     ranking = trending_data.get("ranking", [])
@@ -297,7 +267,7 @@ def homepage(skills, trending_data, history):
 <a href="trending/">查看近 7 天热榜</a>
 </header>
 <p class="weekly-note">{note}</p>
-<ol class="pick-list">{weekly_picks(trending_data, skills, history)}</ol>
+<ol class="pick-list">{weekly_picks(trending_data, skills)}</ol>
 </section>
 <nav class="home-continue" aria-label="继续浏览">
 <a href="catalog/"><span>按用途找技能</span><small>浏览写作、办公、做图等技能</small></a>
@@ -499,7 +469,6 @@ def catalog_skills(trend, imported_state):
 
 def main():
     trend = load("data/trending.json")
-    history = load("data/star-history.json")
     imported_state = load("data/imported.json")
     skills = catalog_skills(trend, imported_state)
     for skill in skills:
@@ -520,7 +489,7 @@ def main():
             except OSError:
                 pass
     write(".nojekyll", "")
-    write("index.html", page(BRAND, "./", homepage(skills, trend, history), "home"))
+    write("index.html", page(BRAND, "./", homepage(skills, trend), "home"))
     write("catalog/index.html", page(f"技能库 · {BRAND}", "../", catalog(skills), "catalog"))
     matches = []
     for skill in skills:

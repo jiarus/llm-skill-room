@@ -258,3 +258,119 @@ for (const button of document.querySelectorAll("[data-copy-text]")) {
     window.setTimeout(() => { button.textContent = original; }, 1600);
   });
 }
+
+const starHistoryCharts = [...document.querySelectorAll("[data-star-history]")];
+const svgNamespace = "http://www.w3.org/2000/svg";
+const starHistoryCacheMaxAge = 12 * 60 * 60 * 1000;
+
+function cachedStarHistory(repo) {
+  try {
+    const cached = JSON.parse(localStorage.getItem(`star-history:${repo}`) || "null");
+    if (cached && Date.now() - cached.savedAt < starHistoryCacheMaxAge && Array.isArray(cached.data)) {
+      return cached.data;
+    }
+  } catch {
+    // Storage may be disabled; the live endpoint still works without it.
+  }
+  return null;
+}
+
+function svgElement(name, attributes) {
+  const element = document.createElementNS(svgNamespace, name);
+  for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+  return element;
+}
+
+function smoothPath(points) {
+  if (!points.length) return "";
+  let path = `M${points[0].x.toFixed(1)},${points[0].y.toFixed(1)}`;
+  for (let index = 1; index < points.length; index++) {
+    const previous = points[index - 1];
+    const current = points[index];
+    const middleX = (previous.x + current.x) / 2;
+    const middleY = (previous.y + current.y) / 2;
+    path += ` Q${previous.x.toFixed(1)},${previous.y.toFixed(1)} ${middleX.toFixed(1)},${middleY.toFixed(1)}`;
+  }
+  const last = points.at(-1);
+  return `${path} L${last.x.toFixed(1)},${last.y.toFixed(1)}`;
+}
+
+function drawStarHistory(container, history) {
+  const svg = container.querySelector("svg");
+  const weeks = history.filter((week) => week && Array.isArray(week.days) && week.days.length === 7).reverse();
+  if (!svg || !weeks.length) throw new Error("No star history points");
+
+  const daily = [];
+  for (const week of weeks) {
+    for (const count of week.days) daily.push(Math.max(0, Number(count) || 0));
+  }
+  const cumulative = [0];
+  for (const count of daily) cumulative.push(cumulative.at(-1) + count);
+  const maximum = cumulative.at(-1);
+  if (cumulative.length < 2) return;
+
+  const left = 9;
+  const right = 351;
+  const top = 13;
+  const bottom = 78;
+  const lastIndex = cumulative.length - 1;
+  const points = cumulative.map((count, index) => ({
+    x: left + (right - left) * index / lastIndex,
+    y: maximum > 0 ? bottom - (bottom - top) * count / maximum : 53,
+  }));
+  const path = smoothPath(points);
+  const endpoint = points.at(-1);
+  const area = svgElement("path", {
+    class: "pick-chart-area",
+    d: `${path} L${right} ${bottom + 5} L${left} ${bottom + 5} Z`,
+    fill: `url(#${svg.querySelector("linearGradient")?.id || "star-area"})`,
+  });
+  const line = svgElement("path", {class: "pick-chart-line", d: path});
+  const halo = svgElement("circle", {
+    class: "pick-chart-dot-halo", cx: endpoint.x, cy: endpoint.y, r: 6,
+  });
+  const dot = svgElement("circle", {
+    class: "pick-chart-dot", cx: endpoint.x, cy: endpoint.y, r: 3.2,
+  });
+  svg.querySelector(".pick-chart-track")?.remove();
+  svg.append(area, line, halo, dot);
+  svg.setAttribute("aria-label", `${container.dataset.starHistory} 近 30 周 GitHub 星标变化`);
+}
+
+async function loadStarHistory(container) {
+  const repo = container.dataset.starHistory || "";
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return;
+  try {
+    let data = cachedStarHistory(repo);
+    if (!data) {
+      const response = await fetch(`https://api.github.com/repos/${repo}/stargazers/history?per_page=30`);
+      if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
+      data = await response.json();
+      if (!Array.isArray(data)) throw new Error("Invalid star history response");
+      try {
+        localStorage.setItem(`star-history:${repo}`, JSON.stringify({savedAt: Date.now(), data}));
+      } catch {
+        // The chart remains usable when local storage is full or disabled.
+      }
+    }
+    drawStarHistory(container, data);
+  } catch {
+    const svg = container.querySelector("svg");
+    if (svg) svg.setAttribute("aria-label", `${repo} 的 GitHub 星标曲线暂时无法加载`);
+  }
+}
+
+if (starHistoryCharts.length) {
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        loadStarHistory(entry.target);
+      }
+    }, {rootMargin: "140px 0px"});
+    starHistoryCharts.forEach((chart) => observer.observe(chart));
+  } else {
+    starHistoryCharts.forEach(loadStarHistory);
+  }
+}
