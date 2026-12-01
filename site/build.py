@@ -1,6 +1,7 @@
 """Build the static site and its versioned skill archives."""
 import hashlib
 import json
+from functools import cache
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
@@ -82,6 +83,13 @@ def package(skill):
     skill["checksum"] = hashlib.sha256(data).hexdigest()
 
 
+@cache
+def versioned_asset(name):
+    content = (OUT / "assets" / name).read_bytes()
+    version = hashlib.sha256(content).hexdigest()[:12]
+    return f"assets/{name}?v={version}"
+
+
 def page(title, root, content, active="", description="中文 AI 技能目录，提供技能包下载和豆包上手教程。"):
     links = (("catalog", "技能库", "catalog/"), ("guide", "豆包教程", "guide/"))
     nav = "".join(
@@ -89,7 +97,7 @@ def page(title, root, content, active="", description="中文 AI 技能目录，
         for current, label, href in links
     )
     dialog = link_dialog() if active == "catalog" else ""
-    try_script = '<script defer src="./assets/try.js"></script>' if active == "home" else ""
+    try_script = f'<script defer src="{root}{versioned_asset("try.js")}"></script>' if active == "home" else ""
     return f"""<!doctype html>
 <html lang="zh-CN" data-type="software">
 <head>
@@ -100,9 +108,9 @@ def page(title, root, content, active="", description="中文 AI 技能目录，
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>{escape(title)}</title>
-<link rel="stylesheet" href="{root}assets/styles.css">
+<link rel="stylesheet" href="{root}{versioned_asset("styles.css")}">
 <link rel="icon" href="{root}assets/favicon.png" type="image/png">
-<script defer src="{root}assets/app.js"></script>
+<script defer src="{root}{versioned_asset("app.js")}"></script>
 {try_script}
 </head>
 <body data-page="{active}">
