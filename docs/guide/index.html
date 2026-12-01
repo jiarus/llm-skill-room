@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="中文 AI 技能目录与 GitHub 周榜，支持直接下载技能包。">
-<meta name="theme-color" content="#0d1526">
+<meta name="description" content="中文 AI 技能目录，提供技能包下载和豆包上手教程。">
+<meta name="theme-color" content="#fcfdfa">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
-<title>安装指南 · 大模型技能小屋</title>
+<title>豆包怎么用 · 大模型技能小屋</title>
 <link rel="stylesheet" href="../assets/styles.css">
 <link rel="icon" href="../assets/favicon.png" type="image/png">
 <script defer src="../assets/app.js"></script>
@@ -16,47 +16,74 @@
 <a class="skip" href="#main">跳到主要内容</a>
 <header class="topbar"><div class="wrap header-inner">
 <a class="brand" href="../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能小屋</a>
-<nav class="site-nav" aria-label="主导航"><a href="../">技能目录</a><a href="../trending/">GitHub 周榜</a><a href="../guide/" aria-current="page">安装指南</a></nav>
-<button class="button button-outline link-launch" type="button" data-open-links><span aria-hidden="true">⌘</span> GitHub 链接</button>
+<nav class="site-nav" aria-label="主导航"><a href="../#catalog">找技能</a><a href="../trending/">热门榜</a><a href="../guide/" aria-current="page">豆包怎么用</a></nav>
+<button class="button button-outline link-launch" type="button" data-open-links>粘贴链接</button>
 </div></header>
-<main id="main"><div class="wrap narrow content-page">
-<a class="back" href="../">返回技能目录</a>
-<section class="detail-head">
-<p class="eyebrow"><span></span> 开始使用</p>
-<h1>安装技能</h1>
-<p class="lede">技能包是一组给 AI 的操作说明。先在详情页下载 ZIP，再按你的工具选择导入方式。</p>
+<main id="main"><div class="wrap content-page guide-page">
+<section class="guide-hero">
+<h1>豆包怎么用</h1>
+<p>下载技能包，装进豆包工作。</p>
+<a class="button button-primary" href="#install">电脑上安装</a>
+<a class="button button-outline" href="#quick-try">手机先试</a>
 </section>
-<section class="panel">
-<h2>工具提供「上传技能」</h2>
-<ol class="steps">
-<li>打开 AI 工具的技能管理页，找到「上传技能」或「导入技能」。</li>
-<li>选择下载的 ZIP。如果工具要求选择文件夹，先解压，再选含 <code>SKILL.md</code> 的文件夹。</li>
-<li>回到对话，粘贴技能详情里的示例指令，换成你自己的素材。</li>
+
+<div class="guide-body">
+<section class="panel guide-install" id="install">
+<div class="section-heading"><h2>电脑上安装</h2><a href="https://www.doubao.com/work">打开豆包工作官网</a></div>
+<ol class="guide-steps">
+<li>
+  <h3>下载技能包</h3>
+  <p>先拿「长文转口播脚本」试一次。</p>
+  <a class="button button-outline" href="../downloads/article-to-video-1.0.0.zip" download>下载示例技能包</a>
+</li>
+<li>
+  <h3>上传到豆包</h3>
+  <p>在豆包工作电脑版的侧边栏打开<strong>「技能」</strong>，点<strong>「添加」</strong>或<strong>「新建」</strong>，选<strong>「上传技能」</strong>。</p>
+  <p>选刚下载的压缩包。如果只让你选文件夹，就先解压，选里面的技能文件夹。</p>
+</li>
+<li>
+  <h3>让豆包做一次</h3>
+  <p>开一个<strong>「新工作任务」</strong>，从<strong>「更多技能」</strong>选刚装好的技能，再贴一篇文章，说「帮我改成 60 秒口播」。</p>
+</li>
 </ol>
-<p class="muted">上传入口取决于客户端和账户权限。可以先在工具的设置里确认是否支持自定义技能。</p>
+<details class="guide-help">
+<summary>找不到「上传技能」？</summary>
+<p>先确认打开的是最新版<strong>豆包工作电脑版</strong>。侧边栏也可能写着「技能·连接器·伙伴」或「插件·技能·伙伴」。手机或网页版可以先用下面的示例。</p>
+</details>
 </section>
-<section class="panel">
-<h2>在 Codex 项目中使用</h2>
-<ol class="steps">
-<li>解压 ZIP，保留里面的整个技能文件夹。</li>
-<li>在项目根目录创建 <code>.agents/skills/</code>，把解压的技能文件夹复制进去。</li>
-<li>在项目里新开一个 Codex 会话，在对话中提到技能名称和任务。</li>
-</ol>
-<p><a href="https://developers.openai.com/api/reference/cli">查看 Codex 手动安装文档</a></p>
+
+<section class="panel quick-try" id="quick-try">
+<h2>手机或网页先试</h2>
+<p>复制这句话，发给豆包，再贴上你的文章。</p>
+<p id="doubao-example" class="copy-example">请把我下面的文章改成一条 60 秒的中文口播。开头一句吸引人，正文讲清楚三个要点。用表格给我写出时间、口播和画面。只使用原文里的事实。</p>
+<div class="detail-actions">
+<button class="button button-primary" type="button" data-copy="doubao-example">复制这句话</button>
+<a class="button button-outline" href="https://www.doubao.com/chat/">打开豆包</a>
+</div>
+<p id="copy-status" class="sr-only" aria-live="polite"></p>
 </section>
+
+<details class="panel source-panel">
+<summary>其他 AI 工具怎么用？</summary>
+<p>在支持自定义技能的工具里找「上传技能」或「导入技能」。如果要求文件夹，先把下载的压缩包解压。</p>
+<p>Codex 用户可将解压后的技能文件夹放到项目的 <code>.agents/skills/</code> 目录，再新开一个会话。</p>
+<p>部分技能需要额外工具，详情以作者的使用说明为准。</p>
+</details>
+<p class="guide-reference"><a href="https://www.feishu.cn/content/article/7677519271848610746">豆包工作产品说明</a></p>
+</div>
 </div>
 </main>
 <footer class="footer"><div class="wrap footer-inner">
 <a class="brand" href="../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能小屋</a>
-<a href="https://github.com/jiarus/llm-skill-room">查看项目源码</a>
+<a href="https://github.com/jiarus/llm-skill-room">项目源码</a>
 </div></footer>
 <dialog id="link-dialog" aria-labelledby="link-title">
 <div class="dialog-inner">
 <button class="close-button" aria-label="关闭" type="button" data-close-links>×</button>
-<h2 id="link-title">查找 GitHub 技能</h2>
-<p>粘贴 GitHub 仓库或技能目录链接。已有技能可以直接下载，缺少的技能可以提交自动同步。</p>
+<h2 id="link-title">用链接找技能</h2>
+<p>有 GitHub 链接？粘贴后就能查找或收录。</p>
 <form id="link-form">
-<label for="github-link">GitHub 仓库或技能链接</label>
+<label for="github-link">GitHub 链接</label>
 <div class="link-fields">
 <input type="text" id="github-link" inputmode="url" autocomplete="off" placeholder="https://github.com/作者/仓库" required>
 <button class="button button-primary" type="submit">查找技能</button>
