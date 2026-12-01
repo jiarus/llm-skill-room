@@ -1,27 +1,91 @@
 {
-  "updated": null,
+  "updated": "2026-12-01 11:26",
+  "has_baseline": false,
   "ranking": [],
   "candidates": [
     {
-      "repo": "anthropics/skills",
-      "title": "frontend-design",
-      "description": "为网页和组件生成鲜明、一致的设计。",
-      "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
-      "stars": null
+      "repo": "morluto/rea",
+      "title": "rea-analysis-optimization",
+      "description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
+      "url": "https://github.com/morluto/rea/tree/main/.agents/skills/rea-analysis-optimization",
+      "stars": 484981
+    },
+    {
+      "repo": "mattpocock/skills",
+      "title": "ask-matt",
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "url": "https://github.com/mattpocock/skills/tree/main/skills/engineering/ask-matt",
+      "stars": 336491
     },
     {
       "repo": "obra/superpowers",
       "title": "brainstorming",
-      "description": "从初始想法出发，讨论选项并形成设计方案。",
+      "description": "An agentic skills framework & software development methodology that works.",
       "url": "https://github.com/obra/superpowers/tree/main/skills/brainstorming",
-      "stars": null
+      "stars": 330939
     },
     {
-      "repo": "vercel-labs/skills",
-      "title": "find-skills",
-      "description": "根据任务查找能安装的技能。",
-      "url": "https://github.com/vercel-labs/skills/tree/main/skills/find-skills",
-      "stars": null
+      "repo": "affaan-m/ECC",
+      "title": "accessibility",
+      "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and b",
+      "url": "https://github.com/affaan-m/ECC/tree/main/skills/accessibility",
+      "stars": 313759
+    },
+    {
+      "repo": "anthropics/skills",
+      "title": "frontend-design",
+      "description": "Public repository for Agent Skills",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+      "stars": 202866
+    },
+    {
+      "repo": "DietrichGebert/ponytail",
+      "title": "ponytail-audit",
+      "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+      "url": "https://github.com/DietrichGebert/ponytail/tree/main/skills/ponytail-audit",
+      "stars": 202353
+    },
+    {
+      "repo": "Shubhamsaboo/awesome-llm-apps",
+      "title": "advisor-orchestrator-worker",
+      "description": "100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source.",
+      "url": "https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/advisor-orchestrator-worker",
+      "stars": 146433
+    },
+    {
+      "repo": "garrytan/gstack",
+      "title": "gstack",
+      "description": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
+      "url": "https://github.com/garrytan/gstack/blob/main/SKILL.md",
+      "stars": 143119
+    },
+    {
+      "repo": "JuliusBrussee/caveman",
+      "title": "cavecrew",
+      "description": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+      "url": "https://github.com/JuliusBrussee/caveman/tree/main/skills/cavecrew",
+      "stars": 124018
+    },
+    {
+      "repo": "Leonxlnx/taste-skill",
+      "title": "taste-skill",
+      "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+      "url": "https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill",
+      "stars": 123697
+    },
+    {
+      "repo": "addyosmani/agent-skills",
+      "title": "accessibility-engineering",
+      "description": "Production-grade engineering skills for AI coding agents.",
+      "url": "https://github.com/addyosmani/agent-skills/tree/main/skills/accessibility-engineering",
+      "stars": 121652
+    },
+    {
+      "repo": "pbakaus/impeccable",
+      "title": "impeccable",
+      "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+      "url": "https://github.com/pbakaus/impeccable/tree/main/.agent/skills/impeccable",
+      "stars": 119692
     }
   ]
 }
