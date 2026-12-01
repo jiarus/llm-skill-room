@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="中文 AI 技能目录，提供技能包下载和豆包上手教程。">
-<meta name="theme-color" content="#fdfdfb">
+<meta name="theme-color" content="#f8fafb">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>大模型技能小屋</title>
 <link rel="stylesheet" href="./assets/styles.css">
 <link rel="icon" href="./assets/favicon.png" type="image/png">
 <script defer src="./assets/app.js"></script>
+<script defer src="./assets/try.js"></script>
 </head>
 <body data-page="home">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -19,28 +20,111 @@
 <nav class="site-nav" aria-label="主导航"><a href="./catalog/">技能库</a><a href="./guide/">豆包教程</a></nav>
 </div></header>
 <main id="main">
-<section class="wrap hero" aria-labelledby="home-heading">
-<div class="hero-copy">
-<h1 id="home-heading">给豆包加个技能</h1>
-<p>下载技能包，跟着教程就能用。</p>
-<a class="button button-primary" href="catalog/">浏览技能</a>
+<section class="wrap home-cover" aria-labelledby="home-heading">
+<div class="cover-copy">
+<h1 id="home-heading">把手头的事，<br><mark>交给豆包</mark>。</h1>
+<p>从一段会议记录、一篇文章，<br>或一个封面想法开始。</p>
+<a class="button button-primary" href="#try">选一件事试试</a>
 </div>
-<picture class="hero-art" aria-hidden="true"><source media="(max-width: 650px)" srcset="assets/fresh-hero-mobile.webp"><img src="assets/fresh-hero.webp" width="1260" height="840" alt="" fetchpriority="high"></picture>
+<figure class="cover-art"><img src="assets/paper-flight.webp" width="1200" height="800" alt="" fetchpriority="high"></figure>
 </section>
-<section class="wrap featured" aria-labelledby="featured-title">
-<h2 id="featured-title">从这三个开始</h2>
-<div class="task-grid"><a class="task-card" href="skills/article-to-video/">
-<div class="task-image"><img src="assets/task-voice.webp" width="500" height="390" loading="lazy" decoding="async" alt=""></div>
-<div class="task-caption"><h3>写口播</h3><p>把文章改成短视频脚本</p></div></a><a class="task-card" href="skills/meeting-notes/">
-<div class="task-image"><img src="assets/task-notes.webp" width="500" height="390" loading="lazy" decoding="async" alt=""></div>
-<div class="task-caption"><h3>整理会议</h3><p>提取结论和待办</p></div></a><a class="task-card" href="skills/image-prompt/">
-<div class="task-image"><img src="assets/task-cover.webp" width="500" height="390" loading="lazy" decoding="async" alt=""></div>
-<div class="task-caption"><h3>做封面</h3><p>把想法变成画面描述</p></div></a></div>
+<section class="wrap workbench" id="try" aria-labelledby="try-heading">
+<div class="workbench-heading">
+<h2 id="try-heading">今天想做什么？</h2>
+<p>填好素材，复制指令到豆包。</p>
+</div>
+<noscript><p>启动浏览器的 JavaScript 后可使用指令工具，也可直接<a href="catalog/">浏览技能库</a>。</p></noscript>
+<div class="try-controls" hidden>
+<div class="try-tabs" role="tablist" aria-label="选择任务"><button type="button" role="tab" id="tab-meeting-notes" aria-controls="try-meeting-notes" aria-selected="true" tabindex="0">整理会议</button><button type="button" role="tab" id="tab-article-to-video" aria-controls="try-article-to-video" aria-selected="false" tabindex="-1">写口播</button><button type="button" role="tab" id="tab-image-prompt" aria-controls="try-image-prompt" aria-selected="false" tabindex="-1">做封面</button></div>
+<div class="try-panel" id="try-meeting-notes" role="tabpanel" aria-labelledby="tab-meeting-notes">
+<form class="try-form">
+<div class="try-form-heading">
+<label for="material-meeting-notes">会议记录</label>
+<button class="text-button" type="button" data-use-sample>填入示例</button>
+</div>
+<textarea id="material-meeting-notes" rows="4" required maxlength="16000" placeholder="粘贴会议笔记或录音转写"></textarea>
+<template class="try-sample">周五小林先交封面初稿。预算没定，等下次再讨论。发布排期这个会没约定。</template>
+<div class="try-option">
+<label for="option-meeting-notes">输出格式</label>
+<select id="option-meeting-notes"><option value="把下面的会议记录整理成行动清单。列出每项任务、负责人和截止时间，再单列待确认事项。原文没提到的信息标为「未明确」。">行动清单</option><option value="把下面的会议记录整理成简洁的纪要。按结论、待办和待确认事项分段。待办写明负责人和截止时间，原文没提到的信息标为「未明确」。">完整纪要</option></select>
+</div>
+<div class="try-actions">
+<button class="button button-primary" type="submit">复制指令</button>
+<a href="https://www.doubao.com/chat/" target="_blank" rel="noopener">打开豆包</a>
+</div>
+<p class="try-status" aria-live="polite"></p>
+<div class="try-fallback" hidden><label for="prompt-meeting-notes">可手动复制的指令</label>
+<textarea id="prompt-meeting-notes" rows="4" readonly></textarea></div>
+<details class="try-preview" hidden><summary>查看将复制的指令</summary><p></p></details>
+</form>
+<aside class="try-example">
+<h3>示例结果</h3>
+<p>行动项｜提交封面初稿 · 小林 · 周五
+待确认｜投放预算、发布排期
+依据｜「周五小林先交封面初稿」</p>
+<a href="skills/meeting-notes/">了解并下载技能</a>
+</aside>
+</div><div class="try-panel" id="try-article-to-video" role="tabpanel" aria-labelledby="tab-article-to-video" hidden>
+<form class="try-form">
+<div class="try-form-heading">
+<label for="material-article-to-video">文章或素材</label>
+<button class="text-button" type="button" data-use-sample>填入示例</button>
+</div>
+<textarea id="material-article-to-video" rows="4" required maxlength="16000" placeholder="粘贴文章，或者写下你想讲的内容"></textarea>
+<template class="try-sample">很多人迟迟写不出第一篇文章，因为总想一遍写完美。试试每天只写 20 分钟。计时结束就保存草稿，从里面挑一句最希望别人记住的话。第二天从这句话继续。第一篇的目标是发出来。</template>
+<div class="try-option">
+<label for="option-article-to-video">视频时长</label>
+<select id="option-article-to-video"><option value="把下面的素材改成一条 60 秒的中文短视频口播。开头用一句话点出问题，正文用自然的口语讲清要点，结尾给一个具体建议。按时间段列出口播、画面和字幕，只使用素材里的事实。">60 秒</option><option value="把下面的素材改成一条 30 秒的中文短视频口播。开头用一句话点出问题，正文用自然的口语讲清要点，结尾给一个具体建议。按时间段列出口播、画面和字幕，只使用素材里的事实。">30 秒</option><option value="把下面的素材改成一条 90 秒的中文短视频口播。开头用一句话点出问题，正文用自然的口语讲清要点，结尾给一个具体建议。按时间段列出口播、画面和字幕，只使用素材里的事实。">90 秒</option></select>
+</div>
+<div class="try-actions">
+<button class="button button-primary" type="submit">复制指令</button>
+<a href="https://www.doubao.com/chat/" target="_blank" rel="noopener">打开豆包</a>
+</div>
+<p class="try-status" aria-live="polite"></p>
+<div class="try-fallback" hidden><label for="prompt-article-to-video">可手动复制的指令</label>
+<textarea id="prompt-article-to-video" rows="4" readonly></textarea></div>
+<details class="try-preview" hidden><summary>查看将复制的指令</summary><p></p></details>
+</form>
+<aside class="try-example">
+<h3>示例结果</h3>
+<p>00–06 秒｜总想写完美的第一篇，结果三周过去，一篇都没发？
+06–20 秒｜先给自己 20 分钟。计时结束，把草稿保存，再挑一句最想让读者记住的话。
+画面｜手机计时器特写，切到草稿里被划线的一句话。</p>
+<a href="skills/article-to-video/">了解并下载技能</a>
+</aside>
+</div><div class="try-panel" id="try-image-prompt" role="tabpanel" aria-labelledby="tab-image-prompt" hidden>
+<form class="try-form">
+<div class="try-form-heading">
+<label for="material-image-prompt">封面想法</label>
+<button class="text-button" type="button" data-use-sample>填入示例</button>
+</div>
+<textarea id="material-image-prompt" rows="4" required maxlength="16000" placeholder="写下主题，比如「给读书笔记做一张封面」"></textarea>
+<template class="try-sample">想要一张关于读书的公众号封面，干净一点，标题放上方。</template>
+<div class="try-option">
+<label for="option-image-prompt">画面比例</label>
+<select id="option-image-prompt"><option value="根据下面的想法写一条用于生成横版 16:9封面的中文指令。说清主体、构图、色彩和光线，给后期添加标题留出干净的空间，不要求模型在画面生成文字。只输出一条可直接用于生图的指令。">横版 16:9</option><option value="根据下面的想法写一条用于生成方图 1:1封面的中文指令。说清主体、构图、色彩和光线，给后期添加标题留出干净的空间，不要求模型在画面生成文字。只输出一条可直接用于生图的指令。">方图 1:1</option><option value="根据下面的想法写一条用于生成竖版 3:4封面的中文指令。说清主体、构图、色彩和光线，给后期添加标题留出干净的空间，不要求模型在画面生成文字。只输出一条可直接用于生图的指令。">竖版 3:4</option></select>
+</div>
+<div class="try-actions">
+<button class="button button-primary" type="submit">复制指令</button>
+<a href="https://www.doubao.com/chat/" target="_blank" rel="noopener">打开豆包</a>
+</div>
+<p class="try-status" aria-live="polite"></p>
+<div class="try-fallback" hidden><label for="prompt-image-prompt">可手动复制的指令</label>
+<textarea id="prompt-image-prompt" rows="4" readonly></textarea></div>
+<details class="try-preview" hidden><summary>查看将复制的指令</summary><p></p></details>
+</form>
+<aside class="try-example">
+<h3>示例结果</h3>
+<p>横版构图，窗边木桌上放一册翻开的旧书，主体在右下三分之一处。左上保留连续浅色墙面用于排标题。正午柔光，纸张朱砂色书签，画面无文字。</p>
+<a href="skills/image-prompt/">了解并下载技能</a>
+</aside>
+</div>
+</div>
 </section>
-<div class="wrap tutorial-note">
-<p>第一次安装技能？</p>
-<a href="guide/">看豆包教程</a>
-</div></main>
+<section class="wrap library-note" aria-labelledby="library-heading">
+<h2 id="library-heading">想找更多技能？</h2>
+<a class="button button-outline" href="catalog/">浏览技能库</a>
+</section></main>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能小屋</span>
 <div class="footer-links"><a href="./trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
