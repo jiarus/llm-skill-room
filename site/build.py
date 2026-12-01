@@ -91,6 +91,10 @@ def compact_count(value):
     return f"{value / 10000:.1f}万" if value >= 10000 else f"{value:,}"
 
 
+def github_star_icon():
+    return '<svg class="github-star" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2 10.1 5.5l4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7-3.4-3.3 4.7-.7L8 1.2Z"/></svg>'
+
+
 def page(title, root, content, active="", description="持续更新 GitHub 热门 AI 技能，提供中文说明、技能包下载和豆包安装指南。"):
     links = (("home", "本周精选", ""), ("catalog", "技能库", "catalog/"), ("guide", "豆包上手", "guide/"))
     nav = "".join(
@@ -198,11 +202,12 @@ def weekly_picks(trending_data, skills):
         summary = escape(chinese_summary(source["repo"], skill.get("summary") if skill else None, source.get("description")))
         info = WEEKLY_ZH.get(source["repo"].lower(), {})
         category = info.get("audience") or (CATEGORY_LABELS.get(skill["category"], skill["category"]) if skill else "社区发现")
-        metric = (
+        metric_text = (
             f'近 7 天 +{compact_count(source["growth"])} 收藏'
             if source.get("growth") is not None
             else f'收藏 {compact_count(source.get("stars"))}'
         )
+        metric = f'<span class="star-metric">{metric_text}{github_star_icon()}</span>'
         destination = f'skills/{skill["id"]}/' if skill else escape(source["url"], quote=True)
         if skill and skill.get("archive"):
             action = f'<a class="pick-action" download href="downloads/{skill["archive"]}">下载技能包</a>'
@@ -362,10 +367,10 @@ def trend_row(item, rank=None):
     title = escape(localized_title(item["repo"], item["title"]))
     repo = escape(item["repo"])
     source_url = escape(item["url"], quote=True)
-    change = f'<span class="growth">+{compact_count(item["growth"])} <span>近 7 天收藏</span></span>' if rank else ""
+    change = f'<span class="growth">+{compact_count(item["growth"])} <span>近 7 天收藏</span>{github_star_icon()}</span>' if rank else ""
     rank_html = f'<span class="rank">{rank:02}</span>' if rank else '<span class="skill-icon blue" aria-hidden="true">⌘</span>'
     desc = escape(chinese_summary(item["repo"], item.get("description")))
-    stars = f"{compact_count(item.get('stars'))} 收藏"
+    stars = f"{compact_count(item.get('stars'))} 收藏 {github_star_icon()}"
     return f"""<li class="trend-item">{rank_html}<div class="trend-body">
 <a href="{source_url}">{title}</a><span>{repo}</span><p>{desc}</p></div>
 <div class="trend-stars">{change}<small>{stars}</small></div></li>"""
