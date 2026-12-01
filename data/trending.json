@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01 17:18",
+  "updated": "2026-12-01 18:11",
   "has_baseline": false,
   "ranking": [],
   "candidates": [
@@ -12,7 +12,7 @@
       "path": ".agents/skills/rea-analysis-optimization",
       "ref": "main",
       "license": "MIT",
-      "stars": 485326
+      "stars": 485379
     },
     {
       "repo": "mattpocock/skills",
@@ -23,7 +23,7 @@
       "path": "skills/engineering/ask-matt",
       "ref": "main",
       "license": "MIT",
-      "stars": 336675
+      "stars": 336698
     },
     {
       "repo": "obra/superpowers",
@@ -34,7 +34,7 @@
       "path": "skills/brainstorming",
       "ref": "main",
       "license": "MIT",
-      "stars": 331151
+      "stars": 331186
     },
     {
       "repo": "affaan-m/ECC",
@@ -45,7 +45,7 @@
       "path": "skills/accessibility",
       "ref": "main",
       "license": "MIT",
-      "stars": 313947
+      "stars": 313981
     },
     {
       "repo": "anthropics/skills",
@@ -56,7 +56,7 @@
       "path": "skills/frontend-design",
       "ref": "main",
       "license": "",
-      "stars": 202971
+      "stars": 202989
     },
     {
       "repo": "DietrichGebert/ponytail",
@@ -67,7 +67,7 @@
       "path": "skills/ponytail-audit",
       "ref": "main",
       "license": "MIT",
-      "stars": 202511
+      "stars": 202539
     },
     {
       "repo": "Shubhamsaboo/awesome-llm-apps",
@@ -89,7 +89,7 @@
       "path": "",
       "ref": "main",
       "license": "MIT",
-      "stars": 143141
+      "stars": 143144
     },
     {
       "repo": "JuliusBrussee/caveman",
@@ -100,7 +100,7 @@
       "path": "skills/cavecrew",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 124080
+      "stars": 124093
     },
     {
       "repo": "Leonxlnx/taste-skill",
@@ -111,7 +111,7 @@
       "path": "skills/taste-skill",
       "ref": "main",
       "license": "MIT",
-      "stars": 123839
+      "stars": 123868
     },
     {
       "repo": "addyosmani/agent-skills",
@@ -122,7 +122,7 @@
       "path": "skills/accessibility-engineering",
       "ref": "main",
       "license": "MIT",
-      "stars": 121706
+      "stars": 121714
     },
     {
       "repo": "pbakaus/impeccable",
@@ -133,7 +133,7 @@
       "path": ".agent/skills/impeccable",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 119867
+      "stars": 119910
     },
     {
       "repo": "paperclipai/paperclip",
@@ -144,7 +144,7 @@
       "path": "skills/agentmail",
       "ref": "master",
       "license": "MIT",
-      "stars": 118562
+      "stars": 118578
     },
     {
       "repo": "nexu-io/open-design",
@@ -155,7 +155,7 @@
       "path": "skills/8-bit-orbit-video-template",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 110487
+      "stars": 110493
     },
     {
       "repo": "tt-a1i/archify",
@@ -166,7 +166,7 @@
       "path": "archify-pr",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 101965
+      "stars": 101974
     },
     {
       "repo": "heygen-com/hyperframes",
@@ -177,7 +177,7 @@
       "path": "skills/figma",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 93647
+      "stars": 93689
     },
     {
       "repo": "career-ops-hq/career-ops",
@@ -188,7 +188,7 @@
       "path": ".agents/skills/career-ops",
       "ref": "main",
       "license": "MIT",
-      "stars": 85836
+      "stars": 85839
     },
     {
       "repo": "OpenMontageInc/OpenMontage",
@@ -199,7 +199,7 @@
       "path": ".agents/skills/3d-asset-generation",
       "ref": "main",
       "license": "AGPL-3.0",
-      "stars": 84733
+      "stars": 84758
     },
     {
       "repo": "cloudflare/security-audit-skill",
@@ -210,7 +210,7 @@
       "path": "skills/security-audit",
       "ref": "main",
       "license": "MIT",
-      "stars": 80827
+      "stars": 80852
     },
     {
       "repo": "ComposioHQ/awesome-claude-skills",
@@ -221,7 +221,7 @@
       "path": "artifacts-builder",
       "ref": "master",
       "license": "",
-      "stars": 80751
+      "stars": 80754
     },
     {
       "repo": "mvanhorn/last30days-skill",
@@ -232,7 +232,7 @@
       "path": "skills/last30days",
       "ref": "main",
       "license": "MIT",
-      "stars": 78512
+      "stars": 78547
     },
     {
       "repo": "cathrynlavery/diagram-design",
@@ -243,7 +243,7 @@
       "path": "skills/diagram-design",
       "ref": "main",
       "license": "MIT",
-      "stars": 76615
+      "stars": 76660
     },
     {
       "repo": "blader/humanizer",
@@ -254,7 +254,7 @@
       "path": "",
       "ref": "main",
       "license": "MIT",
-      "stars": 75609
+      "stars": 75623
     },
     {
       "repo": "code-yeongyu/oh-my-openagent",
@@ -265,7 +265,7 @@
       "path": ".agents/skills/codex-qa",
       "ref": "dev",
       "license": "NOASSERTION",
-      "stars": 71238
+      "stars": 71241
     },
     {
       "repo": "coreyhaines31/marketingskills",
@@ -276,7 +276,7 @@
       "path": "skills/ab-testing",
       "ref": "main",
       "license": "MIT",
-      "stars": 63678
+      "stars": 63685
     },
     {
       "repo": "ayghri/i-have-adhd",
@@ -287,7 +287,7 @@
       "path": "skills/i-have-adhd",
       "ref": "main",
       "license": "MIT",
-      "stars": 63214
+      "stars": 63225
     },
     {
       "repo": "emilkowalski/skills",
@@ -298,7 +298,7 @@
       "path": "skills/animate-expo",
       "ref": "main",
       "license": "MIT",
-      "stars": 61677
+      "stars": 61687
     },
     {
       "repo": "K-Dense-AI/scientific-agent-skills",
@@ -309,7 +309,7 @@
       "path": "skills/13c-metabolic-flux",
       "ref": "main",
       "license": "MIT",
-      "stars": 59128
+      "stars": 59134
     },
     {
       "repo": "alibaba/open-code-review",
@@ -320,7 +320,7 @@
       "path": "skills/open-code-review-delegate",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 57591
+      "stars": 57608
     },
     {
       "repo": "obsidianmd/obsidian-skills",
@@ -331,7 +331,7 @@
       "path": "plugins/obsidian/skills/defuddle",
       "ref": "main",
       "license": "MIT",
-      "stars": 55457
+      "stars": 55465
     },
     {
       "repo": "CherryHQ/cherry-studio",
@@ -342,7 +342,7 @@
       "path": ".agents/skills/agent-notes",
       "ref": "main",
       "license": "AGPL-3.0",
-      "stars": 54028
+      "stars": 54030
     },
     {
       "repo": "sickn33/agentic-awesome-skills",
@@ -353,7 +353,7 @@
       "path": "skills/00-andruia-consultant",
       "ref": "main",
       "license": "MIT",
-      "stars": 50642
+      "stars": 50646
     },
     {
       "repo": "zhayujie/CowAgent",
@@ -364,7 +364,7 @@
       "path": "skills/image-generation",
       "ref": "master",
       "license": "MIT",
-      "stars": 48157
+      "stars": 48159
     },
     {
       "repo": "LibreChat-AI/LibreChat",
@@ -375,7 +375,7 @@
       "path": ".claude/skills/codebase-design",
       "ref": "main",
       "license": "MIT",
-      "stars": 47714
+      "stars": 47719
     },
     {
       "repo": "reactive-resume/reactive-resume",
@@ -386,7 +386,7 @@
       "path": ".agents/skills/fill-translations",
       "ref": "main",
       "license": "MIT",
-      "stars": 46251
+      "stars": 46253
     },
     {
       "repo": "wshobson/agents",
@@ -408,7 +408,7 @@
       "path": "agent-plugins/skills/openviking-memory",
       "ref": "main",
       "license": "AGPL-3.0",
-      "stars": 43084
+      "stars": 43087
     },
     {
       "repo": "github/awesome-copilot",
@@ -419,7 +419,7 @@
       "path": "skills/acquire-codebase-knowledge",
       "ref": "main",
       "license": "MIT",
-      "stars": 41722
+      "stars": 41723
     },
     {
       "repo": "Donchitos/Claude-Code-Game-Studios",
@@ -430,7 +430,7 @@
       "path": ".claude/skills/adopt",
       "ref": "main",
       "license": "MIT",
-      "stars": 41634
+      "stars": 41640
     },
     {
       "repo": "vercel-labs/skills",
@@ -441,7 +441,7 @@
       "path": "skills/find-skills",
       "ref": "main",
       "license": "MIT",
-      "stars": 41539
+      "stars": 41547
     },
     {
       "repo": "alchaincyf/nuwa-skill",
@@ -452,7 +452,7 @@
       "path": "",
       "ref": "main",
       "license": "MIT",
-      "stars": 39451
+      "stars": 39458
     },
     {
       "repo": "virgiliojr94/book-to-skill",
@@ -463,7 +463,7 @@
       "path": "",
       "ref": "master",
       "license": "MIT",
-      "stars": 39412
+      "stars": 39417
     },
     {
       "repo": "langfuse/langfuse",
@@ -474,7 +474,7 @@
       "path": ".agents/skills/add-model-price",
       "ref": "main",
       "license": "NOASSERTION",
-      "stars": 38046
+      "stars": 38047
     },
     {
       "repo": "mukul975/Anthropic-Cybersecurity-Skills",
@@ -496,7 +496,7 @@
       "path": "skills/composition-patterns",
       "ref": "main",
       "license": "",
-      "stars": 35268
+      "stars": 35270
     },
     {
       "repo": "davila7/claude-code-templates",
@@ -507,7 +507,7 @@
       "path": ".claude-plugin/skills/owasp-security",
       "ref": "main",
       "license": "MIT",
-      "stars": 34582
+      "stars": 34585
     },
     {
       "repo": "topoteretes/cognee",
@@ -529,7 +529,7 @@
       "path": "skills/seo-agentic",
       "ref": "main",
       "license": "MIT",
-      "stars": 33740
+      "stars": 33750
     },
     {
       "repo": "zarazhangrui/frontend-slides",
@@ -540,7 +540,7 @@
       "path": "",
       "ref": "main",
       "license": "MIT",
-      "stars": 33343
+      "stars": 33346
     },
     {
       "repo": "googleworkspace/cli",
@@ -562,7 +562,7 @@
       "path": "",
       "ref": "master",
       "license": "MIT",
-      "stars": 31365
+      "stars": 31371
     },
     {
       "repo": "TencentCloud/TencentDB-Agent-Memory",
@@ -573,7 +573,7 @@
       "path": "MemoryCore",
       "ref": "feat/server_team",
       "license": "NOASSERTION",
-      "stars": 31293
+      "stars": 31294
     },
     {
       "repo": "elementalsouls/Claude-BugHunter",
@@ -584,7 +584,7 @@
       "path": "skills/apk-redteam-pipeline",
       "ref": "main",
       "license": "MIT",
-      "stars": 30737
+      "stars": 30798
     },
     {
       "repo": "alirezarezvani/claude-skills",
@@ -595,7 +595,7 @@
       "path": "loop-library",
       "ref": "main",
       "license": "MIT",
-      "stars": 30735
+      "stars": 30736
     },
     {
       "repo": "op7418/guizang-ppt-skill",
@@ -606,7 +606,7 @@
       "path": "",
       "ref": "main",
       "license": "AGPL-3.0",
-      "stars": 30686
+      "stars": 30691
     },
     {
       "repo": "wheresryan22/anatomy",
@@ -617,7 +617,7 @@
       "path": "",
       "ref": "main",
       "license": "MIT",
-      "stars": 29963
+      "stars": 29969
     },
     {
       "repo": "yikart/AiToEarn",
@@ -628,7 +628,7 @@
       "path": "skills/doubao-skill-aitoearn",
       "ref": "main",
       "license": "MIT",
-      "stars": 28926
+      "stars": 28927
     },
     {
       "repo": "phuryn/pm-skills",
@@ -639,7 +639,7 @@
       "path": "pm-ai-shipping/skills/code-review",
       "ref": "main",
       "license": "MIT",
-      "stars": 28430
+      "stars": 28432
     },
     {
       "repo": "NVIDIA/SkillSpector",
@@ -650,7 +650,7 @@
       "path": "skills/skill-inspector",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 28366
+      "stars": 28371
     },
     {
       "repo": "OthmanAdi/planning-with-files",
@@ -661,7 +661,7 @@
       "path": "skills/planning-with-files",
       "ref": "master",
       "license": "MIT",
-      "stars": 28307
+      "stars": 28309
     },
     {
       "repo": "JimLiu/baoyu-skills",
@@ -672,7 +672,7 @@
       "path": "skills/baoyu-article-illustrator",
       "ref": "main",
       "license": "MIT",
-      "stars": 28106
+      "stars": 28107
     },
     {
       "repo": "titanwings/distilly",
@@ -694,7 +694,7 @@
       "path": "skills/architect",
       "ref": "main",
       "license": "MIT",
-      "stars": 25914
+      "stars": 25916
     },
     {
       "repo": "citrolabs/ego-lite",
@@ -705,7 +705,7 @@
       "path": "skills/ego-browser",
       "ref": "main",
       "license": "MIT",
-      "stars": 25432
+      "stars": 25444
     },
     {
       "repo": "google/skills",
@@ -727,7 +727,7 @@
       "path": "skills/egm-bootstrap",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 24287
+      "stars": 24300
     },
     {
       "repo": "Vincentwei1021/video-shotcraft",
@@ -738,7 +738,7 @@
       "path": "",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 23940
+      "stars": 23947
     },
     {
       "repo": "lemomo-ai/lemo-opuscar",
@@ -749,7 +749,7 @@
       "path": "tools/directory",
       "ref": "main",
       "license": "NOASSERTION",
-      "stars": 23414
+      "stars": 23432
     },
     {
       "repo": "latent-spaces/brag",
@@ -760,7 +760,7 @@
       "path": "skills/brag-slim",
       "ref": "main",
       "license": "MIT",
-      "stars": 23047
+      "stars": 23051
     },
     {
       "repo": "KKKKhazix/khazix-skills",
@@ -771,7 +771,7 @@
       "path": "aihot",
       "ref": "main",
       "license": "MIT",
-      "stars": 22729
+      "stars": 22732
     },
     {
       "repo": "eclipse-theia/theia",
@@ -793,7 +793,7 @@
       "path": ".agents/skills/agent-browser",
       "ref": "dev",
       "license": "NOASSERTION",
-      "stars": 20836
+      "stars": 20837
     },
     {
       "repo": "teng-lin/notebooklm-py",
@@ -815,7 +815,7 @@
       "path": "skills/ablation-planner",
       "ref": "main",
       "license": "MIT",
-      "stars": 20234
+      "stars": 20238
     },
     {
       "repo": "tanweai/pua",
@@ -837,7 +837,7 @@
       "path": "plugins/openclaw",
       "ref": "main",
       "license": "MIT",
-      "stars": 19467
+      "stars": 19471
     },
     {
       "repo": "greensock/gsap-skills",
@@ -848,7 +848,7 @@
       "path": "skills/gsap-core",
       "ref": "main",
       "license": "MIT",
-      "stars": 19354
+      "stars": 19356
     },
     {
       "repo": "muratcankoylan/Agent-Skills-for-Context-Engineering",
@@ -881,7 +881,7 @@
       "path": "skills/openmotion-design",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 17983
+      "stars": 18003
     },
     {
       "repo": "dreammis/social-auto-upload",
@@ -892,7 +892,7 @@
       "path": "skills/alipay-upload",
       "ref": "main",
       "license": "MIT",
-      "stars": 17152
+      "stars": 17155
     },
     {
       "repo": "kubesphere/kubesphere",
@@ -903,7 +903,7 @@
       "path": "skills/frontend-forge-fe-operations",
       "ref": "master",
       "license": "NOASSERTION",
-      "stars": 17087
+      "stars": 17088
     },
     {
       "repo": "AgriciDaniel/claude-obsidian",
@@ -925,7 +925,7 @@
       "path": "resources/example-skills/docx",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 15942
+      "stars": 15943
     },
     {
       "repo": "NanmiCoder/cc-haha",
@@ -947,7 +947,7 @@
       "path": "skills/rea-video",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 15201
+      "stars": 15214
     },
     {
       "repo": "google-labs-code/stitch-skills",
@@ -958,7 +958,7 @@
       "path": "plugins/stitch-build/skills/react-components",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 15030
+      "stars": 15042
     },
     {
       "repo": "Orchestra-Research/AI-Research-SKILLs",
@@ -969,7 +969,7 @@
       "path": "0-autoresearch-skill",
       "ref": "main",
       "license": "MIT",
-      "stars": 14951
+      "stars": 14954
     },
     {
       "repo": "NevaMind-AI/memU",
@@ -1002,7 +1002,7 @@
       "path": "",
       "ref": "main",
       "license": "MIT",
-      "stars": 13474
+      "stars": 13476
     },
     {
       "repo": "genspark-ai/genoffice",
@@ -1013,7 +1013,7 @@
       "path": "skills/genoffice",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 13211
+      "stars": 13212
     },
     {
       "repo": "kajisho5/ffmpeg-skill",
@@ -1024,7 +1024,7 @@
       "path": "",
       "ref": "main",
       "license": "MIT",
-      "stars": 13185
+      "stars": 13209
     },
     {
       "repo": "jakubkrehel/skills",
@@ -1035,7 +1035,7 @@
       "path": "skills/afk",
       "ref": "main",
       "license": "MIT",
-      "stars": 13145
+      "stars": 13147
     },
     {
       "repo": "janestreet/agent_skills",
@@ -1046,7 +1046,7 @@
       "path": "socratic-tutor",
       "ref": "master",
       "license": "MIT",
-      "stars": 13033
+      "stars": 13066
     },
     {
       "repo": "tw93/Kami",
@@ -1057,7 +1057,7 @@
       "path": "skills/kami",
       "ref": "main",
       "license": "MIT",
-      "stars": 12680
+      "stars": 12681
     },
     {
       "repo": "Jeffallan/claude-skills",
@@ -1068,7 +1068,7 @@
       "path": "plugin/skills/angular-architect",
       "ref": "main",
       "license": "MIT",
-      "stars": 12565
+      "stars": 12566
     },
     {
       "repo": "gamedev-skills/awesome-gamedev-agent-skills",
@@ -1079,7 +1079,7 @@
       "path": "skills/disciplines/ai-behavior-trees-utility-ai",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 12557
+      "stars": 12564
     },
     {
       "repo": "MemTensor/MemOS",
@@ -1090,7 +1090,7 @@
       "path": "apps/memos-local-openclaw/site/public",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 12551
+      "stars": 12552
     },
     {
       "repo": "erkamyaman/rust-anything",
@@ -1101,7 +1101,7 @@
       "path": "skills/rust-anything",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 12288
+      "stars": 12308
     }
   ]
 }
