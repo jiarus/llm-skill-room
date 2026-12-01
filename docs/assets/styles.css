@@ -190,6 +190,25 @@ p { color: var(--muted); }
 .panel { padding-block: 16px; margin-top: 14px; border-top: 1px solid var(--line); }
 .panel h2 { margin-bottom: 7px; font-size: 1.3rem; }
 .panel h3 { margin-bottom: 5px; color: var(--ink); font-size: .85rem; }
+.detail-trend { padding-block: 17px 10px; }
+.star-chart-detail { overflow: hidden; padding: 17px clamp(12px, 3vw, 25px) 10px; border: 1px solid #dfeae4; border-radius: 17px; background: linear-gradient(145deg, #fcfdfb 8%, #f2f7f3 100%); }
+.star-chart-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; padding: 0 3px 2px; }
+.star-chart-head h2 { margin: 2px 0 0; font: 500 1.3rem/1.3 var(--serif); letter-spacing: -.025em; }
+.star-chart-head > div > p:last-child { margin-top: 3px; color: var(--muted); font-size: .78rem; }
+.star-chart-current { display: grid; justify-items: end; gap: 2px; color: var(--muted); font-size: .72rem; }
+.star-chart-current strong { color: #286d63; font-size: 1.18rem; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.skill-docs > header { display: flex; align-items: end; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.skill-docs > header h2 { margin: 2px 0 0; font: 500 1.25rem/1.35 var(--serif); }
+.skill-docs > header > a { flex: none; color: var(--accent-dark); font-size: .78rem; }
+.skill-doc-body { max-width: 70ch; padding-top: 8px; color: #46534f; font-size: .9rem; line-height: 1.8; overflow-wrap: anywhere; }
+.skill-doc-body h3 { margin: 17px 0 5px; color: var(--ink); font: 500 1rem/1.5 var(--serif); }
+.skill-doc-body p { margin-block: 8px; }
+.skill-doc-body ul, .skill-doc-body ol { padding-left: 1.3rem; margin-block: 8px; }
+.skill-doc-body li + li { margin-top: 4px; }
+.skill-doc-body code { padding: 1px 4px; border-radius: 4px; background: #edf3ef; font-size: .86em; }
+.skill-doc-body pre { max-height: 240px; overflow: auto; padding: 12px; border-radius: 9px; background: #edf3ef; font-size: .82rem; line-height: 1.6; }
+.skill-doc-body pre code { padding: 0; background: transparent; }
+.skill-doc-empty, .skill-doc-limit { color: var(--muted); font-size: .82rem; }
 .example { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .example > div { min-width: 0; padding-block: 10px; }
 .example p { white-space: pre-line; overflow-wrap: anywhere; font-size: .9rem; }
@@ -290,11 +309,17 @@ dialog::backdrop { background: #203a4872; backdrop-filter: blur(2px); }
 .pick-summary { margin-top: 2px; font-size: .84rem; line-height: 1.55; }
 .pick-source { margin-top: 3px; font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; }
 .pick-chart { min-width: 0; width: 100%; }
-.pick-chart svg { display: block; width: 100%; height: 88px; overflow: visible; }
+.pick-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pick-chart[data-chart-mode="compact"] svg { aspect-ratio: 360 / 150; }
+.pick-chart[data-chart-mode="detail"] svg { aspect-ratio: 760 / 300; }
 .pick-chart-grid { fill: none; stroke: #e6eeea; stroke-width: 1; }
+.pick-chart-axes text { fill: #778780; font: 10px var(--sans); font-variant-numeric: tabular-nums; }
+.pick-chart-axes line { stroke: #e6eeea; stroke-width: 1; }
+.pick-chart-axes .pick-chart-x-label { fill: #65766f; font-size: 11px; }
+.pick-chart-axes .pick-chart-y-label { fill: #788780; font-size: 10px; }
 .pick-chart-track { fill: none; stroke: #b8ccc4; stroke-width: 1.5; stroke-dasharray: 3 6; }
 .pick-chart-area { stroke: none; }
-.pick-chart-line { fill: none; stroke: #397d73; stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round; }
+.pick-chart-line { fill: none; stroke: #397d73; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
 .pick-chart-dot-halo { fill: var(--page); stroke: #9fc3b8; stroke-width: 3; }
 .pick-chart-dot { fill: #286d63; stroke: var(--paper); stroke-width: 1.6; }
 .pick-action { 
@@ -363,7 +388,10 @@ dialog::backdrop { background: #203a4872; backdrop-filter: blur(2px); }
   .pick-row { grid-template-columns: 23px minmax(0, 1fr) auto; gap: 6px; padding-block: 11px; }
   .pick-chart { grid-column: 2 / 4; grid-row: 2; width: 100%; }
   .pick-controls { grid-column: 3; grid-row: 1; align-self: center; }
-  .pick-chart svg { height: 58px; }
+  .star-chart-detail { padding: 13px 10px 7px; border-radius: 13px; }
+  .star-chart-head h2 { font-size: 1.1rem; }
+  .star-chart-head > div > p:last-child { font-size: .72rem; }
+  .star-chart-current strong { font-size: 1rem; }
   .pick-rank { font-size: 12px; }
   .pick-row h3 { font-size: .98rem; }
   .pick-summary { font-size: 12px; }

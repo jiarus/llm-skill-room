@@ -103,6 +103,14 @@ def candidate(repo):
     if SKILL_NAME.fullmatch(declared_name):
         skill_name = declared_name
     description = fields.get("description", "") or repo.get("description") or ""
+    detail_lines = lines
+    if detail_lines and detail_lines[0].strip() == "---":
+        end_frontmatter = next((index for index, line in enumerate(detail_lines[1:], 1) if line.strip() == "---"), None)
+        if end_frontmatter is not None:
+            detail_lines = detail_lines[end_frontmatter + 1:]
+    while detail_lines and (not detail_lines[0].strip() or detail_lines[0].strip() == f"# {heading}"):
+        detail_lines = detail_lines[1:]
+    details = "\n".join(detail_lines).strip()[:5000]
     license_info = repo.get("license") or {}
     destination = "tree" if folder else "blob"
     source = folder or selected
@@ -111,6 +119,7 @@ def candidate(repo):
         "name": skill_name[:64],
         "title": (heading or skill_name.replace("-", " ").title())[:100],
         "description": " ".join(description.split())[:220],
+        "details": details,
         "url": f"https://github.com/{name}/{destination}/{quote(branch, safe='')}/{quote(source)}",
         "path": folder,
         "ref": branch,

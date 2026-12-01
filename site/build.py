@@ -1,11 +1,13 @@
 """Build the static site and its versioned skill archives."""
 import hashlib
 import json
+import re
 from datetime import datetime
 from functools import cache
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
+from zipfile import BadZipFile, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs"
@@ -169,14 +171,154 @@ def card(skill):
 </div></article>"""
 
 
-def star_chart(repo):
+def star_chart(repo, stars=None, mode="compact"):
     chart_key = hashlib.sha1(repo.casefold().encode()).hexdigest()[:8]
-    return f'''<div class="pick-chart" data-star-history="{escape(repo, quote=True)}">
-<svg viewBox="0 0 360 92" preserveAspectRatio="none" role="img" aria-label="{escape(repo)} GitHub 星标增长曲线">
+    detailed = mode == "detail"
+    width, height = (760, 300) if detailed else (360, 150)
+    left, right = (78, 742) if detailed else (54, 350)
+    baseline = height - (62 if detailed else 38)
+    heading = (
+        f'<header class="star-chart-head"><div><h2>星标增长趋势</h2>'
+        f'<p data-period-growth>近 30 周累计新增 Star</p></div>'
+        f'<p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>{compact_count(stars)}</strong></p></header>'
+        if detailed else ""
+    )
+    return f'''<div class="pick-chart{' star-chart-detail' if detailed else ''}" data-star-history="{escape(repo, quote=True)}" data-star-count="{stars if isinstance(stars, int) else ''}" data-chart-mode="{mode}">
+{heading}<svg viewBox="0 0 {width} {height}" role="img" aria-label="{escape(repo)} GitHub 星标增长曲线">
 <defs><linearGradient id="star-area-{chart_key}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
-<path class="pick-chart-grid" d="M9 29H351 M9 53H351 M9 78H351"/>
-<path class="pick-chart-track" d="M9 53H351"/>
+<path class="pick-chart-track" d="M{left} {baseline}H{right}"/>
 </svg></div>'''
+
+
+def inline_markdown(text):
+    content = escape(text)
+    content = re.sub(r"`([^`]+)`", r"<code>\1</code>", content)
+    content = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", content)
+    content = re.sub(r"\[([^\]]+)\]\((https://[^\s)]+)\)",
+                     r'<a href="\2" target="_blank" rel="noopener noreferrer">\1</a>', content)
+    return content
+
+
+def render_skill_details(markdown):
+    """Render a small, safe subset of the upstream SKILL.md as readable HTML."""
+    if not markdown:
+        return '<p class="skill-doc-empty">作者没有提供更长的技能说明，可查看 GitHub 原文。</p>'
+
+    blocks = []
+    paragraph = []
+    list_items = []
+    list_tag = None
+    code_lines = []
+    in_code = False
+
+    def flush_paragraph():
+        if paragraph:
+            blocks.append(f'<p>{inline_markdown(" ".join(paragraph))}</p>')
+            paragraph.clear()
+
+    def flush_list():
+        nonlocal list_tag
+        if list_items:
+            blocks.append(f'<{list_tag}>' + "".join(f"<li>{item}</li>" for item in list_items) + f"</{list_tag}>")
+            list_items.clear()
+        list_tag = None
+
+    def flush_code():
+        if code_lines:
+            blocks.append(f'<pre><code>{escape(chr(10).join(code_lines))}</code></pre>')
+            code_lines.clear()
+
+    for raw_line in markdown[:5000].splitlines():
+        line = raw_line.strip()
+        if line.startswith("```"):
+            flush_paragraph()
+            flush_list()
+            if in_code:
+                flush_code()
+                in_code = False
+            else:
+                in_code = True
+            continue
+        if in_code:
+            code_lines.append(raw_line)
+            continue
+        if not line:
+            flush_paragraph()
+            flush_list()
+            continue
+        heading = re.match(r"^#{1,4}\s+(.+)$", line)
+        if heading:
+            flush_paragraph()
+            flush_list()
+            blocks.append(f'<h3>{inline_markdown(heading.group(1))}</h3>')
+            continue
+        bullet = re.match(r"^(?:[-*+]\s+)(.+)$", line)
+        numbered = re.match(r"^\d+[.)]\s+(.+)$", line)
+        if bullet or numbered:
+            flush_paragraph()
+            target_tag = "ol" if numbered else "ul"
+            if list_tag and list_tag != target_tag:
+                flush_list()
+            list_tag = target_tag
+            list_items.append(inline_markdown((numbered or bullet).group(1)))
+            continue
+        flush_list()
+        paragraph.append(line.lstrip("> "))
+
+    flush_paragraph()
+    flush_list()
+    flush_code()
+    if len(markdown) > 5000:
+        blocks.append('<p class="skill-doc-limit">此处展示作者说明的前 5,000 个字符。<a href="#skill-source">查看技能来源</a></p>')
+    return "".join(blocks)
+
+
+@cache
+def archive_skill_details(archive_name):
+    if not archive_name:
+        return ""
+    archive_path = OUT / "downloads" / archive_name
+    if not archive_path.is_file():
+        return ""
+    try:
+        with ZipFile(archive_path) as archive:
+            manifest = min(
+                (name for name in archive.namelist() if name.rsplit("/", 1)[-1].casefold() == "skill.md"),
+                key=lambda name: (name.count("/"), name.casefold()),
+            )
+            markdown = archive.read(manifest).decode("utf-8-sig", errors="replace")
+    except (BadZipFile, ValueError):
+        return ""
+    lines = markdown.splitlines()
+    if lines and lines[0].strip() == "---":
+        end_frontmatter = next((index for index, line in enumerate(lines[1:], 1) if line.strip() == "---"), None)
+        if end_frontmatter is not None:
+            lines = lines[end_frontmatter + 1:]
+    while lines and not lines[0].strip():
+        lines = lines[1:]
+    if lines and lines[0].startswith("# "):
+        lines = lines[1:]
+    return "\n".join(lines).strip()[:5000]
+
+
+def skill_doc_url(skill):
+    repo = skill.get("repo", "")
+    if not repo:
+        return ""
+    ref = skill.get("commit") or skill.get("ref") or skill.get("default_branch") or "main"
+    path = skill.get("path", "").strip("/")
+    source_path = f"{path}/SKILL.md" if path else "SKILL.md"
+    return f"https://github.com/{repo}/blob/{quote(ref, safe='')}/{quote(source_path, safe='/')}"
+
+
+def skill_details_section(skill):
+    details = render_skill_details(skill.get("details") or archive_skill_details(skill.get("archive")))
+    source_url = skill_doc_url(skill)
+    source_link = f'<a href="{escape(source_url, quote=True)}" target="_blank" rel="noopener">查看作者原文 ↗</a>' if source_url else ""
+    return f'''<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div>{source_link}</header>
+<div class="skill-doc-body">{details}</div>
+</section>'''
 
 
 def weekly_picks(trending_data, skills):
@@ -219,7 +361,7 @@ def weekly_picks(trending_data, skills):
             action = f'<a class="pick-action" download href="downloads/{skill["archive"]}">下载技能包</a>'
         else:
             action = f'<a class="pick-action" href="{destination}">查看技能</a>'
-        chart = star_chart(source["repo"])
+        chart = star_chart(source["repo"], source.get("stars"))
         rows.append(
             f"""<li class="pick-row">
 <span class="pick-rank" aria-hidden="true">{index:02}</span>
@@ -319,6 +461,7 @@ def detail(skill):
         )
     else:
         source = "<dt>版本</dt><dd>1.0.0</dd>"
+    chart = star_chart(skill["repo"], skill.get("stars"), "detail") if skill.get("repo") else ""
     return f"""
 <div class="wrap narrow content-page">
 <a class="back" href="{root}catalog/">返回技能库</a>
@@ -330,6 +473,8 @@ def detail(skill):
 <div class="detail-actions"><a class="button button-primary" download href="{root}downloads/{skill['archive']}">下载技能包</a>
 {doubao_install_button(skill['id'])}{skill_share_links(skill['id'], github_url)}</div>
 </section>
+{f'<section class="panel detail-trend">{chart}</section>' if chart else ''}
+{skill_details_section(skill) if skill.get('details') else ''}
 <section class="panel"><h2>使用示例</h2>
 <div class="example"><div><h3>输入</h3><p>{escape(skill['input'])}</p></div>
 <div><h3>示例输出</h3><p>{escape(skill['output'])}</p></div></div>
@@ -354,6 +499,7 @@ def imported_detail(skill):
     share_links = skill_share_links(skill["id"], skill.get("url"))
     source_filter = f'../../catalog/?repo={quote(skill["repo"].lower(), safe="")}'
     reason = f'<p>{escape(skill["link_reason"])}</p>' if skill.get("link_reason") else ""
+    chart = star_chart(skill["repo"], skill.get("stars"), "detail")
     return f"""
 <div class="wrap narrow content-page">
 <a class="back" href="{source_filter}">浏览同仓库技能</a>
@@ -364,7 +510,9 @@ def imported_detail(skill):
 <div class="detail-actions">{download}{doubao_install_button(skill['id'])}{share_links}</div>
 <p id="copy-status" class="sr-only" aria-live="polite"></p>
 </section>
-<details class="panel source-panel">
+<section class="panel detail-trend">{chart}</section>
+{skill_details_section(skill)}
+<details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="{url}">{escape(skill["repo"])}</a></dd>
 <dt>技能名称</dt><dd><code>{escape(skill["name"])}</code></dd>
@@ -448,6 +596,8 @@ def catalog_skills(trend, imported_state):
             author=skill["repo"], keywords=[skill["repo"], skill["name"], "GitHub", "Agent Skills"],
             imported=True,
         )
+        skill["details"] = source.get("details", "")
+        skill["stars"] = source.get("stars")
         skills.append(skill)
         included_ids.add(skill["id"])
 

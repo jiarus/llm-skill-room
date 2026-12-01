@@ -263,18 +263,6 @@ const starHistoryCharts = [...document.querySelectorAll("[data-star-history]")];
 const svgNamespace = "http://www.w3.org/2000/svg";
 const starHistoryCacheMaxAge = 12 * 60 * 60 * 1000;
 
-function cachedStarHistory(repo) {
-  try {
-    const cached = JSON.parse(localStorage.getItem(`star-history:${repo}`) || "null");
-    if (cached && Date.now() - cached.savedAt < starHistoryCacheMaxAge && Array.isArray(cached.data)) {
-      return cached.data;
-    }
-  } catch {
-    // Storage may be disabled; the live endpoint still works without it.
-  }
-  return null;
-}
-
 function svgElement(name, attributes) {
   const element = document.createElementNS(svgNamespace, name);
   for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
@@ -302,53 +290,121 @@ function drawStarHistory(container, history) {
 
   const daily = [];
   for (const week of weeks) {
-    for (const count of week.days) daily.push(Math.max(0, Number(count) || 0));
+    const weekStart = Number(week.week) * 1000;
+    for (let index = 0; index < 7; index++) {
+      const date = new Date(weekStart + index * 86400000);
+      const count = Math.max(0, Number(week.days[index]) || 0);
+      daily.push({date, count});
+    }
   }
-  const cumulative = [0];
-  for (const count of daily) cumulative.push(cumulative.at(-1) + count);
-  const maximum = cumulative.at(-1);
-  if (cumulative.length < 2) return;
+  const tomorrow = new Date();
+  tomorrow.setHours(24, 0, 0, 0);
+  const series = daily.filter((point) => point.date < tomorrow);
+  if (series.length < 2) throw new Error("Not enough dated star points");
 
-  const left = 9;
-  const right = 351;
-  const top = 13;
-  const bottom = 78;
-  const lastIndex = cumulative.length - 1;
+  const detailed = container.dataset.chartMode === "detail";
+  const size = detailed
+    ? {width: 760, height: 300, left: 78, right: 742, top: 22, bottom: 238, ticks: 4}
+    : {width: 360, height: 150, left: 54, right: 350, top: 14, bottom: 112, ticks: 3};
+  const cumulative = [];
+  let running = 0;
+  for (const point of series) {
+    running += point.count;
+    cumulative.push(running);
+  }
+  const maximum = cumulative.at(-1);
+  const firstTime = series[0].date.getTime();
+  const lastTime = series.at(-1).date.getTime();
+  const timeRange = Math.max(1, lastTime - firstTime);
   const points = cumulative.map((count, index) => ({
-    x: left + (right - left) * index / lastIndex,
-    y: maximum > 0 ? bottom - (bottom - top) * count / maximum : 53,
+    x: size.left + (size.right - size.left) * (series[index].date.getTime() - firstTime) / timeRange,
+    y: maximum > 0 ? size.bottom - (size.bottom - size.top) * count / maximum : (size.top + size.bottom) / 2,
   }));
   const path = smoothPath(points);
   const endpoint = points.at(-1);
+  const axes = svgElement("g", {class: "pick-chart-axes"});
+  for (let index = 0; index < size.ticks; index++) {
+    const fraction = index / (size.ticks - 1);
+    const y = size.bottom - (size.bottom - size.top) * fraction;
+    const value = maximum * fraction;
+    axes.append(svgElement("line", {
+      class: "pick-chart-grid", x1: size.left, x2: size.right, y1: y, y2: y,
+    }));
+    const label = svgElement("text", {
+      class: "pick-chart-y-label", x: size.left - 9, y: y + (detailed ? 4 : 3), "text-anchor": "end",
+    });
+    label.textContent = Math.round(value).toLocaleString("en-US");
+    axes.append(label);
+  }
+  const xIndices = [...new Set([0, Math.floor((series.length - 1) / 2), series.length - 1])];
+  for (let index = 0; index < xIndices.length; index++) {
+    const pointIndex = xIndices[index];
+    const date = series[pointIndex].date;
+    const label = svgElement("text", {
+      class: "pick-chart-x-label",
+      x: points[pointIndex].x,
+      y: size.height - 5,
+      "text-anchor": index === 0 ? "start" : index === xIndices.length - 1 ? "end" : "middle",
+    });
+    label.textContent = `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, "0")}`;
+    axes.append(label);
+  }
   const area = svgElement("path", {
     class: "pick-chart-area",
-    d: `${path} L${right} ${bottom + 5} L${left} ${bottom + 5} Z`,
+    d: `${path} L${size.right} ${size.bottom + 1} L${size.left} ${size.bottom + 1} Z`,
     fill: `url(#${svg.querySelector("linearGradient")?.id || "star-area"})`,
   });
   const line = svgElement("path", {class: "pick-chart-line", d: path});
   const halo = svgElement("circle", {
-    class: "pick-chart-dot-halo", cx: endpoint.x, cy: endpoint.y, r: 6,
+    class: "pick-chart-dot-halo", cx: endpoint.x, cy: endpoint.y, r: detailed ? 7 : 5.5,
   });
   const dot = svgElement("circle", {
-    class: "pick-chart-dot", cx: endpoint.x, cy: endpoint.y, r: 3.2,
+    class: "pick-chart-dot", cx: endpoint.x, cy: endpoint.y, r: detailed ? 4 : 3,
   });
   svg.querySelector(".pick-chart-track")?.remove();
-  svg.append(area, line, halo, dot);
-  svg.setAttribute("aria-label", `${container.dataset.starHistory} 近 30 周 GitHub 星标变化`);
+  svg.append(area, axes, line, halo, dot);
+  svg.setAttribute("aria-label", `${container.dataset.starHistory} 近 30 周累计新增 ${maximum.toLocaleString("en-US")} Star`);
+  const growth = container.querySelector("[data-period-growth]");
+  if (growth) growth.textContent = `近 30 周累计新增 +${maximum.toLocaleString("en-US")} Star`;
 }
 
 async function loadStarHistory(container) {
   const repo = container.dataset.starHistory || "";
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return;
   try {
-    let data = cachedStarHistory(repo);
-    if (!data) {
-      const response = await fetch(`https://api.github.com/repos/${repo}/stargazers/history?per_page=30`);
-      if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
-      data = await response.json();
-      if (!Array.isArray(data)) throw new Error("Invalid star history response");
+    let cached;
+    try {
+      cached = JSON.parse(localStorage.getItem(`star-history:${repo}`) || "null");
+      if (!cached || Date.now() - cached.savedAt >= starHistoryCacheMaxAge) cached = null;
+    } catch {
+      cached = null;
+    }
+    let data = cached?.data;
+    let currentStars = (cached?.count ?? Number(container.dataset.starCount)) || null;
+    const requests = [];
+    if (!Array.isArray(data)) {
+      requests.push(fetch(`https://api.github.com/repos/${repo}/stargazers/history?per_page=30`)
+        .then((response) => {
+          if (!response.ok) throw new Error(`GitHub history API returned ${response.status}`);
+          return response.json();
+        }).then((value) => { data = value; }));
+    }
+    if (container.dataset.chartMode === "detail" && !(cached?.count > 0)) {
+      requests.push(fetch(`https://api.github.com/repos/${repo}/stargazers/count`)
+        .then((response) => {
+          if (!response.ok) throw new Error(`GitHub count API returned ${response.status}`);
+          return response.json();
+        }).then((value) => { currentStars = Number(value.count) || currentStars; }));
+    }
+    if (requests.length) await Promise.allSettled(requests);
+    if (!Array.isArray(data)) throw new Error("Invalid star history response");
+    if (currentStars > 0) {
+      const current = container.querySelector("[data-current-stars]");
+      if (current) current.textContent = currentStars.toLocaleString("en-US");
+    }
+    if (requests.length) {
       try {
-        localStorage.setItem(`star-history:${repo}`, JSON.stringify({savedAt: Date.now(), data}));
+        localStorage.setItem(`star-history:${repo}`, JSON.stringify({savedAt: Date.now(), data, count: currentStars}));
       } catch {
         // The chart remains usable when local storage is full or disabled.
       }
