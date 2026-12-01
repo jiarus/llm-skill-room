@@ -52,12 +52,14 @@ def page(title, root, content, active="", description="中文 AI 技能目录与
         for current, label, href in links
     )
     return f"""<!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-type="software">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{escape(description, quote=True)}">
-<meta name="theme-color" content="#f7f8fc">
+<meta name="theme-color" content="#0d1526">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
 <title>{escape(title)}</title>
 <link rel="stylesheet" href="{root}assets/styles.css">
 <link rel="icon" href="{root}assets/favicon.png" type="image/png">
@@ -81,9 +83,11 @@ def page(title, root, content, active="", description="中文 AI 技能目录与
 <h2 id="link-title">查找 GitHub 技能</h2>
 <p>粘贴 GitHub 仓库或技能目录链接。已有技能可以直接下载，缺少的技能可以提交自动同步。</p>
 <form id="link-form">
-<label class="sr-only" for="github-link">GitHub 链接</label>
+<label for="github-link">GitHub 仓库或技能链接</label>
+<div class="link-fields">
 <input type="text" id="github-link" inputmode="url" autocomplete="off" placeholder="https://github.com/作者/仓库" required>
 <button class="button button-primary" type="submit">查找技能</button>
+</div>
 </form>
 <div id="link-result" class="link-result" aria-live="polite"></div>
 </div>
@@ -122,16 +126,19 @@ def homepage(skills, trend):
     )
     trend_copy = ("按近 7 天新增 Star 浏览 GitHub 上值得关注的技能。"
                   if trend["ranking"] else "浏览自动收录的 GitHub 技能，查看近 7 天热度的采集进度。")
+    featured = next(skill for skill in skills if skill["id"] == "article-to-video")
+    example_lines = "".join(f"<li>{escape(line)}</li>" for line in featured["output"].splitlines())
     return f"""
-<section class="wrap hero">
+<section class="hero-shell" aria-labelledby="home-heading">
+<div class="wrap hero">
 <div class="hero-copy">
-<p class="eyebrow"><span></span> AI 技能库</p>
-<h1>你想让 AI<br><em>帮你做什么？</em></h1>
-<p class="hero-description">用中文找到合适的技能，下载后导入你常用的 AI 工具。精选技能附使用示例，GitHub 同步技能保留作者的说明和来源。</p>
+<h1 id="home-heading">好用的 AI 技能，<br><em>直接下载。</em></h1>
+<p class="hero-description">按任务搜索技能包，下载后导入你的 AI 工具。也可以粘贴 GitHub 链接，查找或同步开源技能。</p>
 <form id="skill-search" class="search" role="search" action="#catalog">
-<label for="search-input" class="sr-only">搜索技能</label><span class="search-icon" aria-hidden="true"></span>
-<input id="search-input" type="search" placeholder="试试「口播脚本」或「做封面」" autocomplete="off">
-<button class="button button-primary" type="submit">搜索</button>
+<label for="search-input">搜索技能</label>
+<div class="search-field"><span class="search-icon" aria-hidden="true"></span>
+<input id="search-input" type="search" placeholder="例如：写口播脚本、做封面" autocomplete="off">
+<button class="button button-primary" type="submit">搜索技能</button></div>
 </form>
 <div class="suggestions"><span>常用搜索</span>
 <button type="button" data-query="口播脚本">口播脚本</button>
@@ -139,8 +146,18 @@ def homepage(skills, trend):
 <button type="button" data-query="生图提示词">生图提示词</button>
 </div>
 </div>
-<div class="hero-art"><img src="assets/skill-house.webp" width="960" height="720" alt="" fetchpriority="high"></div>
-</section>
+<article class="hero-example" aria-labelledby="featured-heading">
+<div class="example-top">
+<div><p class="example-kicker">使用示例</p><h2 id="featured-heading">{escape(featured["title"])}</h2></div>
+<img src="assets/skill-house.webp" width="960" height="720" alt="" fetchpriority="high">
+</div>
+<div class="example-content">
+<p class="preview-label">输入</p><p class="preview-input">{escape(featured["input"])}</p>
+<p class="preview-label">示例输出</p><ul class="preview-output">{example_lines}</ul>
+</div>
+<a class="button button-outline" href="skills/{featured['id']}/">查看技能详情</a>
+</article>
+</div></section>
 <section class="catalog wrap" id="catalog" aria-labelledby="catalog-heading">
 <div class="section-heading"><h2 id="catalog-heading" tabindex="-1">浏览技能</h2><p id="result-count" aria-live="polite">共 {len(skills)} 个技能</p></div>
 <div class="filters" aria-label="按分类筛选"><button type="button" class="filter" data-filter="" aria-pressed="true">全部技能</button>{filters}</div>
