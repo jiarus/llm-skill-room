@@ -217,11 +217,11 @@
       "automatic": true
     },
     "https://github.com/langfuse/langfuse/tree/main/.agents/skills/add-model-price": {
-      "commit": "f5f478eddb5aec62472744442d1ed3c5aaae7892",
+      "commit": "780666a2617cabb73721af96480aa103ecf7f837",
       "ids": [
         "github-add-model-price-1c4428d013"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-01T13:36Z",
       "pinned": false,
       "automatic": true
     },
@@ -230,7 +230,7 @@
       "ids": [
         "github-abusing-dpapi-for-credential-access-9c5d29f4ee"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-01T13:36Z",
       "pinned": false,
       "automatic": true
     },
@@ -239,7 +239,7 @@
       "ids": [
         "github-vercel-composition-patterns-732bc226fa"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-01T13:36Z",
       "pinned": false,
       "automatic": true
     },
@@ -248,7 +248,7 @@
       "ids": [
         "github-seo-agentic-3c090dd093"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-01T13:36Z",
       "pinned": false,
       "automatic": true
     },
@@ -257,7 +257,7 @@
       "ids": [
         "github-frontend-slides-f3374f15cc"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-01T13:36Z",
       "pinned": false,
       "automatic": true
     },
@@ -266,7 +266,7 @@
       "ids": [
         "github-gws-admin-reports-15fbaacdd5"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-01T13:36Z",
       "pinned": false,
       "automatic": true
     },
@@ -275,7 +275,7 @@
       "ids": [
         "github-apk-redteam-pipeline-22cfe3d747"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-01T13:36Z",
       "pinned": false,
       "automatic": true
     },
@@ -284,7 +284,7 @@
       "ids": [
         "github-loop-library-d1aae31adc"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-01T13:36Z",
       "pinned": false,
       "automatic": true
     },
@@ -293,7 +293,7 @@
       "ids": [
         "github-guizang-ppt-skill-b843ea430f"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-01T13:36Z",
       "pinned": false,
       "automatic": true
     },
@@ -302,7 +302,7 @@
       "ids": [
         "github-anatomy-6e706ecb26"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-01T13:36Z",
       "pinned": false,
       "automatic": true
     },
@@ -311,7 +311,7 @@
       "ids": [
         "github-code-review-c805d56420"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-01T13:36Z",
       "pinned": false,
       "automatic": true
     },
@@ -320,7 +320,7 @@
       "ids": [
         "github-skill-inspector-de0c2a9650"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-01T13:36Z",
       "pinned": false,
       "automatic": true
     },
@@ -922,11 +922,11 @@
       "repo": "langfuse/langfuse",
       "path": ".agents/skills/add-model-price",
       "ref": "",
-      "commit": "f5f478eddb5aec62472744442d1ed3c5aaae7892",
+      "commit": "780666a2617cabb73721af96480aa103ecf7f837",
       "license": "MIT",
-      "url": "https://github.com/langfuse/langfuse/tree/f5f478eddb5aec62472744442d1ed3c5aaae7892/.agents/skills/add-model-price",
+      "url": "https://github.com/langfuse/langfuse/tree/780666a2617cabb73721af96480aa103ecf7f837/.agents/skills/add-model-price",
       "default_branch": "main",
-      "archive": "github-add-model-price-1c4428d013-f5f478eddb5a.zip"
+      "archive": "github-add-model-price-1c4428d013-780666a2617c.zip"
     },
     "github-abusing-dpapi-for-credential-access-9c5d29f4ee": {
       "id": "github-abusing-dpapi-for-credential-access-9c5d29f4ee",

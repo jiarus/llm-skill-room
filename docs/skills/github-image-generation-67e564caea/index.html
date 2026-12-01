@@ -40,7 +40,7 @@
   &quot;images&quot;: [
     {&quot;url&quot;: &quot;/path/to/output.png&quot;}
   ]
-}</code></pre><p>After success, display the image to the user. You can either embed it in markdown (<code>![description](/path/to/output.png)</code>) or use the <code>send</code> tool.</p><p>On error:</p><pre><code>{
+}</code></pre><p>After success, display the image to the user. You can either embed it in markdown (<code>!description</code>) or use the <code>send</code> tool.</p><p>On error:</p><pre><code>{
   &quot;error&quot;: &quot;error message&quot;
 }</code></pre><h3>Setup</h3><p>The script needs <strong>at least one</strong> of these API keys (set via <code>env_config</code> or <code>config.json</code>):</p><p><code>OPENAI_API_KEY</code> / <code>GEMINI_API_KEY</code> / <code>ARK_API_KEY</code> / <code>DASHSCOPE_API_KEY</code> / <code>MINIMAX_API_KEY</code> / <code>COWAGENT_API_KEY</code> / <code>LINKAI_API_KEY</code></p><p>Each also has an optional <code>*_API_BASE</code> for custom endpoints. The script automatically picks the first configured backend and falls back to the next if it fails — no need to specify a model.</p><h3>Error Handling</h3><p>If the script returns an error after trying all configured backends, <strong>do NOT retry with the same parameters</strong> — the failure is almost always a configuration issue (wrong API key, unsupported API base). Tell the user to fix it via <code>env_config</code>, then retry.</p><h3>Notes</h3><ul><li>HTTP timeout is 300s — high-resolution generation can take over 200s.</li><li>Omit <code>quality</code> / <code>size</code> to use the defaults (<code>gpt-image-2.6-*</code> uses <code>high</code> quality, other models pick automatically).</li><li>Input images for editing are auto-compr</li></ul></div>
 </section>
