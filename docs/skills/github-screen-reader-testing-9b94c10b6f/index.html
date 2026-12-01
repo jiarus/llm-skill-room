@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>Screen Reader Testing · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=96ca838e48ee">
+<link rel="stylesheet" href="../../assets/styles.css?v=4fc63a476285">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=c827a00d7b3c"></script>
+<script defer src="../../assets/app.js?v=ee49dfe5a3c1"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -28,7 +28,143 @@
 <div class="detail-actions"><a class="button button-primary" download href="../../downloads/github-screen-reader-testing-9b94c10b6f-c96b5f6552db.zip">下载技能包</a><button class="button button-outline" type="button" data-open-doubao data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-screen-reader-testing-9b94c10b6f/" title="复制本站技能地址并打开豆包工作">安装到豆包</button><button class="copy-link" type="button" data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-screen-reader-testing-9b94c10b6f/">复制本站链接</button><button class="copy-link" type="button" data-copy-text="https://github.com/wshobson/agents/tree/c96b5f6552dba32e4492307493ee613581430715/plugins/accessibility-compliance/skills/screen-reader-testing">复制 GitHub 链接</button></div>
 <p id="copy-status" class="sr-only" aria-live="polite"></p>
 </section>
-<details class="panel source-panel">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="wshobson/agents" data-star-count="43107" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>4.3万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="wshobson/agents GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-aafe8311" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/wshobson/agents/blob/c96b5f6552dba32e4492307493ee613581430715/plugins/accessibility-compliance/skills/screen-reader-testing/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Practical guide to testing web applications with screen readers for comprehensive accessibility validation.</p><h3>When to Use This Skill</h3><ul><li>Validating screen reader compatibility</li><li>Testing ARIA implementations</li><li>Debugging assistive technology issues</li><li>Verifying form accessibility</li><li>Testing dynamic content announcements</li><li>Ensuring navigation accessibility</li></ul><h3>Core Concepts</h3><h3>1. Major Screen Readers</h3><p>| Screen Reader | Platform  | Browser        | Usage | | ------------- | --------- | -------------- | ----- | | <strong>VoiceOver</strong> | macOS/iOS | Safari         | ~15%  | | <strong>NVDA</strong>      | Windows   | Firefox/Chrome | ~31%  | | <strong>JAWS</strong>      | Windows   | Chrome/IE      | ~40%  | | <strong>TalkBack</strong>  | Android   | Chrome         | ~10%  | | <strong>Narrator</strong>  | Windows   | Edge           | ~4%   |</p><h3>2. Testing Priority</h3><pre><code>Minimum Coverage:
+1. NVDA + Firefox (Windows)
+2. VoiceOver + Safari (macOS)
+3. VoiceOver + Safari (iOS)
+
+Comprehensive Coverage:
++ JAWS + Chrome (Windows)
++ TalkBack + Chrome (Android)
++ Narrator + Edge (Windows)</code></pre><h3>3. Screen Reader Modes</h3><p>| Mode               | Purpose                | When Used         | | ------------------ | ---------------------- | ----------------- | | <strong>Browse/Virtual</strong> | Read content           | Default reading   | | <strong>Focus/Forms</strong>    | Interact with controls | Filling forms     | | <strong>Application</strong>    | Custom widgets         | ARIA applications |</p><p>Before testing on macOS, read [VoiceOver setup, commands, and checklists](references/voiceover.md).</p><p>For the required iOS Safari coverage, read [VoiceOver touch setup and gestures](references/voiceover-ios.md).</p><p>Before testing with NVDA, read [NVDA setup, modes, commands, and test scripts](references/nvda.md).</p><p>Before testing with JAWS or TalkBack, read [platform setup and commands](references/jaws-talkback.md).</p><h3>Common Test Scenarios</h3><h3>1. Modal Dialog</h3><pre><code>&lt;!-- Accessible modal structure --&gt;
+&lt;div
+  role=&quot;dialog&quot;
+  aria-modal=&quot;true&quot;
+  aria-labelledby=&quot;dialog-title&quot;
+  aria-describedby=&quot;dialog-desc&quot;
+&gt;
+  &lt;h2 id=&quot;dialog-title&quot;&gt;Confirm Delete&lt;/h2&gt;
+  &lt;p id=&quot;dialog-desc&quot;&gt;This action cannot be undone.&lt;/p&gt;
+  &lt;button&gt;Cancel&lt;/button&gt;
+  &lt;button&gt;Delete&lt;/button&gt;
+&lt;/div&gt;</code></pre><pre><code>// Focus management
+function openModal(modal) {
+  // Store last focused element
+  lastFocus = document.activeElement;
+
+  // Move focus to modal
+  modal.querySelector(&quot;h2&quot;).focus();
+
+  // Trap focus
+  modal.addEventListener(&quot;keydown&quot;, trapFocus);
+}
+
+function closeModal(modal) {
+  // Return focus
+  lastFocus.focus();
+}
+
+function trapFocus(e) {
+  if (e.key === &quot;Tab&quot;) {
+    const focusable = modal.querySelectorAll(
+      &#x27;button, [href], input, select, textarea, [tabindex]:not([tabindex=&quot;-1&quot;])&#x27;,
+    );
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (e.shiftKey &amp;&amp; document.activeElement === first) {
+      last.focus();
+      e.preventDefault();
+    } else if (!e.shiftKey &amp;&amp; document.activeElement === last) {
+      first.focus();
+      e.preventDefault();
+    }
+  }
+
+  if (e.key === &quot;Escape&quot;) {
+    closeModal(modal);
+  }
+}</code></pre><h3>2. Live Regions</h3><pre><code>&lt;!-- Status messages (polite) --&gt;
+&lt;div role=&quot;status&quot; aria-live=&quot;polite&quot; aria-atomic=&quot;true&quot;&gt;
+  &lt;!-- Content updates will be announced after current speech --&gt;
+&lt;/div&gt;
+
+&lt;!-- Alerts (assertive) --&gt;
+&lt;div role=&quot;alert&quot; aria-live=&quot;assertive&quot;&gt;
+  &lt;!-- Content updates interrupt current speech --&gt;
+&lt;/div&gt;
+
+&lt;!-- Progress updates --&gt;
+&lt;div
+  role=&quot;progressbar&quot;
+  aria-valuenow=&quot;75&quot;
+  aria-valuemin=&quot;0&quot;
+  aria-valuemax=&quot;100&quot;
+  aria-label=&quot;Upload progress&quot;
+&gt;&lt;/div&gt;
+
+&lt;!-- Log (additions only) --&gt;
+&lt;div role=&quot;log&quot; aria-live=&quot;polite&quot; aria-relevant=&quot;additions&quot;&gt;
+  &lt;!-- New messages announced, removals not --&gt;
+&lt;/div&gt;</code></pre><h3>3. Tab Interface</h3><pre><code>&lt;div role=&quot;tablist&quot; aria-label=&quot;Product information&quot;&gt;
+  &lt;button role=&quot;tab&quot; id=&quot;tab-1&quot; aria-selected=&quot;true&quot; aria-controls=&quot;panel-1&quot;&gt;
+    Description
+  &lt;/button&gt;
+  &lt;button
+    role=&quot;tab&quot;
+    id=&quot;tab-2&quot;
+    aria-selected=&quot;false&quot;
+    aria-controls=&quot;panel-2&quot;
+    tabindex=&quot;-1&quot;
+  &gt;
+    Reviews
+  &lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div role=&quot;tabpanel&quot; id=&quot;panel-1&quot; aria-labelledby=&quot;tab-1&quot;&gt;
+  Product description content...
+&lt;/div&gt;
+
+&lt;div role=&quot;tabpanel&quot; id=&quot;panel-2&quot; aria-labelledby=&quot;tab-2&quot; hidden&gt;
+  Reviews content...
+&lt;/div&gt;</code></pre><pre><code>// Tab keyboard navigation
+tablist.addEventListener(&quot;keydown&quot;, (e) =&gt; {
+  const tabs = [...tablist.querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;)];
+  const index = tabs.indexOf(document.activeElement);
+
+  let newIndex;
+  switch (e.key) {
+    case &quot;ArrowRight&quot;:
+      newIndex = (index + 1) % tabs.length;
+      break;
+    case &quot;ArrowLeft&quot;:
+      newIndex = (index - 1 + tabs.length) % tabs.length;
+      break;
+    case &quot;Home&quot;:
+      newIndex = 0;
+      break;
+    case &quot;End&quot;:
+      newIndex = tabs.length - 1;
+      break;
+    default:
+      return;
+  }
+
+  tabs[newIndex].focus();
+  activateTab(tabs[newIndex]);
+  e.preventDefault();
+});</code></pre><h3>Debugging Tips</h3><pre><code>// Log what screen reader sees
+function logAccessibleName(element) {
+  const co</code></pre></div>
+</section>
+<details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/wshobson/agents/tree/c96b5f6552dba32e4492307493ee613581430715/plugins/accessibility-compliance/skills/screen-reader-testing">wshobson/agents</a></dd>
 <dt>技能名称</dt><dd><code>screen-reader-testing</code></dd>

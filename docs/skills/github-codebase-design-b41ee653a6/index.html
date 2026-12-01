@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>Codebase Design · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=96ca838e48ee">
+<link rel="stylesheet" href="../../assets/styles.css?v=4fc63a476285">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=c827a00d7b3c"></script>
+<script defer src="../../assets/app.js?v=ee49dfe5a3c1"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -28,7 +28,38 @@
 <div class="detail-actions"><a class="button button-primary" download href="../../downloads/github-codebase-design-b41ee653a6-b59574c6a652.zip">下载技能包</a><button class="button button-outline" type="button" data-open-doubao data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-codebase-design-b41ee653a6/" title="复制本站技能地址并打开豆包工作">安装到豆包</button><button class="copy-link" type="button" data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-codebase-design-b41ee653a6/">复制本站链接</button><button class="copy-link" type="button" data-copy-text="https://github.com/librechat-ai/librechat/tree/b59574c6a65270b08475bd3abaa23d1dcabb312d/.claude/skills/codebase-design">复制 GitHub 链接</button></div>
 <p id="copy-status" class="sr-only" aria-live="polite"></p>
 </section>
-<details class="panel source-panel">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="LibreChat-AI/LibreChat" data-star-count="47723" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>4.8万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="LibreChat-AI/LibreChat GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-00479df4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/LibreChat-AI/LibreChat/blob/b59574c6a65270b08475bd3abaa23d1dcabb312d/.claude/skills/codebase-design/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Design <strong>deep modules</strong>: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface. Use this language and these principles wherever code is being designed or restructured. The aim is leverage for callers, locality for maintainers, and testability for everyone.</p><h3>Glossary</h3><p>Use these terms exactly — don&#x27;t substitute &quot;component,&quot; &quot;service,&quot; &quot;API,&quot; or &quot;boundary.&quot; Consistent language is the whole point.</p><p><strong>Module</strong> — anything with an interface and an implementation. Deliberately scale-agnostic: a function, class, package, or tier-spanning slice. _Avoid_: unit, component, service.</p><p><strong>Interface</strong> — everything a caller must know to use the module correctly: the type signature, but also invariants, ordering constraints, error modes, required configuration, and performance characteristics. _Avoid_: API, signature (too narrow — they refer only to the type-level surface).</p><p><strong>Implementation</strong> — what&#x27;s inside a module, its body of code. Distinct from <strong>Adapter</strong>: a thing can be a small adapter with a large implementation (a Postgres repo) or a large adapter with a small implementation (an in-memory fake). Reach for &quot;adapter&quot; when the seam is the topic; &quot;implementation&quot; otherwise.</p><p><strong>Depth</strong> — leverage at the interface: the amount of behaviour a caller (or test) can exercise per unit of interface they have to learn. A module is <strong>deep</strong> when a large amount of behaviour sits behind a small interface, <strong>shallow</strong> when the interface is nearly as complex as the implementation.</p><p><strong>Seam</strong> _(Michael Feathers)_ — a place where you can alter behaviour without editing in that place; the *location* at which a module&#x27;s interface lives. Where to put the seam is its own design decision, distinct from what goes behind it. _Avoid_: boundary (overloaded with DDD&#x27;s bounded context).</p><p><strong>Adapter</strong> — a concrete thing that satisfies an interface at a seam. Describes *role* (what slot it fills), not substance (what&#x27;s inside).</p><p><strong>Leverage</strong> — what callers get from depth: more capability per unit of interface they learn. One implementation pays back across N call sites and M tests.</p><p><strong>Locality</strong> — what maintainers get from depth: change, bugs, knowledge, and verification concentrate in one place rather than spreading across callers. Fix once, fixed everywhere.</p><h3>Deep vs shallow</h3><p><strong>Deep module</strong> = small interface + lots of implementation:</p><pre><code>┌─────────────────────┐
+│   Small Interface   │  ← Few methods, simple params
+├─────────────────────┤
+│                     │
+│  Deep Implementation│  ← Complex logic hidden
+│                     │
+└─────────────────────┘</code></pre><p><strong>Shallow module</strong> = large interface + little implementation (avoid):</p><pre><code>┌─────────────────────────────────┐
+│       Large Interface           │  ← Many methods, complex params
+├─────────────────────────────────┤
+│  Thin Implementation            │  ← Just passes through
+└─────────────────────────────────┘</code></pre><p>When designing an interface, ask:</p><ul><li>Can I reduce the number of methods?</li><li>Can I simplify the parameters?</li><li>Can I hide more complexity inside?</li></ul><h3>Principles</h3><ul><li><strong>Depth is a property of the interface, not the implementation.</strong> A deep module can be internally composed of small, mockable, swappable parts — they just aren&#x27;t part of the interface. A module can have <strong>internal seams</strong> (private to its implementation, used by its own tests) as well as the <strong>external seam</strong> at its interface.</li><li><strong>The deletion test.</strong> Imagine deleting the module. If complexity vanishes, it was a pass-through. If complexity reappears across N callers, it was earning its keep.</li><li><strong>The interface is the test surface.</strong> Callers and tests cross the same seam. If you want to test *past* the interface, the module is probably the wrong shape.</li><li><strong>One adapter means a hypothetical seam. Two adapters means a real one.</strong> Don&#x27;t introduce a seam unless something actually varies across it.</li></ul><h3>Designing for testability</h3><p>Good interfaces make testing natural:</p><ol><li><strong>Accept dependencies, don&#x27;t create them.</strong></li></ol><pre><code>   // Testable
+   function processOrder(order, paymentGateway) {}
+
+   // Hard to test
+   function processOrder(order) {
+     const gateway = new StripeGateway();
+   }</code></pre><ol><li><strong>Return results, don&#x27;t produce side effects.</strong></li></ol><pre><code>   // Testable
+   function calculateDiscount(cart): Discount {}
+
+   // Hard to test
+   function applyDiscount(cart): void {
+     cart.total -= discount;
+   }</code></pre><ol><li><strong>Small surface area.</strong> Fewer methods = fewer tests needed. Fewer params = simpler test setup.</li></ol><h3>Relationships</h3><ul><li>A <strong>Module</strong> has exactly one <strong>Interface</strong> (the surface it presents to callers and tests).</li><li><strong>Depth</strong> is a property of a <strong>Module</strong>, measured against its <strong>Interface</strong>.</li><li>A <strong>Seam</strong> is where a <strong>Module</strong>&#x27;s <strong>Interface</strong> lives.</li><li>An <strong>Adapter</strong> sits at a <strong>Seam</strong> and satisfies the <strong>Interface</strong>.</li><li><strong>Depth</strong> produces <strong>Leverage</strong> for callers and <strong>Locality</strong> for maintainers.</li></ul><h3>Rejected framings</h3><ul><li>**Depth as ratio of implementation-lin</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/librechat-ai/librechat/tree/b59574c6a65270b08475bd3abaa23d1dcabb312d/.claude/skills/codebase-design">LibreChat-AI/LibreChat</a></dd>
 <dt>技能名称</dt><dd><code>codebase-design</code></dd>

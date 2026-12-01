@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>Ablation Planner · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=96ca838e48ee">
+<link rel="stylesheet" href="../../assets/styles.css?v=4fc63a476285">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=c827a00d7b3c"></script>
+<script defer src="../../assets/app.js?v=ee49dfe5a3c1"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -28,7 +28,71 @@
 <div class="detail-actions"><a class="button button-primary" download href="../../downloads/github-ablation-planner-9a500e647d-5e7ab20680dc.zip">下载技能包</a><button class="button button-outline" type="button" data-open-doubao data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-ablation-planner-9a500e647d/" title="复制本站技能地址并打开豆包工作">安装到豆包</button><button class="copy-link" type="button" data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-ablation-planner-9a500e647d/">复制本站链接</button><button class="copy-link" type="button" data-copy-text="https://github.com/wanshuiyin/auto-claude-code-research-in-sleep/tree/5e7ab20680dccef733e4209d7bcae29e93f6f8b7/skills/ablation-planner">复制 GitHub 链接</button></div>
 <p id="copy-status" class="sr-only" aria-live="polite"></p>
 </section>
-<details class="panel source-panel">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="wanshuiyin/Auto-claude-code-research-in-sleep" data-star-count="20246" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>2.0万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="wanshuiyin/Auto-claude-code-research-in-sleep GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-1f4ebdd8" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/5e7ab20680dccef733e4209d7bcae29e93f6f8b7/skills/ablation-planner/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Systematically design ablation studies that answer the questions reviewers will ask. Codex leads the design (reviewer perspective), CC reviews feasibility and implements.</p><h3>Context: $ARGUMENTS</h3><h3>When to Use</h3><ul><li>Main results pass <code>/result-to-claim</code> with claim_supported = yes or partial</li><li>User explicitly requests ablation planning</li><li><code>/auto-review-loop</code> reviewer identifies missing ablations</li></ul><h3>Workflow</h3><h3>Step 1: Prepare Context</h3><p>CC reads available project files to build the full picture:</p><ul><li>Method description and components (from <code>idea-stage/docs/research_contract.md</code>, legacy <code>docs/research_contract.md</code>, or project CLAUDE.md)</li><li>Current experiment results (from EXPERIMENT_LOG.md, EXPERIMENT_TRACKER.md, or W&amp;B)</li><li>Confirmed and intended claims (from result-to-claim output or project notes)</li><li>Available compute resources (from CLAUDE.md server config, if present)</li></ul><h3>Step 2: Codex Designs Ablations</h3><pre><code>mcp__codex__codex:
+  model: gpt-6-astra
+  config: {&quot;model_reasoning_effort&quot;: &quot;xhigh&quot;}
+  prompt: |
+    You are a rigorous ML reviewer planning ablation studies.
+    Given this method and results, design ablations that:
+
+    1. Isolate the contribution of each novel component
+    2. Answer questions reviewers will definitely ask
+    3. Test sensitivity to key hyperparameters
+    4. Compare against natural alternative design choices
+
+    Method: [description from project files]
+    Components: [list of removable/replaceable components]
+    Current results: [key metrics from experiments]
+    Claims: [what we claim and current evidence]
+
+    For each ablation, specify:
+    - name: what to change (e.g., &quot;remove module X&quot;, &quot;replace Y with Z&quot;)
+    - what_it_tests: the specific question this answers
+    - expected_if_component_matters: what we predict if the component is important
+    - priority: 1 (must-run) to 5 (nice-to-have)
+
+    Also provide:
+    - coverage_assessment: what reviewer questions these ablations answer
+    - unnecessary_ablations: experiments that seem useful but won&#x27;t add insight
+    - suggested_order: run order optimized for maximum early information
+    - estimated_compute: total GPU-hours estimate</code></pre><h3>Step 3: Parse Ablation Plan</h3><p>Normalize Codex response into structured format:</p><pre><code>## Ablation Plan
+
+### Component Ablations (highest priority)
+| # | Name | What It Tests | Expected If Matters | Priority |
+|---|------|---------------|---------------------|----------|
+| 1 | remove module X | contribution of X | performance drops on metric Y | 1 |
+| 2 | replace X with simpler Z | value of learned vs fixed | drops, especially on dataset A | 2 |
+
+### Hyperparameter Sensitivity
+| # | Parameter | Values to Test | What It Tests | Priority |
+|---|-----------|---------------|---------------|----------|
+| 3 | lambda | [0.01, 0.1, 1.0] | sensitivity to regularization | 3 |
+
+### Design Choice Comparisons
+| # | Name | What It Tests | Priority |
+|---|------|---------------|----------|
+| 4 | joint vs separate matching | whether joint adds value | 4 |
+
+### Coverage Assessment
+[What reviewer questions these ablations answer]
+
+### Unnecessary Ablations
+[Experiments that seem useful but won&#x27;t add insight — skip these]
+
+### Run Order
+[Optimized for maximum early information]
+
+### Estimated Compute
+[Total GPU-hours]</code></pre><h3>Step 4: CC Reviews Feasibility</h3><p>Before running anything, CC checks:</p><ul><li>Compute budget: can we afford all ablations with available GPUs?</li><li>Code changes: which ablations need code modifications vs config-only changes?</li><li>Dependencies: which ablations can run in parallel?</li><li>Cuts: if budget is tight, propose removing lower-priority ablations and ask Codex to confirm</li></ul><h3>Step 5: Implement and Run</h3><ol><li>Create configs/scripts for each ablation (config-only changes first)</li><li>Smoke test each ablation before full run</li><li>Run in suggested order, using descriptive names (e.g., <code>ablation-no-module-X</code>)</li><li>Track results in EXPERIMENT_LOG.md</li><li>After all ablations complete → update findings.md with insights</li></ol><h3>Rules</h3><ul><li><strong>Codex leads the design. CC does not pre-filter or bias the ablation list</strong> before Codex sees it. Codex thinks like a reviewer; CC thinks like an engineer.</li><li>Every ablation must have a clear <code>what_it_tests</code> and <code>expected_if_component_matters</code>. No &quot;just try it&quot; experiments.</li><li>Config-only ablations take priority over those needing code changes (faster, less error-prone).</li><li>If total compute exceeds budget, CC proposes cuts and asks Codex to re-prioritize — don&#x27;t silently drop ablations.</li><li>Component ablations (remove/replace) take priority over hyperparameter sweeps.</li><li>Do not generate ablations for components identical to the baseline (no-op ablations).</li><li>Record all ablation results in EXPERIMENT_LOG.md, including negative results (component removal had no effect = important finding).</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/wanshuiyin/auto-claude-code-research-in-sleep/tree/5e7ab20680dccef733e4209d7bcae29e93f6f8b7/skills/ablation-planner">wanshuiyin/Auto-claude-code-research-in-sleep</a></dd>
 <dt>技能名称</dt><dd><code>ablation-planner</code></dd>

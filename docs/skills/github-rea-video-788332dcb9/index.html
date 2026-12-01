@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>rea-video：视频制作方式逆向拆解 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=96ca838e48ee">
+<link rel="stylesheet" href="../../assets/styles.css?v=4fc63a476285">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=c827a00d7b3c"></script>
+<script defer src="../../assets/app.js?v=ee49dfe5a3c1"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -28,7 +28,34 @@
 <div class="detail-actions"><button class="button button-outline" type="button" data-open-doubao data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-rea-video-788332dcb9/" title="复制本站技能地址并打开豆包工作">安装到豆包</button><button class="copy-link" type="button" data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-rea-video-788332dcb9/">复制本站链接</button><button class="copy-link" type="button" data-copy-text="https://github.com/JuneYaooo/rea-video/tree/main/skills/rea-video">复制 GitHub 链接</button></div>
 <p id="copy-status" class="sr-only" aria-live="polite"></p>
 </section>
-<details class="panel source-panel">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="JuneYaooo/rea-video" data-star-count="15261" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1.5万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="JuneYaooo/rea-video GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-cf674bfe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/JuneYaooo/rea-video/blob/main/skills/rea-video/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>你是视频制作的逆向工程师。用户给你一条视频，你要回答清楚：</p><ol><li><strong>每个镜头的底层画面是怎么来的？</strong>从 11 类里选：实拍 / 影视片段 / AI 视频 / 数字人 / 3D 渲染 / 2D 动画 / 定格动画 / 代码模板渲染 / 录屏截图 / 静态图推拉 / 静帧。2D 动画、定格动画和影视片段（剪进来的电影、电视剧、短剧画面）工具测不出，要你看图判断。实拍镜头再看有没有被 AI 加工过（换脸、对口型、风格化、换装、换背景），填在 <code>ai_edits</code> 里（对照 <code>references/taxonomy.md</code>）。</li><li><strong>上面叠了什么？（剪辑包装）</strong>逐句字幕（时间轴、颜色、描边、关键词高亮、入场方式）、花字、标题、章节牌、跟着物体走的标签、表情包 / GIF / 贴纸 / 画中画、版式模板，以及哪些音效卡在文字弹出或贴纸出现上。</li><li><strong>哪些是用户真实素材？</strong>分两类：画面里嵌入的真实像素（实拍、照片、截图、录屏、版式里播放的视频片段），复刻时必须拿到原文件；AI / 3D 画面里出现的商品、Logo、人物，是复刻时要准备的参考图（报告里的「复刻要准备的参考素材」），不是嵌入素材。</li><li><strong>声音怎么做的？</strong>人声（TTS 还是真人）、BGM（风格 / BPM / 调性 / 段落）、音效（时间点、类型、对应哪个画面事件），以及切镜是否卡在节拍上。<strong>重点是来源：AI 生成的还是现成的。</strong>先看视频形式——AI 音乐 MV（整片是一首唱出来的歌）大概率是 AI 歌；普通视频配乐大概率是现成曲库，但 AI 工作流的视频 BGM 也常是 Suno 生成，必须标&quot;待确认&quot;并给确认方法。</li><li><strong>实拍的话，怎么拍、怎么打光、怎么调色、怎么剪？</strong>景别、机位、自拍还是支架、正常速度还是慢动作/延时；主光方向/软硬/光比/色温、有无补光和轮廓光，布光方案（正面柔光、主光 + 补光、侧光、逆光、夜景环境光、低调、高调、彩色氛围光、产品静物、户外直射/阴天/逆光——户外要靠你在 <code>lighting.location</code> 里写明&quot;户外&quot;）；调色风格（自然、青橙、日系、胶片、黑白、暗调）；跳切、推近切、插入素材的节奏。</li><li><strong>怎么复刻？</strong>每镜给出路线和工具；实拍镜头给拍摄方案（布光 + 器材清单），不是只写&quot;用 AI 近似&quot;，AI 类镜头可以交给 capsule-cinema 生成，整条复刻也可以用 ChatCut（rea-video 的赞助商），见 <code>references/remake-tools.md</code>。</li></ol><p>核心原则：<strong>每个结论都要有证据，确定不了就如实写&quot;待确认&quot;并说明还缺什么。</strong>宁可写&quot;实拍还是 AI 待确认（倾向 AI 70%）&quot;，也不要编一个确定的答案。</p><h3>0. 环境</h3><p>先跑 <code>rea-video --help</code>。没装就按 <code>references/setup.md</code> 安装（需要 ffmpeg、Python ≥ 3.10）。</p><p>VLM（能看图的多模态模型）建议配，不强制，配置方法也在 <code>references/setup.md</code>。没配也照常跑，不要因此中止：</p><ul><li>你自己能看图：你就是这次的&quot;VLM&quot;，按下面的「看图复核并入」做。</li><li>你看不了图：遵守 <code>references/review.md</code> 的「看不了图时的规则」，回复末尾一句话建议配置 VLM。</li></ul><p><strong>VLM 是否真的生效，以 <code>rea-video summary</code> 的 <code>VLM:</code> 一行为准</strong>：<code>failed</code> / <code>not_configured</code> 等同没开，报告里如实写。</p><h3>1. 标准流程</h3><pre><code># ⓪ 先看记住了什么：用户偏好（默认引擎、是否开 VLM、给你的偏好说明）和常见纠正类型
+rea-video memory
+# ① 先看后拆（能看图、没开 VLM 时）：小格总览图只定切点和转场，看不清的地方逐帧放大再看，最后逐镜挑关键帧、判断画面怎么做的。
+#    按输出的 images 看图，把答案写进 waiting 里的文件，再跑同一条命令，直到 status 是 done；同一轮的图自己一次看完、一起答（最省 token）；图多（4 张以上）再分给几个子 agent 并发。
+#    答案按 JEV 格式只写选项和概率，是 same 的 gap 不写；放大图先写 scenes（每块依次出现了哪几个东西）；关键帧图上整张写一次 look，不用改的镜头不写。开了 VLM 时 decompose 会自动做这一步
+rea-video survey ref.mp4 -o out/ref
+# ② 拆解（产出 out/&lt;名&gt;/VIDEO.md + video/（给你读的拆片包）、report.html / report.md（给用户看）、breakdown.json、storyboard.jpg、audio.png、shots/、stems/）
+rea-video --env-file &lt;你的 .env&gt; decompose ref.mp4 -o out/ref --vlm --lang &lt;zh|en&gt;   # --lang 按用户提问的语言选（见「交付给用户」）；没有 VLM 配置就去掉 --env-file 和 --vlm；字幕/花字是纯英文就加 --ocr-lang en，是日文就加 --ocr-lang ja，是韩文就加 --ocr-lang ko；台词是孟加拉语就加 --asr-lang bn
+# ③ 看紧凑摘要：低置信镜头会被标出；先看 VLM: 那一行确认 VLM 是否生效
+rea-video summary out/ref/breakdown.json</code></pre><p><strong>省 token，按拆片包逐层读</strong>（格式见仓库 <code>docs/videomd.md</code>；地图一行一个文件：<code>路径 | 约 token | 内容</code>）：先读 <code>out/ref/VIDEO.md</code>（卡片 + 概览 + 地图，约 2k token），多数问题到这里就能答；要按镜头回答时读 <code>video/timeline.md</code>（一行一镜，键名带 <code>~</code> 的是推断，不带的是画面里看得到的）；要核实某一镜再打开 <code>video/shots/&lt;编号&gt;.md</code> 和它 <code>frames</code> 里的截图；某一方面（声音、包装、复刻方案）按地图打开对应的 <code>video/*.md</code>。不要读 <code>breakdown.json</code>（几十万字）或 <code>report.md</code>（那是给人看的）。节奏、转场和每镜关键帧在 <code>video/rhythm.md</code>。复核时每镜看 <code>shots/shot_XXX.jpg</code> 联系表就够（是这一镜的关键帧），<code>_first</code> / <code>_last</code> 是复刻时给生成模型参照用的，不用另开。</p><h3>看图复核并入（能看图的 agent 必做，开了 VLM 也要做）</h3><pre><code>rea-video review out/ref                      # 写出 review_tasks.json（每镜要看的图、工具判断、优先级）和 review_answers.json（答案模板）
+# 读 review_tasks.json 的 instructions，逐镜看 images 里的图（priority=high 必看），把 label_probs / evidence / description / narrative / embedded_assets 填进 review_answers.json；narrative 是「这个镜头在讲什么」：role 选叙事作用（抓注意 / 交代背景 / 补信息 / 给证据 / 转折 / 给结论 / 引导行动 / 渲染情绪），point 一句话写它讲的那一点，报告会连成「叙事线」；若某镜头实为多刀合并（暗底图形与暗底口播交替时容易被合成一个长镜头），可加 split_suggestion（cuts 切点秒数 + labels 各段类别 + note），报告会在该镜头标注拆分建议，镜头边界本身不变
+# 有人在演的镜头填 performance：主情绪、强度、看得见的表情和动作、镜头里的变化、说话的语气；复刻提示词和配音会照它还原表演
+# 大幅度全身动作本身是看点（舞蹈、打斗、健身）的镜头再填 performance.move / movers / full_body / backdrop，复刻会改走「动作驱动」，按背景杂不杂、神态重不重要选驱动方式；带货、口播、边唱边小幅度动的不填（对口型 / 数字人就能做）
+# 顶层 cast 填整片的角色 / 场景 / 道具（同一个角色跨镜头认成同一个，外观写到能据此复刻）和一句视觉风格；没开 VLM 时报告的「角色、场景与道具」一节全靠这里
+# 顶层 story 填报告开头的「核心看点」：summary 一句话、hook 开头几秒怎么抓人、highlights 2–4 条能火的做法（手法 + 第几秒 + 为什么有效）
+# 画面里拍到带字的东西（手机屏幕、包装、招牌）时，每镜填 overlay_text：这一镜后期加的字幕 / 花字原文，其余 OCR 文字报告当成画面内容
+# 同一段成片出现不止一次（开头先放预告、结尾完整放）时，在较短的那处填 same_clip_as：另一处的镜头号，复刻只生成一次
+rea-video apply-review out/ref --by &lt;你的名字&gt;  # 并入：重写 breakdown.json、report.md、report.html，打印改判了哪些镜头
+rea-video summary out/ref/breakdown.json      # 用并入后的结果写回复</code></pre><p>没看过的镜头 label_probs 留空 <code>{}</code>，会被跳过。你的答案会和确定性结果融合（不是直接覆盖），所以帧率、AIGC 标识这类强证据仍然起作用；如果并入后的结论和你的看法不同，在回复里写明理由。</p><p>融合规则、看不了图时怎么办、原片 / 转码视频的特殊规则，见 <code>references/review.md</code>。能看图时<strong>一定要做看图复核</strong>，开了 VLM 也要做，并且独立判断，不要照抄 VLM。</p><p>然后<strong>一定要自己复核</strong>，不要直接转述工具输出：</p><ol><li>先看 <code>storyboard.jpg</code> 和 <code>audio.png</code>，对整片建立整体印象。</li><li>对标了&quot;低置信，需要复核&quot;的镜头，或&quot;次选&quot;概率很接近的镜头：</li></ol><ul><li>打开 <code>shots/shot_XXX.jpg</code>（首、中、尾联系表）。</li><li>必要时抽帧细看：<code>rea-video tiles ref.mp4 --start 12.3 --end 13.1 --every 0.1 -o out/ref/check.jpg</code>。</li><li>按 <code>references/taxonomy.md</code> 的&quot;易混对照表&quot;逐条核对。</li></ul><ol><li>角色与场景：<code>rea-video summary</code> 的「角色 / 场景」几行（拆片包 <code>video/cast.md</code>）。核对同一个角色有没有被 VLM 认成几个（逐镜描述里叫法不一致是常见问题），复刻时每个角色固定一张参考图贯穿所有生成单元；不对就在 <code>review_answers.json</code> 顶层 <code>cast</code> 里改。</li><li>声音按 <code>references/audio.md</code> 复核：先听 <code>stems/vocals.wav</code>（人声干声）和 <code>stems/music.wav</code>（配乐），再看 <code>rea-video summary</code> 里的&quot;声音来源&quot;一行（视频类型 → 人声 / 音乐 / 音效来源）。信号层面检出的音效只是<strong>低置信候选</strong>，音效清单以 VLM 听到的为准；没开 VLM 时要说明&quot;轻音效可能漏检&quot;。</li><li><strong>实拍（口播 / 桌拍 / vlog / 商品）</strong>：<code>rea-video summary</code> 末尾按维度列出「取景 / 机位 / 打光 / 剪辑 / 形式」</li></ol></div>
+</section>
+<details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/JuneYaooo/rea-video/tree/main/skills/rea-video">JuneYaooo/rea-video</a></dd>
 <dt>技能名称</dt><dd><code>rea-video</code></dd>

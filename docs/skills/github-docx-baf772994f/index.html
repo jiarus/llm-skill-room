@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>DOCX creation, editing, and analysis · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=96ca838e48ee">
+<link rel="stylesheet" href="../../assets/styles.css?v=4fc63a476285">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=c827a00d7b3c"></script>
+<script defer src="../../assets/app.js?v=ee49dfe5a3c1"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -28,7 +28,89 @@
 <div class="detail-actions"><button class="button button-outline" type="button" data-open-doubao data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-docx-baf772994f/" title="复制本站技能地址并打开豆包工作">安装到豆包</button><button class="copy-link" type="button" data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-docx-baf772994f/">复制本站链接</button><button class="copy-link" type="button" data-copy-text="https://github.com/eigent-ai/eigent/tree/aebffc0ef4d080232688876b1e6515646c049b05/resources/example-skills/docx">复制 GitHub 链接</button></div>
 <p id="copy-status" class="sr-only" aria-live="polite"></p>
 </section>
-<details class="panel source-panel">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="eigent-ai/eigent" data-star-count="15945" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1.6万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="eigent-ai/eigent GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-c336e2b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/eigent-ai/eigent/blob/aebffc0ef4d080232688876b1e6515646c049b05/resources/example-skills/docx/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><h3>Overview</h3><p>A .docx file is a ZIP archive containing XML files.</p><h3>Quick Reference</h3><p>| Task | Approach | |------|----------| | Read/analyze content | <code>pandoc</code> or unpack for raw XML | | Create new document | Use <code>docx-js</code> - see Creating New Documents below | | Edit existing document | Unpack → edit XML → repack - see Editing Existing Documents below |</p><h3>Converting .doc to .docx</h3><p>Legacy <code>.doc</code> files must be converted before editing:</p><pre><code>python scripts/office/soffice.py --headless --convert-to docx document.doc</code></pre><h3>Reading Content</h3><pre><code># Text extraction with tracked changes
+pandoc --track-changes=all document.docx -o output.md
+
+# Raw XML access
+python scripts/office/unpack.py document.docx unpacked/</code></pre><h3>Converting to Images</h3><pre><code>python scripts/office/soffice.py --headless --convert-to pdf document.docx
+pdftoppm -jpeg -r 150 document.pdf page</code></pre><h3>Accepting Tracked Changes</h3><p>To produce a clean document with all tracked changes accepted (requires LibreOffice):</p><pre><code>python scripts/accept_changes.py input.docx output.docx</code></pre><p>---</p><h3>Creating New Documents</h3><p>Generate .docx files with JavaScript, then validate. Install: <code>npm install -g docx</code></p><h3>Setup</h3><pre><code>const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, ImageRun,
+        Header, Footer, AlignmentType, PageOrientation, LevelFormat, ExternalHyperlink,
+        TableOfContents, HeadingLevel, BorderStyle, WidthType, ShadingType,
+        VerticalAlign, PageNumber, PageBreak } = require(&#x27;docx&#x27;);
+
+const doc = new Document({ sections: [{ children: [/* content */] }] });
+Packer.toBuffer(doc).then(buffer =&gt; fs.writeFileSync(&quot;doc.docx&quot;, buffer));</code></pre><h3>Validation</h3><p>After creating the file, validate it. If validation fails, unpack, fix the XML, and repack.</p><pre><code>python scripts/office/validate.py doc.docx</code></pre><h3>Page Size</h3><pre><code>// CRITICAL: docx-js defaults to A4, not US Letter
+// Always set page size explicitly for consistent results
+sections: [{
+  properties: {
+    page: {
+      size: {
+        width: 12240,   // 8.5 inches in DXA
+        height: 15840   // 11 inches in DXA
+      },
+      margin: { top: 1440, right: 1440, bottom: 1440, left: 1440 } // 1 inch margins
+    }
+  },
+  children: [/* content */]
+}]</code></pre><p><strong>Common page sizes (DXA units, 1440 DXA = 1 inch):</strong></p><p>| Paper | Width | Height | Content Width (1&quot; margins) | |-------|-------|--------|---------------------------| | US Letter | 12,240 | 15,840 | 9,360 | | A4 (default) | 11,906 | 16,838 | 9,026 |</p><p><strong>Landscape orientation:</strong> docx-js swaps width/height internally, so pass portrait dimensions and let it handle the swap:</p><pre><code>size: {
+  width: 12240,   // Pass SHORT edge as width
+  height: 15840,  // Pass LONG edge as height
+  orientation: PageOrientation.LANDSCAPE  // docx-js swaps them in the XML
+},
+// Content width = 15840 - left margin - right margin (uses the long edge)</code></pre><h3>Styles (Override Built-in Headings)</h3><p>Use Arial as the default font (universally supported). Keep titles black for readability.</p><pre><code>const doc = new Document({
+  styles: {
+    default: { document: { run: { font: &quot;Arial&quot;, size: 24 } } }, // 12pt default
+    paragraphStyles: [
+      // IMPORTANT: Use exact IDs to override built-in styles
+      { id: &quot;Heading1&quot;, name: &quot;Heading 1&quot;, basedOn: &quot;Normal&quot;, next: &quot;Normal&quot;, quickFormat: true,
+        run: { size: 32, bold: true, font: &quot;Arial&quot; },
+        paragraph: { spacing: { before: 240, after: 240 }, outlineLevel: 0 } }, // outlineLevel required for TOC
+      { id: &quot;Heading2&quot;, name: &quot;Heading 2&quot;, basedOn: &quot;Normal&quot;, next: &quot;Normal&quot;, quickFormat: true,
+        run: { size: 28, bold: true, font: &quot;Arial&quot; },
+        paragraph: { spacing: { before: 180, after: 180 }, outlineLevel: 1 } },
+    ]
+  },
+  sections: [{
+    children: [
+      new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun(&quot;Title&quot;)] }),
+    ]
+  }]
+});</code></pre><h3>Lists (NEVER use unicode bullets)</h3><pre><code>// ❌ WRONG - never manually insert bullet characters
+new Paragraph({ children: [new TextRun(&quot;• Item&quot;)] })  // BAD
+new Paragraph({ children: [new TextRun(&quot;\u2022 Item&quot;)] })  // BAD
+
+// ✅ CORRECT - use numbering config with LevelFormat.BULLET
+const doc = new Document({
+  numbering: {
+    config: [
+      { reference: &quot;bullets&quot;,
+        levels: [{ level: 0, format: LevelFormat.BULLET, text: &quot;•&quot;, alignment: AlignmentType.LEFT,
+          style: { paragraph: { indent: { left: 720, hanging: 360 } } } }] },
+      { reference: &quot;numbers&quot;,
+        levels: [{ level: 0, format: LevelFormat.DECIMAL, text: &quot;%1.&quot;, alignment: AlignmentType.LEFT,
+          style: { paragraph: { indent: { left: 720, hanging: 360 } } } }] },
+    ]
+  },
+  sections: [{
+    children: [
+      new Paragraph({ numbering: { reference: &quot;bullets&quot;, level: 0 },
+        children: [new TextRun(&quot;Bullet item&quot;)] }),
+      new Paragraph({ numbering: { reference: &quot;numbers&quot;, level: 0 },
+        children: [new TextRun(&quot;Numbered item&quot;)] }),
+    ]
+  }]
+});
+
+// ⚠️ Each reference cre</code></pre></div>
+</section>
+<details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/eigent-ai/eigent/tree/aebffc0ef4d080232688876b1e6515646c049b05/resources/example-skills/docx">eigent-ai/eigent</a></dd>
 <dt>技能名称</dt><dd><code>docx</code></dd>

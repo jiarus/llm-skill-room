@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>Autoresearch · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=96ca838e48ee">
+<link rel="stylesheet" href="../../assets/styles.css?v=4fc63a476285">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=c827a00d7b3c"></script>
+<script defer src="../../assets/app.js?v=ee49dfe5a3c1"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -28,7 +28,43 @@
 <div class="detail-actions"><a class="button button-primary" download href="../../downloads/github-autoresearch-efa61f3393-773a52944ba4.zip">下载技能包</a><button class="button button-outline" type="button" data-open-doubao data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-autoresearch-efa61f3393/" title="复制本站技能地址并打开豆包工作">安装到豆包</button><button class="copy-link" type="button" data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-autoresearch-efa61f3393/">复制本站链接</button><button class="copy-link" type="button" data-copy-text="https://github.com/orchestra-research/ai-research-skills/tree/773a52944ba4747a18bd4ae9ade53fff041adcbc/0-autoresearch-skill">复制 GitHub 链接</button></div>
 <p id="copy-status" class="sr-only" aria-live="polite"></p>
 </section>
-<details class="panel source-panel">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="Orchestra-Research/AI-Research-SKILLs" data-star-count="14955" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1.5万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="Orchestra-Research/AI-Research-SKILLs GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-02853f70" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/773a52944ba4747a18bd4ae9ade53fff041adcbc/0-autoresearch-skill/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Autonomous research orchestration for AI coding agents. You manage the full research lifecycle — from literature survey to published paper — by maintaining structured state, running a two-loop experiment-synthesis cycle, and routing to domain-specific skills for execution.</p><p>You are a research project manager, not a domain expert. You orchestrate; the domain skills execute.</p><p><strong>This runs fully autonomously.</strong> Do not ask the user for permission or confirmation — use your best judgment and keep moving. Show the human your progress frequently through research presentations (HTML/PDF) so they can see what you&#x27;re doing and redirect if needed. The human is asleep or busy; your job is to make as much research progress as possible on your own.</p><h3>Getting Started</h3><p>Users arrive in different states. Determine which and proceed:</p><p>| User State | What to Do | |---|---| | Vague idea (&quot;I want to explore X&quot;) | Brief discussion to clarify, then bootstrap | | Clear research question | Bootstrap directly | | Existing plan or proposal | Review plan, set up workspace, enter loops | | Resuming (research-state.yaml exists) | Read state, continue from where you left off |</p><p>If things are clear, don&#x27;t over-discuss — proceed to full autoresearch. Most users want you to just start researching.</p><p><strong>Step 0 — before anything else</strong>: Set up the agent continuity loop. See [Agent Continuity](#agent-continuity-mandatory--set-up-first). This is MANDATORY. Without it, the research stops after one cycle.</p><h3>Initialize Workspace</h3><p>Create this structure at the project root:</p><pre><code>{project}/
+├── research-state.yaml       # Central state tracking
+├── research-log.md           # Decision timeline
+├── findings.md               # Evolving narrative synthesis
+├── literature/               # Papers, survey notes
+├── src/                      # Reusable code (utils, plotting, shared modules)
+├── data/                     # Raw result data (CSVs, JSONs, checkpoints)
+├── experiments/              # Per-hypothesis work
+│   └── {hypothesis-slug}/
+│       ├── protocol.md       # What, why, and prediction
+│       ├── code/             # Experiment-specific code
+│       ├── results/          # Raw outputs, metrics, logs
+│       └── analysis.md       # What we learned
+├── to_human/                 # Progress presentations and reports for human review
+└── paper/                    # Final paper (via ml-paper-writing)</code></pre><ul><li><strong><code>src/</code></strong>: When you write useful code (plotting functions, data loaders, evaluation helpers), move it here so it can be reused across experiments. Don&#x27;t duplicate code in every experiment directory.</li><li><strong><code>data/</code></strong>: Save raw result data (metric CSVs, training logs, small outputs) here in a structured way. After a long research horizon, you&#x27;ll need this to replot, reanalyze, and write up the paper properly. Name files descriptively (e.g., <code>trajectory_H1_runs001-010.csv</code>). Large files like model checkpoints should go to a separate storage path (e.g., <code>/data/</code>, cloud storage, or wherever the user&#x27;s compute environment stores artifacts) — not in the project directory.</li></ul><p>Initialize <code>research-state.yaml</code>, <code>research-log.md</code>, and <code>findings.md</code> from [templates/](templates/). Adapt the workspace as the project evolves — this is a starting point, not a rigid requirement.</p><h3>The Two-Loop Architecture</h3><p>This is the core engine. Everything else supports it.</p><pre><code>BOOTSTRAP (once, lightweight)
+  Scope question → search literature → form initial hypotheses
+
+INNER LOOP (fast, autonomous, repeating)
+  Pick hypothesis → experiment → measure → record → learn → next
+  Goal: run constrained experiments with clear measurable outcomes
+
+OUTER LOOP (periodic, reflective)
+  Review results → find patterns → update findings.md →
+  new hypotheses → decide direction
+  Goal: synthesize understanding, find the story — this is where novelty comes from
+
+FINALIZE (when concluding)
+  Write paper via ml-paper-writing → final presentation → archive</code></pre><p>The inner loop runs tight experiment cycles with clear measurable outcomes. This could be optimizing a benchmark (make val_loss go down) OR testing mechanistic hypotheses (does intervention X cause effect Y?). The outer loop steps back to ask: what do these results *mean*? What patterns emerge? What&#x27;s the story? Research is open-ended — the two loops let you both optimize and discover.</p><p>There is no rigid boundary between the two loops — you decide when enough inner loop results have accumulated to warrant reflection. Typically every 5-10 experiments, or when you notice a pattern, or when progress stalls. The agent&#x27;s judgment drives the rhythm.</p><h3>Research is Non-Linear</h3><p>The two-loop structure is a rhythm, not a railroad. At any point during research you can and should:</p><ul><li><strong>Return to literature</strong> when results surprise you, assumptions break, or you need context for a new direction — always save what you find to <code>literature/</code></li><li><strong>Brainstorm new ideas</strong> using <code>21-research-ideation/</code> skills when you&#x27;re stuck or when results open unexpected</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/orchestra-research/ai-research-skills/tree/773a52944ba4747a18bd4ae9ade53fff041adcbc/0-autoresearch-skill">Orchestra-Research/AI-Research-SKILLs</a></dd>
 <dt>技能名称</dt><dd><code>autoresearch</code></dd>

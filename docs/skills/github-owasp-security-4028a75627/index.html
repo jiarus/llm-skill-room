@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>Comprehensive OWASP Security Skills · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=96ca838e48ee">
+<link rel="stylesheet" href="../../assets/styles.css?v=4fc63a476285">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=c827a00d7b3c"></script>
+<script defer src="../../assets/app.js?v=ee49dfe5a3c1"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -28,7 +28,42 @@
 <div class="detail-actions"><button class="button button-outline" type="button" data-open-doubao data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-owasp-security-4028a75627/" title="复制本站技能地址并打开豆包工作">安装到豆包</button><button class="copy-link" type="button" data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-owasp-security-4028a75627/">复制本站链接</button><button class="copy-link" type="button" data-copy-text="https://github.com/davila7/claude-code-templates/tree/main/.claude-plugin/skills/owasp-security">复制 GitHub 链接</button></div>
 <p id="copy-status" class="sr-only" aria-live="polite"></p>
 </section>
-<details class="panel source-panel">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="davila7/claude-code-templates" data-star-count="34611" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>3.5万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="davila7/claude-code-templates GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-6036f861" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/davila7/claude-code-templates/blob/main/.claude-plugin/skills/owasp-security/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>A developer-focused security reference covering six OWASP standards for securing web applications, APIs, mobile apps, containers, and AI/LLM systems. Each section provides concise detection guidance, key requirements, and mitigation strategies.</p><h3>Quick Navigation</h3><ol><li>[OWASP Top 10 (2021)](#section-1-owasp-top-10-2021)</li><li>[OWASP ASVS 5.0](#section-2-owasp-asvs-50-application-security-verification-standard)</li><li>[OWASP MASVS v2.1.0](#section-3-owasp-masvs-v210-mobile-security)</li><li>[OWASP API Security Top 10](#section-4-owasp-api-security-top-10-2023)</li><li>[OWASP Kubernetes Top 10](#section-5-owasp-kubernetes-top-10-2022)</li><li>[OWASP Agentic Applications 2026](#section-6-owasp-agentic-applications-2026)</li></ol><p>---</p><h3>Section 1: OWASP Top 10 (2021)</h3><p>The OWASP Top 10 represents the most critical security risks in web applications.</p><h3>A01: Broken Access Control</h3><p><strong>Detection:</strong> URLs with direct ID references (<code>/user/1234/orders</code>); client-side only enforcement; missing authorization checks. <strong>Mitigation:</strong> Enforce server-side authorization for every sensitive operation; verify user ownership of resources; implement default-deny principle. <strong>Example:</strong></p><pre><code>// INSECURE: No authorization check
+app.get(&#x27;/users/:id/orders&#x27;, (req, res) =&gt; {
+  const orders = db.query(&#x27;SELECT * FROM orders WHERE user_id = ?&#x27;, req.params.id);
+  res.json(orders);
+});
+// SECURE: Authorization check
+app.get(&#x27;/users/:id/orders&#x27;, (req, res) =&gt; {
+  if (req.user.id !== parseInt(req.params.id)) return res.status(403).json({error: &#x27;Forbidden&#x27;});
+  const orders = db.query(&#x27;SELECT * FROM orders WHERE user_id = ?&#x27;, req.params.id);
+  res.json(orders);
+});</code></pre><p><strong>Checklist:</strong> ☐ Authorization on server for all sensitive ops ☐ Default-deny policy ☐ No ID-based obscurity ☐ Whitelist allowed fields</p><p>---</p><h3>A02: Cryptographic Failures</h3><p><strong>Detection:</strong> Sensitive data in plaintext; weak encryption (DES, ECB); missing TLS; hardcoded secrets in code. <strong>Mitigation:</strong> Always use HTTPS/TLS; encrypt data at rest with AES-256; store secrets in environment variables or vaults; mask sensitive logs. <strong>Example:</strong></p><pre><code># INSECURE: API key in code
+api_key = &quot;sk-abc123xyz789&quot;
+
+# SECURE: From environment
+import os
+api_key = os.getenv(&quot;API_KEY&quot;)
+if not api_key: raise ValueError(&quot;API_KEY not set&quot;)</code></pre><p><strong>Checklist:</strong> ☐ HTTPS enforced ☐ AES-256 encryption at rest ☐ No secrets in code ☐ Sensitive data masked in logs</p><p>---</p><h3>A03: Injection (SQL, Command, NoSQL)</h3><p><strong>Detection:</strong> String concatenation in queries; <code>exec</code>, <code>query</code>, <code>run</code> with user input; no prepared statements. <strong>Mitigation:</strong> Use parameterized queries; whitelist input; avoid string concatenation; use safe APIs (subprocess.run with list args). <strong>Example:</strong></p><pre><code># INSECURE: String concatenation
+os.system(&quot;tar -czf &quot; + filename + &quot; /var/data&quot;)
+
+# SECURE: List-based API
+import subprocess
+subprocess.run([&quot;tar&quot;, &quot;-czf&quot;, filename, &quot;/var/data&quot;], check=True)</code></pre><p><strong>Checklist:</strong> ☐ Parameterized queries only ☐ No string concat ☐ Whitelist input ☐ Safe subprocess calls</p><p>---</p><h3>A04: Insecure Design</h3><p><strong>Detection:</strong> No threat modeling; missing security controls by design; no authentication/authorization from the start. <strong>Mitigation:</strong> Implement threat modeling early; design security in from the beginning; use established security libraries/patterns. <strong>Checklist:</strong> ☐ Threat modeling completed ☐ Security controls in design ☐ Auth/authz from start ☐ Security review in SDLC</p><p>---</p><h3>A05: Security Misconfiguration</h3><p><strong>Detection:</strong> Debug mode enabled; default credentials; verbose error messages; missing security headers; exposed APIs. <strong>Mitigation:</strong> Disable debug mode; change defaults; hide version info; implement security headers (HSTS, CSP, X-Frame-Options). <strong>Example:</strong></p><pre><code># INSECURE: Debug enabled in production
+app.debug = True
+
+# SECURE: Debug disabled
+app.debug = False
+app.config[&#x27;HSTS_MAX_AGE&#x27;] = 31536000</code></pre><p><strong>Checklist:</strong> ☐ Debug disabled ☐ Defaults changed ☐ Security headers set ☐ No version disclosure</p><p>---</p><h3>A06: Vulnerable &amp; Outdated Components</h3><p><strong>Detection:</strong> Old versions in package.json/requirements.txt; unpatched frameworks; deprecated libraries. <strong>Mitigation:</strong> Regularly audit dependencies with <code>npm audit</code>, <code>pip safety</code>, <code>Snyk</code>; remove unused packages; keep frameworks patched. <strong>Checklist:</strong> ☐ Dependency audits regular ☐ No outdated versions ☐ Unused deps removed ☐ CI/CD security scanning</p><p>---</p><h3>A07: Authentication Failures</h3><p><strong>Detection:</strong> Weak passwords; no MFA; predictable session IDs; weak password reset tokens; no rate limiting on login. <strong>Mitigation:</strong> Hash passwords (bcrypt/Argon2); implement MFA; generate cryptographically secure session IDs; rate-limit failed attempts. <strong>Checklist:</strong> ☐ Strong password hashing ☐ MFA available ☐ Secure session IDs ☐ Rate limiting on login</p><p>---</p><h3>A08: Software/Data Integrity Failures</h3><p><strong>Detection:</strong> Unsigned updates; unverified dependencies; unsafe deserialization (pickle, Java ObjectInputStream). <strong>Mitigation:</strong> Sign and verify all updates; use JSON instead of n</p></div>
+</section>
+<details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/davila7/claude-code-templates/tree/main/.claude-plugin/skills/owasp-security">davila7/claude-code-templates</a></dd>
 <dt>技能名称</dt><dd><code>owasp-security</code></dd>

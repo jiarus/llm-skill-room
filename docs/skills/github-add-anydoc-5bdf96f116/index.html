@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Add local office-document-to-Markdown conversion to NanoClaw agent containers with the pinned Firecrawl AnyDoc CLI. Use when agents need to read attached Word, PowerPoint, Excel, OpenDocument, RTF, EPUB, CSV, or text-bas">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>Add AnyDoc · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=4fc63a476285">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=ee49dfe5a3c1"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">豆包上手</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=nanocoai%2Fnanoclaw">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>Add AnyDoc</h1>
+<p class="lede">Add local office-document-to-Markdown conversion to NanoClaw agent containers with the pinned Firecrawl AnyDoc CLI. Use when agents need to read attached Word, PowerPoint, Excel, OpenDocument, RTF, EPUB, CSV, or text-bas</p>
+
+<div class="detail-actions"><a class="button button-primary" download href="../../downloads/github-add-anydoc-5bdf96f116-2867883a4b4b.zip">下载技能包</a><button class="button button-outline" type="button" data-open-doubao data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-add-anydoc-5bdf96f116/" title="复制本站技能地址并打开豆包工作">安装到豆包</button><button class="copy-link" type="button" data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-add-anydoc-5bdf96f116/">复制本站链接</button><button class="copy-link" type="button" data-copy-text="https://github.com/nanocoai/nanoclaw/tree/2867883a4b4b09f72614a620318d213542c50c50/.claude/skills/add-anydoc">复制 GitHub 链接</button></div>
+<p id="copy-status" class="sr-only" aria-live="polite"></p>
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="nanocoai/nanoclaw" data-star-count="31196" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>3.1万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="nanocoai/nanoclaw GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-7e8b2418" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/nanocoai/nanoclaw/blob/2867883a4b4b09f72614a620318d213542c50c50/.claude/skills/add-anydoc/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Install one pinned CLI and one focused container skill. Keep document conversion inside the agent container; do not change NanoClaw&#x27;s attachment pipeline or add credentials, an MCP server, or a hosted parser.</p><h3>Preflight</h3><ol><li>Read <code>CONTRIBUTING.md</code>, <code>docs/skill-guidelines.md</code>, and the supply-chain section of <code>docs/SECURITY.md</code>.</li><li>Run this check against the official npm registry before changing files:</li></ol><pre><code>   curl -fsSL &quot;https://registry.npmjs.org/@firecrawl%2Fanydoc&quot; | node -e &#x27;
+     let body = &quot;&quot;;
+     process.stdin.setEncoding(&quot;utf8&quot;);
+     process.stdin.on(&quot;data&quot;, (chunk) =&gt; (body += chunk));
+     process.stdin.on(&quot;end&quot;, () =&gt; {
+       const metadata = JSON.parse(body);
+       const version = &quot;0.1.6&quot;;
+       const release = metadata.versions?.[version];
+       const publishedAt = Date.parse(metadata.time?.[version] ?? &quot;&quot;);
+       const eligibleAt = publishedAt + 72 * 60 * 60 * 1000;
+       if (!release) throw new Error(`${version} is missing from the registry`);
+       if (release.deprecated) throw new Error(`${version} is deprecated: ${release.deprecated}`);
+       if (!Number.isFinite(publishedAt)) throw new Error(`missing publish time for ${version}`);
+       if (Date.now() &lt; eligibleAt) throw new Error(`${version} is gated until ${new Date(eligibleAt).toISOString()}`);
+       console.log(`${version} passed the 72-hour release gate`);
+     });
+   &#x27;</code></pre><p>Stop on any failure. Do not install a PR commit, add a <code>minimumReleaseAgeExclude</code>, enable lifecycle scripts, or silently substitute another version, unless the user explicitly approves it.</p><ol><li>Inspect <code>container/cli-tools.json</code> for <code>@firecrawl/anydoc</code> before changing files:</li></ol><ul><li>No entry: continue.</li><li>Exactly one entry at <code>0.1.6</code>: leave it unchanged.</li><li>A duplicate or any other version: stop and report the conflict.</li></ul><ol><li>Check whether <code>container/skills/convert-documents-to-markdown/SKILL.md</code> and <code>src/anydoc-manifest.test.ts</code> already exist. Reapplying this skill overwrites only those dedicated files.</li><li>If <code>data/v2.db</code> exists, inspect per-group image pins before changing files. Standard derived images can be rebuilt from the updated shared image. Stop and report any other pin because its owner must decide how to rebuild it:</li></ol><pre><code>   if [ -f data/v2.db ]; then
+     source setup/lib/install-slug.sh
+     image_base=&quot;$(container_image_base)&quot;
+     foreign=0
+     while IFS=&#x27;|&#x27; read -r group_id image_tag package_count; do
+       [ -z &quot;$group_id&quot; ] &amp;&amp; continue
+       if [ &quot;$image_tag&quot; != &quot;${image_base}:${group_id}&quot; ]; then
+         echo &quot;Foreign image pin: $group_id -&gt; $image_tag&quot; &gt;&amp;2
+         foreign=1
+       elif [ &quot;$package_count&quot; -eq 0 ]; then
+         echo &quot;Derived image cannot be rebuilt: $group_id has no configured packages&quot; &gt;&amp;2
+         foreign=1
+       elif ! ncl groups get --id &quot;$group_id&quot; &gt;/dev/null; then
+         echo &quot;Cannot reach NanoClaw through ncl for derived image: $group_id&quot; &gt;&amp;2
+         foreign=1
+       fi
+     done &lt; &lt;(pnpm exec tsx scripts/q.ts data/v2.db \
+       &quot;SELECT agent_group_id, image_tag, COALESCE(json_array_length(packages_apt), 0) + COALESCE(json_array_length(packages_npm), 0) FROM container_configs WHERE image_tag IS NOT NULL ORDER BY agent_group_id&quot;)
+     [ &quot;$foreign&quot; -eq 0 ]
+   fi</code></pre><h3>Install</h3><p>Resolve this skill&#x27;s bundled files from either Claude Code&#x27;s skill variable or the project skill directory, then copy both files:</p><pre><code>project_root=&quot;$(git rev-parse --show-toplevel)&quot;
+skill_dir=&quot;${CLAUDE_SKILL_DIR:-$project_root/.claude/skills/add-anydoc}&quot;
+test -f &quot;$skill_dir/container-skills/convert-documents-to-markdown/SKILL.md&quot;
+test -f &quot;$skill_dir/anydoc-manifest.test.ts&quot;
+mkdir -p container/skills/convert-documents-to-markdown
+cp &quot;$skill_dir/container-skills/convert-documents-to-markdown/SKILL.md&quot; \
+  container/skills/convert-documents-to-markdown/SKILL.md
+cp &quot;$skill_dir/anydoc-manifest.test.ts&quot; src/anydoc-manifest.test.ts</code></pre><p>If the manifest has no AnyDoc entry, append this exact object to its JSON array. Do not add <code>onlyBuilt</code>; the package and its prebuilt Linux bindings have no install lifecycle script.</p><pre><code>{ &quot;name&quot;: &quot;@firecrawl/anydoc&quot;, &quot;version&quot;: &quot;0.1.6&quot; }</code></pre><h3>Validate and build</h3><p>Run validation before building the image:</p><pre><code>pnpm exec vitest run src/anydoc-manifest.test.ts container/cli-tools.test.ts
+pnpm run build
+./container/build.sh</code></pre><p>If pnpm rejects the package as too new, stop. Do not bypass the release-age policy.</p><p>Rebuild standard per-group images so groups with custom packages inherit the updated shared image:</p><pre><code>if [ -f data/v2.db ]; then
+  source setup/lib/install-slug.sh
+  image_base=&quot;$(container_image_base)&quot;
+  while IFS=&#x27;|&#x27; read -r group_id image_tag; do
+    [ -z &quot;$group_id&quot; ] &amp;&amp; continue
+    if [ &quot;$image_tag&quot; != &quot;${image_base}:${group_id}&quot; ]; then
+      echo &quot;Foreign image pin appeared during install: $group_id -&gt; $image_tag&quot; &gt;&amp;2
+      exit 1
+    fi
+    ncl groups restart --id &quot;$group_id&quot; --rebuild
+  done &lt; &lt;(pnpm exec tsx scripts/q.ts data/v2.db \
+    &quot;SELE</code></pre></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/nanocoai/nanoclaw/tree/2867883a4b4b09f72614a620318d213542c50c50/.claude/skills/add-anydoc">nanocoai/nanoclaw</a></dd>
+<dt>技能名称</dt><dd><code>add-anydoc</code></dd>
+<dt>源版本</dt><dd><code>2867883a4b4b</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 bcc38a3f890e0549be949c79937daeff0d2e0c66f3df882ea1b1f78102558fe8</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+</body></html>

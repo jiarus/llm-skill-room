@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>Accessibility (WCAG 2.2) · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=96ca838e48ee">
+<link rel="stylesheet" href="../../assets/styles.css?v=4fc63a476285">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=c827a00d7b3c"></script>
+<script defer src="../../assets/app.js?v=ee49dfe5a3c1"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -28,7 +28,49 @@
 <div class="detail-actions"><button class="button button-outline" type="button" data-open-doubao data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-accessibility-5671699dfb/" title="复制本站技能地址并打开豆包工作">安装到豆包</button><button class="copy-link" type="button" data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-accessibility-5671699dfb/">复制本站链接</button><button class="copy-link" type="button" data-copy-text="https://github.com/affaan-m/ECC/tree/main/skills/accessibility">复制 GitHub 链接</button></div>
 <p id="copy-status" class="sr-only" aria-live="polite"></p>
 </section>
-<details class="panel source-panel">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="affaan-m/ECC" data-star-count="314124" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>31.4万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="affaan-m/ECC GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-c8b1425e" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/affaan-m/ECC/blob/main/skills/accessibility/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>This skill ensures that digital interfaces are Perceivable, Operable, Understandable, and Robust (POUR) for all users, including those using screen readers, switch controls, or keyboard navigation. It focuses on the technical implementation of WCAG 2.2 success criteria.</p><h3>When to Use</h3><ul><li>Defining UI component specifications for Web, iOS, or Android.</li><li>Auditing existing code for accessibility barriers or compliance gaps.</li><li>Implementing new WCAG 2.2 standards like Target Size (Minimum) and Focus Appearance.</li><li>Mapping high-level design requirements to technical attributes (ARIA roles, traits, hints).</li></ul><h3>Core Concepts</h3><ul><li><strong>POUR Principles</strong>: The foundation of WCAG (Perceivable, Operable, Understandable, Robust).</li><li><strong>Semantic Mapping</strong>: Using native elements over generic containers to provide built-in accessibility.</li><li><strong>Accessibility Tree</strong>: The representation of the UI that assistive technologies actually &quot;read.&quot;</li><li><strong>Focus Management</strong>: Controlling the order and visibility of the keyboard/screen reader cursor.</li><li><strong>Labeling &amp; Hints</strong>: Providing context through <code>aria-label</code>, <code>accessibilityLabel</code>, and <code>contentDescription</code>.</li></ul><h3>How It Works</h3><h3>Step 1: Identify the Component Role</h3><p>Determine the functional purpose (e.g., Is this a button, a link, or a tab?). Use the most semantic native element available before resorting to custom roles.</p><h3>Step 2: Define Perceivable Attributes</h3><ul><li>Ensure text contrast meets <strong>4.5:1</strong> (normal) or <strong>3:1</strong> (large/UI).</li><li>Add text alternatives for non-text content (images, icons).</li><li>Implement responsive reflow (up to 400% zoom without loss of function).</li></ul><h3>Step 3: Implement Operable Controls</h3><ul><li>Ensure a minimum <strong>24x24 CSS pixel</strong> target size (WCAG 2.2 SC 2.5.8).</li><li>Verify all interactive elements are reachable via keyboard and have a visible focus indicator (SC 2.4.11).</li><li>Provide single-pointer alternatives for dragging movements.</li></ul><h3>Step 4: Ensure Understandable Logic</h3><ul><li>Use consistent navigation patterns.</li><li>Provide descriptive error messages and suggestions for correction (SC 3.3.3).</li><li>Implement &quot;Redundant Entry&quot; (SC 3.3.7) to prevent asking for the same data twice.</li></ul><h3>Step 5: Verify Robust Compatibility</h3><ul><li>Use correct <code>Name, Role, Value</code> patterns.</li><li>Implement <code>aria-live</code> or live regions for dynamic status updates.</li></ul><h3>Accessibility Architecture Diagram</h3><pre><code>flowchart TD
+  UI[&quot;UI Component&quot;] --&gt; Platform{Platform?}
+  Platform --&gt;|Web| ARIA[&quot;WAI-ARIA + HTML5&quot;]
+  Platform --&gt;|iOS| SwiftUI[&quot;Accessibility Traits + Labels&quot;]
+  Platform --&gt;|Android| Compose[&quot;Semantics + ContentDesc&quot;]
+
+  ARIA --&gt; AT[&quot;Assistive Technology (Screen Readers, Switches)&quot;]
+  SwiftUI --&gt; AT
+  Compose --&gt; AT</code></pre><h3>Cross-Platform Mapping</h3><p>| Feature            | Web (HTML/ARIA)          | iOS (SwiftUI)                        | Android (Compose)                                           | | :----------------- | :----------------------- | :----------------------------------- | :---------------------------------------------------------- | | <strong>Primary Label</strong>  | <code>aria-label</code> / <code>&lt;label&gt;</code> | <code>.accessibilityLabel()</code>              | <code>contentDescription</code>                                        | | <strong>Secondary Hint</strong> | <code>aria-describedby</code>       | <code>.accessibilityHint()</code>               | <code>Modifier.semantics { stateDescription = ... }</code>             | | <strong>Action Role</strong>    | <code>role=&quot;button&quot;</code>          | <code>.accessibilityAddTraits(.isButton)</code> | <code>Modifier.semantics { role = Role.Button }</code>                 | | <strong>Live Updates</strong>   | <code>aria-live=&quot;polite&quot;</code>     | <code>AccessibilityNotification.Announcement(...).post()</code> (iOS 17+, <code>.low</code> priority) | <code>Modifier.semantics { liveRegion = LiveRegionMode.Polite }</code> |</p><h3>Examples</h3><h3>Web: Accessible Search</h3><pre><code>&lt;form role=&quot;search&quot;&gt;
+  &lt;label for=&quot;search-input&quot; class=&quot;sr-only&quot;&gt;Search products&lt;/label&gt;
+  &lt;input type=&quot;search&quot; id=&quot;search-input&quot; placeholder=&quot;Search...&quot; /&gt;
+  &lt;button type=&quot;submit&quot; aria-label=&quot;Submit Search&quot;&gt;
+    &lt;svg aria-hidden=&quot;true&quot;&gt;...&lt;/svg&gt;
+  &lt;/button&gt;
+&lt;/form&gt;</code></pre><h3>iOS: Accessible Action Button</h3><pre><code>Button(action: deleteItem) {
+    Image(systemName: &quot;trash&quot;)
+}
+.accessibilityLabel(&quot;Delete item&quot;)
+.accessibilityHint(&quot;Permanently removes this item from your list&quot;)
+.accessibilityAddTraits(.isButton)</code></pre><h3>iOS 17+: Announce a Status Update</h3><p>Keep the status visible in the UI. After a save succeeds, post one low-priority announcement from the completion handler so VoiceOver can read it after its current speech without moving focus.</p><pre><code>import Accessibility
+import Foundation
+
+@available(iOS 17.0, *)
+func announceSaveCompleted() {
+    var message = AttributedString(&quot;Changes saved.&quot;)
+    message.accessibilitySpeechAnnouncementPriority = .low
+    AccessibilityNotification.Announcement(message).post()
+}</code></pre><h3>Android: Accessible Toggle</h3><pre><code>Switch(
+    checked = isEnabled,
+    onCheckedChange = { onToggle() },
+    modifier = Modifier.semantics {
+        contentDescription = &quot;Enable notifications&quot;
+    }
+)</code></pre><h3>Anti-Patterns to Avoid</h3><ul><li><strong>Div-Buttons</strong>: Using a `&lt;di</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/affaan-m/ECC/tree/main/skills/accessibility">affaan-m/ECC</a></dd>
 <dt>技能名称</dt><dd><code>accessibility</code></dd>

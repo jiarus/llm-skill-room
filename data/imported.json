@@ -113,7 +113,7 @@
       "ids": [
         "github-humanizer-a7705ef11b"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-01T13:28Z",
       "pinned": false,
       "automatic": true
     },
@@ -122,7 +122,7 @@
       "ids": [
         "github-ab-testing-a05e285848"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-01T13:28Z",
       "pinned": false,
       "automatic": true
     },
@@ -131,7 +131,7 @@
       "ids": [
         "github-i-have-adhd-cc28808f56"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-01T13:28Z",
       "pinned": false,
       "automatic": true
     },
@@ -140,16 +140,16 @@
       "ids": [
         "github-animate-expo-479834838a"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-01T13:28Z",
       "pinned": false,
       "automatic": true
     },
     "https://github.com/alibaba/open-code-review/tree/main/skills/open-code-review-delegate": {
-      "commit": "979e4eb8ad04794f5bac32baad45667f70c90fb4",
+      "commit": "673331c2451928d29fb3115ddb2a3865d6c404ab",
       "ids": [
         "github-open-code-review-delegate-11d4d7c647"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-01T13:28Z",
       "pinned": false,
       "automatic": true
     },
@@ -158,16 +158,16 @@
       "ids": [
         "github-defuddle-931480b504"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-01T13:28Z",
       "pinned": false,
       "automatic": true
     },
     "https://github.com/zhayujie/cowagent/tree/master/skills/image-generation": {
-      "commit": "48037811f3164fb32d261f6aaa9645511a7c3445",
+      "commit": "f6b10cffa1f680e1eb8db3f97a7b0acd90f5265a",
       "ids": [
         "github-image-generation-67e564caea"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-01T13:28Z",
       "pinned": false,
       "automatic": true
     },
@@ -176,7 +176,7 @@
       "ids": [
         "github-codebase-design-b41ee653a6"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-01T13:28Z",
       "pinned": false,
       "automatic": true
     },
@@ -185,7 +185,7 @@
       "ids": [
         "github-screen-reader-testing-9b94c10b6f"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-01T13:28Z",
       "pinned": false,
       "automatic": true
     },
@@ -194,7 +194,7 @@
       "ids": [
         "github-adopt-dfa7c2a3b1"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-01T13:28Z",
       "pinned": false,
       "automatic": true
     },
@@ -203,7 +203,7 @@
       "ids": [
         "github-find-skills-3f70a05bd3"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-01T13:28Z",
       "pinned": false,
       "automatic": true
     },
@@ -212,7 +212,7 @@
       "ids": [
         "github-book-to-skill-0f73b4294c"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-01T13:28Z",
       "pinned": false,
       "automatic": true
     },
@@ -567,12 +567,12 @@
       "pinned": false,
       "automatic": true
     },
-    "https://github.com/erkamyaman/rust-anything/tree/main/skills/rust-anything": {
-      "commit": "63d9199d0571f87016c71a14c0ed9003193594fe",
+    "https://github.com/nanocoai/nanoclaw/tree/main/.claude/skills/add-anydoc": {
+      "commit": "2867883a4b4b09f72614a620318d213542c50c50",
       "ids": [
-        "github-rust-anything-618d6d0e4f"
+        "github-add-anydoc-5bdf96f116"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-01T13:28Z",
       "pinned": false,
       "automatic": true
     }
@@ -810,11 +810,11 @@
       "repo": "alibaba/open-code-review",
       "path": "skills/open-code-review-delegate",
       "ref": "",
-      "commit": "979e4eb8ad04794f5bac32baad45667f70c90fb4",
+      "commit": "673331c2451928d29fb3115ddb2a3865d6c404ab",
       "license": "Apache-2.0",
-      "url": "https://github.com/alibaba/open-code-review/tree/979e4eb8ad04794f5bac32baad45667f70c90fb4/skills/open-code-review-delegate",
+      "url": "https://github.com/alibaba/open-code-review/tree/673331c2451928d29fb3115ddb2a3865d6c404ab/skills/open-code-review-delegate",
       "default_branch": "main",
-      "archive": "github-open-code-review-delegate-11d4d7c647-979e4eb8ad04.zip"
+      "archive": "github-open-code-review-delegate-11d4d7c647-673331c24519.zip"
     },
     "github-defuddle-931480b504": {
       "id": "github-defuddle-931480b504",
@@ -838,11 +838,11 @@
       "repo": "zhayujie/CowAgent",
       "path": "skills/image-generation",
       "ref": "",
-      "commit": "48037811f3164fb32d261f6aaa9645511a7c3445",
+      "commit": "f6b10cffa1f680e1eb8db3f97a7b0acd90f5265a",
       "license": "MIT",
-      "url": "https://github.com/zhayujie/cowagent/tree/48037811f3164fb32d261f6aaa9645511a7c3445/skills/image-generation",
+      "url": "https://github.com/zhayujie/cowagent/tree/f6b10cffa1f680e1eb8db3f97a7b0acd90f5265a/skills/image-generation",
       "default_branch": "master",
-      "archive": "github-image-generation-67e564caea-48037811f316.zip"
+      "archive": "github-image-generation-67e564caea-f6b10cffa1f6.zip"
     },
     "github-codebase-design-b41ee653a6": {
       "id": "github-codebase-design-b41ee653a6",
@@ -1460,19 +1460,19 @@
       "default_branch": "main",
       "archive": "github-memos-local-d64b93bbf4-3a16e5fe3048.zip"
     },
-    "github-rust-anything-618d6d0e4f": {
-      "id": "github-rust-anything-618d6d0e4f",
-      "name": "rust-anything",
-      "title": "Migration to Rust with rust-anything",
-      "summary": "Port or migrate TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP, C#, PowerShell and Swift to Rust with the rust-anything CLI or MCP tools, from one hot function up to a whole app rewritten as a pure Rust ap",
-      "repo": "erkamyaman/rust-anything",
-      "path": "skills/rust-anything",
+    "github-add-anydoc-5bdf96f116": {
+      "id": "github-add-anydoc-5bdf96f116",
+      "name": "add-anydoc",
+      "title": "Add AnyDoc",
+      "summary": "Add local office-document-to-Markdown conversion to NanoClaw agent containers with the pinned Firecrawl AnyDoc CLI. Use when agents need to read attached Word, PowerPoint, Excel, OpenDocument, RTF, EPUB, CSV, or text-bas",
+      "repo": "nanocoai/nanoclaw",
+      "path": ".claude/skills/add-anydoc",
       "ref": "",
-      "commit": "63d9199d0571f87016c71a14c0ed9003193594fe",
-      "license": null,
-      "url": "https://github.com/erkamyaman/rust-anything/tree/63d9199d0571f87016c71a14c0ed9003193594fe/skills/rust-anything",
+      "commit": "2867883a4b4b09f72614a620318d213542c50c50",
+      "license": "MIT",
+      "url": "https://github.com/nanocoai/nanoclaw/tree/2867883a4b4b09f72614a620318d213542c50c50/.claude/skills/add-anydoc",
       "default_branch": "main",
-      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。"
+      "archive": "github-add-anydoc-5bdf96f116-2867883a4b4b.zip"
     }
   }
 }
