@@ -1,50 +1,46 @@
 <div class="wrap content-page guide-page">
-<section class="guide-hero">
-<h1>豆包怎么用</h1>
-<p>下载技能包，装进豆包工作。</p>
-<a class="button button-primary" href="#install">电脑上安装</a>
-<a class="button button-outline" href="#quick-try">手机先试</a>
-</section>
+<header class="guide-masthead">
+<p class="edition-label">QUICK START / 豆包</p>
+<h1>下载之后，<br>三步装进豆包。</h1>
+<p>先在豆包工作电脑版导入技能包。其它支持 Agent Skills 的 AI 工具，也能使用相同的技能文件。</p>
+<a class="guide-open" href="https://www.doubao.com/work">打开豆包工作</a>
+</header>
 
-<div class="guide-body">
-<section class="panel guide-install" id="install">
-<div class="section-heading"><h2>电脑上安装</h2><a href="https://www.doubao.com/work">打开豆包工作官网</a></div>
+<section class="guide-section" id="doubao-install">
+<header class="guide-section-heading">
+<p class="edition-label">01 / DOUBAO WORK</p>
+<h2>在豆包工作里安装</h2>
+</header>
 <ol class="guide-steps">
 <li>
-  <h3>下载技能包</h3>
-  <p>先拿「长文转口播脚本」试一次。</p>
-  <a class="button button-outline" href="../downloads/{{example_archive}}" download>下载示例技能包</a>
+<h3>下载技能包</h3>
+<p>从技能页点「下载技能包」，得到一个 ZIP 文件。示例技能可以先试用。</p>
+<a class="guide-inline-link" href="../downloads/{{example_archive}}" download>下载长文转口播技能</a>
 </li>
 <li>
-  <h3>上传到豆包</h3>
-  <p>在豆包工作电脑版的侧边栏打开<strong>「技能」</strong>，点<strong>「添加」</strong>或<strong>「新建」</strong>，选<strong>「上传技能」</strong>。</p>
-  <p>选刚下载的压缩包。如果只让你选文件夹，就先解压，选里面的技能文件夹。</p>
+<h3>上传到豆包</h3>
+<p>打开豆包工作电脑版的「技能·连接器·伙伴」，选择「添加」和「上传技能」，再选刚下载的 ZIP。</p>
 </li>
 <li>
-  <h3>让豆包做一次</h3>
-  <p>开一个<strong>「新工作任务」</strong>，从<strong>「更多技能」</strong>选刚装好的技能，再贴一篇文章，说「帮我改成 60 秒口播」。</p>
+<h3>在工作任务里使用</h3>
+<p>新建一个工作任务，在输入框里选择技能，贴上你的资料并提出要求。</p>
 </li>
 </ol>
 <details class="guide-help">
 <summary>找不到「上传技能」？</summary>
-<p>先确认打开的是最新版<strong>豆包工作电脑版</strong>。侧边栏也可能写着「技能·连接器·伙伴」或「插件·技能·伙伴」。手机或网页版可以先用下面的示例。</p>
+<p>确认当前使用豆包工作电脑版，再进入侧边栏的「技能·连接器·伙伴」。豆包界面会更新，按钮名称可能略有不同。</p>
 </details>
 </section>
 
-<section class="panel quick-try" id="quick-try">
-<h2>手机或网页先试</h2>
-<p>选一个任务，填入素材，再把准备好的指令发给豆包。</p>
-<div class="detail-actions">
-<a class="button button-primary" href="../#try">去试一个任务</a>
-</div>
+<section class="guide-section other-platforms">
+<header class="guide-section-heading">
+<p class="edition-label">02 / MORE TOOLS</p>
+<h2>在其它 AI 工具里使用</h2>
+</header>
+<p>下载的文件夹里有 <code>SKILL.md</code>。如果工具支持 Agent Skills 格式，按它的说明导入 ZIP 或放入技能目录。不同工具的安装位置不同。</p>
+<p>例如 Codex 项目技能可解压到项目的 <code>.agents/skills/技能名/</code> 目录，再开始新会话。</p>
+<a class="guide-inline-link" href="https://agentskills.io/">查看 Agent Skills 格式</a>
 </section>
 
-<details class="panel source-panel">
-<summary>其他 AI 工具怎么用？</summary>
-<p>在支持自定义技能的工具里找「上传技能」或「导入技能」。如果要求文件夹，先把下载的压缩包解压。</p>
-<p>Codex 用户可将解压后的技能文件夹放到项目的 <code>.agents/skills/</code> 目录，再新开一个会话。</p>
-<p>部分技能需要额外工具，详情以作者的使用说明为准。</p>
-</details>
 <p class="guide-reference"><a href="https://www.feishu.cn/content/article/7677519271848610746">豆包工作产品说明</a></p>
-</div>
 </div>

@@ -28,6 +28,7 @@ ARCHIVE_LIMIT = 32 * 1024 * 1024
 SKILL_LIMIT = 4 * 1024 * 1024
 SYNC_LIMIT = 96 * 1024 * 1024
 MAX_SKILLS = 400
+AUTO_SYNC_LIMIT = 3
 
 
 class SourceError(ValueError):
@@ -333,6 +334,35 @@ def incoming_issues(repo):
     ][:5]
 
 
+def trending_sources(state, curated, requests):
+    if os.getenv("GITHUB_EVENT_NAME") == "issues":
+        return []
+
+    known_repos = {item["repo"].lower() for item in state["skills"].values()}
+    known_repos.update(item["repo"].lower() for item in curated.values())
+    for url in [*state["sources"], *requests]:
+        try:
+            known_repos.add(parse_source(url)[1])
+        except SourceError:
+            continue
+
+    trending = read("data/trending.json")
+    candidates = [*trending.get("ranking", []), *trending.get("candidates", [])]
+    selected = []
+    for item in candidates:
+        try:
+            canonical, repo, _ = parse_source(item["url"])
+        except (KeyError, SourceError):
+            continue
+        if repo in known_repos:
+            continue
+        known_repos.add(repo)
+        selected.append(canonical)
+        if len(selected) == AUTO_SYNC_LIMIT:
+            break
+    return selected
+
+
 def safe_write(path, content):
     tmp = path.with_suffix(".tmp")
     tmp.write_bytes(content)
@@ -349,7 +379,8 @@ def sync(report_path, submitted):
     for number, url in incoming_issues(os.environ["GITHUB_REPOSITORY"]):
         requests.setdefault(url, []).append(number)
     refresh = sorted(state["sources"], key=lambda url: state["sources"][url].get("checked", ""))[:12]
-    attempts = dict.fromkeys([*requests, *sorted(sources), *refresh])
+    automatic = trending_sources(state, curated, requests)
+    attempts = dict.fromkeys([*requests, *sorted(sources), *automatic, *refresh])
     budget = SYNC_LIMIT
     reports = []
     checked = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")

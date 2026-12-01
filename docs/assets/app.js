@@ -98,11 +98,15 @@ const dialog = document.querySelector("#link-dialog");
 const linkInput = document.querySelector("#github-link");
 const linkResult = document.querySelector("#link-result");
 
-document.querySelector("[data-open-links]")?.addEventListener("click", () => {
+document.querySelectorAll("[data-open-links]").forEach((button) => button.addEventListener("click", () => {
   dialog.showModal();
   linkInput.focus();
-});
+}));
 document.querySelector("[data-close-links]")?.addEventListener("click", () => dialog.close());
+if (dialog && currentUrl.searchParams.get("import") === "1") {
+  dialog.showModal();
+  linkInput.focus();
+}
 
 function parseGitHubLink(value) {
   const url = new URL(value.includes("://") ? value : `https://${value}`);
@@ -168,11 +172,11 @@ document.querySelector("#link-form")?.addEventListener("submit", async (event) =
     if (request !== lookup) return;
     if (!matches.length) {
       const message = document.createElement("p");
-      message.textContent = "这个技能还没收录。可以提交链接，让小屋帮你找。";
+      message.textContent = "小屋还没有这个技能。提交链接后，我们会自动检查并尝试同步。";
       const note = document.createElement("p");
       note.className = "sync-note";
-      note.textContent = "需登录 GitHub。收录结果会发到提交页。";
-      const submit = link("提交自动同步", `https://github.com/jiarus/llm-skill-room/issues/new?title=${encodeURIComponent("自动收录技能")}&body=${encodeURIComponent(parsed.url)}`);
+      note.textContent = "需要登录 GitHub；处理结果会回复在提交页。";
+      const submit = link("提交收录请求", `https://github.com/jiarus/llm-skill-room/issues/new?title=${encodeURIComponent("自动收录技能")}&body=${encodeURIComponent(parsed.url)}`);
       submit.className = "button button-primary";
       linkResult.replaceChildren(message, submit, note);
       return;

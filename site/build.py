@@ -1,6 +1,7 @@
 """Build the static site and its versioned skill archives."""
 import hashlib
 import json
+from datetime import datetime
 from functools import cache
 from html import escape
 from pathlib import Path
@@ -14,42 +15,7 @@ BRAND = "大模型技能小屋"
 ICONS = {"video": "▷", "notes": "☷", "idea": "✧", "picture": "▧", "layout": "▤", "code": "⌘"}
 CATEGORY_ORDER = ("内容创作", "办公效率", "设计视觉", "开发工具", "GitHub 同步")
 CATEGORY_LABELS = {"内容创作": "写作", "办公效率": "办公", "设计视觉": "做图", "开发工具": "编程", "GitHub 同步": "开源技能"}
-TRY_TASKS = {
-    "meeting-notes": {
-        "title": "整理会议",
-        "label": "会议记录",
-        "placeholder": "粘贴会议笔记或录音转写",
-        "choice": "输出格式",
-        "options": ("行动清单", "完整纪要"),
-        "instructions": {
-            "行动清单": "把下面的会议记录整理成行动清单。列出每项任务、负责人和截止时间，再单列待确认事项。原文没提到的信息标为「未明确」。",
-            "完整纪要": "把下面的会议记录整理成简洁的纪要。按结论、待办和待确认事项分段。待办写明负责人和截止时间，原文没提到的信息标为「未明确」。",
-        },
-    },
-    "article-to-video": {
-        "title": "写口播",
-        "label": "文章或素材",
-        "placeholder": "粘贴文章，或者写下你想讲的内容",
-        "choice": "视频时长",
-        "options": ("60 秒", "30 秒", "90 秒"),
-        "instructions": {
-            duration: f"把下面的素材改成一条 {duration}的中文短视频口播。开头用一句话点出问题，正文用自然的口语讲清要点，结尾给一个具体建议。按时间段列出口播、画面和字幕，只使用素材里的事实。"
-            for duration in ("60 秒", "30 秒", "90 秒")
-        },
-        "sample": "很多人迟迟写不出第一篇文章，因为总想一遍写完美。试试每天只写 20 分钟。计时结束就保存草稿，从里面挑一句最希望别人记住的话。第二天从这句话继续。第一篇的目标是发出来。",
-    },
-    "image-prompt": {
-        "title": "做封面",
-        "label": "封面想法",
-        "placeholder": "写下主题，比如「给读书笔记做一张封面」",
-        "choice": "画面比例",
-        "options": ("横版 16:9", "方图 1:1", "竖版 3:4"),
-        "instructions": {
-            ratio: f"根据下面的想法写一条用于生成{ratio}封面的中文指令。说清主体、构图、色彩和光线，给后期添加标题留出干净的空间，不要求模型在画面生成文字。只输出一条可直接用于生图的指令。"
-            for ratio in ("横版 16:9", "方图 1:1", "竖版 3:4")
-        },
-    },
-}
+WEEKLY_PICK_COUNT = 3
 
 
 def load(relative):
@@ -91,13 +57,12 @@ def versioned_asset(name):
 
 
 def page(title, root, content, active="", description="中文 AI 技能目录，提供技能包下载和豆包上手教程。"):
-    links = (("catalog", "技能库", "catalog/"), ("guide", "豆包教程", "guide/"))
+    links = (("home", "本周精选", ""), ("catalog", "技能库", "catalog/"), ("guide", "豆包上手", "guide/"))
     nav = "".join(
         f'<a href="{root}{href}"' + (' aria-current="page"' if current == active else "") + f'>{label}</a>'
         for current, label, href in links
     )
     dialog = link_dialog() if active == "catalog" else ""
-    try_script = f'<script defer src="{root}{versioned_asset("try.js")}"></script>' if active == "home" else ""
     return f"""<!doctype html>
 <html lang="zh-CN" data-type="software">
 <head>
@@ -111,7 +76,6 @@ def page(title, root, content, active="", description="中文 AI 技能目录，
 <link rel="stylesheet" href="{root}{versioned_asset("styles.css")}">
 <link rel="icon" href="{root}assets/favicon.png" type="image/png">
 <script defer src="{root}{versioned_asset("app.js")}"></script>
-{try_script}
 </head>
 <body data-page="{active}">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -133,7 +97,7 @@ def link_dialog():
 <div class="dialog-inner">
 <button class="close-button" aria-label="关闭" type="button" data-close-links>×</button>
 <h2 id="link-title">用链接找技能</h2>
-<p>有 GitHub 链接？粘贴后就能查找或收录。</p>
+<p>粘贴技能链接，看看这里能不能直接下载。</p>
 <form id="link-form">
 <label for="github-link">GitHub 链接</label>
 <div class="link-fields">
@@ -170,77 +134,97 @@ def card(skill):
 </div></article>"""
 
 
-def try_panel(slug, task, skill, selected):
-    options = "".join(
-        f'<option value="{escape(task["instructions"][name], quote=True)}">{escape(name)}</option>'
-        for name in task["options"]
-    )
-    hidden = "" if selected else " hidden"
-    sample = escape(task.get("sample", skill["input"]))
-    return f"""<div class="try-panel" id="try-{slug}" role="tabpanel" aria-labelledby="tab-{slug}"{hidden}>
-<form class="try-form">
-<div class="try-form-heading">
-<label for="material-{slug}">{task["label"]}</label>
-<button class="text-button" type="button" data-use-sample>填入示例</button>
-</div>
-<textarea id="material-{slug}" rows="4" required maxlength="16000" placeholder="{task['placeholder']}"></textarea>
-<template class="try-sample">{sample}</template>
-<div class="try-option">
-<label for="option-{slug}">{task["choice"]}</label>
-<select id="option-{slug}">{options}</select>
-</div>
-<div class="try-actions">
-<button class="button button-primary" type="submit">复制指令</button>
-<a href="https://www.doubao.com/chat/" target="_blank" rel="noopener">打开豆包</a>
-</div>
-<p class="try-status" aria-live="polite"></p>
-<div class="try-fallback" hidden><label for="prompt-{slug}">可手动复制的指令</label>
-<textarea id="prompt-{slug}" rows="4" readonly></textarea></div>
-<details class="try-preview" hidden><summary>查看将复制的指令</summary><p></p></details>
-</form>
-<aside class="try-example">
-<h3>示例结果</h3>
-<p>{escape(skill['output'])}</p>
-<a href="skills/{slug}/">了解并下载技能</a>
-</aside>
-</div>"""
+def weekly_picks(trending_data, skills):
+    ranking = trending_data.get("ranking", [])
+    discovered = trending_data.get("candidates", [])
+    items = []
+    seen_repos = set()
+    for source in [*ranking, *discovered]:
+        repo = source.get("repo", "").lower()
+        if repo in seen_repos:
+            continue
+        seen_repos.add(repo)
+        items.append(source)
+        if len(items) == WEEKLY_PICK_COUNT:
+            break
+    by_repo = {}
+    for skill in skills:
+        if skill.get("repo"):
+            by_repo.setdefault(skill["repo"].lower(), []).append(skill)
 
-
-def homepage(skills):
-    skills_by_id = {skill["id"]: skill for skill in skills}
-    tabs = []
-    panels = []
-    for index, (slug, task) in enumerate(TRY_TASKS.items()):
-        selected = index == 0
-        tabs.append(
-            f'<button type="button" role="tab" id="tab-{slug}" aria-controls="try-{slug}" '
-            f'aria-selected="{str(selected).lower()}" tabindex="{0 if selected else -1}">{task["title"]}</button>'
+    rows = []
+    for index, source in enumerate(items, 1):
+        matches = by_repo.get(source["repo"].lower(), [])
+        skill = next(
+            (item for item in matches if item.get("name", "").lower() == source["title"].lower()),
+            matches[0] if matches else None,
         )
-        panels.append(try_panel(slug, task, skills_by_id[slug], selected))
+        title = escape(skill["title"] if skill else source["title"])
+        summary = escape(skill["summary"] if skill else source.get("description") or "查看 GitHub 上的技能说明。")
+        category = CATEGORY_LABELS.get(skill["category"], skill["category"]) if skill else "社区发现"
+        metric = (
+            f'近 7 天 +{source["growth"]:,}'
+            if source.get("growth") is not None
+            else f'{source["stars"]:,} Star'
+        )
+        destination = f'skills/{skill["id"]}/' if skill else escape(source["url"], quote=True)
+        if skill and skill.get("archive"):
+            action = f'<a class="pick-action" download href="downloads/{skill["archive"]}">下载技能包</a>'
+        else:
+            action = f'<a class="pick-action" href="{destination}">查看技能</a>'
+        rows.append(
+            f"""<li class="pick-row">
+<span class="pick-rank" aria-hidden="true">{index:02}</span>
+<div class="pick-story"><p class="pick-signal">{escape(category)} <span>·</span> {metric}</p>
+<h3><a class="pick-title" href="{destination}">{title}</a></h3>
+<p class="pick-summary">{summary}</p>
+<p class="pick-source">{escape(source["repo"])}</p></div>
+<div class="pick-controls">{action}</div>
+</li>"""
+        )
+    if not rows:
+        rows.append('<li class="pick-empty">今日暂时没有新发现，请前往技能库浏览全部技能。</li>')
+    return "".join(rows)
+
+
+def homepage(skills, trending_data):
+    updated = trending_data.get("updated", "")
+    published = updated[:10].replace("-", ".") if updated else ""
+    ranking = trending_data.get("ranking", [])
+    has_weekly_ranking = bool(ranking)
+    week_number = ""
+    if updated:
+        week_number = f' · 第 {datetime.strptime(updated, "%Y-%m-%d %H:%M").isocalendar().week} 周'
+    if has_weekly_ranking:
+        note = "按 GitHub 仓库近 7 天 Star 增长排列。"
+    elif trending_data.get("has_baseline"):
+        note = "这周暂无进入增长榜的技能，先看看社区近期发现。"
+    else:
+        note = "近 7 天数据正在积累，本周先展示社区近期发现的技能。"
     return f"""
-<section class="wrap home-cover" aria-labelledby="home-heading">
-<div class="cover-copy">
-<h1 id="home-heading">把手头的事，<br><mark>交给豆包</mark>。</h1>
-<p>从一段会议记录、一篇文章，<br>或一个封面想法开始。</p>
-<a class="button button-primary" href="#try">选一件事试试</a>
+<div class="wrap home-edition">
+<section class="edition-intro" aria-labelledby="home-heading">
+<div class="edition-copy">
+<p class="edition-label">SKILL LETTER{week_number} <span>{published}</span></p>
+<h1 id="home-heading">这周，<br>有哪些新技能？</h1>
+<p>每周挑选实用的 AI 技能。下载后按指引添加到豆包工作，也支持其他 AI 工具。</p>
+<a class="edition-guide" href="guide/">豆包安装方法</a>
 </div>
-<figure class="cover-art"><img src="assets/paper-flight.webp" width="1200" height="800" alt="" fetchpriority="high"></figure>
+<figure class="edition-art"><img src="assets/paper-flight.webp" width="1200" height="800" alt="" fetchpriority="high"></figure>
 </section>
-<section class="wrap workbench" id="try" aria-labelledby="try-heading">
-<div class="workbench-heading">
-<h2 id="try-heading">今天想做什么？</h2>
-<p>填好素材，复制指令到豆包。</p>
-</div>
-<noscript><p>启动浏览器的 JavaScript 后可使用指令工具，也可直接<a href="catalog/">浏览技能库</a>。</p></noscript>
-<div class="try-controls" hidden>
-<div class="try-tabs" role="tablist" aria-label="选择任务">{''.join(tabs)}</div>
-{''.join(panels)}
-</div>
+<section class="weekly-section" aria-labelledby="weekly-heading">
+<header class="weekly-heading">
+<div><p class="edition-label">WEEKLY SELECTION</p><h2 id="weekly-heading">本周精选</h2></div>
+<a href="trending/">查看近 7 天热榜</a>
+</header>
+<p class="weekly-note">{note}</p>
+<ol class="pick-list">{weekly_picks(trending_data, skills)}</ol>
 </section>
-<section class="wrap library-note" aria-labelledby="library-heading">
-<h2 id="library-heading">想找更多技能？</h2>
-<a class="button button-outline" href="catalog/">浏览技能库</a>
-</section>"""
+<nav class="home-continue" aria-label="继续浏览">
+<a href="catalog/"><span>按用途找技能</span><small>浏览写作、办公、做图等技能</small></a>
+<a href="catalog/?import=1"><span>我有一个技能链接</span><small>已收录可下载，未收录可申请同步</small></a>
+</nav>
+</div>"""
 
 
 def catalog(skills):
@@ -265,7 +249,7 @@ def catalog(skills):
 <p id="result-count" tabindex="-1" aria-live="polite">共 {len(skills)} 个技能</p>
 <div class="grid" id="skill-grid">{''.join(card(skill) for skill in skills)}</div>
 <div class="catalog-more"><button class="button button-outline" id="show-more" type="button" hidden>显示更多技能</button></div>
-<div class="empty" id="search-empty" hidden><h3>没找到这个技能</h3><p>试试「写作」或「会议」这样的短词。</p><button class="button button-outline" type="button" data-reset>查看全部技能</button></div>
+<div class="empty" id="search-empty" hidden><h3>没找到这个技能</h3><p>试试短一点的词，或粘贴 GitHub 链接让小屋查找。</p><div class="empty-actions"><button class="button button-primary" type="button" data-open-links>粘贴技能链接</button><button class="button button-outline" type="button" data-reset>查看全部技能</button></div></div>
 </section>"""
 
 
@@ -273,7 +257,6 @@ def detail(skill):
     root = "../../"
     slug = skill["id"]
     title = escape(skill["title"])
-    try_link = f'<a class="button button-outline" href="{root}?task={slug}#try">先在豆包试用</a>' if slug in TRY_TASKS else ""
     source = ""
     if "repo" in skill:
         url = f"https://github.com/{skill['repo']}/tree/{skill['commit']}/{skill['path']}"
@@ -293,7 +276,7 @@ def detail(skill):
 <h1>{title}</h1>
 <p class="lede">{escape(skill['summary'])}</p>
 <div class="detail-actions"><a class="button button-primary" download href="{root}downloads/{skill['archive']}">下载技能包</a>
-{try_link}<a class="source-link" href="{root}guide/">豆包怎么用</a></div>
+<a class="source-link" href="{root}guide/#doubao-install">豆包怎么安装</a></div>
 </section>
 <section class="panel"><h2>使用示例</h2>
 <div class="example"><div><h3>输入</h3><p>{escape(skill['input'])}</p></div>
@@ -315,7 +298,7 @@ def imported_detail(skill):
     if skill.get("archive"):
         download = f'<a class="button button-primary" download href="../../downloads/{skill["archive"]}">下载技能包</a>'
         verification = f'<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 {skill["checksum"]}</code></details>'
-    guide_link = '<a class="button button-outline" href="../../guide/">豆包怎么用</a>' if download else ""
+    guide_link = '<a class="button button-outline" href="../../guide/#doubao-install">豆包怎么安装</a>' if download else ""
     source_filter = f'../../catalog/?repo={quote(skill["repo"].lower(), safe="")}'
     reason = f'<p>{escape(skill["link_reason"])}</p>' if skill.get("link_reason") else ""
     return f"""
@@ -399,7 +382,7 @@ def main():
             file.unlink()
             file.parent.rmdir()
     write(".nojekyll", "")
-    write("index.html", page(BRAND, "./", homepage(skills), "home"))
+    write("index.html", page(BRAND, "./", homepage(skills, trend), "home"))
     write("catalog/index.html", page(f"技能库 · {BRAND}", "../", catalog(skills), "catalog"))
     matches = []
     for skill in skills:
