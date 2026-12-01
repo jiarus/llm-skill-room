@@ -220,3 +220,26 @@ for (const button of document.querySelectorAll("[data-copy]")) {
     }
   });
 }
+
+for (const button of document.querySelectorAll("[data-copy-text]")) {
+  button.addEventListener("click", async () => {
+    const status = document.querySelector("#copy-status");
+    const original = button.textContent;
+    try {
+      await navigator.clipboard.writeText(button.dataset.copyText);
+    } catch {
+      const field = document.createElement("textarea");
+      field.value = button.dataset.copyText;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.append(field);
+      field.select();
+      document.execCommand("copy");
+      field.remove();
+    }
+    button.textContent = "已复制";
+    if (status) status.textContent = "已复制技能链接，可以发给豆包。";
+    window.setTimeout(() => { button.textContent = original; }, 1600);
+  });
+}

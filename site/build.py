@@ -1,7 +1,7 @@
 """Build the static site and its versioned skill archives."""
 import hashlib
 import json
-from datetime import datetime
+from datetime import date, datetime
 from functools import cache
 from html import escape
 from pathlib import Path
@@ -11,6 +11,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs"
 REPOSITORY = "https://github.com/jiarus/llm-skill-room"
+PUBLIC_SITE_URL = "https://jiarus.github.io/llm-skill-room/"
 BRAND = "大模型技能合集"
 ICONS = {"video": "▷", "notes": "☷", "idea": "✧", "picture": "▧", "layout": "▤", "code": "⌘"}
 CATEGORY_ORDER = ("内容创作", "办公效率", "设计视觉", "开发工具", "GitHub 同步")
@@ -95,6 +96,14 @@ def github_star_icon():
     return '<svg class="github-star" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2 10.1 5.5l4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7-3.4-3.3 4.7-.7L8 1.2Z"/></svg>'
 
 
+def skill_share_links(skill_id, github_url=None):
+    site_url = f"{PUBLIC_SITE_URL}skills/{skill_id}/"
+    links = [f'<button class="copy-link" type="button" data-copy-text="{site_url}">复制本站链接</button>']
+    if github_url:
+        links.append(f'<button class="copy-link" type="button" data-copy-text="{escape(github_url, quote=True)}">复制 GitHub 链接</button>')
+    return "".join(links)
+
+
 def page(title, root, content, active="", description="持续更新 GitHub 热门 AI 技能，提供中文说明、技能包下载和豆包安装指南。"):
     links = (("home", "本周精选", ""), ("catalog", "技能库", "catalog/"), ("guide", "豆包上手", "guide/"))
     nav = "".join(
@@ -173,7 +182,51 @@ def card(skill):
 </div></article>"""
 
 
-def weekly_picks(trending_data, skills):
+def star_chart(repo, history):
+    repo_key = repo.casefold()
+    points = []
+    for day, snapshot in sorted(history.items()):
+        value = next((stars for name, stars in snapshot.items() if name.casefold() == repo_key), None)
+        if value is not None:
+            points.append((date.fromisoformat(day), value))
+
+    chart_url = f"https://star-history.com/#{repo}&Date"
+    chart_name = repo.replace("/", "--").casefold() + ".svg"
+    chart_path = OUT / "assets" / "star-history" / chart_name
+    if chart_path.is_file():
+        chart_hash = hashlib.sha256(chart_path.read_bytes()).hexdigest()[:10]
+        line = f'<img src="assets/star-history/{chart_name}?v={chart_hash}" alt="{escape(repo)} 的 GitHub Star 历史趋势">'
+        label = "GitHub Star 历史走势"
+    elif len(points) < 2:
+        if points:
+            line = '<line class="pick-chart-track" x1="8" y1="44" x2="232" y2="44"/><circle class="pick-chart-dot" cx="226" cy="26" r="3.4"/>'
+            label = f"已记录 {len(points)} 天 · 趋势积累中"
+        else:
+            line = '<line class="pick-chart-track" x1="8" y1="44" x2="232" y2="44"/>'
+            label = "趋势数据积累中"
+    else:
+        first_day, last_day = points[0][0], points[-1][0]
+        span = max(1, (last_day - first_day).days)
+        values = [value for _, value in points]
+        low, high = min(values), max(values)
+        spread = max(1, high - low)
+        coordinates = [
+            (8 + 224 * (day - first_day).days / span, 41 - 30 * (value - low) / spread)
+            for day, value in points
+        ]
+        path = " ".join(("M" if index == 0 else "L") + f"{x:.1f},{y:.1f}" for index, (x, y) in enumerate(coordinates))
+        last_x, last_y = coordinates[-1]
+        line = f'<path class="pick-chart-line" d="{path}"/><circle class="pick-chart-dot" cx="{last_x:.1f}" cy="{last_y:.1f}" r="3.4"/>'
+        label = f"近 {span} 天 · {compact_count(values[0])} → {compact_count(values[-1])}"
+
+    visual = line if line.startswith("<img ") else f'<svg viewBox="0 0 240 54" role="img" aria-label="{escape(repo)} GitHub Star 趋势">{line}</svg>'
+    return f'''<div class="pick-chart">
+<a class="pick-chart-visual" href="{chart_url}" target="_blank" rel="noopener" aria-label="在 Star History 查看 {escape(repo)} 的完整 Star 趋势">
+{visual}
+</a><div class="pick-chart-caption"><span>{label}</span><a href="{chart_url}" target="_blank" rel="noopener">完整趋势 ↗</a></div></div>'''
+
+
+def weekly_picks(trending_data, skills, history):
     ranking = trending_data.get("ranking", [])
     discovered = trending_data.get("candidates", [])
     items = []
@@ -213,6 +266,7 @@ def weekly_picks(trending_data, skills):
             action = f'<a class="pick-action" download href="downloads/{skill["archive"]}">下载技能包</a>'
         else:
             action = f'<a class="pick-action" href="{destination}">查看技能</a>'
+        chart = star_chart(source["repo"], history)
         rows.append(
             f"""<li class="pick-row">
 <span class="pick-rank" aria-hidden="true">{index:02}</span>
@@ -220,6 +274,7 @@ def weekly_picks(trending_data, skills):
 <h3><a class="pick-title" href="{destination}">{title}</a></h3>
 <p class="pick-summary">{summary}</p>
 <p class="pick-source">{escape(source["repo"])}</p></div>
+{chart}
 <div class="pick-controls">{action}</div>
 </li>"""
         )
@@ -228,7 +283,7 @@ def weekly_picks(trending_data, skills):
     return "".join(rows)
 
 
-def homepage(skills, trending_data):
+def homepage(skills, trending_data, history):
     updated = trending_data.get("updated", "")
     published = updated[:10].replace("-", ".") if updated else ""
     ranking = trending_data.get("ranking", [])
@@ -259,7 +314,7 @@ def homepage(skills, trending_data):
 <a href="trending/">查看近 7 天热榜</a>
 </header>
 <p class="weekly-note">{note}</p>
-<ol class="pick-list">{weekly_picks(trending_data, skills)}</ol>
+<ol class="pick-list">{weekly_picks(trending_data, skills, history)}</ol>
 </section>
 <nav class="home-continue" aria-label="继续浏览">
 <a href="catalog/"><span>按用途找技能</span><small>浏览写作、办公、做图等技能</small></a>
@@ -300,8 +355,10 @@ def detail(skill):
     title = escape(localized_title(skill.get("repo"), skill["title"]))
     summary = escape(chinese_summary(skill.get("repo"), skill.get("summary")))
     source = ""
+    github_url = None
     if "repo" in skill:
         url = f"https://github.com/{skill['repo']}/tree/{skill['commit']}/{skill['path']}"
+        github_url = url
         source = (
             f'<dt>许可证</dt><dd>{escape(skill["license"])}</dd>'
             f'<dt>源版本</dt><dd><code>{skill["commit"][:12]}</code></dd>'
@@ -318,7 +375,7 @@ def detail(skill):
 <h1>{title}</h1>
 <p class="lede">{summary}</p>
 <div class="detail-actions"><a class="button button-primary" download href="{root}downloads/{skill['archive']}">下载技能包</a>
-<a class="source-link" href="{root}guide/#doubao-install">豆包怎么安装</a></div>
+{skill_share_links(skill['id'], github_url)}</div>
 </section>
 <section class="panel"><h2>使用示例</h2>
 <div class="example"><div><h3>输入</h3><p>{escape(skill['input'])}</p></div>
@@ -341,7 +398,7 @@ def imported_detail(skill):
     if skill.get("archive"):
         download = f'<a class="button button-primary" download href="../../downloads/{skill["archive"]}">下载技能包</a>'
         verification = f'<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 {skill["checksum"]}</code></details>'
-    guide_link = '<a class="button button-outline" href="../../guide/#doubao-install">豆包怎么安装</a>' if download else ""
+    share_links = skill_share_links(skill["id"], skill.get("url"))
     source_filter = f'../../catalog/?repo={quote(skill["repo"].lower(), safe="")}'
     reason = f'<p>{escape(skill["link_reason"])}</p>' if skill.get("link_reason") else ""
     return f"""
@@ -351,7 +408,8 @@ def imported_detail(skill):
 <h1>{title}</h1>
 <p class="lede">{summary}</p>
 {reason}
-<div class="detail-actions">{download}{guide_link}<a class="source-link" href="{url}">看原文</a></div>
+<div class="detail-actions">{download}{share_links}</div>
+<p id="copy-status" class="sr-only" aria-live="polite"></p>
 </section>
 <details class="panel source-panel">
 <summary>技能来源</summary>
@@ -404,6 +462,7 @@ def trending(data):
 def main():
     skills = load("site/catalog.json")
     trend = load("data/trending.json")
+    history = load("data/star-history.json")
     for skill in skills:
         package(skill)
     imported = load("data/imported.json")["skills"]
@@ -425,7 +484,7 @@ def main():
             file.unlink()
             file.parent.rmdir()
     write(".nojekyll", "")
-    write("index.html", page(BRAND, "./", homepage(skills, trend), "home"))
+    write("index.html", page(BRAND, "./", homepage(skills, trend, history), "home"))
     write("catalog/index.html", page(f"技能库 · {BRAND}", "../", catalog(skills), "catalog"))
     matches = []
     for skill in skills:

@@ -61,6 +61,34 @@ def save(relative, value):
     temporary.replace(target)
 
 
+def cache_star_charts(items):
+    """Cache the public Star History SVGs locally so the site has no chart CDN dependency."""
+    target = ROOT / "docs" / "assets" / "star-history"
+    target.mkdir(parents=True, exist_ok=True)
+    keep = set()
+    for item in items:
+        repo = item["repo"]
+        filename = repo.replace("/", "--").casefold() + ".svg"
+        keep.add(filename)
+        request = Request(
+            "https://api.star-history.com/svg?" + urlencode({"repos": repo, "type": "Date"}),
+            headers={"User-Agent": "llm-skill-room-weekly", "Accept": "image/svg+xml"},
+        )
+        try:
+            with urlopen(request, timeout=20) as response:
+                chart = response.read(1_500_000)
+            if b"<svg" not in chart[:2048]:
+                print(f"Star History did not return SVG for {repo}")
+                continue
+            (target / filename).write_bytes(chart)
+        except (HTTPError, URLError, TimeoutError, OSError) as error:
+            print(f"Could not cache Star History chart for {repo}: {error}")
+
+    for old_chart in target.glob("*.svg"):
+        if old_chart.name not in keep:
+            old_chart.unlink()
+
+
 def skill_files(tree):
     if tree.get("truncated"):
         print("GitHub returned a partial tree")
@@ -156,13 +184,24 @@ def main():
     ]
     ranking.sort(key=lambda item: (-item["growth"], -item["stars"], item["repo"].lower()))
 
-    save("data/star-history.json", history)
-    save("data/trending.json", {
+    trend = {
         "updated": now.strftime("%Y-%m-%d %H:%M"),
         "has_baseline": bool(baseline),
         "ranking": ranking[:12],
         "candidates": candidates[:12],
-    })
+    }
+    save("data/star-history.json", history)
+    save("data/trending.json", trend)
+    weekly_sources, seen = [], set()
+    for item in [*trend["ranking"], *trend["candidates"]]:
+        key = item["repo"].casefold()
+        if key in seen:
+            continue
+        seen.add(key)
+        weekly_sources.append(item)
+        if len(weekly_sources) == 3:
+            break
+    cache_star_charts(weekly_sources)
     print(f"Collected {len(candidates)} Agent Skill repositories, {len(ranking)} with positive weekly growth")
 
 
