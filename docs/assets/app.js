@@ -1,11 +1,19 @@
 const scriptDirectory = new URL(".", document.currentScript.src);
-const catalogUrl = new URL("../", scriptDirectory);
+const siteUrl = new URL("../", scriptDirectory);
+const catalogUrl = new URL("catalog/", siteUrl);
+const currentUrl = new URL(location.href);
+
+if (document.body.dataset.page === "home" && (currentUrl.hash === "#catalog" || currentUrl.searchParams.has("repo"))) {
+  const destination = new URL(catalogUrl);
+  destination.search = currentUrl.search;
+  location.replace(destination);
+}
 const skillCards = [...document.querySelectorAll("[data-category]")];
 const input = document.querySelector("#search-input");
 const categoryButtons = [...document.querySelectorAll("[data-filter]")];
 const batchSize = 12;
 let visibleLimit = batchSize;
-let selectedRepo = new URL(location.href).searchParams.get("repo")?.toLowerCase() || "";
+let selectedRepo = currentUrl.searchParams.get("repo")?.toLowerCase() || "";
 
 function normalize(value) {
   return value.normalize("NFKC").toLocaleLowerCase("zh-CN").trim();
@@ -39,16 +47,25 @@ function resetLimit(category) {
 
 function clearRepo() {
   selectedRepo = "";
+  updateSearchUrl();
+}
+
+function updateSearchUrl() {
   const url = new URL(location.href);
-  url.searchParams.delete("repo");
+  const query = input.value.trim();
+  if (selectedRepo) url.searchParams.set("repo", selectedRepo);
+  else url.searchParams.delete("repo");
+  if (query) url.searchParams.set("q", query);
+  else url.searchParams.delete("q");
   history.replaceState(null, "", url);
 }
 
 function focusResults() {
-  document.querySelector("#catalog-heading").focus();
+  document.querySelector("#result-count").focus();
 }
 
 if (input) {
+  input.value = currentUrl.searchParams.get("q") || "";
   const activeCategory = () => document.querySelector('[data-filter][aria-pressed="true"]').dataset.filter;
   input.addEventListener("input", () => resetLimit(activeCategory()));
   document.querySelector("#show-more").addEventListener("click", () => {
@@ -61,7 +78,8 @@ if (input) {
   });
   document.querySelector("#skill-search").addEventListener("submit", (event) => {
     event.preventDefault();
-    applyFilters(activeCategory());
+    updateSearchUrl();
+    resetLimit(activeCategory());
     focusResults();
   });
   for (const button of categoryButtons) {
@@ -80,11 +98,11 @@ const dialog = document.querySelector("#link-dialog");
 const linkInput = document.querySelector("#github-link");
 const linkResult = document.querySelector("#link-result");
 
-document.querySelector("[data-open-links]").addEventListener("click", () => {
+document.querySelector("[data-open-links]")?.addEventListener("click", () => {
   dialog.showModal();
   linkInput.focus();
 });
-document.querySelector("[data-close-links]").addEventListener("click", () => dialog.close());
+document.querySelector("[data-close-links]")?.addEventListener("click", () => dialog.close());
 
 function parseGitHubLink(value) {
   const url = new URL(value.includes("://") ? value : `https://${value}`);
@@ -105,7 +123,7 @@ function parseGitHubLink(value) {
 }
 
 async function listedSkills() {
-  const response = await fetch(new URL("skills-index.json", catalogUrl));
+  const response = await fetch(new URL("skills-index.json", siteUrl));
   if (!response.ok) throw new Error("Could not load catalog");
   return response.json();
 }
@@ -133,7 +151,7 @@ function link(text, href) {
 }
 
 let lookup = 0;
-document.querySelector("#link-form").addEventListener("submit", async (event) => {
+document.querySelector("#link-form")?.addEventListener("submit", async (event) => {
   event.preventDefault();
   const request = ++lookup;
   linkResult.replaceChildren();
@@ -165,14 +183,13 @@ document.querySelector("#link-form").addEventListener("submit", async (event) =>
     list.className = "sync-matches";
     for (const match of matches) {
       const item = document.createElement("li");
-      item.append(link(match.title, new URL(`skills/${match.id}/`, catalogUrl)));
+      item.append(link(match.title, new URL(`skills/${match.id}/`, siteUrl)));
       list.append(item);
     }
     linkResult.replaceChildren(caption, list);
     if (matches.length > 6 && parsed.suffix.length === 0) {
       const collectionUrl = new URL(catalogUrl);
       collectionUrl.searchParams.set("repo", parsed.repo);
-      collectionUrl.hash = "catalog";
       const all = link("浏览整个仓库", collectionUrl);
       all.className = "button button-outline sync-collection";
       linkResult.append(all);

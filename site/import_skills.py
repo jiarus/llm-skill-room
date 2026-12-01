@@ -376,7 +376,7 @@ def sync(report_path, submitted):
         state["sources"][canonical] = {**result, "checked": checked}
         for number in requests.get(url, []):
             ids = result["ids"]
-            link = f"{CATALOG_URL}skills/{ids[0]}/" if len(ids) == 1 else f"{CATALOG_URL}?repo={quote(repo)}#catalog"
+            link = f"{CATALOG_URL}skills/{ids[0]}/" if len(ids) == 1 else f"{CATALOG_URL}catalog/?repo={quote(repo, safe='')}"
             reports.append((number, f"已收录 {len(ids)} 个技能。网页发布后可查看：[打开技能小屋]({link})。"))
         print(f"Synchronized {repo}: {len(result['ids'])} skills ({len(packages)} new packages)")
     current = {skill_id for source in state["sources"].values() for skill_id in source["ids"]}

@@ -52,18 +52,19 @@ def package(skill):
 
 
 def page(title, root, content, active="", description="中文 AI 技能目录，提供技能包下载和豆包上手教程。"):
-    links = (("skills", "找技能", "#catalog"), ("trending", "热门榜", "trending/"), ("guide", "豆包怎么用", "guide/"))
+    links = (("catalog", "技能库", "catalog/"), ("guide", "豆包教程", "guide/"))
     nav = "".join(
         f'<a href="{root}{href}"' + (' aria-current="page"' if current == active else "") + f'>{label}</a>'
         for current, label, href in links
     )
+    dialog = link_dialog() if active == "catalog" else ""
     return f"""<!doctype html>
 <html lang="zh-CN" data-type="software">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{escape(description, quote=True)}">
-<meta name="theme-color" content="#fcfdfa">
+<meta name="theme-color" content="#fdfdfb">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>{escape(title)}</title>
@@ -71,19 +72,23 @@ def page(title, root, content, active="", description="中文 AI 技能目录，
 <link rel="icon" href="{root}assets/favicon.png" type="image/png">
 <script defer src="{root}assets/app.js"></script>
 </head>
-<body>
+<body data-page="{active}">
 <a class="skip" href="#main">跳到主要内容</a>
 <header class="topbar"><div class="wrap header-inner">
 <a class="brand" href="{root}"><span class="logo" aria-hidden="true"><i></i></span>{BRAND}</a>
 <nav class="site-nav" aria-label="主导航">{nav}</nav>
-<button class="button button-outline link-launch" type="button" data-open-links>粘贴链接</button>
 </div></header>
 <main id="main">{content}</main>
 <footer class="footer"><div class="wrap footer-inner">
-<a class="brand" href="{root}"><span class="logo" aria-hidden="true"><i></i></span>{BRAND}</a>
-<a href="{REPOSITORY}">项目源码</a>
+<span>{BRAND}</span>
+<div class="footer-links"><a href="{root}trending/">热门榜</a><a href="{REPOSITORY}">源码</a></div>
 </div></footer>
-<dialog id="link-dialog" aria-labelledby="link-title">
+{dialog}
+</body></html>"""
+
+
+def link_dialog():
+    return """<dialog id="link-dialog" aria-labelledby="link-title">
 <div class="dialog-inner">
 <button class="close-button" aria-label="关闭" type="button" data-close-links>×</button>
 <h2 id="link-title">用链接找技能</h2>
@@ -97,8 +102,7 @@ def page(title, root, content, active="", description="中文 AI 技能目录，
 </form>
 <div id="link-result" class="link-result" aria-live="polite"></div>
 </div>
-</dialog>
-</body></html>"""
+</dialog>"""
 
 
 def card(skill):
@@ -110,15 +114,14 @@ def card(skill):
     repo = escape(skill.get("repo", "").lower(), quote=True)
     download = ""
     if skill.get("archive"):
-        download = f'<a class="download-link" href="downloads/{skill["archive"]}" download aria-label="下载 {title}">下载</a>'
+        download = f'<a class="download-link" href="../downloads/{skill["archive"]}" download aria-label="下载 {title}">下载</a>'
     else:
-        download = f'<a class="download-link" href="skills/{slug}/">查看来源</a>'
+        download = f'<a class="download-link" href="../skills/{slug}/">查看来源</a>'
     return f"""<article class="skill-card" data-category="{category}" data-repo="{repo}" data-search="{escape(keywords, quote=True)}">
 <div class="card-top">
-<span class="skill-icon {skill['color']}" aria-hidden="true">{ICONS[skill['icon']]}</span>
 <span class="card-category">{label}</span>
 </div>
-<h3><a href="skills/{slug}/">{title}</a></h3>
+<h3><a href="../skills/{slug}/">{title}</a></h3>
 <p>{escape(skill['summary'])}</p>
 <div class="card-foot">
 <span>{escape(skill['author'])}</span>
@@ -126,11 +129,7 @@ def card(skill):
 </div></article>"""
 
 
-def homepage(skills):
-    filters = "".join(
-        f'<button type="button" class="filter" data-filter="{category}" aria-pressed="false">{CATEGORY_LABELS[category]}</button>'
-        for category in CATEGORY_ORDER if any(skill["category"] == category for skill in skills)
-    )
+def homepage():
     featured = "".join(
         f"""<a class="task-card" href="skills/{slug}/">
 <div class="task-image"><img src="assets/task-{image}.webp" width="500" height="390" loading="lazy" decoding="async" alt=""></div>
@@ -138,41 +137,47 @@ def homepage(skills):
         for slug, title, summary, image in FEATURED_TASKS
     )
     return f"""
-<section class="hero-shell" aria-labelledby="home-heading">
-<div class="wrap hero">
+<section class="wrap hero" aria-labelledby="home-heading">
 <div class="hero-copy">
-<h1 id="home-heading">给豆包<br><em>加个技能。</em></h1>
-<p class="hero-description">选个任务，下载技能，跟着教程用起来。</p>
-<form id="skill-search" class="search" role="search" action="#catalog">
-<label class="sr-only" for="search-input">搜索技能</label>
-<div class="search-field"><span class="search-icon" aria-hidden="true"></span>
-<input id="search-input" type="search" placeholder="试试「会议纪要」" autocomplete="off">
-<button class="button button-primary" type="submit">搜索</button></div>
-</form>
-<a class="hero-guide-link" href="guide/">豆包怎么用</a>
+<h1 id="home-heading">给豆包加个技能</h1>
+<p>下载技能包，跟着教程就能用。</p>
+<a class="button button-primary" href="catalog/">浏览技能</a>
 </div>
 <picture class="hero-art" aria-hidden="true"><source media="(max-width: 650px)" srcset="assets/fresh-hero-mobile.webp"><img src="assets/fresh-hero.webp" width="1260" height="840" alt="" fetchpriority="high"></picture>
-</div>
 </section>
 <section class="wrap featured" aria-labelledby="featured-title">
-<div class="section-heading"><h2 id="featured-title">挑个任务开始</h2><a href="#catalog">查看全部技能</a></div>
+<h2 id="featured-title">从这三个开始</h2>
 <div class="task-grid">{featured}</div>
 </section>
-<section class="getting-started" aria-labelledby="guide-promo-heading">
-<div class="wrap getting-started-inner"><div><h2 id="guide-promo-heading">第一次装技能？</h2><p>电脑跟着装，手机先试一句话。</p></div>
-<a class="button button-outline" href="guide/">看豆包教程</a></div>
-</section>
+<div class="wrap tutorial-note">
+<p>第一次安装技能？</p>
+<a href="guide/">看豆包教程</a>
+</div>"""
+
+
+def catalog(skills):
+    filters = "".join(
+        f'<button type="button" class="filter" data-filter="{category}" aria-pressed="false">{CATEGORY_LABELS[category]}</button>'
+        for category in CATEGORY_ORDER if any(skill["category"] == category for skill in skills)
+    )
+    return f"""
 <section class="catalog wrap" id="catalog" aria-labelledby="catalog-heading">
-<div class="section-heading"><h2 id="catalog-heading" tabindex="-1">挑个技能</h2><p id="result-count" aria-live="polite">共 {len(skills)} 个技能</p></div>
+<div class="catalog-heading">
+<h1 id="catalog-heading">技能库</h1>
+<button class="button button-outline" type="button" data-open-links>粘贴 GitHub 链接</button>
+</div>
+<form id="skill-search" class="search" role="search" action="./">
+<label class="sr-only" for="search-input">搜索技能</label>
+<div class="search-field"><span class="search-icon" aria-hidden="true"></span>
+<input id="search-input" name="q" type="search" placeholder="搜「会议纪要」或「做封面」" autocomplete="off">
+<button class="button button-primary" type="submit">搜索</button></div>
+</form>
 <div class="filters" aria-label="按分类筛选"><button type="button" class="filter" data-filter="" aria-pressed="true">全部技能</button>{filters}</div>
 <div id="repo-filter" class="repo-filter" hidden><p></p><button class="button button-outline" type="button" data-clear-repo>清除仓库筛选</button></div>
+<p id="result-count" tabindex="-1" aria-live="polite">共 {len(skills)} 个技能</p>
 <div class="grid" id="skill-grid">{''.join(card(skill) for skill in skills)}</div>
 <div class="catalog-more"><button class="button button-outline" id="show-more" type="button" hidden>显示更多技能</button></div>
 <div class="empty" id="search-empty" hidden><h3>没找到这个技能</h3><p>试试「写作」或「会议」这样的短词。</p><button class="button button-outline" type="button" data-reset>查看全部技能</button></div>
-</section>
-<section class="wrap handrail">
-<h2>热门技能</h2>
-<a class="button button-primary" href="trending/">查看周榜</a>
 </section>"""
 
 
@@ -192,7 +197,7 @@ def detail(skill):
         source = "<dt>版本</dt><dd>1.0.0</dd>"
     return f"""
 <div class="wrap narrow content-page">
-<a class="back" href="{root}#catalog">返回技能目录</a>
+<a class="back" href="{root}catalog/">返回技能库</a>
 <section class="detail-head">
 <span class="skill-icon {skill['color']}" aria-hidden="true">{ICONS[skill['icon']]}</span>
 <p class="eyebrow">{escape(skill['category'])}</p>
@@ -222,7 +227,7 @@ def imported_detail(skill):
         download = f'<a class="button button-primary" download href="../../downloads/{skill["archive"]}">下载技能包</a>'
         verification = f'<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 {skill["checksum"]}</code></details>'
     guide_link = '<a class="button button-outline" href="../../guide/">豆包怎么用</a>' if download else ""
-    source_filter = f'../../?repo={quote(skill["repo"].lower(), safe="")}#catalog'
+    source_filter = f'../../catalog/?repo={quote(skill["repo"].lower(), safe="")}'
     reason = f'<p>{escape(skill["link_reason"])}</p>' if skill.get("link_reason") else ""
     return f"""
 <div class="wrap narrow content-page">
@@ -271,7 +276,7 @@ def trending(data):
                       if data["updated"] else "点击名称可查看 GitHub 上的原始技能目录。")
     discovery = f'<section class="trend-section"><h2>近期收录</h2><p class="muted">{candidate_copy}</p><ul class="trend-list">{candidate_rows}</ul></section>' if candidates else ""
     return f"""<div class="wrap narrow content-page">
-<a class="back" href="../">返回技能目录</a>
+<a class="back" href="../catalog/">返回技能库</a>
 <section class="detail-head trend-head">
 <p class="eyebrow"><span></span> GitHub</p><h1>技能周榜</h1>
 <p class="lede">每天发现包含 Agent Skills 的公开仓库。榜单按来源仓库近 7 天的净增 Star 排序，每个仓库展示一个技能。</p>{updated}
@@ -305,7 +310,8 @@ def main():
             file.unlink()
             file.parent.rmdir()
     write(".nojekyll", "")
-    write("index.html", page(BRAND, "./", homepage(skills), "skills"))
+    write("index.html", page(BRAND, "./", homepage(), "home"))
+    write("catalog/index.html", page(f"技能库 · {BRAND}", "../", catalog(skills), "catalog"))
     matches = []
     for skill in skills:
         content = imported_detail(skill) if skill.get("imported") else detail(skill)
