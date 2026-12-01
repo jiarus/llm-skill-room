@@ -13,11 +13,42 @@ BRAND = "大模型技能小屋"
 ICONS = {"video": "▷", "notes": "☷", "idea": "✧", "picture": "▧", "layout": "▤", "code": "⌘"}
 CATEGORY_ORDER = ("内容创作", "办公效率", "设计视觉", "开发工具", "GitHub 同步")
 CATEGORY_LABELS = {"内容创作": "写作", "办公效率": "办公", "设计视觉": "做图", "开发工具": "编程", "GitHub 同步": "开源技能"}
-FEATURED_TASKS = (
-    ("article-to-video", "写口播", "把文章改成短视频脚本", "voice"),
-    ("meeting-notes", "整理会议", "提取结论和待办", "notes"),
-    ("image-prompt", "做封面", "把想法变成画面描述", "cover"),
-)
+TRY_TASKS = {
+    "meeting-notes": {
+        "title": "整理会议",
+        "label": "会议记录",
+        "placeholder": "粘贴会议笔记或录音转写",
+        "choice": "输出格式",
+        "options": ("行动清单", "完整纪要"),
+        "instructions": {
+            "行动清单": "把下面的会议记录整理成行动清单。列出每项任务、负责人和截止时间，再单列待确认事项。原文没提到的信息标为「未明确」。",
+            "完整纪要": "把下面的会议记录整理成简洁的纪要。按结论、待办和待确认事项分段。待办写明负责人和截止时间，原文没提到的信息标为「未明确」。",
+        },
+    },
+    "article-to-video": {
+        "title": "写口播",
+        "label": "文章或素材",
+        "placeholder": "粘贴文章，或者写下你想讲的内容",
+        "choice": "视频时长",
+        "options": ("60 秒", "30 秒", "90 秒"),
+        "instructions": {
+            duration: f"把下面的素材改成一条 {duration}的中文短视频口播。开头用一句话点出问题，正文用自然的口语讲清要点，结尾给一个具体建议。按时间段列出口播、画面和字幕，只使用素材里的事实。"
+            for duration in ("60 秒", "30 秒", "90 秒")
+        },
+        "sample": "很多人迟迟写不出第一篇文章，因为总想一遍写完美。试试每天只写 20 分钟。计时结束就保存草稿，从里面挑一句最希望别人记住的话。第二天从这句话继续。第一篇的目标是发出来。",
+    },
+    "image-prompt": {
+        "title": "做封面",
+        "label": "封面想法",
+        "placeholder": "写下主题，比如「给读书笔记做一张封面」",
+        "choice": "画面比例",
+        "options": ("横版 16:9", "方图 1:1", "竖版 3:4"),
+        "instructions": {
+            ratio: f"根据下面的想法写一条用于生成{ratio}封面的中文指令。说清主体、构图、色彩和光线，给后期添加标题留出干净的空间，不要求模型在画面生成文字。只输出一条可直接用于生图的指令。"
+            for ratio in ("横版 16:9", "方图 1:1", "竖版 3:4")
+        },
+    },
+}
 
 
 def load(relative):
@@ -58,19 +89,21 @@ def page(title, root, content, active="", description="中文 AI 技能目录，
         for current, label, href in links
     )
     dialog = link_dialog() if active == "catalog" else ""
+    try_script = '<script defer src="./assets/try.js"></script>' if active == "home" else ""
     return f"""<!doctype html>
 <html lang="zh-CN" data-type="software">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{escape(description, quote=True)}">
-<meta name="theme-color" content="#fdfdfb">
+<meta name="theme-color" content="#f8fafb">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>{escape(title)}</title>
 <link rel="stylesheet" href="{root}assets/styles.css">
 <link rel="icon" href="{root}assets/favicon.png" type="image/png">
 <script defer src="{root}assets/app.js"></script>
+{try_script}
 </head>
 <body data-page="{active}">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -129,30 +162,77 @@ def card(skill):
 </div></article>"""
 
 
-def homepage():
-    featured = "".join(
-        f"""<a class="task-card" href="skills/{slug}/">
-<div class="task-image"><img src="assets/task-{image}.webp" width="500" height="390" loading="lazy" decoding="async" alt=""></div>
-<div class="task-caption"><h3>{title}</h3><p>{summary}</p></div></a>"""
-        for slug, title, summary, image in FEATURED_TASKS
+def try_panel(slug, task, skill, selected):
+    options = "".join(
+        f'<option value="{escape(task["instructions"][name], quote=True)}">{escape(name)}</option>'
+        for name in task["options"]
     )
-    return f"""
-<section class="wrap hero" aria-labelledby="home-heading">
-<div class="hero-copy">
-<h1 id="home-heading">给豆包加个技能</h1>
-<p>下载技能包，跟着教程就能用。</p>
-<a class="button button-primary" href="catalog/">浏览技能</a>
+    hidden = "" if selected else " hidden"
+    sample = escape(task.get("sample", skill["input"]))
+    return f"""<div class="try-panel" id="try-{slug}" role="tabpanel" aria-labelledby="tab-{slug}"{hidden}>
+<form class="try-form">
+<div class="try-form-heading">
+<label for="material-{slug}">{task["label"]}</label>
+<button class="text-button" type="button" data-use-sample>填入示例</button>
 </div>
-<picture class="hero-art" aria-hidden="true"><source media="(max-width: 650px)" srcset="assets/fresh-hero-mobile.webp"><img src="assets/fresh-hero.webp" width="1260" height="840" alt="" fetchpriority="high"></picture>
-</section>
-<section class="wrap featured" aria-labelledby="featured-title">
-<h2 id="featured-title">从这三个开始</h2>
-<div class="task-grid">{featured}</div>
-</section>
-<div class="wrap tutorial-note">
-<p>第一次安装技能？</p>
-<a href="guide/">看豆包教程</a>
+<textarea id="material-{slug}" rows="4" required maxlength="16000" placeholder="{task['placeholder']}"></textarea>
+<template class="try-sample">{sample}</template>
+<div class="try-option">
+<label for="option-{slug}">{task["choice"]}</label>
+<select id="option-{slug}">{options}</select>
+</div>
+<div class="try-actions">
+<button class="button button-primary" type="submit">复制指令</button>
+<a href="https://www.doubao.com/chat/" target="_blank" rel="noopener">打开豆包</a>
+</div>
+<p class="try-status" aria-live="polite"></p>
+<div class="try-fallback" hidden><label for="prompt-{slug}">可手动复制的指令</label>
+<textarea id="prompt-{slug}" rows="4" readonly></textarea></div>
+<details class="try-preview" hidden><summary>查看将复制的指令</summary><p></p></details>
+</form>
+<aside class="try-example">
+<h3>示例结果</h3>
+<p>{escape(skill['output'])}</p>
+<a href="skills/{slug}/">了解并下载技能</a>
+</aside>
 </div>"""
+
+
+def homepage(skills):
+    skills_by_id = {skill["id"]: skill for skill in skills}
+    tabs = []
+    panels = []
+    for index, (slug, task) in enumerate(TRY_TASKS.items()):
+        selected = index == 0
+        tabs.append(
+            f'<button type="button" role="tab" id="tab-{slug}" aria-controls="try-{slug}" '
+            f'aria-selected="{str(selected).lower()}" tabindex="{0 if selected else -1}">{task["title"]}</button>'
+        )
+        panels.append(try_panel(slug, task, skills_by_id[slug], selected))
+    return f"""
+<section class="wrap home-cover" aria-labelledby="home-heading">
+<div class="cover-copy">
+<h1 id="home-heading">把手头的事，<br><mark>交给豆包</mark>。</h1>
+<p>从一段会议记录、一篇文章，<br>或一个封面想法开始。</p>
+<a class="button button-primary" href="#try">选一件事试试</a>
+</div>
+<figure class="cover-art"><img src="assets/paper-flight.webp" width="1200" height="800" alt="" fetchpriority="high"></figure>
+</section>
+<section class="wrap workbench" id="try" aria-labelledby="try-heading">
+<div class="workbench-heading">
+<h2 id="try-heading">今天想做什么？</h2>
+<p>填好素材，复制指令到豆包。</p>
+</div>
+<noscript><p>启动浏览器的 JavaScript 后可使用指令工具，也可直接<a href="catalog/">浏览技能库</a>。</p></noscript>
+<div class="try-controls" hidden>
+<div class="try-tabs" role="tablist" aria-label="选择任务">{''.join(tabs)}</div>
+{''.join(panels)}
+</div>
+</section>
+<section class="wrap library-note" aria-labelledby="library-heading">
+<h2 id="library-heading">想找更多技能？</h2>
+<a class="button button-outline" href="catalog/">浏览技能库</a>
+</section>"""
 
 
 def catalog(skills):
@@ -185,6 +265,7 @@ def detail(skill):
     root = "../../"
     slug = skill["id"]
     title = escape(skill["title"])
+    try_link = f'<a class="button button-outline" href="{root}?task={slug}#try">先在豆包试用</a>' if slug in TRY_TASKS else ""
     source = ""
     if "repo" in skill:
         url = f"https://github.com/{skill['repo']}/tree/{skill['commit']}/{skill['path']}"
@@ -204,7 +285,7 @@ def detail(skill):
 <h1>{title}</h1>
 <p class="lede">{escape(skill['summary'])}</p>
 <div class="detail-actions"><a class="button button-primary" download href="{root}downloads/{skill['archive']}">下载技能包</a>
-<a class="button button-outline" href="{root}guide/">豆包怎么用</a></div>
+{try_link}<a class="source-link" href="{root}guide/">豆包怎么用</a></div>
 </section>
 <section class="panel"><h2>使用示例</h2>
 <div class="example"><div><h3>输入</h3><p>{escape(skill['input'])}</p></div>
@@ -310,7 +391,7 @@ def main():
             file.unlink()
             file.parent.rmdir()
     write(".nojekyll", "")
-    write("index.html", page(BRAND, "./", homepage(), "home"))
+    write("index.html", page(BRAND, "./", homepage(skills), "home"))
     write("catalog/index.html", page(f"技能库 · {BRAND}", "../", catalog(skills), "catalog"))
     matches = []
     for skill in skills:
