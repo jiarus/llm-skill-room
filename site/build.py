@@ -196,6 +196,7 @@ def inline_markdown(text):
     content = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", content)
     content = re.sub(r"\[([^\]]+)\]\((https://[^\s)]+)\)",
                      r'<a href="\2" target="_blank" rel="noopener noreferrer">\1</a>', content)
+    content = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", content)
     return content
 
 
