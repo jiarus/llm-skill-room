@@ -27,7 +27,7 @@ NOTICE_FILES = {"notice", "notice.txt", "notice.md"}
 ARCHIVE_LIMIT = 32 * 1024 * 1024
 SKILL_LIMIT = 4 * 1024 * 1024
 SYNC_LIMIT = 96 * 1024 * 1024
-MAX_SKILLS = 220
+MAX_SKILLS = 400
 
 
 class SourceError(ValueError):
@@ -143,7 +143,18 @@ def manifests(entries, scope):
     if filename in entries:
         return [filename]
     prefix = f"{scope}/" if scope else ""
-    return sorted(path for path in entries if path.startswith(prefix) and path.endswith("/SKILL.md"))
+    candidates = sorted(path for path in entries if path.startswith(prefix) and path.endswith("/SKILL.md"))
+    if not scope:
+        catalog = [path for path in candidates if path.startswith("skills/")]
+        if catalog:
+            candidates = catalog
+    # A skill may contain examples with their own manifests. Keep the outer skill.
+    folders = {path.rpartition("/")[0] for path in candidates}
+    return [
+        path for path in candidates if not any(
+            parent.as_posix() in folders for parent in Path(path).parent.parents
+        )
+    ]
 
 
 def metadata(content, fallback):
@@ -263,6 +274,7 @@ def import_source(url, previous, existing, curated, budget):
         paths = manifests(entries, scope)
         if not paths:
             raise SourceError("该位置没有找到 SKILL.md。请检查链接是否指向技能目录。")
+        print(f"Discovered {len(paths)} standalone skill manifests in {repo}")
         if len(paths) > MAX_SKILLS:
             raise SourceError("仓库的技能数量超出一次同步容量，请提交具体技能目录。")
         for manifest in paths:
