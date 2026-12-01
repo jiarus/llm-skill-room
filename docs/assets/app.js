@@ -67,14 +67,6 @@ if (input) {
   for (const button of categoryButtons) {
     button.addEventListener("click", () => resetLimit(button.dataset.filter));
   }
-  for (const button of document.querySelectorAll("[data-query]")) {
-    button.addEventListener("click", () => {
-      input.value = button.dataset.query;
-      clearRepo();
-      resetLimit("");
-      focusResults();
-    });
-  }
   document.querySelector("[data-reset]").addEventListener("click", () => {
     input.value = "";
     clearRepo();
@@ -158,10 +150,10 @@ document.querySelector("#link-form").addEventListener("submit", async (event) =>
     if (request !== lookup) return;
     if (!matches.length) {
       const message = document.createElement("p");
-      message.textContent = "这个链接还没有收录。提交后会自动查找技能，并为符合镜像条件的文件生成 ZIP。";
+      message.textContent = "这个技能还没收录。可以提交链接，让小屋帮你找。";
       const note = document.createElement("p");
       note.className = "sync-note";
-      note.textContent = "提交需要 GitHub 登录。完成后会在提交页回复收录结果。";
+      note.textContent = "需登录 GitHub。收录结果会发到提交页。";
       const submit = link("提交自动同步", `https://github.com/jiarus/llm-skill-room/issues/new?title=${encodeURIComponent("自动收录技能")}&body=${encodeURIComponent(parsed.url)}`);
       submit.className = "button button-primary";
       linkResult.replaceChildren(message, submit, note);

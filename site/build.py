@@ -12,6 +12,12 @@ REPOSITORY = "https://github.com/jiarus/llm-skill-room"
 BRAND = "大模型技能小屋"
 ICONS = {"video": "▷", "notes": "☷", "idea": "✧", "picture": "▧", "layout": "▤", "code": "⌘"}
 CATEGORY_ORDER = ("内容创作", "办公效率", "设计视觉", "开发工具", "GitHub 同步")
+CATEGORY_LABELS = {"内容创作": "写作", "办公效率": "办公", "设计视觉": "做图", "开发工具": "编程", "GitHub 同步": "开源技能"}
+FEATURED_TASKS = (
+    ("article-to-video", "写口播", "把文章改成短视频脚本", "voice"),
+    ("meeting-notes", "整理会议", "提取结论和待办", "notes"),
+    ("image-prompt", "做封面", "把想法变成画面描述", "cover"),
+)
 
 
 def load(relative):
@@ -45,8 +51,8 @@ def package(skill):
     skill["checksum"] = hashlib.sha256(data).hexdigest()
 
 
-def page(title, root, content, active="", description="中文 AI 技能目录与 GitHub 周榜，支持直接下载技能包。"):
-    links = (("skills", "技能目录", ""), ("trending", "GitHub 周榜", "trending/"), ("guide", "安装指南", "guide/"))
+def page(title, root, content, active="", description="中文 AI 技能目录，提供技能包下载和豆包上手教程。"):
+    links = (("skills", "找技能", "#catalog"), ("trending", "热门榜", "trending/"), ("guide", "豆包怎么用", "guide/"))
     nav = "".join(
         f'<a href="{root}{href}"' + (' aria-current="page"' if current == active else "") + f'>{label}</a>'
         for current, label, href in links
@@ -57,7 +63,7 @@ def page(title, root, content, active="", description="中文 AI 技能目录与
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{escape(description, quote=True)}">
-<meta name="theme-color" content="#0d1526">
+<meta name="theme-color" content="#fcfdfa">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>{escape(title)}</title>
@@ -70,20 +76,20 @@ def page(title, root, content, active="", description="中文 AI 技能目录与
 <header class="topbar"><div class="wrap header-inner">
 <a class="brand" href="{root}"><span class="logo" aria-hidden="true"><i></i></span>{BRAND}</a>
 <nav class="site-nav" aria-label="主导航">{nav}</nav>
-<button class="button button-outline link-launch" type="button" data-open-links><span aria-hidden="true">⌘</span> GitHub 链接</button>
+<button class="button button-outline link-launch" type="button" data-open-links>粘贴链接</button>
 </div></header>
 <main id="main">{content}</main>
 <footer class="footer"><div class="wrap footer-inner">
 <a class="brand" href="{root}"><span class="logo" aria-hidden="true"><i></i></span>{BRAND}</a>
-<a href="{REPOSITORY}">查看项目源码</a>
+<a href="{REPOSITORY}">项目源码</a>
 </div></footer>
 <dialog id="link-dialog" aria-labelledby="link-title">
 <div class="dialog-inner">
 <button class="close-button" aria-label="关闭" type="button" data-close-links>×</button>
-<h2 id="link-title">查找 GitHub 技能</h2>
-<p>粘贴 GitHub 仓库或技能目录链接。已有技能可以直接下载，缺少的技能可以提交自动同步。</p>
+<h2 id="link-title">用链接找技能</h2>
+<p>有 GitHub 链接？粘贴后就能查找或收录。</p>
 <form id="link-form">
-<label for="github-link">GitHub 仓库或技能链接</label>
+<label for="github-link">GitHub 链接</label>
 <div class="link-fields">
 <input type="text" id="github-link" inputmode="url" autocomplete="off" placeholder="https://github.com/作者/仓库" required>
 <button class="button button-primary" type="submit">查找技能</button>
@@ -98,15 +104,16 @@ def page(title, root, content, active="", description="中文 AI 技能目录与
 def card(skill):
     slug = skill["id"]
     title = escape(skill["title"])
-    label = escape(skill["category"])
+    category = escape(skill["category"])
+    label = escape(CATEGORY_LABELS.get(skill["category"], skill["category"]))
     keywords = " ".join([skill["title"], skill["summary"], skill["author"], slug, *skill["keywords"]])
     repo = escape(skill.get("repo", "").lower(), quote=True)
     download = ""
     if skill.get("archive"):
-        download = f'<a class="download-link" href="downloads/{skill["archive"]}" download aria-label="下载 {title}"><span aria-hidden="true">↓</span> 下载 ZIP</a>'
+        download = f'<a class="download-link" href="downloads/{skill["archive"]}" download aria-label="下载 {title}">下载</a>'
     else:
         download = f'<a class="download-link" href="skills/{slug}/">查看来源</a>'
-    return f"""<article class="skill-card" data-category="{label}" data-repo="{repo}" data-search="{escape(keywords, quote=True)}">
+    return f"""<article class="skill-card" data-category="{category}" data-repo="{repo}" data-search="{escape(keywords, quote=True)}">
 <div class="card-top">
 <span class="skill-icon {skill['color']}" aria-hidden="true">{ICONS[skill['icon']]}</span>
 <span class="card-category">{label}</span>
@@ -119,55 +126,52 @@ def card(skill):
 </div></article>"""
 
 
-def homepage(skills, trend):
+def homepage(skills):
     filters = "".join(
-        f'<button type="button" class="filter" data-filter="{category}" aria-pressed="false">{category}</button>'
+        f'<button type="button" class="filter" data-filter="{category}" aria-pressed="false">{CATEGORY_LABELS[category]}</button>'
         for category in CATEGORY_ORDER if any(skill["category"] == category for skill in skills)
     )
-    trend_copy = ("按近 7 天新增 Star 浏览 GitHub 上值得关注的技能。"
-                  if trend["ranking"] else "浏览自动收录的 GitHub 技能，查看近 7 天热度的采集进度。")
-    featured = next(skill for skill in skills if skill["id"] == "article-to-video")
-    example_lines = "".join(f"<li>{escape(line)}</li>" for line in featured["output"].splitlines())
+    featured = "".join(
+        f"""<a class="task-card" href="skills/{slug}/">
+<div class="task-image"><img src="assets/task-{image}.webp" width="500" height="390" loading="lazy" decoding="async" alt=""></div>
+<div class="task-caption"><h3>{title}</h3><p>{summary}</p></div></a>"""
+        for slug, title, summary, image in FEATURED_TASKS
+    )
     return f"""
 <section class="hero-shell" aria-labelledby="home-heading">
 <div class="wrap hero">
 <div class="hero-copy">
-<h1 id="home-heading">好用的 AI 技能，<br><em>直接下载。</em></h1>
-<p class="hero-description">按任务搜索技能包，下载后导入你的 AI 工具。也可以粘贴 GitHub 链接，查找或同步开源技能。</p>
+<h1 id="home-heading">给豆包<br><em>加个技能。</em></h1>
+<p class="hero-description">选个任务，下载技能，跟着教程用起来。</p>
 <form id="skill-search" class="search" role="search" action="#catalog">
-<label for="search-input">搜索技能</label>
+<label class="sr-only" for="search-input">搜索技能</label>
 <div class="search-field"><span class="search-icon" aria-hidden="true"></span>
-<input id="search-input" type="search" placeholder="例如：写口播脚本、做封面" autocomplete="off">
-<button class="button button-primary" type="submit">搜索技能</button></div>
+<input id="search-input" type="search" placeholder="试试「会议纪要」" autocomplete="off">
+<button class="button button-primary" type="submit">搜索</button></div>
 </form>
-<div class="suggestions"><span>常用搜索</span>
-<button type="button" data-query="口播脚本">口播脚本</button>
-<button type="button" data-query="会议纪要">会议纪要</button>
-<button type="button" data-query="生图提示词">生图提示词</button>
+<a class="hero-guide-link" href="guide/">豆包怎么用</a>
 </div>
+<picture class="hero-art" aria-hidden="true"><source media="(max-width: 650px)" srcset="assets/fresh-hero-mobile.webp"><img src="assets/fresh-hero.webp" width="1260" height="840" alt="" fetchpriority="high"></picture>
 </div>
-<article class="hero-example" aria-labelledby="featured-heading">
-<div class="example-top">
-<div><p class="example-kicker">使用示例</p><h2 id="featured-heading">{escape(featured["title"])}</h2></div>
-<img src="assets/skill-house.webp" width="960" height="720" alt="" fetchpriority="high">
-</div>
-<div class="example-content">
-<p class="preview-label">输入</p><p class="preview-input">{escape(featured["input"])}</p>
-<p class="preview-label">示例输出</p><ul class="preview-output">{example_lines}</ul>
-</div>
-<a class="button button-outline" href="skills/{featured['id']}/">查看技能详情</a>
-</article>
-</div></section>
+</section>
+<section class="wrap featured" aria-labelledby="featured-title">
+<div class="section-heading"><h2 id="featured-title">挑个任务开始</h2><a href="#catalog">查看全部技能</a></div>
+<div class="task-grid">{featured}</div>
+</section>
+<section class="getting-started" aria-labelledby="guide-promo-heading">
+<div class="wrap getting-started-inner"><div><h2 id="guide-promo-heading">第一次装技能？</h2><p>电脑跟着装，手机先试一句话。</p></div>
+<a class="button button-outline" href="guide/">看豆包教程</a></div>
+</section>
 <section class="catalog wrap" id="catalog" aria-labelledby="catalog-heading">
-<div class="section-heading"><h2 id="catalog-heading" tabindex="-1">浏览技能</h2><p id="result-count" aria-live="polite">共 {len(skills)} 个技能</p></div>
+<div class="section-heading"><h2 id="catalog-heading" tabindex="-1">挑个技能</h2><p id="result-count" aria-live="polite">共 {len(skills)} 个技能</p></div>
 <div class="filters" aria-label="按分类筛选"><button type="button" class="filter" data-filter="" aria-pressed="true">全部技能</button>{filters}</div>
 <div id="repo-filter" class="repo-filter" hidden><p></p><button class="button button-outline" type="button" data-clear-repo>清除仓库筛选</button></div>
 <div class="grid" id="skill-grid">{''.join(card(skill) for skill in skills)}</div>
 <div class="catalog-more"><button class="button button-outline" id="show-more" type="button" hidden>显示更多技能</button></div>
-<div class="empty" id="search-empty" hidden><h3>没有找到匹配的技能</h3><p>试试更短的关键词，或者换一个分类。</p><button class="button button-outline" type="button" data-reset>查看全部技能</button></div>
+<div class="empty" id="search-empty" hidden><h3>没找到这个技能</h3><p>试试「写作」或「会议」这样的短词。</p><button class="button button-outline" type="button" data-reset>查看全部技能</button></div>
 </section>
 <section class="wrap handrail">
-<div><h2>GitHub 技能周榜</h2><p>{trend_copy}</p></div>
+<h2>热门技能</h2>
 <a class="button button-primary" href="trending/">查看周榜</a>
 </section>"""
 
@@ -194,18 +198,18 @@ def detail(skill):
 <p class="eyebrow">{escape(skill['category'])}</p>
 <h1>{title}</h1>
 <p class="lede">{escape(skill['summary'])}</p>
-<div class="detail-actions"><a class="button button-primary" download href="{root}downloads/{skill['archive']}"><span aria-hidden="true">↓</span> 下载技能包 <small>{skill['size']}</small></a>
-<a class="button button-outline" href="{root}guide/">查看安装指南</a></div>
+<div class="detail-actions"><a class="button button-primary" download href="{root}downloads/{skill['archive']}">下载技能包</a>
+<a class="button button-outline" href="{root}guide/">豆包怎么用</a></div>
 </section>
 <section class="panel"><h2>使用示例</h2>
 <div class="example"><div><h3>输入</h3><p>{escape(skill['input'])}</p></div>
 <div><h3>示例输出</h3><p>{escape(skill['output'])}</p></div></div>
 <div class="prompt-row"><p id="example-prompt">{escape(skill['prompt'])}</p><button type="button" class="button button-outline" data-copy="example-prompt">复制示例指令</button></div>
 <p id="copy-status" class="sr-only" aria-live="polite"></p></section>
-<section class="panel"><h2>使用前准备</h2><p>{escape(skill['requirements'])}</p>
+<details class="panel source-panel"><summary>使用条件与来源</summary><p>{escape(skill['requirements'])}</p>
 <dl class="metadata"><dt>作者</dt><dd>{escape(skill['author'])}</dd>{source}</dl>
-<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 {skill['checksum']}</code></details>
-</section>
+<details><summary>文件校验值</summary><code class="checksum">SHA-256 {skill['checksum']}</code></details>
+</details>
 </div>"""
 
 
@@ -215,29 +219,28 @@ def imported_detail(skill):
     download = ""
     verification = ""
     if skill.get("archive"):
-        download = f'<a class="button button-primary" download href="../../downloads/{skill["archive"]}">下载技能包 <small>{skill["size"]}</small></a>'
+        download = f'<a class="button button-primary" download href="../../downloads/{skill["archive"]}">下载技能包</a>'
         verification = f'<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 {skill["checksum"]}</code></details>'
+    guide_link = '<a class="button button-outline" href="../../guide/">豆包怎么用</a>' if download else ""
     source_filter = f'../../?repo={quote(skill["repo"].lower(), safe="")}#catalog'
     reason = f'<p>{escape(skill["link_reason"])}</p>' if skill.get("link_reason") else ""
     return f"""
 <div class="wrap narrow content-page">
 <a class="back" href="{source_filter}">浏览同仓库技能</a>
 <section class="detail-head">
-<p class="eyebrow"><span></span> GitHub 同步</p>
 <h1>{title}</h1>
 <p class="lede">{escape(skill["summary"])}</p>
-<div class="detail-actions">{download}<a class="button button-outline" href="{url}">在 GitHub 查看原文</a></div>
-</section>
-<section class="panel">
-<h2>技能来源</h2>
 {reason}
+<div class="detail-actions">{download}{guide_link}<a class="source-link" href="{url}">看原文</a></div>
+</section>
+<details class="panel source-panel">
+<summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="{url}">{escape(skill["repo"])}</a></dd>
 <dt>技能名称</dt><dd><code>{escape(skill["name"])}</code></dd>
 <dt>源版本</dt><dd><code>{escape(skill["commit"][:12])}</code></dd>
 <dt>许可</dt><dd>{escape(skill.get("license") or "见作者原仓库")}</dd></dl>
 {verification}
-<p><a href="../../guide/">查看安装指南</a></p>
-</section></div>"""
+</details></div>"""
 
 
 def trend_row(item, rank=None):
@@ -302,7 +305,7 @@ def main():
             file.unlink()
             file.parent.rmdir()
     write(".nojekyll", "")
-    write("index.html", page(BRAND, "./", homepage(skills, trend), "skills"))
+    write("index.html", page(BRAND, "./", homepage(skills), "skills"))
     matches = []
     for skill in skills:
         content = imported_detail(skill) if skill.get("imported") else detail(skill)
@@ -316,7 +319,9 @@ def main():
     write("skills-index.json", json.dumps(matches, ensure_ascii=False, separators=(",", ":")) + "\n")
     write("trending/index.html", page(f"GitHub 周榜 · {BRAND}", "../", trending(trend), "trending"))
     guide = (ROOT / "site" / "guide.html").read_text(encoding="utf-8")
-    write("guide/index.html", page(f"安装指南 · {BRAND}", "../", guide, "guide"))
+    example_archive = next(skill["archive"] for skill in skills if skill["id"] == "article-to-video")
+    guide = guide.replace("{{example_archive}}", example_archive)
+    write("guide/index.html", page(f"豆包怎么用 · {BRAND}", "../", guide, "guide"))
 
 
 if __name__ == "__main__":
