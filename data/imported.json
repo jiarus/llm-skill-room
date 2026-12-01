@@ -322,21 +322,28 @@
         "github-work-flow-optimizer-c6ebcea471",
         "github-yesterday-reconstruction-9756f4e2d4"
       ],
-      "checked": "2026-12-01T06:23Z"
+      "checked": "2026-12-01T06:30Z"
     },
     "https://github.com/mattpocock/skills/tree/main/skills/engineering/ask-matt": {
       "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
       "ids": [
         "github-ask-matt-a629a3fc82"
       ],
-      "checked": "2026-12-01T06:23Z"
+      "checked": "2026-12-01T06:30Z"
     },
     "https://github.com/obra/superpowers/tree/main/skills/brainstorming": {
       "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
       "ids": [
         "github-brainstorming-d5ce24201c"
       ],
-      "checked": "2026-12-01T06:23Z"
+      "checked": "2026-12-01T06:30Z"
+    },
+    "https://github.com/dietrichgebert/ponytail/tree/main/skills/ponytail-audit": {
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "ids": [
+        "github-ponytail-audit-caf02f324b"
+      ],
+      "checked": "2026-12-01T06:30Z"
     }
   },
   "skills": {
@@ -4819,6 +4826,20 @@
       "url": "https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming",
       "default_branch": "main",
       "archive": "github-brainstorming-d5ce24201c-22f0b463e7a5.zip"
+    },
+    "github-ponytail-audit-caf02f324b": {
+      "id": "github-ponytail-audit-caf02f324b",
+      "name": "ponytail-audit",
+      "title": "ponytail-audit",
+      "summary": "查看 GitHub 上的技能说明、依赖和适用场景。",
+      "repo": "DietrichGebert/ponytail",
+      "path": "skills/ponytail-audit",
+      "ref": "",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "license": "MIT",
+      "url": "https://github.com/dietrichgebert/ponytail/tree/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/skills/ponytail-audit",
+      "default_branch": "main",
+      "archive": "github-ponytail-audit-caf02f324b-ebd8654c2c62.zip"
     }
   }
 }
