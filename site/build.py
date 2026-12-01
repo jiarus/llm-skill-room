@@ -16,6 +16,20 @@ ICONS = {"video": "▷", "notes": "☷", "idea": "✧", "picture": "▧", "layou
 CATEGORY_ORDER = ("内容创作", "办公效率", "设计视觉", "开发工具", "GitHub 同步")
 CATEGORY_LABELS = {"内容创作": "写作", "办公效率": "办公", "设计视觉": "做图", "开发工具": "编程", "GitHub 同步": "开源技能"}
 WEEKLY_PICK_COUNT = 3
+WEEKLY_ZH = {
+    "morluto/rea": {"title": "应用逆向分析", "audience": "开发者", "summary": "让 AI 反向分析软件运行过程，理解功能逻辑和底层行为。"},
+    "mattpocock/skills": {"title": "开发技能顾问", "audience": "开发者", "summary": "帮你为当前开发任务挑选合适的技能和工作流程。"},
+    "obra/superpowers": {"title": "需求与方案讨论", "audience": "想法整理", "summary": "先拆清需求、讨论方案，再开始创作或开发，减少反复修改。"},
+    "affaan-m/ecc": {"title": "编程助手工具箱", "audience": "开发者", "summary": "为编程 AI 补上安全、测试、代码审查和项目记忆能力。"},
+    "anthropics/skills": {"title": "网页界面设计", "audience": "设计", "summary": "帮助 AI 设计网页界面并编写前端代码，适合做网站和应用。"},
+    "dietrichgebert/ponytail": {"title": "精简代码审查", "audience": "开发者", "summary": "先判断问题是否值得解决，再决定是否新增代码。"},
+    "shubhamsaboo/awesome-llm-apps": {"title": "AI 应用案例集", "audience": "AI 学习", "summary": "收集 AI 应用、智能体和知识库问答的开源示例。"},
+    "garrytan/gstack": {"title": "编程交付流程", "audience": "开发者", "summary": "协助编程 AI 规划、审查、测试并发布代码。"},
+    "juliusbrussee/caveman": {"title": "更省话的编程助手", "audience": "开发者", "summary": "让编程 AI 回答更精简，减少重复内容、节省对话成本。"},
+    "leonxlnx/taste-skill": {"title": "网页视觉设计", "audience": "设计", "summary": "帮 AI 先确定页面视觉方向，再设计并检查页面效果。"},
+    "addyosmani/agent-skills": {"title": "工程技能合集", "audience": "开发者", "summary": "面向编程 AI 的工程技能，覆盖设计、测试和代码质量。"},
+    "pbakaus/impeccable": {"title": "界面设计改进", "audience": "设计", "summary": "用清楚的设计建议，帮助 AI 把界面做得更易读、耐看。"},
+}
 
 
 def load(relative):
@@ -54,6 +68,27 @@ def versioned_asset(name):
     content = (OUT / "assets" / name).read_bytes()
     version = hashlib.sha256(content).hexdigest()[:12]
     return f"assets/{name}?v={version}"
+
+
+def chinese_summary(repo, *candidates):
+    override = WEEKLY_ZH.get((repo or "").lower())
+    if override:
+        return override["summary"]
+    for candidate in candidates:
+        if candidate and any("\u4e00" <= char <= "\u9fff" for char in candidate):
+            return candidate
+    return "暂无中文介绍，点开详情查看原作者说明。"
+
+
+def localized_title(repo, fallback):
+    override = WEEKLY_ZH.get((repo or "").lower())
+    return override["title"] if override else fallback
+
+
+def compact_count(value):
+    if value is None:
+        return "待采集"
+    return f"{value / 10000:.1f}万" if value >= 10000 else f"{value:,}"
 
 
 def page(title, root, content, active="", description="中文 AI 技能目录，提供技能包下载和豆包上手教程。"):
@@ -112,7 +147,7 @@ def link_dialog():
 
 def card(skill):
     slug = skill["id"]
-    title = escape(skill["title"])
+    title = escape(localized_title(skill.get("repo"), skill["title"]))
     category = escape(skill["category"])
     label = escape(CATEGORY_LABELS.get(skill["category"], skill["category"]))
     keywords = " ".join([skill["title"], skill["summary"], skill["author"], slug, *skill["keywords"]])
@@ -127,7 +162,7 @@ def card(skill):
 <span class="card-category">{label}</span>
 </div>
 <h3><a href="../skills/{slug}/">{title}</a></h3>
-<p>{escape(skill['summary'])}</p>
+<p>{escape(chinese_summary(skill.get('repo'), skill.get('summary')))}</p>
 <div class="card-foot">
 <span>{escape(skill['author'])}</span>
 {download}
@@ -159,13 +194,14 @@ def weekly_picks(trending_data, skills):
             (item for item in matches if item.get("name", "").lower() == source["title"].lower()),
             matches[0] if matches else None,
         )
-        title = escape(skill["title"] if skill else source["title"])
-        summary = escape(skill["summary"] if skill else source.get("description") or "查看 GitHub 上的技能说明。")
-        category = CATEGORY_LABELS.get(skill["category"], skill["category"]) if skill else "社区发现"
+        title = escape(localized_title(source["repo"], skill["title"] if skill else source["title"]))
+        summary = escape(chinese_summary(source["repo"], skill.get("summary") if skill else None, source.get("description")))
+        info = WEEKLY_ZH.get(source["repo"].lower(), {})
+        category = info.get("audience") or (CATEGORY_LABELS.get(skill["category"], skill["category"]) if skill else "社区发现")
         metric = (
-            f'近 7 天 +{source["growth"]:,}'
+            f'近 7 天 +{compact_count(source["growth"])} 收藏'
             if source.get("growth") is not None
-            else f'{source["stars"]:,} Star'
+            else f'收藏 {compact_count(source.get("stars"))}'
         )
         destination = f'skills/{skill["id"]}/' if skill else escape(source["url"], quote=True)
         if skill and skill.get("archive"):
@@ -196,7 +232,7 @@ def homepage(skills, trending_data):
     if updated:
         week_number = f' · 第 {datetime.strptime(updated, "%Y-%m-%d %H:%M").isocalendar().week} 周'
     if has_weekly_ranking:
-        note = "按 GitHub 仓库近 7 天 Star 增长排列。"
+        note = "按 GitHub 仓库近 7 天收藏增长排列。"
     elif trending_data.get("has_baseline"):
         note = "这周暂无进入增长榜的技能，先看看社区近期发现。"
     else:
@@ -205,7 +241,7 @@ def homepage(skills, trending_data):
 <div class="wrap home-edition">
 <section class="edition-intro" aria-labelledby="home-heading">
 <div class="edition-copy">
-<p class="edition-label">SKILL LETTER{week_number} <span>{published}</span></p>
+<p class="edition-label">技能手记{week_number} <span>{published}</span></p>
 <h1 id="home-heading">这周，<br>有哪些新技能？</h1>
 <p>每周挑选实用的 AI 技能。下载后按指引添加到豆包工作，也支持其他 AI 工具。</p>
 <a class="edition-guide" href="guide/">豆包安装方法</a>
@@ -214,7 +250,7 @@ def homepage(skills, trending_data):
 </section>
 <section class="weekly-section" aria-labelledby="weekly-heading">
 <header class="weekly-heading">
-<div><p class="edition-label">WEEKLY SELECTION</p><h2 id="weekly-heading">本周精选</h2></div>
+<h2 id="weekly-heading">本周精选</h2>
 <a href="trending/">查看近 7 天热榜</a>
 </header>
 <p class="weekly-note">{note}</p>
@@ -256,7 +292,8 @@ def catalog(skills):
 def detail(skill):
     root = "../../"
     slug = skill["id"]
-    title = escape(skill["title"])
+    title = escape(localized_title(skill.get("repo"), skill["title"]))
+    summary = escape(chinese_summary(skill.get("repo"), skill.get("summary")))
     source = ""
     if "repo" in skill:
         url = f"https://github.com/{skill['repo']}/tree/{skill['commit']}/{skill['path']}"
@@ -274,7 +311,7 @@ def detail(skill):
 <span class="skill-icon {skill['color']}" aria-hidden="true">{ICONS[skill['icon']]}</span>
 <p class="eyebrow">{escape(skill['category'])}</p>
 <h1>{title}</h1>
-<p class="lede">{escape(skill['summary'])}</p>
+<p class="lede">{summary}</p>
 <div class="detail-actions"><a class="button button-primary" download href="{root}downloads/{skill['archive']}">下载技能包</a>
 <a class="source-link" href="{root}guide/#doubao-install">豆包怎么安装</a></div>
 </section>
@@ -291,7 +328,8 @@ def detail(skill):
 
 
 def imported_detail(skill):
-    title = escape(skill["title"])
+    title = escape(localized_title(skill.get("repo"), skill["title"]))
+    summary = escape(chinese_summary(skill.get("repo"), skill.get("summary")))
     url = escape(skill["url"], quote=True)
     download = ""
     verification = ""
@@ -306,7 +344,7 @@ def imported_detail(skill):
 <a class="back" href="{source_filter}">浏览同仓库技能</a>
 <section class="detail-head">
 <h1>{title}</h1>
-<p class="lede">{escape(skill["summary"])}</p>
+<p class="lede">{summary}</p>
 {reason}
 <div class="detail-actions">{download}{guide_link}<a class="source-link" href="{url}">看原文</a></div>
 </section>
@@ -321,13 +359,13 @@ def imported_detail(skill):
 
 
 def trend_row(item, rank=None):
-    title = escape(item["title"])
+    title = escape(localized_title(item["repo"], item["title"]))
     repo = escape(item["repo"])
     source_url = escape(item["url"], quote=True)
-    change = f'<span class="growth">+{item["growth"]:,} <span>近 7 天</span></span>' if rank else ""
+    change = f'<span class="growth">+{compact_count(item["growth"])} <span>近 7 天收藏</span></span>' if rank else ""
     rank_html = f'<span class="rank">{rank:02}</span>' if rank else '<span class="skill-icon blue" aria-hidden="true">⌘</span>'
-    desc = escape(item.get("description") or "查看仓库中的技能说明。")
-    stars = f"{item['stars']:,} 总 Star" if item["stars"] is not None else "待采集"
+    desc = escape(chinese_summary(item["repo"], item.get("description")))
+    stars = f"{compact_count(item.get('stars'))} 收藏"
     return f"""<li class="trend-item">{rank_html}<div class="trend-body">
 <a href="{source_url}">{title}</a><span>{repo}</span><p>{desc}</p></div>
 <div class="trend-stars">{change}<small>{stars}</small></div></li>"""
@@ -344,14 +382,14 @@ def trending(data):
     else:
         weekly = '<div class="empty"><h3>正在累计 7 天数据</h3><p>每天记录一次 GitHub Star 数。积累满 7 天后，这里会显示净增榜单。</p></div>'
     candidate_rows = "".join(trend_row(item) for item in candidates)
-    candidate_copy = ("当前按总 Star 展示。点击名称可查看 GitHub 上的原始技能目录。"
+    candidate_copy = ("当前按 GitHub 收藏数展示。点击名称可查看技能来源。"
                       if data["updated"] else "点击名称可查看 GitHub 上的原始技能目录。")
     discovery = f'<section class="trend-section"><h2>近期收录</h2><p class="muted">{candidate_copy}</p><ul class="trend-list">{candidate_rows}</ul></section>' if candidates else ""
     return f"""<div class="wrap narrow content-page">
 <a class="back" href="../catalog/">返回技能库</a>
 <section class="detail-head trend-head">
 <p class="eyebrow"><span></span> GitHub</p><h1>技能周榜</h1>
-<p class="lede">每天发现包含 Agent Skills 的公开仓库。榜单按来源仓库近 7 天的净增 Star 排序，每个仓库展示一个技能。</p>{updated}
+<p class="lede">每天发现公开技能，按 GitHub 收藏数的近 7 天增长排序。</p>{updated}
 </section>
 <section class="trend-section"><h2>近 7 天热度</h2>{weekly}</section>
 {discovery}
