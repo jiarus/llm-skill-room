@@ -11,7 +11,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs"
 REPOSITORY = "https://github.com/jiarus/llm-skill-room"
-BRAND = "大模型技能小屋"
+BRAND = "大模型技能合集"
 ICONS = {"video": "▷", "notes": "☷", "idea": "✧", "picture": "▧", "layout": "▤", "code": "⌘"}
 CATEGORY_ORDER = ("内容创作", "办公效率", "设计视觉", "开发工具", "GitHub 同步")
 CATEGORY_LABELS = {"内容创作": "写作", "办公效率": "办公", "设计视觉": "做图", "开发工具": "编程", "GitHub 同步": "开源技能"}
@@ -91,7 +91,7 @@ def compact_count(value):
     return f"{value / 10000:.1f}万" if value >= 10000 else f"{value:,}"
 
 
-def page(title, root, content, active="", description="中文 AI 技能目录，提供技能包下载和豆包上手教程。"):
+def page(title, root, content, active="", description="持续更新 GitHub 热门 AI 技能，提供中文说明、技能包下载和豆包安装指南。"):
     links = (("home", "本周精选", ""), ("catalog", "技能库", "catalog/"), ("guide", "豆包上手", "guide/"))
     nav = "".join(
         f'<a href="{root}{href}"' + (' aria-current="page"' if current == active else "") + f'>{label}</a>'
@@ -242,8 +242,8 @@ def homepage(skills, trending_data):
 <section class="edition-intro" aria-labelledby="home-heading">
 <div class="edition-copy">
 <p class="edition-label">技能手记{week_number} <span>{published}</span></p>
-<h1 id="home-heading">这周，<br>有哪些新技能？</h1>
-<p>每周挑选实用的 AI 技能。下载后按指引添加到豆包工作，也支持其他 AI 工具。</p>
+<h1 id="home-heading">实时更新<br>GitHub 热门技能</h1>
+<p>每日追踪 GitHub 热度，精选实用 AI 技能。中文说明、直接下载，也可按指引添加到豆包工作。</p>
 <a class="edition-guide" href="guide/">豆包安装方法</a>
 </div>
 <figure class="edition-art"><img src="assets/paper-flight.webp" width="1200" height="800" alt="" fetchpriority="high"></figure>
