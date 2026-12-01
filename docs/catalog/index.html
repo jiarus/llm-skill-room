@@ -8,16 +8,15 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>技能库 · 大模型技能小屋</title>
-<link rel="stylesheet" href="../assets/styles.css?v=cefa988d9ad6">
+<link rel="stylesheet" href="../assets/styles.css?v=03f66bf2b8e3">
 <link rel="icon" href="../assets/favicon.png" type="image/png">
-<script defer src="../assets/app.js?v=bf1f87458f53"></script>
-
+<script defer src="../assets/app.js?v=3924ead9d4b1"></script>
 </head>
 <body data-page="catalog">
 <a class="skip" href="#main">跳到主要内容</a>
 <header class="topbar"><div class="wrap header-inner">
 <a class="brand" href="../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能小屋</a>
-<nav class="site-nav" aria-label="主导航"><a href="../catalog/" aria-current="page">技能库</a><a href="../guide/">豆包教程</a></nav>
+<nav class="site-nav" aria-label="主导航"><a href="../">本周精选</a><a href="../catalog/" aria-current="page">技能库</a><a href="../guide/">豆包上手</a></nav>
 </div></header>
 <main id="main">
 <section class="catalog wrap" id="catalog" aria-labelledby="catalog-heading">
@@ -33,7 +32,7 @@
 </form>
 <div class="filters" aria-label="按分类筛选"><button type="button" class="filter" data-filter="" aria-pressed="true">全部技能</button><button type="button" class="filter" data-filter="内容创作" aria-pressed="false">写作</button><button type="button" class="filter" data-filter="办公效率" aria-pressed="false">办公</button><button type="button" class="filter" data-filter="设计视觉" aria-pressed="false">做图</button><button type="button" class="filter" data-filter="开发工具" aria-pressed="false">编程</button><button type="button" class="filter" data-filter="GitHub 同步" aria-pressed="false">开源技能</button></div>
 <div id="repo-filter" class="repo-filter" hidden><p></p><button class="button button-outline" type="button" data-clear-repo>清除仓库筛选</button></div>
-<p id="result-count" tabindex="-1" aria-live="polite">共 324 个技能</p>
+<p id="result-count" tabindex="-1" aria-live="polite">共 326 个技能</p>
 <div class="grid" id="skill-grid"><article class="skill-card" data-category="内容创作" data-repo="" data-search="长文转口播脚本 把文章、采访或公众号长文，改成能直接拍的短视频脚本，附口播、分镜和字幕。 技能小屋 article-to-video 长文 视频 口播 改写 分镜 脚本 自媒体">
 <div class="card-top">
 <span class="card-category">写作</span>
@@ -2950,9 +2949,27 @@
 <div class="card-foot">
 <span>lj22503/betterlife</span>
 <a class="download-link" href="../downloads/github-yesterday-reconstruction-9756f4e2d4-613e6db2a555.zip" download aria-label="下载 昨日重现练习器 📅">下载</a>
+</div></article><article class="skill-card" data-category="GitHub 同步" data-repo="mattpocock/skills" data-search="Ask Matt Ask which skill or flow fits your situation. A router over the skills in this repo. mattpocock/skills github-ask-matt-a629a3fc82 mattpocock/skills ask-matt">
+<div class="card-top">
+<span class="card-category">开源技能</span>
+</div>
+<h3><a href="../skills/github-ask-matt-a629a3fc82/">Ask Matt</a></h3>
+<p>Ask which skill or flow fits your situation. A router over the skills in this repo.</p>
+<div class="card-foot">
+<span>mattpocock/skills</span>
+<a class="download-link" href="../downloads/github-ask-matt-a629a3fc82-fe3b143d813e.zip" download aria-label="下载 Ask Matt">下载</a>
+</div></article><article class="skill-card" data-category="GitHub 同步" data-repo="obra/superpowers" data-search="Brainstorming You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation). obra/superpowers github-brainstorming-d5ce24201c obra/superpowers brainstorming">
+<div class="card-top">
+<span class="card-category">开源技能</span>
+</div>
+<h3><a href="../skills/github-brainstorming-d5ce24201c/">Brainstorming</a></h3>
+<p>You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation).</p>
+<div class="card-foot">
+<span>obra/superpowers</span>
+<a class="download-link" href="../downloads/github-brainstorming-d5ce24201c-22f0b463e7a5.zip" download aria-label="下载 Brainstorming">下载</a>
 </div></article></div>
 <div class="catalog-more"><button class="button button-outline" id="show-more" type="button" hidden>显示更多技能</button></div>
-<div class="empty" id="search-empty" hidden><h3>没找到这个技能</h3><p>试试「写作」或「会议」这样的短词。</p><button class="button button-outline" type="button" data-reset>查看全部技能</button></div>
+<div class="empty" id="search-empty" hidden><h3>没找到这个技能</h3><p>试试短一点的词，或粘贴 GitHub 链接让小屋查找。</p><div class="empty-actions"><button class="button button-primary" type="button" data-open-links>粘贴技能链接</button><button class="button button-outline" type="button" data-reset>查看全部技能</button></div></div>
 </section></main>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能小屋</span>
@@ -2962,7 +2979,7 @@
 <div class="dialog-inner">
 <button class="close-button" aria-label="关闭" type="button" data-close-links>×</button>
 <h2 id="link-title">用链接找技能</h2>
-<p>有 GitHub 链接？粘贴后就能查找或收录。</p>
+<p>粘贴技能链接，看看这里能不能直接下载。</p>
 <form id="link-form">
 <label for="github-link">GitHub 链接</label>
 <div class="link-fields">

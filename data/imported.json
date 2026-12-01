@@ -322,7 +322,21 @@
         "github-work-flow-optimizer-c6ebcea471",
         "github-yesterday-reconstruction-9756f4e2d4"
       ],
-      "checked": "2026-12-01T05:47Z"
+      "checked": "2026-12-01T06:23Z"
+    },
+    "https://github.com/mattpocock/skills/tree/main/skills/engineering/ask-matt": {
+      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "ids": [
+        "github-ask-matt-a629a3fc82"
+      ],
+      "checked": "2026-12-01T06:23Z"
+    },
+    "https://github.com/obra/superpowers/tree/main/skills/brainstorming": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "ids": [
+        "github-brainstorming-d5ce24201c"
+      ],
+      "checked": "2026-12-01T06:23Z"
     }
   },
   "skills": {
@@ -4777,6 +4791,34 @@
       "url": "https://github.com/lj22503/betterlife/tree/613e6db2a555db77230b8f36b23775b854a32301/skills/yesterday-reconstruction",
       "default_branch": "main",
       "archive": "github-yesterday-reconstruction-9756f4e2d4-613e6db2a555.zip"
+    },
+    "github-ask-matt-a629a3fc82": {
+      "id": "github-ask-matt-a629a3fc82",
+      "name": "ask-matt",
+      "title": "Ask Matt",
+      "summary": "Ask which skill or flow fits your situation. A router over the skills in this repo.",
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/ask-matt",
+      "ref": "",
+      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "license": "MIT",
+      "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/ask-matt",
+      "default_branch": "main",
+      "archive": "github-ask-matt-a629a3fc82-fe3b143d813e.zip"
+    },
+    "github-brainstorming-d5ce24201c": {
+      "id": "github-brainstorming-d5ce24201c",
+      "name": "brainstorming",
+      "title": "Brainstorming",
+      "summary": "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation).",
+      "repo": "obra/superpowers",
+      "path": "skills/brainstorming",
+      "ref": "",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "license": "MIT",
+      "url": "https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming",
+      "default_branch": "main",
+      "archive": "github-brainstorming-d5ce24201c-22f0b463e7a5.zip"
     }
   }
 }
