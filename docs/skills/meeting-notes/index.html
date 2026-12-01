@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="把会议记录理成已定事项、待确认问题和行动清单，提取负责人和截止时间。">
-<meta name="theme-color" content="#fcfdfa">
+<meta name="theme-color" content="#fdfdfb">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>会议纪要整理 · 大模型技能小屋</title>
@@ -12,16 +12,15 @@
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
 <script defer src="../../assets/app.js"></script>
 </head>
-<body>
+<body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
 <header class="topbar"><div class="wrap header-inner">
 <a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能小屋</a>
-<nav class="site-nav" aria-label="主导航"><a href="../../#catalog">找技能</a><a href="../../trending/">热门榜</a><a href="../../guide/">豆包怎么用</a></nav>
-<button class="button button-outline link-launch" type="button" data-open-links>粘贴链接</button>
+<nav class="site-nav" aria-label="主导航"><a href="../../catalog/">技能库</a><a href="../../guide/">豆包教程</a></nav>
 </div></header>
 <main id="main">
 <div class="wrap narrow content-page">
-<a class="back" href="../../#catalog">返回技能目录</a>
+<a class="back" href="../../catalog/">返回技能库</a>
 <section class="detail-head">
 <span class="skill-icon green" aria-hidden="true">☷</span>
 <p class="eyebrow">办公效率</p>
@@ -43,22 +42,8 @@
 </details>
 </div></main>
 <footer class="footer"><div class="wrap footer-inner">
-<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能小屋</a>
-<a href="https://github.com/jiarus/llm-skill-room">项目源码</a>
+<span>大模型技能小屋</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
 </div></footer>
-<dialog id="link-dialog" aria-labelledby="link-title">
-<div class="dialog-inner">
-<button class="close-button" aria-label="关闭" type="button" data-close-links>×</button>
-<h2 id="link-title">用链接找技能</h2>
-<p>有 GitHub 链接？粘贴后就能查找或收录。</p>
-<form id="link-form">
-<label for="github-link">GitHub 链接</label>
-<div class="link-fields">
-<input type="text" id="github-link" inputmode="url" autocomplete="off" placeholder="https://github.com/作者/仓库" required>
-<button class="button button-primary" type="submit">查找技能</button>
-</div>
-</form>
-<div id="link-result" class="link-result" aria-live="polite"></div>
-</div>
-</dialog>
+
 </body></html>
