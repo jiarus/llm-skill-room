@@ -104,6 +104,11 @@ def skill_share_links(skill_id, github_url=None):
     return "".join(links)
 
 
+def doubao_install_button(skill_id):
+    site_url = f"{PUBLIC_SITE_URL}skills/{skill_id}/"
+    return f'<button class="button button-outline" type="button" data-open-doubao data-copy-text="{site_url}" title="复制本站技能地址并打开豆包工作">安装到豆包</button>'
+
+
 def page(title, root, content, active="", description="持续更新 GitHub 热门 AI 技能，提供中文说明、技能包下载和豆包安装指南。"):
     links = (("home", "本周精选", ""), ("catalog", "技能库", "catalog/"), ("guide", "豆包上手", "guide/"))
     nav = "".join(
@@ -375,7 +380,7 @@ def detail(skill):
 <h1>{title}</h1>
 <p class="lede">{summary}</p>
 <div class="detail-actions"><a class="button button-primary" download href="{root}downloads/{skill['archive']}">下载技能包</a>
-{skill_share_links(skill['id'], github_url)}</div>
+{doubao_install_button(skill['id'])}{skill_share_links(skill['id'], github_url)}</div>
 </section>
 <section class="panel"><h2>使用示例</h2>
 <div class="example"><div><h3>输入</h3><p>{escape(skill['input'])}</p></div>
@@ -408,7 +413,7 @@ def imported_detail(skill):
 <h1>{title}</h1>
 <p class="lede">{summary}</p>
 {reason}
-<div class="detail-actions">{download}{share_links}</div>
+<div class="detail-actions">{download}{doubao_install_button(skill['id'])}{share_links}</div>
 <p id="copy-status" class="sr-only" aria-live="polite"></p>
 </section>
 <details class="panel source-panel">

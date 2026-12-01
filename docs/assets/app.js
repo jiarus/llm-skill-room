@@ -225,21 +225,36 @@ for (const button of document.querySelectorAll("[data-copy-text]")) {
   button.addEventListener("click", async () => {
     const status = document.querySelector("#copy-status");
     const original = button.textContent;
+    const openDoubao = button.hasAttribute("data-open-doubao");
+    if (openDoubao) window.open("https://www.doubao.com/work", "_blank", "noopener,noreferrer");
+    let copied = false;
     try {
       await navigator.clipboard.writeText(button.dataset.copyText);
+      copied = true;
     } catch {
-      const field = document.createElement("textarea");
-      field.value = button.dataset.copyText;
-      field.setAttribute("readonly", "");
-      field.style.position = "fixed";
-      field.style.opacity = "0";
-      document.body.append(field);
-      field.select();
-      document.execCommand("copy");
-      field.remove();
+      try {
+        const field = document.createElement("textarea");
+        field.value = button.dataset.copyText;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.append(field);
+        field.select();
+        copied = document.execCommand("copy");
+        field.remove();
+      } catch {
+        copied = false;
+      }
     }
-    button.textContent = "已复制";
-    if (status) status.textContent = "已复制技能链接，可以发给豆包。";
+    if (copied) {
+      button.textContent = "已复制";
+      if (status) status.textContent = openDoubao
+        ? "本站技能地址已复制。请在豆包输入框粘贴并发送，再按提示添加。"
+        : "已复制技能链接，可以发给豆包。";
+    } else {
+      button.textContent = openDoubao ? "请手动复制" : original;
+      if (status) status.textContent = "链接复制失败，请点击旁边的复制链接按钮后再粘贴。";
+    }
     window.setTimeout(() => { button.textContent = original; }, 1600);
   });
 }
