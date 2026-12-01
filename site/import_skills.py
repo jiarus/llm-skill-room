@@ -28,7 +28,7 @@ ARCHIVE_LIMIT = 32 * 1024 * 1024
 SKILL_LIMIT = 4 * 1024 * 1024
 SYNC_LIMIT = 96 * 1024 * 1024
 MAX_SKILLS = 400
-AUTO_SYNC_LIMIT = 3
+AUTO_SYNC_LIMIT = 100
 
 
 class SourceError(ValueError):
@@ -338,11 +338,18 @@ def trending_sources(state, curated, requests):
     if os.getenv("GITHUB_EVENT_NAME") == "issues":
         return []
 
-    known_repos = {item["repo"].lower() for item in state["skills"].values()}
-    known_repos.update(item["repo"].lower() for item in curated.values())
-    for url in [*state["sources"], *requests]:
+    known_skills = {
+        (item["repo"].casefold(), item.get("path", ""))
+        for item in state["skills"].values()
+    }
+    known_skills.update(
+        (item["repo"].casefold(), item.get("path", ""))
+        for item in curated.values()
+    )
+    manual_repos = set()
+    for url in [*state["sources"], *requests, *read("site/sync-sources.json")]:
         try:
-            known_repos.add(parse_source(url)[1])
+            manual_repos.add(parse_source(url)[1])
         except SourceError:
             continue
 
@@ -354,9 +361,10 @@ def trending_sources(state, curated, requests):
             canonical, repo, _ = parse_source(item["url"])
         except (KeyError, SourceError):
             continue
-        if repo in known_repos:
+        identity = (repo, item.get("path", ""))
+        if repo in manual_repos or identity in known_skills:
             continue
-        known_repos.add(repo)
+        known_skills.add(identity)
         selected.append(canonical)
         if len(selected) == AUTO_SYNC_LIMIT:
             break
@@ -378,8 +386,34 @@ def sync(report_path, submitted):
     requests = {}
     for number, url in incoming_issues(os.environ["GITHUB_REPOSITORY"]):
         requests.setdefault(url, []).append(number)
+    trending = read("data/trending.json")
+    top_skills = {
+        (item.get("repo", "").casefold(), item.get("path", ""))
+        for item in trending.get("candidates", [])[:100]
+    }
+    for url, source in list(state["sources"].items()):
+        if not source.get("automatic"):
+            continue
+        ids = source.get("ids", [])
+        still_trending = any(
+            (state["skills"].get(skill_id, {}).get("repo", "").casefold(),
+             state["skills"].get(skill_id, {}).get("path", "")) in top_skills
+            for skill_id in ids
+        )
+        if not still_trending:
+            del state["sources"][url]
+    active_ids = {skill_id for source in state["sources"].values() for skill_id in source.get("ids", [])}
+    state["skills"] = {key: value for key, value in state["skills"].items() if key in active_ids}
+
     refresh = sorted(state["sources"], key=lambda url: state["sources"][url].get("checked", ""))[:12]
     automatic = trending_sources(state, curated, requests)
+    pinned_urls = set()
+    for url in [*sources, *requests]:
+        try:
+            pinned_urls.add(parse_source(url)[0])
+        except SourceError:
+            continue
+    automatic_urls = set(automatic)
     attempts = dict.fromkeys([*requests, *sorted(sources), *automatic, *refresh])
     budget = SYNC_LIMIT
     reports = []
@@ -404,7 +438,13 @@ def sync(report_path, submitted):
             safe_write(ARCHIVES / filename, content)
             budget -= len(content)
         state["skills"].update(items)
-        state["sources"][canonical] = {**result, "checked": checked}
+        previous_source = state["sources"].get(canonical, {})
+        state["sources"][canonical] = {
+            **result,
+            "checked": checked,
+            "pinned": canonical in pinned_urls or previous_source.get("pinned", False),
+            "automatic": canonical in automatic_urls or previous_source.get("automatic", False),
+        }
         for number in requests.get(url, []):
             ids = result["ids"]
             link = f"{CATALOG_URL}skills/{ids[0]}/" if len(ids) == 1 else f"{CATALOG_URL}catalog/?repo={quote(repo, safe='')}"

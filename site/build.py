@@ -6,7 +6,6 @@ from functools import cache
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
-from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs"
@@ -16,7 +15,7 @@ BRAND = "大模型技能合集"
 ICONS = {"video": "▷", "notes": "☷", "idea": "✧", "picture": "▧", "layout": "▤", "code": "⌘"}
 CATEGORY_ORDER = ("内容创作", "办公效率", "设计视觉", "开发工具", "GitHub 同步")
 CATEGORY_LABELS = {"内容创作": "写作", "办公效率": "办公", "设计视觉": "做图", "开发工具": "编程", "GitHub 同步": "开源技能"}
-WEEKLY_PICK_COUNT = 3
+WEEKLY_PICK_COUNT = 5
 WEEKLY_ZH = {
     "morluto/rea": {"title": "应用逆向分析", "audience": "开发者", "summary": "让 AI 反向分析软件运行过程，理解功能逻辑和底层行为。"},
     "mattpocock/skills": {"title": "开发技能顾问", "audience": "开发者", "summary": "帮你为当前开发任务挑选合适的技能和工作流程。"},
@@ -41,27 +40,6 @@ def write(relative, content):
     target = OUT / relative
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(content, encoding="utf-8")
-
-
-def package(skill):
-    slug = skill["id"]
-    folder = ROOT / "skills" / slug
-    if not (folder / "SKILL.md").is_file():
-        raise ValueError(f"Missing SKILL.md for {slug}")
-    version = skill.get("commit", "1.0.0")[:12]
-    target = OUT / "downloads" / f"{slug}-{version}.zip"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with ZipFile(target, "w") as archive:
-        for file in sorted(folder.rglob("*")):
-            if file.is_symlink() or not file.is_file():
-                continue
-            entry = ZipInfo(f"{slug}/{file.relative_to(folder).as_posix()}")
-            entry.external_attr = 0o100644 << 16
-            archive.writestr(entry, file.read_bytes(), compress_type=ZIP_DEFLATED)
-    data = target.read_bytes()
-    skill["archive"] = target.name
-    skill["size"] = f"{len(data) / 1024:.1f} KB"
-    skill["checksum"] = hashlib.sha256(data).hexdigest()
 
 
 @cache
@@ -420,7 +398,7 @@ def imported_detail(skill):
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="{url}">{escape(skill["repo"])}</a></dd>
 <dt>技能名称</dt><dd><code>{escape(skill["name"])}</code></dd>
-<dt>源版本</dt><dd><code>{escape(skill["commit"][:12])}</code></dd>
+{f'<dt>源版本</dt><dd><code>{escape(skill["commit"][:12])}</code></dd>' if skill.get("commit") else ""}
 <dt>许可</dt><dd>{escape(skill.get("license") or "见作者原仓库")}</dd></dl>
 {verification}
 </details></div>"""
@@ -464,30 +442,83 @@ def trending(data):
 </div>"""
 
 
+def catalog_skills(trend, imported_state):
+    """Build the public library from the current top 100 plus pinned imports."""
+    imported = imported_state.get("skills", {})
+    by_source = {
+        (item["repo"].casefold(), item.get("path", "")): item
+        for item in imported.values()
+    }
+    skills = []
+    included_ids = set()
+    for source in trend.get("candidates", [])[:100]:
+        repo = source["repo"]
+        path = source.get("path", "")
+        item = by_source.get((repo.casefold(), path))
+        if item:
+            skill = dict(item)
+        else:
+            name = source.get("name") or source.get("title", "skill").lower().replace(" ", "-")
+            digest = hashlib.sha256(f"{repo.casefold()}/{path}".encode()).hexdigest()[:10]
+            skill = {
+                "id": f"github-{name}-{digest}",
+                "name": name,
+                "title": source.get("title") or name.replace("-", " ").title(),
+                "summary": source.get("description", ""),
+                "repo": repo,
+                "path": path,
+                "ref": source.get("ref", "main"),
+                "commit": source.get("commit", ""),
+                "license": source.get("license", ""),
+                "url": source["url"],
+                "default_branch": source.get("ref", "main"),
+            }
+        skill.update(
+            category="GitHub 同步", color="teal", icon="code",
+            author=skill["repo"], keywords=[skill["repo"], skill["name"], "GitHub", "Agent Skills"],
+            imported=True,
+        )
+        skills.append(skill)
+        included_ids.add(skill["id"])
+
+    pinned_ids = {
+        skill_id
+        for source in imported_state.get("sources", {}).values()
+        if source.get("pinned")
+        for skill_id in source.get("ids", [])
+    }
+    for item in imported.values():
+        if item["id"] in included_ids or item["id"] not in pinned_ids:
+            continue
+        skill = dict(item, category="GitHub 同步", color="teal", icon="code",
+                     author=item["repo"], keywords=[item["repo"], item["name"], "GitHub", "Agent Skills"], imported=True)
+        skills.append(skill)
+        included_ids.add(skill["id"])
+    return skills
+
+
 def main():
-    skills = load("site/catalog.json")
     trend = load("data/trending.json")
     history = load("data/star-history.json")
+    imported_state = load("data/imported.json")
+    skills = catalog_skills(trend, imported_state)
     for skill in skills:
-        package(skill)
-    imported = load("data/imported.json")["skills"]
-    for item in imported.values():
-        skill = dict(item, category="GitHub 同步", color="teal", icon="code",
-                     author=item["repo"], keywords=[item["repo"], item["name"]], imported=True)
         if skill.get("archive"):
             content = (OUT / "downloads" / skill["archive"]).read_bytes()
             skill["checksum"] = hashlib.sha256(content).hexdigest()
             skill["size"] = f"{len(content) / 1024:.1f} KB"
-        skills.append(skill)
     current_archives = {skill["archive"] for skill in skills if skill.get("archive")}
     current_ids = {skill["id"] for skill in skills}
     for file in (OUT / "downloads").glob("*.zip"):
         if file.name not in current_archives:
             file.unlink()
-    for file in (OUT / "skills").glob("github-*/index.html"):
+    for file in (OUT / "skills").glob("*/index.html"):
         if file.parent.name not in current_ids:
             file.unlink()
-            file.parent.rmdir()
+            try:
+                file.parent.rmdir()
+            except OSError:
+                pass
     write(".nojekyll", "")
     write("index.html", page(BRAND, "./", homepage(skills, trend, history), "home"))
     write("catalog/index.html", page(f"技能库 · {BRAND}", "../", catalog(skills), "catalog"))
@@ -504,8 +535,6 @@ def main():
     write("skills-index.json", json.dumps(matches, ensure_ascii=False, separators=(",", ":")) + "\n")
     write("trending/index.html", page(f"GitHub 周榜 · {BRAND}", "../", trending(trend), "trending"))
     guide = (ROOT / "site" / "guide.html").read_text(encoding="utf-8")
-    example_archive = next(skill["archive"] for skill in skills if skill["id"] == "article-to-video")
-    guide = guide.replace("{{example_archive}}", example_archive)
     write("guide/index.html", page(f"豆包怎么用 · {BRAND}", "../", guide, "guide"))
 
 

@@ -3,6 +3,7 @@ import json
 import os
 import re
 import time
+from base64 import b64decode
 from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -114,13 +115,34 @@ def candidate(repo):
     skill_name = folder.rsplit("/", 1)[-1] if folder else repo["name"]
     if not SKILL_NAME.fullmatch(skill_name):
         skill_name = repo["name"]
+    manifest = github(f"/repos/{name}/contents/{quote(selected, safe='/')}", ref=branch)
+    content = b64decode(manifest.get("content", "")).decode("utf-8-sig", errors="replace")
+    fields = {}
+    lines = content.splitlines()
+    if lines and lines[0].strip() == "---":
+        for line in lines[1:]:
+            if line.strip() == "---":
+                break
+            match = re.fullmatch(r"([a-z][\w-]*):\s*(.*)", line)
+            if match:
+                fields[match.group(1)] = match.group(2).strip().strip("\"'")
+    heading = next((line[2:].strip() for line in lines if line.startswith("# ") and line[2:].strip()), "")
+    declared_name = fields.get("name", "")
+    if SKILL_NAME.fullmatch(declared_name):
+        skill_name = declared_name
+    description = fields.get("description", "") or repo.get("description") or ""
+    license_info = repo.get("license") or {}
     destination = "tree" if folder else "blob"
     source = folder or selected
     return {
         "repo": name,
-        "title": skill_name[:100],
-        "description": (repo.get("description") or "")[:165],
+        "name": skill_name[:64],
+        "title": (heading or skill_name.replace("-", " ").title())[:100],
+        "description": " ".join(description.split())[:220],
         "url": f"https://github.com/{name}/{destination}/{quote(branch, safe='')}/{quote(source)}",
+        "path": folder,
+        "ref": branch,
+        "license": license_info.get("spdx_id", ""),
         "stars": repo["stargazers_count"],
     }
 
@@ -128,13 +150,13 @@ def candidate(repo):
 def discover(last_snapshot):
     repositories = {}
     for term, sort in QUERIES:
-        response = github("/search/repositories", q=term, sort=sort, per_page=16)
+        response = github("/search/repositories", q=term, sort=sort, per_page=100)
         for repo in response["items"]:
             if REPO_NAME.fullmatch(repo["full_name"]):
                 repositories.setdefault(repo["full_name"], repo)
 
     # Keep measuring yesterday's candidates even if they slide down search results.
-    for name in dict.fromkeys([*PREFERRED, *list(last_snapshot)[:20]]):
+    for name in dict.fromkeys([*PREFERRED, *list(last_snapshot)]):
         if not REPO_NAME.fullmatch(name) or name in repositories:
             continue
         try:
@@ -145,9 +167,7 @@ def discover(last_snapshot):
             raise
         if not repo.get("archived") and not repo.get("private"):
             repositories[name] = repo
-    preferred = [repositories[name] for name in PREFERRED if name in repositories]
-    remaining = [repo for name, repo in repositories.items() if name not in PREFERRED]
-    return [*preferred, *remaining[:60]]
+    return sorted(repositories.values(), key=lambda repo: (-repo["stargazers_count"], repo["full_name"].casefold()))[:400]
 
 
 def main():
@@ -166,6 +186,8 @@ def main():
             continue
         if item:
             candidates.append(item)
+            if len(candidates) == 100:
+                break
     if not candidates or failures > len(candidates):
         raise RuntimeError("Too few candidate repositories could be inspected. Previous data was preserved.")
 
@@ -188,7 +210,7 @@ def main():
         "updated": now.strftime("%Y-%m-%d %H:%M"),
         "has_baseline": bool(baseline),
         "ranking": ranking[:12],
-        "candidates": candidates[:12],
+        "candidates": candidates[:100],
     }
     save("data/star-history.json", history)
     save("data/trending.json", trend)
@@ -199,7 +221,7 @@ def main():
             continue
         seen.add(key)
         weekly_sources.append(item)
-        if len(weekly_sources) == 3:
+        if len(weekly_sources) == 5:
             break
     cache_star_charts(weekly_sources)
     print(f"Collected {len(candidates)} Agent Skill repositories, {len(ranking)} with positive weekly growth")
