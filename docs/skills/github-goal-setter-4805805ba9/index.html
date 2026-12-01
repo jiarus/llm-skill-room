@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-type="software">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="［何时使用］当用户需要当用户需要理财目标设定器 - SMART 原则设定 5 年理财目标时；当用户提及相关功能时时">
-<meta name="theme-color" content="#f7f8fc">
+<meta name="theme-color" content="#0d1526">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
 <title>理财目标设定器 🎯 · 大模型技能小屋</title>
 <link rel="stylesheet" href="../../assets/styles.css">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
@@ -46,9 +48,11 @@
 <h2 id="link-title">查找 GitHub 技能</h2>
 <p>粘贴 GitHub 仓库或技能目录链接。已有技能可以直接下载，缺少的技能可以提交自动同步。</p>
 <form id="link-form">
-<label class="sr-only" for="github-link">GitHub 链接</label>
+<label for="github-link">GitHub 仓库或技能链接</label>
+<div class="link-fields">
 <input type="text" id="github-link" inputmode="url" autocomplete="off" placeholder="https://github.com/作者/仓库" required>
 <button class="button button-primary" type="submit">查找技能</button>
+</div>
 </form>
 <div id="link-result" class="link-result" aria-live="polite"></div>
 </div>

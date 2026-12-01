@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01 11:39",
+  "updated": "2026-12-01 11:42",
   "has_baseline": false,
   "ranking": [],
   "candidates": [
@@ -8,7 +8,7 @@
       "title": "rea-analysis-optimization",
       "description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
       "url": "https://github.com/morluto/rea/tree/main/.agents/skills/rea-analysis-optimization",
-      "stars": 484991
+      "stars": 484993
     },
     {
       "repo": "mattpocock/skills",
@@ -22,14 +22,14 @@
       "title": "brainstorming",
       "description": "An agentic skills framework & software development methodology that works.",
       "url": "https://github.com/obra/superpowers/tree/main/skills/brainstorming",
-      "stars": 330944
+      "stars": 330945
     },
     {
       "repo": "affaan-m/ECC",
       "title": "accessibility",
       "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and b",
       "url": "https://github.com/affaan-m/ECC/tree/main/skills/accessibility",
-      "stars": 313767
+      "stars": 313769
     },
     {
       "repo": "anthropics/skills",
@@ -50,7 +50,7 @@
       "title": "advisor-orchestrator-worker",
       "description": "100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source.",
       "url": "https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/advisor-orchestrator-worker",
-      "stars": 146436
+      "stars": 146438
     },
     {
       "repo": "garrytan/gstack",
@@ -64,14 +64,14 @@
       "title": "cavecrew",
       "description": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
       "url": "https://github.com/JuliusBrussee/caveman/tree/main/skills/cavecrew",
-      "stars": 124021
+      "stars": 124022
     },
     {
       "repo": "Leonxlnx/taste-skill",
       "title": "taste-skill",
       "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
       "url": "https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill",
-      "stars": 123703
+      "stars": 123704
     },
     {
       "repo": "addyosmani/agent-skills",
@@ -85,7 +85,7 @@
       "title": "impeccable",
       "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
       "url": "https://github.com/pbakaus/impeccable/tree/main/.agent/skills/impeccable",
-      "stars": 119697
+      "stars": 119701
     }
   ]
 }
