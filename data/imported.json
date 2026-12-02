@@ -185,7 +185,7 @@
       "ids": [
         "github-image-generation-67e564caea"
       ],
-      "checked": "2026-12-02T05:51Z",
+      "checked": "2026-12-02T06:02Z",
       "pinned": true,
       "automatic": true,
       "stars": 48171
@@ -333,71 +333,77 @@
       "ids": [
         "github-anatomy-6e706ecb26"
       ],
-      "checked": "2026-12-02T03:47Z",
+      "checked": "2026-12-02T06:02Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 30094
     },
     "https://github.com/phuryn/pm-skills/tree/main/pm-ai-shipping/skills/code-review": {
       "commit": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
       "ids": [
         "github-code-review-c805d56420"
       ],
-      "checked": "2026-12-02T03:48Z",
+      "checked": "2026-12-02T06:02Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 28444
     },
     "https://github.com/nvidia/skillspector/tree/main/skills/skill-inspector": {
       "commit": "6fbea4d5f2500435ae0cd66ee9ca794d89afe927",
       "ids": [
         "github-skill-inspector-de0c2a9650"
       ],
-      "checked": "2026-12-02T03:48Z",
+      "checked": "2026-12-02T06:02Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 28483
     },
     "https://github.com/othmanadi/planning-with-files/tree/master/skills/planning-with-files": {
       "commit": "fcd8e8c6657043b540e92665af2dff56237aa221",
       "ids": [
         "github-planning-with-files-613f88ae42"
       ],
-      "checked": "2026-12-02T03:48Z",
+      "checked": "2026-12-02T06:02Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 28320
     },
     "https://github.com/jimliu/baoyu-skills/tree/main/skills/baoyu-article-illustrator": {
       "commit": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
       "ids": [
         "github-baoyu-article-illustrator-f07e0ddc5d"
       ],
-      "checked": "2026-12-02T05:51Z",
+      "checked": "2026-12-02T06:02Z",
       "pinned": true,
       "automatic": true,
-      "stars": 28138
+      "stars": 28139
     },
     "https://github.com/titanwings/distilly/blob/dot-skill/SKILL.md": {
       "commit": "0afc45c29c360ba7bc8260f1bb0bf34e9155f4fa",
       "ids": [
         "github-distilly-17afd3fa08"
       ],
-      "checked": "2026-12-02T03:48Z",
+      "checked": "2026-12-02T06:02Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 26980
     },
     "https://github.com/citrolabs/ego-lite/tree/main/skills/ego-browser": {
       "commit": "56589ea8b98fd3b17a5d2316bfd8ff7b803d3293",
       "ids": [
         "github-ego-browser-58c32a4d22"
       ],
-      "checked": "2026-12-02T03:48Z",
+      "checked": "2026-12-02T06:02Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 25725
     },
     "https://github.com/google/skills/tree/main/skills/ads/data-manager-api-audience-ingestion": {
-      "commit": "68ec117a0c01581e96b1afe948d6548e283f1a91",
+      "commit": "06c18f1373abf67eae618eb43ce6a82ba345542b",
       "ids": [
         "github-data-manager-api-audience-ingestion-5171d3fbe7"
       ],
-      "checked": "2026-12-02T03:48Z",
+      "checked": "2026-12-02T06:02Z",
       "pinned": false,
       "automatic": true
     },
@@ -406,36 +412,40 @@
       "ids": [
         "github-egm-bootstrap-e4aa84c2d6"
       ],
-      "checked": "2026-12-02T03:48Z",
+      "checked": "2026-12-02T06:02Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 24435
     },
     "https://github.com/kkkkhazix/khazix-skills/tree/main/aihot": {
       "commit": "76fc0f8e8245b40a809d8eed89b27f04cbcf81bb",
       "ids": [
         "github-aihot-7fc080c9a4"
       ],
-      "checked": "2026-12-02T03:48Z",
+      "checked": "2026-12-02T06:02Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 22746
     },
     "https://github.com/eclipse-theia/theia/tree/master/.agents/skills/update-default-models": {
       "commit": "cc6b386dc4eeab2348ce11da5b82007460eb5918",
       "ids": [
         "github-update-default-models-6cd960e334"
       ],
-      "checked": "2026-12-02T03:48Z",
+      "checked": "2026-12-02T06:02Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 21799
     },
     "https://github.com/teng-lin/notebooklm-py/blob/main/SKILL.md": {
       "commit": "159414513d6ce2bfcc22401b3f7c3ab9e7d9ccc1",
       "ids": [
         "github-notebooklm-ac63544574"
       ],
-      "checked": "2026-12-02T03:48Z",
+      "checked": "2026-12-02T06:02Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 20455
     },
     "https://github.com/wanshuiyin/auto-claude-code-research-in-sleep/tree/main/skills/ablation-planner": {
       "commit": "0c9813cb6ee892a946e00446a95eb37c487d48dd",
@@ -590,9 +600,10 @@
       "ids": [
         "github-add-anydoc-5bdf96f116"
       ],
-      "checked": "2026-12-02T03:47Z",
+      "checked": "2026-12-02T06:02Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 31200
     },
     "https://github.com/erkamyaman/rust-anything/tree/main/skills/rust-anything": {
       "commit": "a7cc4501e1b05fb1a06fc13a6ebd5a11cb03c7a3",
@@ -608,7 +619,7 @@
       "ids": [
         "github-odyssey-skill-2193abb110"
       ],
-      "checked": "2026-12-02T05:51Z",
+      "checked": "2026-12-02T06:02Z",
       "pinned": true,
       "automatic": false,
       "stars": 45
@@ -618,7 +629,7 @@
       "ids": [
         "github-humanizer-zh-0869d4eb32"
       ],
-      "checked": "2026-12-02T05:51Z",
+      "checked": "2026-12-02T06:02Z",
       "pinned": true,
       "automatic": false,
       "stars": 24181
@@ -628,7 +639,7 @@
       "ids": [
         "github-cangjie-skill-ec854c467e"
       ],
-      "checked": "2026-12-02T05:51Z",
+      "checked": "2026-12-02T06:02Z",
       "pinned": true,
       "automatic": false,
       "stars": 13494
@@ -638,7 +649,7 @@
       "ids": [
         "github-guizang-ppt-skill-b843ea430f"
       ],
-      "checked": "2026-12-02T05:51Z",
+      "checked": "2026-12-02T06:02Z",
       "pinned": true,
       "automatic": false,
       "stars": 30734
@@ -1152,7 +1163,8 @@
       "license": "MIT",
       "url": "https://github.com/wheresryan22/anatomy/tree/1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
       "default_branch": "main",
-      "link_reason": "这个技能包的文件结构或大小超出镜像范围。"
+      "link_reason": "这个技能包的文件结构或大小超出镜像范围。",
+      "stars": 30094
     },
     "github-code-review-c805d56420": {
       "id": "github-code-review-c805d56420",
@@ -1166,7 +1178,8 @@
       "license": "MIT",
       "url": "https://github.com/phuryn/pm-skills/tree/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-ai-shipping/skills/code-review",
       "default_branch": "main",
-      "archive": "github-code-review-c805d56420-9af7bfd0bc47.zip"
+      "archive": "github-code-review-c805d56420-9af7bfd0bc47.zip",
+      "stars": 28444
     },
     "github-skill-inspector-de0c2a9650": {
       "id": "github-skill-inspector-de0c2a9650",
@@ -1180,7 +1193,8 @@
       "license": "Apache-2.0",
       "url": "https://github.com/nvidia/skillspector/tree/6fbea4d5f2500435ae0cd66ee9ca794d89afe927/skills/skill-inspector",
       "default_branch": "main",
-      "archive": "github-skill-inspector-de0c2a9650-6fbea4d5f250.zip"
+      "archive": "github-skill-inspector-de0c2a9650-6fbea4d5f250.zip",
+      "stars": 28483
     },
     "github-planning-with-files-613f88ae42": {
       "id": "github-planning-with-files-613f88ae42",
@@ -1194,7 +1208,8 @@
       "license": "MIT",
       "url": "https://github.com/othmanadi/planning-with-files/tree/fcd8e8c6657043b540e92665af2dff56237aa221/skills/planning-with-files",
       "default_branch": "master",
-      "archive": "github-planning-with-files-613f88ae42-fcd8e8c66570.zip"
+      "archive": "github-planning-with-files-613f88ae42-fcd8e8c66570.zip",
+      "stars": 28320
     },
     "github-baoyu-article-illustrator-f07e0ddc5d": {
       "id": "github-baoyu-article-illustrator-f07e0ddc5d",
@@ -1209,7 +1224,7 @@
       "url": "https://github.com/jimliu/baoyu-skills/tree/bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c/skills/baoyu-article-illustrator",
       "default_branch": "main",
       "archive": "github-baoyu-article-illustrator-f07e0ddc5d-bf1ff076e25f.zip",
-      "stars": 28138
+      "stars": 28139
     },
     "github-distilly-17afd3fa08": {
       "id": "github-distilly-17afd3fa08",
@@ -1223,7 +1238,8 @@
       "license": "MIT",
       "url": "https://github.com/titanwings/distilly/tree/0afc45c29c360ba7bc8260f1bb0bf34e9155f4fa",
       "default_branch": "dot-skill",
-      "archive": "github-distilly-17afd3fa08-0afc45c29c36.zip"
+      "archive": "github-distilly-17afd3fa08-0afc45c29c36.zip",
+      "stars": 26980
     },
     "github-ego-browser-58c32a4d22": {
       "id": "github-ego-browser-58c32a4d22",
@@ -1237,7 +1253,8 @@
       "license": "MIT",
       "url": "https://github.com/citrolabs/ego-lite/tree/56589ea8b98fd3b17a5d2316bfd8ff7b803d3293/skills/ego-browser",
       "default_branch": "main",
-      "archive": "github-ego-browser-58c32a4d22-56589ea8b98f.zip"
+      "archive": "github-ego-browser-58c32a4d22-56589ea8b98f.zip",
+      "stars": 25725
     },
     "github-data-manager-api-audience-ingestion-5171d3fbe7": {
       "id": "github-data-manager-api-audience-ingestion-5171d3fbe7",
@@ -1247,11 +1264,12 @@
       "repo": "google/skills",
       "path": "skills/ads/data-manager-api-audience-ingestion",
       "ref": "",
-      "commit": "68ec117a0c01581e96b1afe948d6548e283f1a91",
+      "commit": "06c18f1373abf67eae618eb43ce6a82ba345542b",
       "license": "Apache-2.0",
-      "url": "https://github.com/google/skills/tree/68ec117a0c01581e96b1afe948d6548e283f1a91/skills/ads/data-manager-api-audience-ingestion",
+      "url": "https://github.com/google/skills/tree/06c18f1373abf67eae618eb43ce6a82ba345542b/skills/ads/data-manager-api-audience-ingestion",
       "default_branch": "main",
-      "archive": "github-data-manager-api-audience-ingestion-5171d3fbe7-68ec117a0c01.zip"
+      "stars": 25419,
+      "archive": "github-data-manager-api-audience-ingestion-5171d3fbe7-06c18f1373ab.zip"
     },
     "github-egm-bootstrap-e4aa84c2d6": {
       "id": "github-egm-bootstrap-e4aa84c2d6",
@@ -1265,7 +1283,8 @@
       "license": "Apache-2.0",
       "url": "https://github.com/google/elephant-goldfish-model/tree/f2211869d31deaff59d2b478b824bf82fd7a6f6a/skills/egm-bootstrap",
       "default_branch": "main",
-      "archive": "github-egm-bootstrap-e4aa84c2d6-f2211869d31d.zip"
+      "archive": "github-egm-bootstrap-e4aa84c2d6-f2211869d31d.zip",
+      "stars": 24435
     },
     "github-aihot-7fc080c9a4": {
       "id": "github-aihot-7fc080c9a4",
@@ -1279,7 +1298,8 @@
       "license": null,
       "url": "https://github.com/kkkkhazix/khazix-skills/tree/76fc0f8e8245b40a809d8eed89b27f04cbcf81bb/aihot",
       "default_branch": "main",
-      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。"
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "stars": 22746
     },
     "github-update-default-models-6cd960e334": {
       "id": "github-update-default-models-6cd960e334",
@@ -1293,7 +1313,8 @@
       "license": null,
       "url": "https://github.com/eclipse-theia/theia/tree/cc6b386dc4eeab2348ce11da5b82007460eb5918/.agents/skills/update-default-models",
       "default_branch": "master",
-      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。"
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "stars": 21799
     },
     "github-notebooklm-ac63544574": {
       "id": "github-notebooklm-ac63544574",
@@ -1307,7 +1328,8 @@
       "license": "MIT",
       "url": "https://github.com/teng-lin/notebooklm-py/tree/159414513d6ce2bfcc22401b3f7c3ab9e7d9ccc1",
       "default_branch": "main",
-      "archive": "github-notebooklm-ac63544574-159414513d6c.zip"
+      "archive": "github-notebooklm-ac63544574-159414513d6c.zip",
+      "stars": 20455
     },
     "github-ablation-planner-9a500e647d": {
       "id": "github-ablation-planner-9a500e647d",
@@ -1549,7 +1571,8 @@
       "license": "MIT",
       "url": "https://github.com/nanocoai/nanoclaw/tree/2867883a4b4b09f72614a620318d213542c50c50/.claude/skills/add-anydoc",
       "default_branch": "main",
-      "archive": "github-add-anydoc-5bdf96f116-2867883a4b4b.zip"
+      "archive": "github-add-anydoc-5bdf96f116-2867883a4b4b.zip",
+      "stars": 31200
     },
     "github-rust-anything-618d6d0e4f": {
       "id": "github-rust-anything-618d6d0e4f",
