@@ -208,20 +208,20 @@
       "automatic": true
     },
     "https://github.com/virgiliojr94/book-to-skill/blob/master/SKILL.md": {
-      "commit": "79b3fa66d249635453f8e9bc517fe033ac9d5a91",
+      "commit": "b4af10bce50fdbcc996e02a7e86c6b3c39e0a6d2",
       "ids": [
         "github-book-to-skill-0f73b4294c"
       ],
-      "checked": "2026-12-01T13:28Z",
+      "checked": "2026-12-02T03:47Z",
       "pinned": false,
       "automatic": true
     },
     "https://github.com/langfuse/langfuse/tree/main/.agents/skills/add-model-price": {
-      "commit": "780666a2617cabb73721af96480aa103ecf7f837",
+      "commit": "896d83e7f7b0887a54e6d3d7807ca5a2d1c6088e",
       "ids": [
         "github-add-model-price-1c4428d013"
       ],
-      "checked": "2026-12-01T13:36Z",
+      "checked": "2026-12-02T03:47Z",
       "pinned": false,
       "automatic": true
     },
@@ -230,7 +230,7 @@
       "ids": [
         "github-abusing-dpapi-for-credential-access-9c5d29f4ee"
       ],
-      "checked": "2026-12-01T13:36Z",
+      "checked": "2026-12-02T03:47Z",
       "pinned": false,
       "automatic": true
     },
@@ -239,7 +239,7 @@
       "ids": [
         "github-vercel-composition-patterns-732bc226fa"
       ],
-      "checked": "2026-12-01T13:36Z",
+      "checked": "2026-12-02T03:47Z",
       "pinned": false,
       "automatic": true
     },
@@ -248,7 +248,7 @@
       "ids": [
         "github-seo-agentic-3c090dd093"
       ],
-      "checked": "2026-12-01T13:36Z",
+      "checked": "2026-12-02T03:47Z",
       "pinned": false,
       "automatic": true
     },
@@ -257,7 +257,7 @@
       "ids": [
         "github-frontend-slides-f3374f15cc"
       ],
-      "checked": "2026-12-01T13:36Z",
+      "checked": "2026-12-02T03:47Z",
       "pinned": false,
       "automatic": true
     },
@@ -266,7 +266,7 @@
       "ids": [
         "github-gws-admin-reports-15fbaacdd5"
       ],
-      "checked": "2026-12-01T13:36Z",
+      "checked": "2026-12-02T03:47Z",
       "pinned": false,
       "automatic": true
     },
@@ -275,7 +275,7 @@
       "ids": [
         "github-apk-redteam-pipeline-22cfe3d747"
       ],
-      "checked": "2026-12-01T13:36Z",
+      "checked": "2026-12-02T03:47Z",
       "pinned": false,
       "automatic": true
     },
@@ -284,7 +284,7 @@
       "ids": [
         "github-loop-library-d1aae31adc"
       ],
-      "checked": "2026-12-01T13:36Z",
+      "checked": "2026-12-02T03:47Z",
       "pinned": false,
       "automatic": true
     },
@@ -293,7 +293,7 @@
       "ids": [
         "github-guizang-ppt-skill-b843ea430f"
       ],
-      "checked": "2026-12-01T13:36Z",
+      "checked": "2026-12-02T03:47Z",
       "pinned": false,
       "automatic": true
     },
@@ -302,7 +302,7 @@
       "ids": [
         "github-anatomy-6e706ecb26"
       ],
-      "checked": "2026-12-01T13:36Z",
+      "checked": "2026-12-02T03:47Z",
       "pinned": false,
       "automatic": true
     },
@@ -554,7 +554,7 @@
       "ids": [
         "github-add-anydoc-5bdf96f116"
       ],
-      "checked": "2026-12-01T13:28Z",
+      "checked": "2026-12-02T03:47Z",
       "pinned": false,
       "automatic": true
     },
@@ -573,6 +573,15 @@
         "github-odyssey-skill-2193abb110"
       ],
       "checked": "2026-12-02T03:34Z",
+      "pinned": true,
+      "automatic": false
+    },
+    "https://github.com/op7418/humanizer-zh": {
+      "commit": "f4518a8eab97b8bfebc66a89d34320a89bef6930",
+      "ids": [
+        "github-humanizer-zh-0869d4eb32"
+      ],
+      "checked": "2026-12-02T03:47Z",
       "pinned": true,
       "automatic": false
     }
@@ -908,11 +917,11 @@
       "repo": "virgiliojr94/book-to-skill",
       "path": "",
       "ref": "",
-      "commit": "79b3fa66d249635453f8e9bc517fe033ac9d5a91",
+      "commit": "b4af10bce50fdbcc996e02a7e86c6b3c39e0a6d2",
       "license": "MIT",
-      "url": "https://github.com/virgiliojr94/book-to-skill/tree/79b3fa66d249635453f8e9bc517fe033ac9d5a91",
+      "url": "https://github.com/virgiliojr94/book-to-skill/tree/b4af10bce50fdbcc996e02a7e86c6b3c39e0a6d2",
       "default_branch": "master",
-      "archive": "github-book-to-skill-0f73b4294c-79b3fa66d249.zip"
+      "archive": "github-book-to-skill-0f73b4294c-b4af10bce50f.zip"
     },
     "github-add-model-price-1c4428d013": {
       "id": "github-add-model-price-1c4428d013",
@@ -922,11 +931,11 @@
       "repo": "langfuse/langfuse",
       "path": ".agents/skills/add-model-price",
       "ref": "",
-      "commit": "780666a2617cabb73721af96480aa103ecf7f837",
+      "commit": "896d83e7f7b0887a54e6d3d7807ca5a2d1c6088e",
       "license": "MIT",
-      "url": "https://github.com/langfuse/langfuse/tree/780666a2617cabb73721af96480aa103ecf7f837/.agents/skills/add-model-price",
+      "url": "https://github.com/langfuse/langfuse/tree/896d83e7f7b0887a54e6d3d7807ca5a2d1c6088e/.agents/skills/add-model-price",
       "default_branch": "main",
-      "archive": "github-add-model-price-1c4428d013-780666a2617c.zip"
+      "archive": "github-add-model-price-1c4428d013-896d83e7f7b0.zip"
     },
     "github-abusing-dpapi-for-credential-access-9c5d29f4ee": {
       "id": "github-abusing-dpapi-for-credential-access-9c5d29f4ee",
@@ -1473,6 +1482,20 @@
       "url": "https://github.com/yaosiyuuu6/odyssey-skill/tree/ccda0cce655b07ff5c3920c67a77b6e3817f7755/odyssey-skill",
       "default_branch": "main",
       "link_reason": "这里提供源地址，许可条款以作者原仓库为准。"
+    },
+    "github-humanizer-zh-0869d4eb32": {
+      "id": "github-humanizer-zh-0869d4eb32",
+      "name": "humanizer-zh",
+      "title": "Humanizer-zh",
+      "summary": "编辑中文文章、评论和文档中的空话、重复及模板化表达，让文字更自然，同时保留事实、确定程度和作者声音。适用于润色已有文本，不用于判断作者身份或保证通过 AI 检测器。",
+      "repo": "op7418/Humanizer-zh",
+      "path": "",
+      "ref": "",
+      "commit": "f4518a8eab97b8bfebc66a89d34320a89bef6930",
+      "license": "MIT",
+      "url": "https://github.com/op7418/humanizer-zh/tree/f4518a8eab97b8bfebc66a89d34320a89bef6930",
+      "default_branch": "main",
+      "archive": "github-humanizer-zh-0869d4eb32-f4518a8eab97.zip"
     }
   }
 }
