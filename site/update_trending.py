@@ -4,8 +4,9 @@ import json
 import os
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from base64 import b64decode
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode
@@ -28,7 +29,7 @@ REPO_NAME = re.compile(r"[\w.-]+/[\w.-]+", re.ASCII)
 SKILL_NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
-def github(path, **query):
+def github(path, api_version="2022-11-28", **query):
     params = "?" + urlencode(query) if query else ""
     request = Request(
         f"https://api.github.com{path}{params}",
@@ -36,7 +37,7 @@ def github(path, **query):
             "Accept": "application/vnd.github+json",
             "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
             "User-Agent": "llm-skill-room-weekly",
-            "X-GitHub-Api-Version": "2022-11-28",
+            "X-GitHub-Api-Version": api_version,
         },
     )
     for attempt in range(3):
@@ -51,6 +52,32 @@ def github(path, **query):
                 raise
         time.sleep(2 ** (attempt + 1))
 
+
+
+def recent_star_growth(repo, today):
+    """Sum GitHub's aggregated star counts for the most recent seven calendar days."""
+    buckets = github(
+        f"/repos/{repo}/stargazers/history",
+        api_version="2026-03-10",
+        per_page=2,
+    )
+    if not isinstance(buckets, list):
+        raise ValueError("GitHub returned an invalid star-history response")
+    first_day = today - timedelta(days=6)
+    growth = 0
+    for bucket in buckets:
+        try:
+            week_start = datetime.fromtimestamp(int(bucket["week"]), timezone.utc).date()
+        except (KeyError, TypeError, ValueError, OSError):
+            continue
+        for offset, count in enumerate(bucket.get("days", ())[:7]):
+            event_day = week_start + timedelta(days=offset)
+            if first_day <= event_day <= today:
+                try:
+                    growth += max(0, int(count))
+                except (TypeError, ValueError):
+                    continue
+    return growth
 
 def read(relative):
     return json.loads((ROOT / relative).read_text(encoding="utf-8"))
@@ -180,6 +207,20 @@ def main():
     if not candidates or failures > len(candidates):
         raise RuntimeError("Too few candidate repositories could be inspected. Previous data was preserved.")
 
+    # Use GitHub's aggregated daily Star history instead of inferring growth from local snapshots.
+    history_successes = 0
+    history_failures = 0
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        futures = {executor.submit(recent_star_growth, item["repo"], today): item for item in candidates}
+        for future in as_completed(futures):
+            item = futures[future]
+            try:
+                item["growth"] = future.result()
+                history_successes += 1
+            except (HTTPError, URLError, TimeoutError, ValueError, KeyError, json.JSONDecodeError, OSError, OverflowError) as error:
+                print(f"Could not read Star history for {item['repo']}: {error}")
+                history_failures += 1
+
     details_dir = ROOT / "data" / "skill-details"
     details_dir.mkdir(parents=True, exist_ok=True)
     current_details = set()
@@ -199,29 +240,29 @@ def main():
             previous.unlink()
 
     day = today.isoformat()
-    week_ago = (today - timedelta(days=7)).isoformat()
     beginning = (today - timedelta(days=14)).isoformat()
-    baseline = history.get(week_ago, {})
     history = {date: stars for date, stars in history.items() if date >= beginning}
     candidates.sort(key=lambda item: (-item["stars"], item["repo"].lower()))
     current = {item["repo"]: item["stars"] for item in candidates}
     history[day] = {**history.get(day, {}), **current}
-    # A net gain counts new stars minus removed stars over the sampled window.
-    ranking = [
-        {**item, "growth": item["stars"] - baseline[item["repo"]]}
-        for item in candidates if item["repo"] in baseline and item["stars"] > baseline[item["repo"]]
-    ]
-    ranking.sort(key=lambda item: (-item["growth"], -item["stars"], item["repo"].lower()))
 
+    ranking = [item for item in candidates if isinstance(item.get("growth"), int)]
+    ranking.sort(key=lambda item: (-item["growth"], -item["stars"], item["repo"].lower()))
     trend = {
         "updated": now.strftime("%Y-%m-%d %H:%M"),
-        "has_baseline": bool(baseline),
-        "ranking": ranking[:12],
+        "has_baseline": history_successes > 0,
+        "star_history_source": "github",
+        "star_history_partial": history_failures > 0,
+        "ranking": ranking,
         "candidates": candidates[:100],
     }
     save("data/star-history.json", history)
     save("data/trending.json", trend)
-    print(f"Collected {len(candidates)} Agent Skill repositories, {len(ranking)} with positive weekly growth")
+    print(
+        f"Collected {len(candidates)} Agent Skill repositories; "
+        f"read GitHub Star history for {history_successes}, failed for {history_failures}; "
+        f"ranked {len(ranking)} repositories by the latest 7 days"
+    )
 
 
 if __name__ == "__main__":
