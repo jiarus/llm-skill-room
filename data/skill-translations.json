@@ -899,14 +899,20 @@
       "details_fingerprint": "3027496f939dda6be901661ed3404eebd754a8b142450f1fa1acde3253fe484b",
       "details_zh_chunks": [
         ""
-      ]
+      ],
+      "title_zh": "建筑设计师",
+      "summary_zh": "根据简要描述生成建筑、楼层平面和空间设计",
+      "summary_fingerprint": "f31c6de571a4cb2d3eed9d3c4d953420c6764c3d719d0281cc56388aa21144b0"
     },
     "citrolabs/ego-lite::skills/ego-browser": {
       "fingerprint": "06c5d48868cbb3567944aa581c2d529722b9df3be9f509c92138c455df2225ae",
       "details_fingerprint": "e0f23a96b2ebe23ba18805228632377089bd10f48b7ae28127b5c071ccef1256",
       "details_zh_chunks": [
         ""
-      ]
+      ],
+      "title_zh": "自动化浏览器",
+      "summary_zh": "用于打开和操作网站、填写表单、点击按钮等浏览器自动化任务",
+      "summary_fingerprint": "b14bb9d81fca0a165dd36af9589dde8e368ff16ec7e68531b105c6d9d439d3bd"
     },
     "google/skills::skills/ads/data-manager-api-audience-ingestion": {
       "fingerprint": "ee5b3ad18bf99e4bea722a482ccd01fe195bb0ba5e2ce836a3621026f883ef28",
@@ -916,7 +922,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "数据管理API受众摄取",
+      "summary_zh": "用于摄取和管理Google Ads和Display & Video 360受众数据的API技能",
+      "summary_fingerprint": "b63c16034cc2d3b161cda3522974e042387568695c13a2549db17186b88a1676"
     },
     "google/elephant-goldfish-model::skills/egm-bootstrap": {
       "fingerprint": "3983eb13a1738adf221c2f6bcd95c8e1da21dc1924c985afa7fa52355dbe6066",
@@ -927,7 +936,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "自动创建和更新README文件",
+      "summary_zh": "自动创建和更新项目目录下的README文件，支持多种编程语言和框架",
+      "summary_fingerprint": "757eb27da9cf30b1e40cfd752d238eb8e39366e4b20973d8eae97ab9e017d9ee"
     },
     "vincentwei1021/video-shotcraft::": {
       "fingerprint": "4468fce977a4d1aee45b8a482d5a1671d7d641bd83b7804eb555814a34bde2fd",
@@ -938,7 +950,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "电影感产品视频制作",
+      "summary_zh": "创建电影感产品视频，支持模板、自主创作和共同创作三种模式",
+      "summary_fingerprint": "70450943e4ee22eec204cba81af85fae243c933832c3b4f00cc6cca28b8d387c"
     },
     "lemomo-ai/lemo-opuscar::tools/directory": {
       "fingerprint": "f6ed64ad900f3a66725db95b0350d50a93da908a0628142625744830fc0f3e29",
@@ -946,7 +961,10 @@
       "details_zh_chunks": [
         "",
         ""
-      ]
+      ],
+      "title_zh": "Lemo-Opuscar短片制作",
+      "summary_zh": "使用代码制作短片，支持多种风格，如油画、水彩、浮世绘等",
+      "summary_fingerprint": "da7b44b940a04fb1b138ae55d3795d435027ab16b47f1eaf000af557e1c2863f"
     },
     "latent-spaces/brag::skills/brag-slim": {
       "fingerprint": "89bb21e55e491baeb902b8db73452dd7179aca2d2d3a67a311bcd88dc68b41dc",
@@ -957,28 +975,40 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "项目推广视频生成",
+      "summary_zh": "将项目目录或网站URL转换为短小的推广视频",
+      "summary_fingerprint": "ddcfdb7106096085f40cd5529b7d982a234190e37e81560fc2becfcda9b12b47"
     },
     "kkkkhazix/khazix-skills::aihot": {
       "fingerprint": "f946b86f60a98dea89a557201df64f3835045f716299763a1bb804499744c010",
       "details_fingerprint": "47cdebc328e07ea5a0ec02618d1ce7a6a0eeddca190102d17df3724a16320577",
       "details_zh_chunks": [
         ""
-      ]
+      ],
+      "title_zh": "AI资讯查询",
+      "summary_zh": "实时查询AI新闻和动态",
+      "summary_fingerprint": "041d88529e26fb1460623ae1603f3c7172a039e37c67ed543fb3102325340fbb"
     },
     "eclipse-theia/theia::.agents/skills/update-default-models": {
       "fingerprint": "7407d0ad737ef120e912db2edcc4568af6d80185b838d7db45d1f73bb51d8c63",
       "details_fingerprint": "21175df3c14cbf4f4fd9d0320497e21791dd4c473e0ec7a95814675a37f8aff0",
       "details_zh_chunks": [
         ""
-      ]
+      ],
+      "title_zh": "更新默认模型",
+      "summary_zh": "更新Theia语言模型的默认模型和能力表",
+      "summary_fingerprint": "b4e7d9fcbd79dce561cac2676a20217f2888aeb92bd62b2b02d75fe70b4c046e"
     },
     "kortix-ai/companyos::.agents/skills/agent-browser": {
       "fingerprint": "a269687b13a1133a92b79c474c86c6083c41715765810b77fa3e071e9701d573",
       "details_fingerprint": "6f1c12f370be9b0a2fdc344cc76b40536277638bc6d914fa8976b013877123dc",
       "details_zh_chunks": [
         ""
-      ]
+      ],
+      "title_zh": "AI浏览器自动化",
+      "summary_zh": "用于AI代理的浏览器自动化CLI，支持网页交互、数据提取等",
+      "summary_fingerprint": "11ca992798979b2fa642095cae656361a2de5c339179149e94ec94b13a776092"
     },
     "teng-lin/notebooklm-py::": {
       "fingerprint": "3ca2db3d98312c5eca50f941f501a03d37ad77fbdfd26cdf25da1563559698df",
@@ -990,7 +1020,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "Gemini Notebook 自动化",
+      "summary_zh": "通过命令行或Python API安装、认证、故障排除和操作Gemini Notebook，用于笔记本和源管理、对话和研究、生成文物等",
+      "summary_fingerprint": "9d9eb170c696b5e72e4fd9a70cdf87c1c74f068dceffc4860ed46c70575c53d6"
     },
     "wanshuiyin/auto-claude-code-research-in-sleep::skills/ablation-planner": {
       "fingerprint": "0d04d074b294a8caf7b52032af539c1f9035535a01de9fabac4f3f36ff8e9af4",
@@ -998,7 +1031,10 @@
       "details_zh_chunks": [
         "",
         ""
-      ]
+      ],
+      "title_zh": "消融研究规划",
+      "summary_zh": "系统设计消融研究以回答审稿人可能提出的问题",
+      "summary_fingerprint": "de02428387fabf8536665bdc1003b353e0c5c7e5097a8ac1c9b6c8b2e6190914"
     },
     "tanweai/pua::skills/ding": {
       "title_zh": "📌 钉内/钉外味 — 置身钉内/钉外提醒 Agent",
@@ -1016,7 +1052,10 @@
       "details_zh_chunks": [
         "",
         ""
-      ]
+      ],
+      "title_zh": "SkillOpt-Sleep OpenClaw 参考适配",
+      "summary_zh": "提供 SkillOpt-Sleep 与 OpenClaw 的参考适配，用于学习或移植 DeepSeek 包装器",
+      "summary_fingerprint": "bdbf8c754aa2b68f196f216fa7d2bce97c2ad1a2ea8115702b518a46da6c8e38"
     },
     "greensock/gsap-skills::skills/gsap-core": {
       "fingerprint": "d9779e8bd82d4f828fc1f6c2d867c89cd7f3eb78829342282228176633950d81",
@@ -1028,7 +1067,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "GSAP Core 动画库",
+      "summary_zh": "用于创建复杂动画和交互的 JavaScript 库",
+      "summary_fingerprint": "99bd4b4b4eaaf07a16f8dcb70d3868558fe727b6cd0b4ec5024d1bf480384517"
     },
     "muratcankoylan/agent-skills-for-context-engineering::": {
       "fingerprint": "823161961b2f56bd5dc74780415156174d5c28fb3d0e6c4a352cfbf71a0073f9",
@@ -1039,7 +1081,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "上下文工程技能",
+      "summary_zh": "用于构建和优化生产级AI代理系统的上下文工程技能集合",
+      "summary_fingerprint": "f0ab5b4373cc17b8ca37c90d20c0334e9939e4ef8095d7d3b91fdd1d87520831"
     },
     "larksuite/cli::skills/lark-approval": {
       "fingerprint": "4692b3fe466a3e0b628dcb4f62340671b25d180c24a2d185c7c8245dc0d9ad6e",
@@ -1047,7 +1092,10 @@
       "details_zh_chunks": [
         "",
         ""
-      ]
+      ],
+      "title_zh": "飞书审批",
+      "summary_zh": "查询和处理审批待办、已办、实例等",
+      "summary_fingerprint": "33130d1dc5dfe2ee69a76698ae96e657c9c9f0e2c2048be96352350a824d8277"
     },
     "nexu-io/openmotion::skills/openmotion-design": {
       "fingerprint": "fd9d8d330885b694ee904c070d9ade9388440ba859ae009b825ae92b88d56380",
@@ -1055,7 +1103,10 @@
       "details_zh_chunks": [
         "",
         ""
-      ]
+      ],
+      "title_zh": "OpenMotion 设计工作室",
+      "summary_zh": "创建和编辑交互式HTML设计，支持响应式视图和多种导出格式",
+      "summary_fingerprint": "dbee79eeeaa4209061b5beb046a68790a57580d98b216e473051b107b98810a3"
     },
     "dreammis/social-auto-upload::skills/alipay-upload": {
       "title_zh": "支付宝生活号视频发布",
@@ -1076,7 +1127,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "前端Forge操作",
+      "summary_zh": "用于创建、更新、重建和管理前端扩展资源",
+      "summary_fingerprint": "a759c8370dd757323f82b60954cfbc02124dedebfc437c6d01f61b1cc3d3ff30"
     },
     "agricidaniel/claude-obsidian::skills/autoresearch": {
       "fingerprint": "ef0a1994f988596f683d29018de09ce62aabb83b2cb06a54201ab7792cd0f5b6",
@@ -1085,7 +1139,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "自限自动研究",
+      "summary_zh": "运行自限的研究循环，生成草稿报告，并可选地提出合并请求",
+      "summary_fingerprint": "d6967adb45366c6da7608b670bb63110fbe3a8f68627949d89f68845d39aa740"
     },
     "eigent-ai/eigent::resources/example-skills/docx": {
       "fingerprint": "e3704e8a54f9cefd089329206fc538214afcc887f1afb92f4be084e4658cd11b",

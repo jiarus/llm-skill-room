@@ -8,7 +8,7 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>代码审查工具 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=a918ba3cb4f0">
+<link rel="stylesheet" href="../../assets/styles.css?v=858c31b43b10">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
 <script defer src="../../assets/app.js?v=7319397e2b2f"></script>
 </head>
@@ -25,16 +25,16 @@
 <h1>代码审查工具</h1>
 <p class="lede">帮助开发者自动化代码审查流程，提高代码质量和效率</p>
 
-<div class="detail-actions"><a class="button button-primary" download href="../../downloads/github-open-code-review-delegate-11d4d7c647-af97d1e87dc3.zip">下载技能包</a><button class="button button-outline" type="button" data-open-doubao data-skill-link="https://jiarus.github.io/llm-skill-room/skills/github-open-code-review-delegate-11d4d7c647/" data-github-url="https://github.com/alibaba/open-code-review/tree/af97d1e87dc3ce119891b7dfa2a08cee31795efb/skills/open-code-review-delegate" title="查看手机和电脑端的豆包使用方式">安装到豆包</button><button class="copy-link" type="button" data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-open-code-review-delegate-11d4d7c647/">复制本站链接</button><button class="copy-link" type="button" data-copy-text="https://github.com/alibaba/open-code-review/tree/af97d1e87dc3ce119891b7dfa2a08cee31795efb/skills/open-code-review-delegate">复制 GitHub 链接</button></div>
+<div class="detail-actions"><a class="button button-primary" download href="../../downloads/github-open-code-review-delegate-11d4d7c647-c445fb4e377d.zip">下载技能包</a><button class="button button-outline" type="button" data-open-doubao data-skill-link="https://jiarus.github.io/llm-skill-room/skills/github-open-code-review-delegate-11d4d7c647/" data-github-url="https://github.com/alibaba/open-code-review/tree/c445fb4e377d7ece749468c0c80870deb60fe473/skills/open-code-review-delegate" title="查看手机和电脑端的豆包使用方式">安装到豆包</button><button class="copy-link" type="button" data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-open-code-review-delegate-11d4d7c647/">复制本站链接</button><button class="copy-link" type="button" data-copy-text="https://github.com/alibaba/open-code-review/tree/c445fb4e377d7ece749468c0c80870deb60fe473/skills/open-code-review-delegate">复制 GitHub 链接</button></div>
 <p id="copy-status" class="sr-only" aria-live="polite"></p>
 </section>
-<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="alibaba/open-code-review" data-star-count="57810" data-chart-mode="detail">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="alibaba/open-code-review" data-star-count="57812" data-chart-mode="detail">
 <header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>5.8万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="alibaba/open-code-review GitHub 星标增长曲线">
 <defs><linearGradient id="star-area-33046d59" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/alibaba/open-code-review/blob/af97d1e87dc3ce119891b7dfa2a08cee31795efb/skills/open-code-review-delegate/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/alibaba/open-code-review/blob/c445fb4e377d7ece749468c0c80870deb60fe473/skills/open-code-review-delegate/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
 <div class="skill-doc-body"><p>#</p><h3>Workflow</h3><p>#</p><h4>Step 1: Preview — Determine What to Review</h4><p>Skip OCR provider setup and <code>ocr llm test</code>; the host agent&#x27;s authentication, usage limits, and costs still apply.</p><pre><code class="language-bash">ocr delegate preview --format json [--from &lt;ref&gt; [--to &lt;ref&gt;]] [--commit &lt;hash&gt;] [--exclude &lt;patterns&gt;]</code></pre><p>With <code>--from</code> and no <code>--to</code>, both delegate subcommands default to SKILLINLINETOKEN</p><ol><li>Range review compares the merge-base to the target commit and excludes staged, unstaged, and untracked changes. Omit range/commit flags for workspace mode; range and commit flags are mutually exclusive.</li></ol><p>This outputs:</p><ul><li>**mode*</li><li>(workspace / range / commit)</li><li>**from / to / commit / merge_base*</li><li>— ref metadata for constructing git commands</li><li>**Reviewable file list*</li><li>— paths, status, insertions/deletions</li><li>**Excluded files*</li><li>— with exclusion reason</li></ul><p><strong>Common invocations:</strong></p><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Scenario</th><th scope="col" style="text-align:left">Command</th></tr></thead><tbody><tr><td style="text-align:left">Workspace changes</td><td style="text-align:left"><code>ocr delegate preview</code></td></tr><tr><td style="text-align:left">Branch comparison</td><td style="text-align:left"><code>ocr delegate preview --from main --to feature</code></td></tr><tr><td style="text-align:left">Current branch against main</td><td style="text-align:left"><code>ocr delegate preview --from main</code></td></tr><tr><td style="text-align:left">Single commit</td><td style="text-align:left"><code>ocr delegate preview -c abc123</code></td></tr></tbody></table></div><p>#</p><h4>Step 2: Get Rules for Files</h4><pre><code class="language-bash">ocr delegate rule --format json [--from &lt;ref&gt; [--to &lt;ref&gt;]] [--commit &lt;hash&gt;] &lt;path1&gt; &lt;path2&gt; ...</code></pre><p>Pass the reviewable file paths from Step 1. Output is grouped by rule content — files sharing the same rule appear under one group, avoiding repetition.</p><p>Pass the same range or commit flags as in Step 1 so rules are resolved against the same target. For example, pair <code>ocr delegate preview --from main</code> with <code>ocr delegate rule --from main --format json &lt;path...&gt;</code>.</p><p>#</p><h4>Step 3: Get Diffs</h4><p>Choose the diff command using the mode and refs from Step 1. Use <code>git --no-pager</code> for every Git call during the review.</p><p>The diff commands disable external diff programs, text conversion, and color to produce plain patches.</p><p>**Range mode*</p><ul><li>(merge_base provided in preview output):</li></ul><pre><code class="language-bash">git --no-pager diff --no-ext-diff --no-textconv --no-color &lt;merge_base&gt;..&lt;to&gt; -- &quot;&lt;path&gt;&quot;</code></pre><p><strong>Commit mode</strong>:</p><pre><code class="language-bash">git --no-pager show --no-ext-diff --no-textconv --no-color &lt;commit&gt; -- &quot;&lt;path&gt;&quot;</code></pre><p><strong>Workspace mode</strong>:</p><pre><code class="language-bash"># Tracked files
 git --no-pager diff --no-ext-diff --no-textconv --no-color HEAD -- &quot;&lt;path&gt;&quot;
 # New untracked files — read directly (entire file is new code)
@@ -44,11 +44,11 @@ git --no-pager show --no-ext-diff --no-textconv --no-color &quot;&lt;ref&gt;:&lt
 </section>
 <details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
-<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/alibaba/open-code-review/tree/af97d1e87dc3ce119891b7dfa2a08cee31795efb/skills/open-code-review-delegate">alibaba/open-code-review</a></dd>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/alibaba/open-code-review/tree/c445fb4e377d7ece749468c0c80870deb60fe473/skills/open-code-review-delegate">alibaba/open-code-review</a></dd>
 <dt>技能名称</dt><dd><code>open-code-review-delegate</code></dd>
-<dt>源版本</dt><dd><code>af97d1e87dc3</code></dd>
+<dt>源版本</dt><dd><code>c445fb4e377d</code></dd>
 <dt>许可</dt><dd>Apache-2.0</dd></dl>
-<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 d9ff4e1229630de0164824a4d8599865e7ccf790f7464d3977ba45b10df7fa2b</code></details>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 3b13f6e15af321511ad05c43d4b59b120571519306dc7c0116d4e7edaa7fb885</code></details>
 </details></div></main>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能合集</span>
