@@ -254,7 +254,7 @@ def doubao_dialog():
 
 def card(skill):
     slug = skill["id"]
-    title = escape(localized_title(skill.get("repo"), skill["title"]))
+    title = escape(localized_title(skill.get("repo"), skill.get("title_zh") or skill["title"]))
     category = escape(skill["category"])
     label = escape(CATEGORY_LABELS.get(skill["category"], skill["category"]))
     keywords = " ".join([skill["title"], skill["summary"], skill["author"], slug, *skill["keywords"]])
@@ -269,7 +269,7 @@ def card(skill):
 <span class="card-category">{label}</span>
 </div>
 <h3><a href="../skills/{slug}/">{title}</a></h3>
-<p>{escape(chinese_summary(skill.get('repo'), skill.get('summary')))}</p>
+<p>{escape(chinese_summary(skill.get('repo'), skill.get('summary_zh'), skill.get('summary')))}</p>
 <div class="card-foot">
 <span>{escape(skill['author'])}</span>
 {download}
@@ -438,9 +438,15 @@ def weekly_picks(trending_data, skills, kind="overall"):
             (item for item in matches if item.get("path", "") == source.get("path", "")),
             next((item for item in matches if item.get("name", "").casefold() == source.get("title", "").casefold()), matches[0] if matches else None),
         )
-        fallback_title = skill.get("title") if skill else source.get("title", "AI Skill")
+        fallback_title = (skill.get("title_zh") or skill.get("title")) if skill else (source.get("title_zh") or source.get("title", "AI Skill"))
         title = escape(localized_title(repo, fallback_title))
-        summary = escape(chinese_summary(repo, skill.get("summary") if skill else None, source.get("description")))
+        summary = escape(chinese_summary(
+            repo,
+            skill.get("summary_zh") if skill else None,
+            skill.get("summary") if skill else None,
+            source.get("summary_zh"),
+            source.get("description"),
+        ))
         info = WEEKLY_ZH.get(repo, {})
         category = info.get("audience") or ("日常实用" if weekly_kind(repo, skill) == "non-tech" else "开发者")
         stars = source.get("stars") or (skill.get("stars") if skill else None)
@@ -482,8 +488,8 @@ def random_skill_data(skills):
         info = WEEKLY_ZH.get(repo, {})
         items.append({
             "id": skill["id"],
-            "title": localized_title(repo, skill.get("title") or skill.get("name", "AI Skill")),
-            "summary": chinese_summary(repo, skill.get("summary")),
+            "title": localized_title(repo, skill.get("title_zh") or skill.get("title") or skill.get("name", "AI Skill")),
+            "summary": chinese_summary(repo, skill.get("summary_zh"), skill.get("summary")),
             "category": info.get("audience") or CATEGORY_LABELS.get(skill.get("category", ""), "实用技能"),
         })
     payload = json.dumps(items, ensure_ascii=False, separators=(",", ":"))
@@ -500,10 +506,10 @@ def home_recommendations(skills, imported_state):
         if not skill or skill.get("id") in seen:
             return
         preset = preset or {}
-        summary = preset.get("summary") or chinese_summary(skill.get("repo"), skill.get("summary", ""))
+        summary = preset.get("summary") or chinese_summary(skill.get("repo"), skill.get("summary_zh"), skill.get("summary", ""))
         selected.append({
             "id": skill["id"],
-            "title": preset.get("title") or localized_title(skill.get("repo"), skill.get("title", skill.get("name", "AI Skill"))),
+            "title": preset.get("title") or localized_title(skill.get("repo"), skill.get("title_zh") or skill.get("title", skill.get("name", "AI Skill"))),
             "summary": summary,
         })
         seen.add(skill["id"])
@@ -644,8 +650,8 @@ def catalog(skills):
 def detail(skill):
     root = "../../"
     slug = skill["id"]
-    title = escape(localized_title(skill.get("repo"), skill["title"]))
-    summary = escape(chinese_summary(skill.get("repo"), skill.get("summary")))
+    title = escape(localized_title(skill.get("repo"), skill.get("title_zh") or skill["title"]))
+    summary = escape(chinese_summary(skill.get("repo"), skill.get("summary_zh"), skill.get("summary")))
     source = ""
     github_url = None
     if "repo" in skill:
@@ -685,8 +691,8 @@ def detail(skill):
 
 
 def imported_detail(skill):
-    title = escape(localized_title(skill.get("repo"), skill["title"]))
-    summary = escape(chinese_summary(skill.get("repo"), skill.get("summary")))
+    title = escape(localized_title(skill.get("repo"), skill.get("title_zh") or skill["title"]))
+    summary = escape(chinese_summary(skill.get("repo"), skill.get("summary_zh"), skill.get("summary")))
     url = escape(skill["url"], quote=True)
     download = ""
     verification = ""
@@ -720,12 +726,12 @@ def imported_detail(skill):
 
 
 def trend_row(item, rank=None):
-    title = escape(localized_title(item["repo"], item["title"]))
+    title = escape(localized_title(item["repo"], item.get("title_zh") or item["title"]))
     repo = escape(item["repo"])
     source_url = escape(item["url"], quote=True)
     change = f'<span class="growth">+{compact_count(item["growth"])} <span>近 7 天收藏</span>{github_star_icon()}</span>' if rank else ""
     rank_html = f'<span class="rank">{rank:02}</span>' if rank else '<span class="skill-icon blue" aria-hidden="true">⌘</span>'
-    desc = escape(chinese_summary(item["repo"], item.get("description")))
+    desc = escape(chinese_summary(item["repo"], item.get("summary_zh"), item.get("description")))
     stars = f"{compact_count(item.get('stars'))} 收藏 {github_star_icon()}"
     return f"""<li class="trend-item">{rank_html}<div class="trend-body">
 <a href="{source_url}">{title}</a><span>{repo}</span><p>{desc}</p></div>
@@ -793,6 +799,8 @@ def catalog_skills(trend, imported_state):
             author=skill["repo"], keywords=[skill["repo"], skill["name"], "GitHub", "Agent Skills"],
             imported=True,
         )
+        skill["title_zh"] = source.get("title_zh") or skill.get("title_zh") or ""
+        skill["summary_zh"] = source.get("summary_zh") or skill.get("summary_zh") or ""
         skill["details"] = source.get("details", "")
         skill["details_path"] = source.get("details_path", "")
         skill["stars"] = source.get("stars")

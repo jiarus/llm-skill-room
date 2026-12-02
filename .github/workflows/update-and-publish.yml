@@ -46,6 +46,12 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           SKILL_IMPORT_URL: ${{ inputs.skill_url }}
         run: python3 site/import_skills.py "$RUNNER_TEMP/skill-sync-results.json"
+      - name: Translate new and updated skill summaries
+        continue-on-error: true
+        env:
+          DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
+          SKILL_TRANSLATION_MAX_PER_RUN: 25
+        run: python3 site/translate_skills.py
       - name: Build static pages
         env:
           GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}

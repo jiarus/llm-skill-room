@@ -38,3 +38,10 @@ python3 -m http.server 8000 --directory docs
 自动镜像限可识别的 MIT 和 Apache-2.0 技能，保留上游许可和固定版本。其他技能保留可搜索的来源链接。同步只读取上游 ZIP，技能文件在构建期间不执行。
 
 豆包工作电脑版可通过「技能·连接器·伙伴」上传技能包。其它工具须支持 Agent Skills 格式；安装位置按对应工具说明配置。
+## 自动翻译
+
+榜单支持在每次更新时调用阿里云百炼 Qwen Flash，为新发现或内容有变化的技能生成中文标题和用途说明。翻译结果按技能内容缓存；默认每次最多翻译 25 个技能。未配置密钥、模型暂不可用或达到调用限制时，网站仍会照常发布，并显示现有说明。
+
+启用翻译：在阿里云百炼创建 API Key，然后到 GitHub 仓库 **Settings → Secrets and variables → Actions → New repository secret**，添加名为 `DASHSCOPE_API_KEY` 的 Secret。不要把密钥写进页面或提交到代码。百炼免费额度耗尽后可能转为按量计费；若只打算用免费额度，请在百炼控制台开启“免费额度用完即停”。
+
+如需使用工作空间专属地址，可在 Actions Variables 中添加 `DASHSCOPE_API_BASE`，填写百炼控制台提供的兼容接口地址；模型默认使用 `qwen3.8-flash`。
