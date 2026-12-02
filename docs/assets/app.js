@@ -241,6 +241,43 @@ function skillFolderName(path, repository) {
   return folder.replace(/[-_]+/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
 
+function decodeBase64Utf8(value) {
+  const binary = atob(value.replace(/\s/g, ""));
+  return new TextDecoder().decode(Uint8Array.from(binary, (character) => character.charCodeAt(0)));
+}
+
+function skillMetadata(markdown, skillPath, repository) {
+  const lines = markdown.split(/\r?\n/);
+  const fields = {};
+  let bodyStart = 0;
+  if (lines[0]?.trim() === "---") {
+    const end = lines.findIndex((line, index) => index > 0 && line.trim() === "---");
+    if (end > 0) {
+      for (const line of lines.slice(1, end)) {
+        const field = line.match(/^([a-z][\w-]*):\s*(.*)$/i);
+        if (field) fields[field[1].toLowerCase()] = field[2].trim().replace(/^(?:"([\s\S]*)"|'([\s\S]*)')$/, "$1$2");
+      }
+      bodyStart = end + 1;
+    }
+  }
+  const body = lines.slice(bodyStart);
+  const headingIndex = body.findIndex((line) => /^#\s+\S/.test(line));
+  const heading = headingIndex >= 0 ? body[headingIndex].replace(/^#\s+/, "").trim() : "";
+  let description = fields.description || "";
+  if (["|", ">"].includes(description)) description = "";
+  if (!description) {
+    const start = headingIndex >= 0 ? headingIndex + 1 : 0;
+    description = body.slice(start).find((line) => line.trim() && !/^\s*(?:#|[-*+]|\d+[.)]|```|~~~)/.test(line))?.trim() || "";
+  }
+  description = description
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/[`*_>#]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  const title = heading || fields.name || skillFolderName(skillPath, repository);
+  return {title, description: description.slice(0, 220)};
+}
+
 function addSkillIssue(sourceUrl) {
   const issue = new URL("https://github.com/jiarus/llm-skill-room/issues/new");
   issue.searchParams.set("title", "自动收录技能");
@@ -248,35 +285,53 @@ function addSkillIssue(sourceUrl) {
   return issue.href;
 }
 
-function searchSkillCard(repository, description, stars, skillPath, branch) {
-  const folder = skillPath === "SKILL.md" ? "" : skillPath.slice(0, -"/SKILL.md".length);
-  const sourceUrl = skillFolderUrl(repository, branch, folder);
+function searchRepositoryCard(repository, skills) {
   const card = document.createElement("article");
-  card.className = "github-skill-result";
+  card.className = "github-repo-result";
   const header = document.createElement("header");
   const title = document.createElement("h3");
-  const source = link(`${repository} · ${skillFolderName(skillPath, repository)}`, sourceUrl);
+  const source = link(repository.full_name, `https://github.com/${repository.full_name}`);
   source.target = "_blank";
   source.rel = "noopener noreferrer";
   title.append(source);
   const meta = document.createElement("span");
   meta.className = "github-result-meta";
-  meta.textContent = `★ ${Number(stars || 0).toLocaleString("zh-CN")}`;
+  meta.textContent = `★ ${Number(repository.stargazers_count || 0).toLocaleString("zh-CN")}`;
   header.append(title, meta);
   const summary = document.createElement("p");
-  summary.textContent = description || `已确认仓库包含 ${skillPath}`;
-  const actions = document.createElement("div");
-  actions.className = "github-skill-actions";
-  const add = link("添加这个技能", addSkillIssue(sourceUrl));
-  add.className = "button button-primary";
-  add.target = "_blank";
-  add.rel = "noopener noreferrer";
-  const view = link("查看 GitHub 原文", sourceUrl);
-  view.className = "button button-outline";
-  view.target = "_blank";
-  view.rel = "noopener noreferrer";
-  actions.append(add, view);
-  card.append(header, summary, actions);
+  summary.textContent = repository.description || "已确认仓库包含 SKILL.md 技能文件。";
+  const list = document.createElement("ul");
+  list.className = "github-skill-list";
+  for (const skill of skills) {
+    const folder = skill.path === "SKILL.md" ? "" : skill.path.slice(0, -"/SKILL.md".length);
+    const sourceUrl = skillFolderUrl(repository.full_name, repository.default_branch, folder);
+    const item = document.createElement("li");
+    item.className = "github-skill-item";
+    const heading = document.createElement("div");
+    heading.className = "github-skill-item-head";
+    const skillLink = link(skill.title, sourceUrl);
+    skillLink.target = "_blank";
+    skillLink.rel = "noopener noreferrer";
+    const path = document.createElement("span");
+    path.textContent = skill.path === "SKILL.md" ? "仓库根目录" : folder;
+    heading.append(skillLink, path);
+    const description = document.createElement("p");
+    description.textContent = skill.description || `技能目录：${folder || "仓库根目录"}`;
+    const actions = document.createElement("div");
+    actions.className = "github-skill-actions";
+    const add = link("添加", addSkillIssue(sourceUrl));
+    add.className = "button button-primary";
+    add.target = "_blank";
+    add.rel = "noopener noreferrer";
+    const view = link("查看原文", sourceUrl);
+    view.className = "button button-outline";
+    view.target = "_blank";
+    view.rel = "noopener noreferrer";
+    actions.append(add, view);
+    item.append(heading, description, actions);
+    list.append(item);
+  }
+  card.append(header, summary, list);
   return card;
 }
 
@@ -299,11 +354,14 @@ document.querySelector("#github-search-form")?.addEventListener("submit", async 
     searchUrl.searchParams.set("q", query);
     searchUrl.searchParams.set("sort", "stars");
     searchUrl.searchParams.set("order", "desc");
-    searchUrl.searchParams.set("per_page", "10");
+    searchUrl.searchParams.set("per_page", "6");
     const found = await githubJson(searchUrl);
     if (request !== githubSearchRequest) return;
 
-    const repositories = found.items.filter((repo) => !repo.archived && !repo.fork).slice(0, 10);
+    const repositories = [...new Map(
+      found.items.filter((repo) => !repo.archived && !repo.fork)
+        .map((repo) => [repo.full_name.toLowerCase(), repo]),
+    ).values()].slice(0, 6);
     const verified = [];
     let failed = 0;
     let partial = false;
@@ -319,11 +377,22 @@ document.querySelector("#github-search-form")?.addEventListener("submit", async 
             partial = true;
             continue;
           }
-          const paths = tree.tree
+          const files = [...new Map(tree.tree
             .filter((file) => file.type === "blob" && file.path.split("/").at(-1) === "SKILL.md")
-            .map((file) => file.path)
-            .slice(0, 3);
-          for (const path of paths) verified.push({repo, path});
+            .map((file) => [file.path.toLowerCase(), file]),
+          ).values()].slice(0, 2);
+          for (const file of files) {
+            const skill = {path: file.path, ...skillMetadata("", file.path, repo.full_name)};
+            try {
+              const blob = await githubJson(file.url);
+              if (blob.encoding === "base64" && blob.content) {
+                Object.assign(skill, skillMetadata(decodeBase64Utf8(blob.content), file.path, repo.full_name));
+              }
+            } catch {
+              // The verified path remains useful if GitHub can't return its description.
+            }
+            verified.push({repo, ...skill});
+          }
         } catch (error) {
           failed++;
         }
@@ -348,17 +417,19 @@ document.querySelector("#github-search-form")?.addEventListener("submit", async 
       return;
     }
 
-    const visibleSkills = verified.slice(0, 15);
+    const grouped = new Map();
+    for (const skill of verified) {
+      const key = skill.repo.full_name.toLowerCase();
+      if (!grouped.has(key)) grouped.set(key, {repo: skill.repo, skills: []});
+      const group = grouped.get(key);
+      if (!group.skills.some((item) => item.path.toLowerCase() === skill.path.toLowerCase())) group.skills.push(skill);
+    }
     const caption = document.createElement("p");
-    caption.textContent = `找到 ${visibleSkills.length} 个可添加技能`;
+    const skillCount = [...grouped.values()].reduce((total, group) => total + group.skills.length, 0);
+    caption.textContent = `找到 ${grouped.size} 个技能仓库，包含 ${skillCount} 个技能`;
     const cards = document.createElement("div");
     cards.className = "github-skill-results";
-    for (const item of visibleSkills) {
-      cards.append(searchSkillCard(
-        item.repo.full_name, item.repo.description, item.repo.stargazers_count,
-        item.path, item.repo.default_branch,
-      ));
-    }
+    for (const group of grouped.values()) cards.append(searchRepositoryCard(group.repo, group.skills));
     const note = document.createElement("p");
     note.className = "github-result-note";
     note.textContent = partial

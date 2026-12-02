@@ -268,11 +268,18 @@ dialog::backdrop { background: #203a4872; backdrop-filter: blur(2px); }
 .link-result:not(:empty) { margin-top: 14px; }
 .github-search-results > p { margin-bottom: 8px; font-size: .84rem; }
 .github-skill-results { display: grid; gap: 10px; }
-.github-skill-result { padding: 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--paper); }
-.github-skill-result > header { display: flex; justify-content: space-between; gap: 10px; }
-.github-skill-result h3 { min-width: 0; margin: 0; font-size: .96rem; overflow-wrap: anywhere; }
-.github-skill-result h3 a { color: var(--ink); }
-.github-skill-result > p { margin-block: 5px 8px; color: var(--muted); font-size: .78rem; }
+.github-repo-result { padding: 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--paper); }
+.github-repo-result > header { display: flex; justify-content: space-between; gap: 10px; }
+.github-repo-result h3 { min-width: 0; margin: 0; font-size: .96rem; overflow-wrap: anywhere; }
+.github-repo-result h3 a { color: var(--ink); }
+.github-repo-result > p { margin-block: 5px 8px; color: var(--muted); font-size: .78rem; }
+.github-skill-list { margin: 9px 0 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
+.github-skill-item { padding: 10px 0 2px; }
+.github-skill-item + .github-skill-item { margin-top: 9px; border-top: 1px solid var(--line); }
+.github-skill-item-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.github-skill-item-head a { color: var(--accent-dark); font-size: .9rem; font-weight: 650; overflow-wrap: anywhere; }
+.github-skill-item-head span { flex: none; color: var(--muted); font-size: .7rem; overflow-wrap: anywhere; }
+.github-skill-item > p { margin-block: 4px 7px; color: #596761; font-size: .78rem; line-height: 1.55; }
 .github-skill-actions { display: flex; flex-wrap: wrap; gap: 7px; }
 .github-skill-actions .button { min-height: 34px; padding: 6px 10px; font-size: .77rem; }
 .github-result-meta { flex: none; color: var(--muted); font-size: .75rem; white-space: nowrap; }
@@ -443,6 +450,7 @@ dialog::backdrop { background: #203a4872; backdrop-filter: blur(2px); }
   .guide-section { padding-block: 15px; }
   .dialog-inner { padding: 17px; }
   .link-fields { flex-direction: column; }
+  .github-skill-item-head { align-items: flex-start; flex-direction: column; gap: 1px; }
   .footer-inner { gap: 10px; min-height: 54px; font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
