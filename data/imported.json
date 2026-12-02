@@ -437,7 +437,7 @@
       "ids": [
         "github-gsap-core-564abd3322"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-02T03:10Z",
       "pinned": false,
       "automatic": true
     },
@@ -446,7 +446,7 @@
       "ids": [
         "github-context-engineering-collection-c4f1e735c4"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-02T03:10Z",
       "pinned": false,
       "automatic": true
     },
@@ -455,7 +455,7 @@
       "ids": [
         "github-lark-approval-132c6f6fae"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-02T03:10Z",
       "pinned": false,
       "automatic": true
     },
@@ -464,7 +464,7 @@
       "ids": [
         "github-alipay-upload-19a3901fb0"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-02T03:10Z",
       "pinned": false,
       "automatic": true
     },
@@ -473,7 +473,7 @@
       "ids": [
         "github-autoresearch-893213fe0f"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-02T03:10Z",
       "pinned": false,
       "automatic": true
     },
@@ -482,16 +482,16 @@
       "ids": [
         "github-docx-baf772994f"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-02T03:10Z",
       "pinned": false,
       "automatic": true
     },
     "https://github.com/google-labs-code/stitch-skills/tree/main/plugins/stitch-build/skills/react-components": {
-      "commit": "73941662988b4a04752ad0fe9f44d6a29a42bd3f",
+      "commit": "347cd50212b2a293fadb84f106f5f5b79fabf4d8",
       "ids": [
         "github-react-components-e0eb24d73f"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-02T03:10Z",
       "pinned": false,
       "automatic": true
     },
@@ -500,7 +500,7 @@
       "ids": [
         "github-autoresearch-efa61f3393"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-02T03:10Z",
       "pinned": false,
       "automatic": true
     },
@@ -509,7 +509,7 @@
       "ids": [
         "github-install-memu-dfbf800c07"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-02T03:10Z",
       "pinned": false,
       "automatic": true
     },
@@ -518,7 +518,7 @@
       "ids": [
         "github-cangjie-skill-ec854c467e"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-02T03:10Z",
       "pinned": false,
       "automatic": true
     },
@@ -527,7 +527,7 @@
       "ids": [
         "github-afk-1c4a8ae569"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-02T03:10Z",
       "pinned": false,
       "automatic": true
     },
@@ -536,7 +536,7 @@
       "ids": [
         "github-socratic-tutor-4f6632214f"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-02T03:10Z",
       "pinned": false,
       "automatic": true
     },
@@ -1333,11 +1333,11 @@
       "repo": "google-labs-code/stitch-skills",
       "path": "plugins/stitch-build/skills/react-components",
       "ref": "",
-      "commit": "73941662988b4a04752ad0fe9f44d6a29a42bd3f",
+      "commit": "347cd50212b2a293fadb84f106f5f5b79fabf4d8",
       "license": "Apache-2.0",
-      "url": "https://github.com/google-labs-code/stitch-skills/tree/73941662988b4a04752ad0fe9f44d6a29a42bd3f/plugins/stitch-build/skills/react-components",
+      "url": "https://github.com/google-labs-code/stitch-skills/tree/347cd50212b2a293fadb84f106f5f5b79fabf4d8/plugins/stitch-build/skills/react-components",
       "default_branch": "main",
-      "archive": "github-react-components-e0eb24d73f-73941662988b.zip"
+      "archive": "github-react-components-e0eb24d73f-347cd50212b2.zip"
     },
     "github-autoresearch-efa61f3393": {
       "id": "github-autoresearch-efa61f3393",
