@@ -1,4 +1,4 @@
-"""Translate new GitHub skill titles and summaries with an optional Qwen API key."""
+"""Translate new GitHub skill titles and summaries with Cloudflare Workers AI."""
 import hashlib
 import json
 import os
@@ -10,8 +10,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE_PATH = ROOT / "data" / "skill-translations.json"
-DEFAULT_MODEL = "qwen3.8-flash"
-DEFAULT_BASE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+DEFAULT_MODEL = "@cf/qwen/qwen3.8-27b"
 MAX_SOURCE_CHARS = 4200
 DEFAULT_RUN_LIMIT = 25
 
@@ -78,12 +77,13 @@ def parse_result(content):
     return {"title_zh": title, "summary_zh": summary}
 
 
-def translate(item, api_key):
-    base_url = (os.environ.get("DASHSCOPE_API_BASE") or DEFAULT_BASE_URL).rstrip("/")
-    endpoint = f"{base_url}/chat/completions"
-    model = os.environ.get("DASHSCOPE_MODEL", DEFAULT_MODEL)
+def translate(item, api_token, account_id):
+    model = DEFAULT_MODEL
+    if not re.fullmatch(r"[A-Za-z0-9_-]{8,64}", account_id):
+        print("Translation skipped: invalid Cloudflare account ID")
+        return None
+    endpoint = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/{model}"
     payload = {
-        "model": model,
         "temperature": 0.2,
         "max_tokens": 180,
         "messages": [
@@ -103,7 +103,7 @@ def translate(item, api_key):
         endpoint,
         data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
         headers={
-            "Authorization": f"Bearer {api_key}",
+            "Authorization": f"Bearer {api_token}",
             "Content-Type": "application/json",
             "User-Agent": "llm-skill-room-translator",
         },
@@ -113,10 +113,17 @@ def translate(item, api_key):
         try:
             with urlopen(request, timeout=35) as response:
                 result = json.load(response)
-            choices = result.get("choices", [])
-            if not choices:
+            if result.get("success") is False:
+                print(f"Translation skipped for {item['repo']}: Cloudflare returned an API error")
                 return None
-            return parse_result(choices[0].get("message", {}).get("content"))
+            output = result.get("result", {})
+            if not isinstance(output, dict):
+                return None
+            content = output.get("response")
+            if content is None:
+                choices = output.get("choices", [])
+                content = choices[0].get("message", {}).get("content") if choices else None
+            return parse_result(content)
         except HTTPError as error:
             if error.code not in {429, 500, 502, 503, 504} or attempt == 2:
                 print(f"Translation skipped for {item['repo']}: API returned HTTP {error.code}")
@@ -133,7 +140,6 @@ def translate(item, api_key):
             delay = 2 ** (attempt + 1)
         time.sleep(delay)
     return None
-
 
 def skill_items(state):
     items = state.get("skills", {})
@@ -157,7 +163,8 @@ def main():
             continue
         unique.setdefault(current["key"], current)
 
-    api_key = os.environ.get("DASHSCOPE_API_KEY", "").strip()
+    api_token = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
+    account_id = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
     try:
         run_limit = max(0, min(int(os.environ.get("SKILL_TRANSLATION_MAX_PER_RUN", DEFAULT_RUN_LIMIT)), 100))
     except ValueError:
@@ -171,12 +178,12 @@ def main():
             continue
         if contains_chinese(item["title"]) and contains_chinese(item["summary"]):
             continue
-        if not api_key:
+        if not api_token or not account_id:
             continue
         if attempted >= run_limit:
             continue
         attempted += 1
-        result = translate(item, api_key)
+        result = translate(item, api_token, account_id)
         if result:
             entries[key] = {"fingerprint": item["fingerprint"], **result}
             translated += 1
@@ -214,8 +221,8 @@ def main():
     for item in imported_skills:
         attach(item)
 
-    if not api_key:
-        print("No DASHSCOPE_API_KEY configured; using existing Chinese or English descriptions.")
+    if not api_token or not account_id:
+        print("Cloudflare Workers AI is not configured; using existing Chinese or English descriptions.")
     elif translated == 0:
         print("No new translations were needed or the provider did not return a usable result.")
     save_json(trending_path, trending)

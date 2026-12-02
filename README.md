@@ -40,8 +40,14 @@ python3 -m http.server 8000 --directory docs
 豆包工作电脑版可通过「技能·连接器·伙伴」上传技能包。其它工具须支持 Agent Skills 格式；安装位置按对应工具说明配置。
 ## 自动翻译
 
-榜单支持在每次更新时调用阿里云百炼 Qwen Flash，为新发现或内容有变化的技能生成中文标题和用途说明。翻译结果按技能内容缓存；默认每次最多翻译 25 个技能。未配置密钥、模型暂不可用或达到调用限制时，网站仍会照常发布，并显示现有说明。
+榜单更新时可选调用 Cloudflare Workers AI，为新发现或内容有变化的技能生成中文标题和用途说明。翻译结果按技能内容缓存，每次最多处理 25 个技能。未配置、调用失败或额度用尽时，网站仍会照常发布，并保留原有说明。
 
-启用翻译：在阿里云百炼创建 API Key，然后到 GitHub 仓库 **Settings → Secrets and variables → Actions → New repository secret**，添加名为 `DASHSCOPE_API_KEY` 的 Secret。不要把密钥写进页面或提交到代码。百炼免费额度耗尽后可能转为按量计费；若只打算用免费额度，请在百炼控制台开启“免费额度用完即停”。
+启用翻译：
 
-如需使用工作空间专属地址，可在 Actions Variables 中添加 `DASHSCOPE_API_BASE`，填写百炼控制台提供的兼容接口地址；模型默认使用 `qwen3.8-flash`。
+1. 在 Cloudflare 创建 API Token，将权限限制为目标账户的 **Workers AI Read**。
+2. 在 GitHub 仓库 **Settings → Secrets and variables → Actions** 中：
+   - 在 **Secrets** 添加 `CLOUDFLARE_API_TOKEN`。
+   - 在 **Variables** 添加 `CLOUDFLARE_ACCOUNT_ID`。
+3. 后续每日自动更新会使用模型 `@cf/qwen/qwen3.8-27b`。
+
+Workers AI 免费计划每日有 10,000 Neurons 额度，按 UTC 00:00 重置；免费额度耗尽后，免费计划的请求会失败，翻译跳过且页面仍正常发布。升级到付费计划后，超出免费额度的用量会按模型价格计费。创建 API Token 时不设置过期时间，可避免固定 90 天后失效；请仅保存到 GitHub Secret，不要提交到仓库。
