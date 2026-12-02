@@ -380,7 +380,7 @@ document.querySelector("#github-search-form")?.addEventListener("submit", async 
           const files = [...new Map(tree.tree
             .filter((file) => file.type === "blob" && file.path.split("/").at(-1) === "SKILL.md")
             .map((file) => [file.path.toLowerCase(), file]),
-          ).values()].slice(0, 2);
+          ).values()].slice(0, 3);
           for (const file of files) {
             const skill = {path: file.path, ...skillMetadata("", file.path, repo.full_name)};
             try {
