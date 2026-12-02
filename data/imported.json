@@ -185,7 +185,7 @@
       "ids": [
         "github-image-generation-67e564caea"
       ],
-      "checked": "2026-12-02T04:49Z",
+      "checked": "2026-12-02T05:51Z",
       "pinned": true,
       "automatic": true,
       "stars": 48171
@@ -215,16 +215,17 @@
       "ids": [
         "github-adopt-dfa7c2a3b1"
       ],
-      "checked": "2026-12-02T03:34Z",
+      "checked": "2026-12-02T05:51Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 41717
     },
     "https://github.com/vercel-labs/skills/tree/main/skills/find-skills": {
-      "commit": "523e7a27fe9b30be6f0e1c100d484c9e8fab8858",
+      "commit": "45961128e9e3ef2e3e7d4214bef9d4a1a3949bd6",
       "ids": [
         "github-find-skills-3f70a05bd3"
       ],
-      "checked": "2026-12-02T03:34Z",
+      "checked": "2026-12-02T05:51Z",
       "pinned": false,
       "automatic": true
     },
@@ -233,70 +234,77 @@
       "ids": [
         "github-book-to-skill-0f73b4294c"
       ],
-      "checked": "2026-12-02T03:47Z",
+      "checked": "2026-12-02T05:51Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 39486
     },
     "https://github.com/langfuse/langfuse/tree/main/.agents/skills/add-model-price": {
       "commit": "896d83e7f7b0887a54e6d3d7807ca5a2d1c6088e",
       "ids": [
         "github-add-model-price-1c4428d013"
       ],
-      "checked": "2026-12-02T03:47Z",
+      "checked": "2026-12-02T05:51Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 38092
     },
     "https://github.com/mukul975/anthropic-cybersecurity-skills/tree/main/skills/abusing-dpapi-for-credential-access": {
       "commit": "54a798831d2266a3ca61ce68a7acb80b81160d57",
       "ids": [
         "github-abusing-dpapi-for-credential-access-9c5d29f4ee"
       ],
-      "checked": "2026-12-02T03:47Z",
+      "checked": "2026-12-02T05:51Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 37025
     },
     "https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns": {
       "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
       "ids": [
         "github-vercel-composition-patterns-732bc226fa"
       ],
-      "checked": "2026-12-02T03:47Z",
+      "checked": "2026-12-02T05:51Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 35321
     },
     "https://github.com/agricidaniel/claude-seo/tree/main/skills/seo-agentic": {
       "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
       "ids": [
         "github-seo-agentic-3c090dd093"
       ],
-      "checked": "2026-12-02T03:47Z",
+      "checked": "2026-12-02T05:51Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 34026
     },
     "https://github.com/zarazhangrui/frontend-slides/blob/main/SKILL.md": {
       "commit": "9906a34d640d2111f724544cbc50f7f130569ae1",
       "ids": [
         "github-frontend-slides-f3374f15cc"
       ],
-      "checked": "2026-12-02T03:47Z",
+      "checked": "2026-12-02T05:51Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 33413
     },
     "https://github.com/googleworkspace/cli/tree/main/skills/gws-admin-reports": {
       "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
       "ids": [
         "github-gws-admin-reports-15fbaacdd5"
       ],
-      "checked": "2026-12-02T03:47Z",
+      "checked": "2026-12-02T05:51Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 32599
     },
     "https://github.com/elementalsouls/claude-bughunter/tree/main/skills/apk-redteam-pipeline": {
-      "commit": "04abf749b2d0d04ef7d5a96e14a88bd1955a721e",
+      "commit": "240e49c5694491b4c57852dfea727da690ef072f",
       "ids": [
         "github-apk-redteam-pipeline-22cfe3d747"
       ],
-      "checked": "2026-12-02T03:47Z",
+      "checked": "2026-12-02T05:51Z",
       "pinned": false,
       "automatic": true
     },
@@ -305,18 +313,20 @@
       "ids": [
         "github-loop-library-d1aae31adc"
       ],
-      "checked": "2026-12-02T03:47Z",
+      "checked": "2026-12-02T05:51Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 30786
     },
     "https://github.com/op7418/guizang-ppt-skill/blob/main/SKILL.md": {
       "commit": "93d21bf4a73a851907a6eb00acbf30618236667a",
       "ids": [
         "github-guizang-ppt-skill-b843ea430f"
       ],
-      "checked": "2026-12-02T03:47Z",
+      "checked": "2026-12-02T05:51Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 30734
     },
     "https://github.com/wheresryan22/anatomy/blob/main/SKILL.md": {
       "commit": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
@@ -359,10 +369,10 @@
       "ids": [
         "github-baoyu-article-illustrator-f07e0ddc5d"
       ],
-      "checked": "2026-12-02T04:49Z",
+      "checked": "2026-12-02T05:51Z",
       "pinned": true,
       "automatic": true,
-      "stars": 28137
+      "stars": 28138
     },
     "https://github.com/titanwings/distilly/blob/dot-skill/SKILL.md": {
       "commit": "0afc45c29c360ba7bc8260f1bb0bf34e9155f4fa",
@@ -598,7 +608,7 @@
       "ids": [
         "github-odyssey-skill-2193abb110"
       ],
-      "checked": "2026-12-02T04:49Z",
+      "checked": "2026-12-02T05:51Z",
       "pinned": true,
       "automatic": false,
       "stars": 45
@@ -608,17 +618,17 @@
       "ids": [
         "github-humanizer-zh-0869d4eb32"
       ],
-      "checked": "2026-12-02T04:49Z",
+      "checked": "2026-12-02T05:51Z",
       "pinned": true,
       "automatic": false,
-      "stars": 24177
+      "stars": 24181
     },
     "https://github.com/kangarooking/cangjie-skill": {
       "commit": "a28de55ba881b9928956a55048f743f7a9e3b23e",
       "ids": [
         "github-cangjie-skill-ec854c467e"
       ],
-      "checked": "2026-12-02T04:49Z",
+      "checked": "2026-12-02T05:51Z",
       "pinned": true,
       "automatic": false,
       "stars": 13494
@@ -628,10 +638,10 @@
       "ids": [
         "github-guizang-ppt-skill-b843ea430f"
       ],
-      "checked": "2026-12-02T04:49Z",
+      "checked": "2026-12-02T05:51Z",
       "pinned": true,
       "automatic": false,
-      "stars": 30732
+      "stars": 30734
     }
   },
   "skills": {
@@ -962,7 +972,8 @@
       "license": "MIT",
       "url": "https://github.com/donchitos/claude-code-game-studios/tree/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/skills/adopt",
       "default_branch": "main",
-      "archive": "github-adopt-dfa7c2a3b1-abc0de79d6ce.zip"
+      "archive": "github-adopt-dfa7c2a3b1-abc0de79d6ce.zip",
+      "stars": 41717
     },
     "github-find-skills-3f70a05bd3": {
       "id": "github-find-skills-3f70a05bd3",
@@ -972,11 +983,12 @@
       "repo": "vercel-labs/skills",
       "path": "skills/find-skills",
       "ref": "",
-      "commit": "523e7a27fe9b30be6f0e1c100d484c9e8fab8858",
+      "commit": "45961128e9e3ef2e3e7d4214bef9d4a1a3949bd6",
       "license": "MIT",
-      "url": "https://github.com/vercel-labs/skills/tree/523e7a27fe9b30be6f0e1c100d484c9e8fab8858/skills/find-skills",
+      "url": "https://github.com/vercel-labs/skills/tree/45961128e9e3ef2e3e7d4214bef9d4a1a3949bd6/skills/find-skills",
       "default_branch": "main",
-      "archive": "github-find-skills-3f70a05bd3-523e7a27fe9b.zip"
+      "stars": 41733,
+      "archive": "github-find-skills-3f70a05bd3-45961128e9e3.zip"
     },
     "github-book-to-skill-0f73b4294c": {
       "id": "github-book-to-skill-0f73b4294c",
@@ -990,7 +1002,8 @@
       "license": "MIT",
       "url": "https://github.com/virgiliojr94/book-to-skill/tree/b4af10bce50fdbcc996e02a7e86c6b3c39e0a6d2",
       "default_branch": "master",
-      "archive": "github-book-to-skill-0f73b4294c-b4af10bce50f.zip"
+      "archive": "github-book-to-skill-0f73b4294c-b4af10bce50f.zip",
+      "stars": 39486
     },
     "github-add-model-price-1c4428d013": {
       "id": "github-add-model-price-1c4428d013",
@@ -1004,7 +1017,8 @@
       "license": "MIT",
       "url": "https://github.com/langfuse/langfuse/tree/896d83e7f7b0887a54e6d3d7807ca5a2d1c6088e/.agents/skills/add-model-price",
       "default_branch": "main",
-      "archive": "github-add-model-price-1c4428d013-896d83e7f7b0.zip"
+      "archive": "github-add-model-price-1c4428d013-896d83e7f7b0.zip",
+      "stars": 38092
     },
     "github-abusing-dpapi-for-credential-access-9c5d29f4ee": {
       "id": "github-abusing-dpapi-for-credential-access-9c5d29f4ee",
@@ -1018,7 +1032,8 @@
       "license": "Apache-2.0",
       "url": "https://github.com/mukul975/anthropic-cybersecurity-skills/tree/54a798831d2266a3ca61ce68a7acb80b81160d57/skills/abusing-dpapi-for-credential-access",
       "default_branch": "main",
-      "archive": "github-abusing-dpapi-for-credential-access-9c5d29f4ee-54a798831d22.zip"
+      "archive": "github-abusing-dpapi-for-credential-access-9c5d29f4ee-54a798831d22.zip",
+      "stars": 37025
     },
     "github-vercel-composition-patterns-732bc226fa": {
       "id": "github-vercel-composition-patterns-732bc226fa",
@@ -1032,7 +1047,8 @@
       "license": null,
       "url": "https://github.com/vercel-labs/agent-skills/tree/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/composition-patterns",
       "default_branch": "main",
-      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。"
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "stars": 35321
     },
     "github-seo-agentic-3c090dd093": {
       "id": "github-seo-agentic-3c090dd093",
@@ -1046,7 +1062,8 @@
       "license": null,
       "url": "https://github.com/agricidaniel/claude-seo/tree/b209a0976b2bf5b1363c537c2505a53c2680316f/skills/seo-agentic",
       "default_branch": "main",
-      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。"
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "stars": 34026
     },
     "github-frontend-slides-f3374f15cc": {
       "id": "github-frontend-slides-f3374f15cc",
@@ -1060,7 +1077,8 @@
       "license": "MIT",
       "url": "https://github.com/zarazhangrui/frontend-slides/tree/9906a34d640d2111f724544cbc50f7f130569ae1",
       "default_branch": "main",
-      "archive": "github-frontend-slides-f3374f15cc-9906a34d640d.zip"
+      "archive": "github-frontend-slides-f3374f15cc-9906a34d640d.zip",
+      "stars": 33413
     },
     "github-gws-admin-reports-15fbaacdd5": {
       "id": "github-gws-admin-reports-15fbaacdd5",
@@ -1074,7 +1092,8 @@
       "license": "Apache-2.0",
       "url": "https://github.com/googleworkspace/cli/tree/8e945eed02a8230af122ec6247cc218d28c1f1ce/skills/gws-admin-reports",
       "default_branch": "main",
-      "archive": "github-gws-admin-reports-15fbaacdd5-8e945eed02a8.zip"
+      "archive": "github-gws-admin-reports-15fbaacdd5-8e945eed02a8.zip",
+      "stars": 32599
     },
     "github-apk-redteam-pipeline-22cfe3d747": {
       "id": "github-apk-redteam-pipeline-22cfe3d747",
@@ -1084,11 +1103,12 @@
       "repo": "elementalsouls/Claude-BugHunter",
       "path": "skills/apk-redteam-pipeline",
       "ref": "",
-      "commit": "04abf749b2d0d04ef7d5a96e14a88bd1955a721e",
+      "commit": "240e49c5694491b4c57852dfea727da690ef072f",
       "license": "MIT",
-      "url": "https://github.com/elementalsouls/claude-bughunter/tree/04abf749b2d0d04ef7d5a96e14a88bd1955a721e/skills/apk-redteam-pipeline",
+      "url": "https://github.com/elementalsouls/claude-bughunter/tree/240e49c5694491b4c57852dfea727da690ef072f/skills/apk-redteam-pipeline",
       "default_branch": "main",
-      "archive": "github-apk-redteam-pipeline-22cfe3d747-04abf749b2d0.zip"
+      "stars": 32041,
+      "archive": "github-apk-redteam-pipeline-22cfe3d747-240e49c56944.zip"
     },
     "github-loop-library-d1aae31adc": {
       "id": "github-loop-library-d1aae31adc",
@@ -1102,7 +1122,8 @@
       "license": "MIT",
       "url": "https://github.com/alirezarezvani/claude-skills/tree/b0f2dfc1c27038155a910f7bc045d68b6e583a93/loop-library",
       "default_branch": "main",
-      "archive": "github-loop-library-d1aae31adc-b0f2dfc1c270.zip"
+      "archive": "github-loop-library-d1aae31adc-b0f2dfc1c270.zip",
+      "stars": 30786
     },
     "github-guizang-ppt-skill-b843ea430f": {
       "id": "github-guizang-ppt-skill-b843ea430f",
@@ -1116,7 +1137,7 @@
       "license": null,
       "url": "https://github.com/op7418/guizang-ppt-skill/tree/93d21bf4a73a851907a6eb00acbf30618236667a",
       "default_branch": "main",
-      "stars": 30732,
+      "stars": 30734,
       "link_reason": "这里提供源地址，许可条款以作者原仓库为准。"
     },
     "github-anatomy-6e706ecb26": {
@@ -1188,7 +1209,7 @@
       "url": "https://github.com/jimliu/baoyu-skills/tree/bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c/skills/baoyu-article-illustrator",
       "default_branch": "main",
       "archive": "github-baoyu-article-illustrator-f07e0ddc5d-bf1ff076e25f.zip",
-      "stars": 28137
+      "stars": 28138
     },
     "github-distilly-17afd3fa08": {
       "id": "github-distilly-17afd3fa08",
@@ -1572,7 +1593,7 @@
       "url": "https://github.com/op7418/humanizer-zh/tree/f4518a8eab97b8bfebc66a89d34320a89bef6930",
       "default_branch": "main",
       "archive": "github-humanizer-zh-0869d4eb32-f4518a8eab97.zip",
-      "stars": 24177
+      "stars": 24181
     }
   }
 }
