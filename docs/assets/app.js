@@ -467,10 +467,9 @@ for (const button of document.querySelectorAll("[data-copy]")) {
 
 for (const button of document.querySelectorAll("[data-copy-text]")) {
   button.addEventListener("click", async () => {
-    const status = document.querySelector("#copy-status");
+    const status = button.closest("dialog")?.querySelector("[data-copy-status]")
+      || document.querySelector("#copy-status");
     const original = button.textContent;
-    const openDoubao = button.hasAttribute("data-open-doubao");
-    if (openDoubao) window.open("https://www.doubao.com/work", "_blank", "noopener,noreferrer");
     let copied = false;
     try {
       await navigator.clipboard.writeText(button.dataset.copyText);
@@ -492,16 +491,93 @@ for (const button of document.querySelectorAll("[data-copy-text]")) {
     }
     if (copied) {
       button.textContent = "已复制";
-      if (status) status.textContent = openDoubao
-        ? "本站技能地址已复制。请在豆包输入框粘贴并发送，再按提示添加。"
-        : "已复制技能链接，可以发给豆包。";
+      if (status) status.textContent = button.dataset.copySuccess || "已复制技能链接，可以发给豆包。";
     } else {
-      button.textContent = openDoubao ? "请手动复制" : original;
-      if (status) status.textContent = "链接复制失败，请点击旁边的复制链接按钮后再粘贴。";
+      button.textContent = original;
+      if (status) status.textContent = "复制失败，请长按选择链接后手动复制。";
     }
     window.setTimeout(() => { button.textContent = original; }, 1600);
   });
 }
+
+const doubaoDialog = document.querySelector("#doubao-dialog");
+const doubaoCopyButton = doubaoDialog?.querySelector("[data-install-copy]");
+const doubaoDownloadLink = doubaoDialog?.querySelector("[data-install-download]");
+const doubaoNoPackage = doubaoDialog?.querySelector("[data-no-install-package]");
+const doubaoGithubLink = doubaoDialog?.querySelector("[data-install-github]");
+document.querySelectorAll("[data-open-doubao]").forEach((button) => button.addEventListener("click", () => {
+  if (!doubaoDialog) return;
+  const skillLink = button.dataset.skillLink;
+  doubaoCopyButton.dataset.copyText = `请先阅读并使用这个技能，帮我完成接下来的任务：\n${skillLink}`;
+  doubaoCopyButton.dataset.copySuccess = "消息已复制。打开豆包任意对话，粘贴并发送即可。";
+  const archive = button.dataset.downloadUrl;
+  doubaoDownloadLink.hidden = !archive;
+  doubaoNoPackage.hidden = Boolean(archive);
+  if (archive) doubaoDownloadLink.href = `../../downloads/${encodeURIComponent(archive)}`;
+  doubaoGithubLink.href = button.dataset.githubUrl || "#";
+  doubaoDialog.showModal();
+}));
+doubaoDialog?.querySelector("[data-close-doubao]")?.addEventListener("click", () => doubaoDialog.close());
+
+const weeklyTabs = [...document.querySelectorAll("[data-weekly-tab]")];
+const weeklyPanels = [...document.querySelectorAll("[data-weekly-panel]")];
+function activateWeeklyTab(name, focus = false) {
+  for (const tab of weeklyTabs) {
+    const active = tab.dataset.weeklyTab === name;
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+    if (active && focus) tab.focus();
+  }
+  for (const panel of weeklyPanels) panel.hidden = panel.dataset.weeklyPanel !== name;
+}
+weeklyTabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => activateWeeklyTab(tab.dataset.weeklyTab));
+  tab.addEventListener("keydown", (event) => {
+    if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const next = event.key === "Home" ? 0
+      : event.key === "End" ? weeklyTabs.length - 1
+      : (index + (event.key === "ArrowRight" ? 1 : -1) + weeklyTabs.length) % weeklyTabs.length;
+    activateWeeklyTab(weeklyTabs[next].dataset.weeklyTab, true);
+  });
+});
+
+const randomData = document.querySelector("#random-skill-data");
+const randomResults = document.querySelector("#random-results");
+const randomList = randomResults?.querySelector("[data-random-list]");
+let randomSkills = [];
+try {
+  randomSkills = JSON.parse(randomData?.textContent || "[]");
+} catch {
+  randomSkills = [];
+}
+function drawRandomSkills() {
+  if (!randomList || randomSkills.length === 0) return;
+  const shuffled = [...randomSkills];
+  for (let index = shuffled.length - 1; index > 0; index--) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]];
+  }
+  randomList.replaceChildren(...shuffled.slice(0, 3).map((skill) => {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = `skills/${encodeURIComponent(skill.id)}/`;
+    const heading = document.createElement("strong");
+    heading.textContent = skill.title;
+    const category = document.createElement("span");
+    category.textContent = skill.category;
+    const summary = document.createElement("p");
+    summary.textContent = skill.summary;
+    link.append(heading, category, summary);
+    item.append(link);
+    return item;
+  }));
+  randomResults.hidden = false;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  randomResults.scrollIntoView({behavior: reducedMotion ? "auto" : "smooth", block: "nearest"});
+}
+document.querySelectorAll("[data-random-pick], [data-random-again]")
+  .forEach((button) => button.addEventListener("click", drawRandomSkills));
 
 const starHistoryCharts = [...document.querySelectorAll("[data-star-history]")];
 const svgNamespace = "http://www.w3.org/2000/svg";

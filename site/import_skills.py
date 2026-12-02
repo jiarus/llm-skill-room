@@ -266,7 +266,12 @@ def import_source(url, previous, existing, curated, budget):
     if not commit:
         raise SourceError("该仓库还没有可读取的版本。")
     if commit == previous.get("commit") and set(previous["ids"]) <= (existing.keys() | curated.keys()):
-        return previous, {}, {}
+        stars = data["stargazers_count"]
+        refreshed = {
+            skill_id: {**existing[skill_id], "stars": stars}
+            for skill_id in previous["ids"] if skill_id in existing
+        }
+        return {**previous, "stars": stars}, refreshed, {}
     selected_ref = "" if ref == data["default_branch"] else ref
     items, packages = {}, {}
     matched = []
@@ -305,7 +310,7 @@ def import_source(url, previous, existing, curated, budget):
                 "id": slug, "name": name, "title": title, "summary": summary,
                 "repo": data["full_name"], "path": folder, "ref": selected_ref,
                 "commit": commit, "license": license_name, "url": url_at_commit,
-                "default_branch": data["default_branch"],
+                "default_branch": data["default_branch"], "stars": data["stargazers_count"],
             }
             if license_name:
                 package = mirror_bytes(archive, entries, folder, name, included, url_at_commit)

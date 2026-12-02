@@ -38,11 +38,20 @@ HOME_RECOMMENDATIONS = (
         "summary": "让中文表达更自然，减少 AI 腔",
     },
     {
-        "repo": "kangarooking/cangjie-skill",
-        "title": "仓颉 Skill",
-        "summary": "把书和长视频提炼成可执行方法",
+        "repo": "op7418/guizang-ppt-skill",
+        "title": "归藏 PPT",
+        "summary": "把内容整理成适合分享和演讲的演示文稿",
     },
 )
+NON_TECH_REPOS = {
+    "yaosiyuuu6/odyssey-skill",
+    "alchaincyf/nuwa-skill",
+    "op7418/humanizer-zh",
+    "kangarooking/cangjie-skill",
+    "jimliu/baoyu-skills",
+    "op7418/guizang-ppt-skill",
+    "zhayujie/cowagent",
+}
 WEEKLY_ZH = {
     "morluto/rea": {"title": "应用逆向分析", "audience": "开发者", "summary": "让 AI 反向分析软件运行过程，理解功能逻辑和底层行为。"},
     "mattpocock/skills": {"title": "开发技能顾问", "audience": "开发者", "summary": "帮你为当前开发任务挑选合适的技能和工作流程。"},
@@ -56,6 +65,13 @@ WEEKLY_ZH = {
     "leonxlnx/taste-skill": {"title": "网页视觉设计", "audience": "设计", "summary": "帮 AI 先确定页面视觉方向，再设计并检查页面效果。"},
     "addyosmani/agent-skills": {"title": "工程技能合集", "audience": "开发者", "summary": "面向编程 AI 的工程技能，覆盖设计、测试和代码质量。"},
     "pbakaus/impeccable": {"title": "界面设计改进", "audience": "设计", "summary": "用清楚的设计建议，帮助 AI 把界面做得更易读、耐看。"},
+    "yaosiyuuu6/odyssey-skill": {"title": "奥德赛决策助手", "audience": "人生决策", "summary": "面对人生重大选择时，帮你找到相似经历和可参考的播客、视频。"},
+    "alchaincyf/nuwa-skill": {"title": "女娲思维镜像", "audience": "思维整理", "summary": "借鉴名人的思考方式，帮你拆解问题、整理决策思路。"},
+    "op7418/humanizer-zh": {"title": "中文表达润色", "audience": "中文写作", "summary": "让中文表达更自然，减少生硬的 AI 腔。"},
+    "kangarooking/cangjie-skill": {"title": "仓颉知识整理", "audience": "知识整理", "summary": "把书籍和长视频整理成清晰、可执行的知识。"},
+    "jimliu/baoyu-skills": {"title": "文章配图", "audience": "内容创作", "summary": "根据文章内容规划并生成配图与插画。"},
+    "op7418/guizang-ppt-skill": {"title": "归藏 PPT", "audience": "演示文稿", "summary": "把内容整理成适合分享和演讲的演示文稿。"},
+    "zhayujie/cowagent": {"title": "AI 图片创作", "audience": "视觉创作", "summary": "用文字生成或编辑图片，探索不同的视觉表达。"},
 }
 
 
@@ -113,9 +129,16 @@ def skill_share_links(skill_id, github_url=None):
     return "".join(links)
 
 
-def doubao_install_button(skill_id):
-    site_url = f"{PUBLIC_SITE_URL}skills/{skill_id}/"
-    return f'<button class="button button-outline" type="button" data-open-doubao data-copy-text="{site_url}" title="复制本站技能地址并打开豆包工作">安装到豆包</button>'
+def doubao_install_button(skill):
+    site_url = f"{PUBLIC_SITE_URL}skills/{skill['id']}/"
+    download = f"{skill['archive']}" if skill.get("archive") else ""
+    return (
+        f'<button class="button button-outline" type="button" data-open-doubao '
+        f'data-skill-link="{escape(site_url, quote=True)}" '
+        f'data-download-url="{escape(download, quote=True)}" '
+        f'data-github-url="{escape(skill.get("url", ""), quote=True)}" '
+        'title="查看手机和电脑端的豆包使用方式">安装到豆包</button>'
+    )
 
 
 def analytics_markup():
@@ -141,7 +164,12 @@ def page(title, root, content, active="", description="持续更新 GitHub 热�
         f'<a href="{root}{href}"' + (' aria-current="page"' if current == active else "") + f'>{label}</a>'
         for current, label, href in links
     )
-    dialog = link_dialog() if active == "catalog" else ""
+    dialogs = []
+    if active == "catalog":
+        dialogs.append(link_dialog())
+    if 'data-open-doubao' in content:
+        dialogs.append(doubao_dialog())
+    dialog = "".join(dialogs)
     analytics_script, visit_counter = analytics_markup()
     return f"""<!doctype html>
 <html lang="zh-CN" data-type="software">
@@ -203,6 +231,32 @@ def link_dialog():
 </form>
 <div id="link-result" class="link-result" aria-live="polite"></div>
 </section>
+</div>
+</dialog>"""
+
+
+def doubao_dialog():
+    return """<dialog id="doubao-dialog" aria-labelledby="doubao-title">
+<div class="dialog-inner doubao-dialog-inner">
+<button class="close-button" aria-label="关闭" type="button" data-close-doubao>×</button>
+<p class="eyebrow">豆包使用方式</p>
+<h2 id="doubao-title">把这个技能交给豆包</h2>
+<p>手机和电脑先用聊天链接；要长期添加，再看你的豆包工作版本是否支持上传技能包。</p>
+<section class="doubao-route doubao-chat-route">
+<p class="doubao-route-label">手机 / 电脑 · 直接聊天</p>
+<h3>复制一条消息，发给豆包</h3>
+<ol><li>复制下面的消息</li><li>打开豆包任意对话，粘贴并发送</li></ol>
+<button class="button button-primary" type="button" data-copy-text="" data-install-copy>复制消息给豆包</button>
+<p class="doubao-copy-status" data-copy-status aria-live="polite"></p>
+</section>
+<section class="doubao-route doubao-persistent-route">
+<p class="doubao-route-label">电脑 · 长期使用</p>
+<h3>在豆包工作中添加</h3>
+<p>下载技能包后，在豆包工作里找到技能管理或添加入口，按页面提示上传。入口名称和权限会随版本变化。</p>
+<a class="button button-outline" data-install-download hidden download>下载技能包</a>
+<p class="doubao-no-package" data-no-install-package hidden>这个技能暂时没有可下载的本站安装包，可以先用上面的聊天方式。</p>
+</section>
+<a class="doubao-source-link" data-install-github href="" target="_blank" rel="noopener">查看 GitHub 原文 ↗</a>
 </div>
 </dialog>"""
 
@@ -307,49 +361,112 @@ def skill_details_section(skill):
 </section>'''
 
 
-def weekly_picks(trending_data, skills):
+def weekly_kind(repo, skill=None):
+    repo = (repo or "").casefold()
+    if repo in NON_TECH_REPOS:
+        return "non-tech"
+    info = WEEKLY_ZH.get(repo, {})
+    if info.get("audience") in {"开发者", "AI 学习"}:
+        return "tech"
+    if info.get("audience") in {"人生决策", "思维整理", "中文写作", "知识整理", "内容创作", "演示文稿", "视觉创作", "想法整理"}:
+        return "non-tech"
+    if info.get("audience") == "设计":
+        return "tech" if repo in {"anthropics/skills", "leonxlnx/taste-skill", "pbakaus/impeccable"} else "non-tech"
+    if skill and skill.get("category") == "开发工具":
+        return "tech"
+    return "tech"
+
+
+def weekly_picks(trending_data, skills, kind="overall"):
     ranking = trending_data.get("ranking", [])
     discovered = trending_data.get("candidates", [])
-    items = []
-    seen_repos = set()
-    for source in [*ranking, *discovered]:
-        repo = source.get("repo", "").lower()
-        if repo in seen_repos:
-            continue
-        seen_repos.add(repo)
-        items.append(source)
-        if len(items) == WEEKLY_PICK_COUNT:
-            break
     by_repo = {}
     for skill in skills:
         if skill.get("repo"):
-            by_repo.setdefault(skill["repo"].lower(), []).append(skill)
+            by_repo.setdefault(skill["repo"].casefold(), []).append(skill)
+
+    source_by_repo = {}
+    ordered_sources = []
+    for source in ranking:
+        repo = source.get("repo", "").casefold()
+        if repo and repo not in source_by_repo:
+            source_by_repo[repo] = source
+            ordered_sources.append(source)
+    for source in discovered:
+        repo = source.get("repo", "").casefold()
+        if repo and repo not in source_by_repo:
+            source_by_repo[repo] = source
+            ordered_sources.append(source)
+
+    if kind == "overall":
+        items = list(ordered_sources)
+        for skill in skills:
+            repo = skill.get("repo", "").casefold()
+            if repo and repo not in source_by_repo:
+                source = {
+                    "repo": skill["repo"], "title": skill.get("title") or skill.get("name", "AI Skill"),
+                    "description": skill.get("summary", ""), "url": skill.get("url", ""),
+                    "stars": skill.get("stars"), "path": skill.get("path", ""),
+                }
+                source_by_repo[repo] = source
+                items.append(source)
+    else:
+        items = []
+        seen = set()
+        for source in ordered_sources:
+            repo = source.get("repo", "").casefold()
+            matches = by_repo.get(repo, [])
+            skill = next((item for item in matches if item.get("path", "") == source.get("path", "")), matches[0] if matches else None)
+            if repo and weekly_kind(repo, skill) == kind and repo not in seen:
+                items.append(source)
+                seen.add(repo)
+        for skill in skills:
+            repo = skill.get("repo", "").casefold()
+            if not repo or repo in seen or weekly_kind(repo, skill) != kind:
+                continue
+            source = dict(source_by_repo.get(repo, {}))
+            source.update({
+                "repo": skill["repo"], "title": skill.get("title") or skill.get("name", "AI Skill"),
+                "description": skill.get("summary", ""), "url": skill.get("url", ""),
+                "stars": source.get("stars") or skill.get("stars"), "path": skill.get("path", ""),
+            })
+            items.append(source)
+            seen.add(repo)
+        items.sort(key=lambda source: (
+            source.get("growth") is not None,
+            source.get("growth") or 0,
+            source.get("stars") or 0,
+            source.get("repo", "").casefold(),
+        ), reverse=True)
 
     rows = []
-    for index, source in enumerate(items, 1):
-        matches = by_repo.get(source["repo"].lower(), [])
+    for index, source in enumerate(items[:WEEKLY_PICK_COUNT], 1):
+        repo = source.get("repo", "").casefold()
+        matches = by_repo.get(repo, [])
         skill = next(
-            (item for item in matches if item.get("name", "").lower() == source["title"].lower()),
-            matches[0] if matches else None,
+            (item for item in matches if item.get("path", "") == source.get("path", "")),
+            next((item for item in matches if item.get("name", "").casefold() == source.get("title", "").casefold()), matches[0] if matches else None),
         )
-        title = escape(localized_title(source["repo"], skill["title"] if skill else source["title"]))
-        summary = escape(chinese_summary(source["repo"], skill.get("summary") if skill else None, source.get("description")))
-        info = WEEKLY_ZH.get(source["repo"].lower(), {})
-        category = info.get("audience") or (CATEGORY_LABELS.get(skill["category"], skill["category"]) if skill else "社区发现")
+        fallback_title = skill.get("title") if skill else source.get("title", "AI Skill")
+        title = escape(localized_title(repo, fallback_title))
+        summary = escape(chinese_summary(repo, skill.get("summary") if skill else None, source.get("description")))
+        info = WEEKLY_ZH.get(repo, {})
+        category = info.get("audience") or ("日常实用" if weekly_kind(repo, skill) == "non-tech" else "开发者")
+        stars = source.get("stars") or (skill.get("stars") if skill else None)
         metric_text = (
             f'近 7 天 +{compact_count(source["growth"])} 收藏'
             if source.get("growth") is not None
-            else f'收藏 {compact_count(source.get("stars"))}'
+            else f'收藏 {compact_count(stars)}'
         )
         metric = f'<span class="star-metric">{metric_text}{github_star_icon()}</span>'
-        destination = f'skills/{skill["id"]}/' if skill else escape(source["url"], quote=True)
+        destination = f'skills/{skill["id"]}/' if skill else escape(source.get("url", "#"), quote=True)
         if skill and skill.get("archive"):
             action = f'<a class="pick-action" download href="downloads/{skill["archive"]}">下载技能包</a>'
         else:
             action = f'<a class="pick-action" href="{destination}">查看技能</a>'
-        chart = star_chart(source["repo"], source.get("stars"))
+        chart = star_chart(source["repo"], stars)
         rows.append(
-            f"""<li class="pick-row">
+            f'''<li class="pick-row">
 <span class="pick-rank" aria-hidden="true">{index:02}</span>
 <div class="pick-story"><p class="pick-signal">{escape(category)} <span>·</span> {metric}</p>
 <h3><a class="pick-title" href="{destination}">{title}</a></h3>
@@ -357,12 +474,29 @@ def weekly_picks(trending_data, skills):
 <p class="pick-source">{escape(source["repo"])}</p></div>
 {chart}
 <div class="pick-controls">{action}</div>
-</li>"""
+</li>'''
         )
     if not rows:
-        rows.append('<li class="pick-empty">今日暂时没有新发现，请前往技能库浏览全部技能。</li>')
+        label = "日常" if kind == "non-tech" else "技术" if kind == "tech" else "热门"
+        rows.append(f'<li class="pick-empty">{label}技能正在同步中，先到技能库看看。</li>')
     return "".join(rows)
 
+
+def random_skill_data(skills):
+    items = []
+    for skill in skills:
+        if not skill.get("id"):
+            continue
+        repo = skill.get("repo", "").casefold()
+        info = WEEKLY_ZH.get(repo, {})
+        items.append({
+            "id": skill["id"],
+            "title": localized_title(repo, skill.get("title") or skill.get("name", "AI Skill")),
+            "summary": chinese_summary(repo, skill.get("summary")),
+            "category": info.get("audience") or CATEGORY_LABELS.get(skill.get("category", ""), "实用技能"),
+        })
+    payload = json.dumps(items, ensure_ascii=False, separators=(",", ":"))
+    return payload.replace("<", "\\\\u003c").replace(">", "\\\\u003e").replace("&", "\\\\u0026")
 
 def home_recommendations(skills, imported_state):
     by_id = {skill.get("id"): skill for skill in skills if skill.get("id")}
@@ -375,32 +509,43 @@ def home_recommendations(skills, imported_state):
         if not skill or skill.get("id") in seen:
             return
         preset = preset or {}
-        summary = preset.get("summary") or skill.get("summary", "")
+        summary = preset.get("summary") or chinese_summary(skill.get("repo"), skill.get("summary", ""))
         selected.append({
             "id": skill["id"],
-            "title": preset.get("title") or skill.get("title", skill.get("name", "AI Skill")),
+            "title": preset.get("title") or localized_title(skill.get("repo"), skill.get("title", skill.get("name", "AI Skill"))),
             "summary": summary,
         })
         seen.add(skill["id"])
 
-    sources = imported_state.get("sources", {})
-    # Newly submitted links become recommendations automatically after the sync workflow publishes them.
-    for source in reversed(list(sources.values())):
-        if not source.get("pinned"):
-            continue
-        for skill_id in source.get("ids", []):
-            skill = by_id.get(skill_id)
-            preset = editorial.get(skill.get("repo", "").casefold()) if skill else None
-            add(skill, preset)
-            if len(selected) >= 4:
-                return selected
+    pinned_ids = {
+        skill_id
+        for source in imported_state.get("sources", {}).values()
+        if source.get("pinned")
+        for skill_id in source.get("ids", [])
+    }
+    # Keep the requested Odyssey skill visible, then show other high-interest Chinese skills.
+    for item in HOME_RECOMMENDATIONS:
+        skill = by_repo.get(item["repo"].casefold())
+        if skill and skill.get("id") in pinned_ids:
+            add(skill, item)
+        if len(selected) >= 4:
+            return selected
+
+    pinned_skills = sorted(
+        (by_id[skill_id] for skill_id in pinned_ids if skill_id in by_id),
+        key=lambda skill: skill.get("stars") or 0,
+        reverse=True,
+    )
+    for skill in pinned_skills:
+        add(skill, editorial.get(skill.get("repo", "").casefold()))
+        if len(selected) >= 4:
+            return selected
 
     for item in HOME_RECOMMENDATIONS:
         add(by_repo.get(item["repo"].casefold()), item)
         if len(selected) >= 4:
             break
     return selected
-
 
 def homepage(skills, trending_data, imported_state):
     updated = trending_data.get("updated", "")
@@ -427,7 +572,7 @@ def homepage(skills, trending_data, imported_state):
         )
     feature_panel = (
         '<aside class="featured-panel" aria-labelledby="featured-heading">'
-        '<div class="featured-panel-head"><h2 id="featured-heading">精选推荐</h2>'
+        '<div class="featured-panel-head"><h2 id="featured-heading">近期热门</h2>'
         '<a href="catalog/?import=1">添加技能 <span aria-hidden="true">↗</span></a></div>'
         f'<ol class="featured-list">{"".join(recommendations)}</ol></aside>'
     )
@@ -447,11 +592,32 @@ def homepage(skills, trending_data, imported_state):
 </section>
 <section class="weekly-section" aria-labelledby="weekly-heading">
 <header class="weekly-heading">
-<h2 id="weekly-heading">本周精选</h2>
-<a href="trending/">查看近 7 天热榜</a>
+<div><p class="eyebrow">按使用场景浏览</p><h2 id="weekly-heading">本周精选</h2></div>
+<div class="weekly-tools"><button class="random-button" type="button" data-random-pick>手气不错 <span aria-hidden="true">✳</span></button>
+<a href="trending/">查看近 7 天热榜</a></div>
 </header>
+<div class="weekly-tabs" role="tablist" aria-label="技能榜单类型">
+<button id="weekly-tab-non-tech" type="button" role="tab" aria-selected="true" aria-controls="weekly-panel-non-tech" data-weekly-tab="non-tech">非技术 <small>写作 · 图片 · PPT</small></button>
+<button id="weekly-tab-tech" type="button" role="tab" aria-selected="false" aria-controls="weekly-panel-tech" data-weekly-tab="tech" tabindex="-1">技术 <small>编程 · 工具 · 自动化</small></button>
+<button id="weekly-tab-overall" type="button" role="tab" aria-selected="false" aria-controls="weekly-panel-overall" data-weekly-tab="overall" tabindex="-1">总榜 <small>全部技能</small></button>
+</div>
+<section id="weekly-panel-non-tech" class="weekly-panel" role="tabpanel" aria-labelledby="weekly-tab-non-tech" data-weekly-panel="non-tech" tabindex="0">
+<p class="weekly-note">写作、做图、PPT、知识整理和人生决策，挑能直接上手的技能。</p>
+<ol class="pick-list">{weekly_picks(trending_data, skills, "non-tech")}</ol>
+</section>
+<section id="weekly-panel-tech" class="weekly-panel" role="tabpanel" aria-labelledby="weekly-tab-tech" data-weekly-panel="tech" tabindex="0" hidden>
+<p class="weekly-note">编程、设计与自动化相关技能，适合开发者和技术爱好者。</p>
+<ol class="pick-list">{weekly_picks(trending_data, skills, "tech")}</ol>
+</section>
+<section id="weekly-panel-overall" class="weekly-panel" role="tabpanel" aria-labelledby="weekly-tab-overall" data-weekly-panel="overall" tabindex="0" hidden>
 <p class="weekly-note">{note}</p>
-<ol class="pick-list">{weekly_picks(trending_data, skills)}</ol>
+<ol class="pick-list">{weekly_picks(trending_data, skills, "overall")}</ol>
+</section>
+<section id="random-results" class="random-results" aria-labelledby="random-heading" aria-live="polite" hidden>
+<header><h3 id="random-heading">这次抽到</h3><button type="button" data-random-again>再抽一次</button></header>
+<ul data-random-list></ul>
+</section>
+<script id="random-skill-data" type="application/json">{random_skill_data(skills)}</script>
 </section>
 <nav class="home-continue" aria-label="继续浏览">
 <a href="catalog/"><span>按用途找技能</span><small>浏览写作、办公、做图等技能</small></a>
@@ -513,7 +679,7 @@ def detail(skill):
 <h1>{title}</h1>
 <p class="lede">{summary}</p>
 <div class="detail-actions"><a class="button button-primary" download href="{root}downloads/{skill['archive']}">下载技能包</a>
-{doubao_install_button(skill['id'])}{skill_share_links(skill['id'], github_url)}</div>
+{doubao_install_button(skill)}{skill_share_links(skill['id'], github_url)}</div>
 </section>
 {f'<section class="panel detail-trend">{chart}</section>' if chart else ''}
 {skill_details_section(skill) if skill.get('details') or skill.get('details_path') or skill.get('archive') else ''}
@@ -549,7 +715,7 @@ def imported_detail(skill):
 <h1>{title}</h1>
 <p class="lede">{summary}</p>
 {reason}
-<div class="detail-actions">{download}{doubao_install_button(skill['id'])}{share_links}</div>
+<div class="detail-actions">{download}{doubao_install_button(skill)}{share_links}</div>
 <p id="copy-status" class="sr-only" aria-live="polite"></p>
 </section>
 <section class="panel detail-trend">{chart}</section>
