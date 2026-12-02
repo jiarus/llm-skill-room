@@ -25,16 +25,16 @@
 <h1>Find developer page from the target&#x27;s brand name</h1>
 <p class="lede">End-to-end Android APK red-team pipeline — automated APK acquisition (Play Store + apkpure + apkmirror fallback), jadx decompilation, secret/URL/JWT/Firebase grep, pinned-cert extraction, exported-component enumeration,</p>
 
-<div class="detail-actions"><a class="button button-primary" download href="../../downloads/github-apk-redteam-pipeline-22cfe3d747-240e49c56944.zip">下载技能包</a><button class="button button-outline" type="button" data-open-doubao data-skill-link="https://jiarus.github.io/llm-skill-room/skills/github-apk-redteam-pipeline-22cfe3d747/" data-github-url="https://github.com/elementalsouls/claude-bughunter/tree/240e49c5694491b4c57852dfea727da690ef072f/skills/apk-redteam-pipeline" title="查看手机和电脑端的豆包使用方式">安装到豆包</button><button class="copy-link" type="button" data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-apk-redteam-pipeline-22cfe3d747/">复制本站链接</button><button class="copy-link" type="button" data-copy-text="https://github.com/elementalsouls/claude-bughunter/tree/240e49c5694491b4c57852dfea727da690ef072f/skills/apk-redteam-pipeline">复制 GitHub 链接</button></div>
+<div class="detail-actions"><a class="button button-primary" download href="../../downloads/github-apk-redteam-pipeline-22cfe3d747-d7fd6ce39697.zip">下载技能包</a><button class="button button-outline" type="button" data-open-doubao data-skill-link="https://jiarus.github.io/llm-skill-room/skills/github-apk-redteam-pipeline-22cfe3d747/" data-github-url="https://github.com/elementalsouls/claude-bughunter/tree/d7fd6ce39697d6b7f1c2aa777eb3d732e3908be4/skills/apk-redteam-pipeline" title="查看手机和电脑端的豆包使用方式">安装到豆包</button><button class="copy-link" type="button" data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-apk-redteam-pipeline-22cfe3d747/">复制本站链接</button><button class="copy-link" type="button" data-copy-text="https://github.com/elementalsouls/claude-bughunter/tree/d7fd6ce39697d6b7f1c2aa777eb3d732e3908be4/skills/apk-redteam-pipeline">复制 GitHub 链接</button></div>
 <p id="copy-status" class="sr-only" aria-live="polite"></p>
 </section>
-<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="elementalsouls/Claude-BugHunter" data-star-count="32185" data-chart-mode="detail">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="elementalsouls/Claude-BugHunter" data-star-count="32201" data-chart-mode="detail">
 <header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>3.2万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="elementalsouls/Claude-BugHunter GitHub 星标增长曲线">
 <defs><linearGradient id="star-area-8f8b4d67" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/elementalsouls/Claude-BugHunter/blob/240e49c5694491b4c57852dfea727da690ef072f/skills/apk-redteam-pipeline/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/elementalsouls/Claude-BugHunter/blob/d7fd6ce39697d6b7f1c2aa777eb3d732e3908be4/skills/apk-redteam-pipeline/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
 <div class="skill-doc-body"><h4>When to use this skill</h4><p>Trigger when:</p><ul><li>Recon surfaces 1+ mobile apps under the target&#x27;s developer name (Play Store dev page)</li><li>A web app hosts <code>*.apk</code> files directly (e.g. <code>Recruitz.apk</code> found on a subdomain during one engagement)</li><li>APK package IDs leaked via stealer logs (e.g. <code>com.&lt;brand&gt;.app</code>, <code>com.&lt;brand&gt;.&lt;sub-brand&gt;</code> patterns in stealer dump format)</li><li>Customer-facing app, dealer/partner portal, or employee mobile companion app is in scope</li><li>Bug bounty program lists Android in scope</li></ul><p>DO NOT use for:</p><ul><li>iOS-only targets (different pipeline — IPA reverse, MobSF, frida-ios-dump)</li><li>React Native / Flutter web apps already covered by JS bundle analysis</li><li>Server-side only assessments</li></ul><hr><h4>Stage 0 — Inventory all org-owned apps</h4><h5>Play Store developer-page scrape</h5><pre><code class="language-bash"># Find developer page from the target&#x27;s brand name
 curl -sk -A &quot;Mozilla/5.0&quot; &quot;https://play.google.com/store/apps/developer?id=&lt;Brand+Name&gt;&quot; -o /tmp/dev.html
 
@@ -203,11 +203,11 @@ pip install --break-system-packages frida-tools objection
 </section>
 <details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
-<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/elementalsouls/claude-bughunter/tree/240e49c5694491b4c57852dfea727da690ef072f/skills/apk-redteam-pipeline">elementalsouls/Claude-BugHunter</a></dd>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/elementalsouls/claude-bughunter/tree/d7fd6ce39697d6b7f1c2aa777eb3d732e3908be4/skills/apk-redteam-pipeline">elementalsouls/Claude-BugHunter</a></dd>
 <dt>技能名称</dt><dd><code>apk-redteam-pipeline</code></dd>
-<dt>源版本</dt><dd><code>240e49c56944</code></dd>
+<dt>源版本</dt><dd><code>d7fd6ce39697</code></dd>
 <dt>许可</dt><dd>MIT</dd></dl>
-<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 c782256399064fe85e70d8eb723845450abb237fa99fc45b01a08f968fd69a86</code></details>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 a43cde107fae61c4d1dbdce2d34b74a664f14061c2b7e20a645e1fea4bf86f99</code></details>
 </details></div></main>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能合集</span>
