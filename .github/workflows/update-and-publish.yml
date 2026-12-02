@@ -47,6 +47,8 @@ jobs:
           SKILL_IMPORT_URL: ${{ inputs.skill_url }}
         run: python3 site/import_skills.py "$RUNNER_TEMP/skill-sync-results.json"
       - name: Build static pages
+        env:
+          GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
         run: python3 site/build.py
       - name: Save refreshed catalog and star snapshots
         run: |

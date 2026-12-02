@@ -120,7 +120,7 @@ document.querySelectorAll("[data-open-links]").forEach((button) => button.addEve
 document.querySelector("[data-close-links]")?.addEventListener("click", () => dialog.close());
 if (dialog && currentUrl.searchParams.get("import") === "1") {
   dialog.showModal();
-  selectDialogTab("search");
+  selectDialogTab("link");
 }
 
 function parseGitHubLink(value) {

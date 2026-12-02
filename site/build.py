@@ -1,6 +1,7 @@
 """Build the static site and its versioned skill archives."""
 import hashlib
 import json
+import os
 import re
 from datetime import datetime
 from functools import cache
@@ -20,6 +21,28 @@ ICONS = {"video": "▷", "notes": "☷", "idea": "✧", "picture": "▧", "layou
 CATEGORY_ORDER = ("内容创作", "办公效率", "设计视觉", "开发工具", "GitHub 同步")
 CATEGORY_LABELS = {"内容创作": "写作", "办公效率": "办公", "设计视觉": "做图", "开发工具": "编程", "GitHub 同步": "开源技能"}
 WEEKLY_PICK_COUNT = 5
+HOME_RECOMMENDATIONS = (
+    {
+        "repo": "yaosiyuuu6/odyssey-skill",
+        "title": "奥德赛 Skill",
+        "summary": "重大选择时，找到相似经历与参考内容",
+    },
+    {
+        "repo": "alchaincyf/nuwa-skill",
+        "title": "女娲 Skill",
+        "summary": "蒸馏一个人的思维方式与表达习惯",
+    },
+    {
+        "repo": "op7418/Humanizer-zh",
+        "title": "Humanizer 中文版",
+        "summary": "让中文表达更自然，减少 AI 腔",
+    },
+    {
+        "repo": "kangarooking/cangjie-skill",
+        "title": "仓颉 Skill",
+        "summary": "把书和长视频提炼成可执行方法",
+    },
+)
 WEEKLY_ZH = {
     "morluto/rea": {"title": "应用逆向分析", "audience": "开发者", "summary": "让 AI 反向分析软件运行过程，理解功能逻辑和底层行为。"},
     "mattpocock/skills": {"title": "开发技能顾问", "audience": "开发者", "summary": "帮你为当前开发任务挑选合适的技能和工作流程。"},
@@ -95,6 +118,24 @@ def doubao_install_button(skill_id):
     return f'<button class="button button-outline" type="button" data-open-doubao data-copy-text="{site_url}" title="复制本站技能地址并打开豆包工作">安装到豆包</button>'
 
 
+def analytics_markup():
+    code = os.environ.get("GOATCOUNTER_CODE", "").strip()
+    if not re.fullmatch(r"[a-z0-9-]{1,63}", code):
+        return "", ""
+    counter_url = f"https://{code}.goatcounter.com/count"
+    script = (
+        f'<script data-goatcounter="{counter_url}" async '
+        'src="https://gc.zgo.at/count.js"></script>'
+        '<script>(function pollCount(){'
+        'if(window.goatcounter&&window.goatcounter.visit_count){'
+        'window.goatcounter.visit_count({append:"#site-visit-count",path:"TOTAL",no_branding:true});'
+        '}else{window.setTimeout(pollCount,100)}'
+        '})();</script>'
+    )
+    counter = '<span class="visit-stats"><span>累计访问</span><strong id="site-visit-count" aria-live="polite">统计中</strong></span>'
+    return script, counter
+
+
 def page(title, root, content, active="", description="持续更新 GitHub 热门 AI 技能，提供中文说明、技能包下载和豆包安装指南。"):
     links = (("home", "本周精选", ""), ("catalog", "技能库", "catalog/"), ("guide", "豆包上手", "guide/"))
     nav = "".join(
@@ -102,11 +143,12 @@ def page(title, root, content, active="", description="持续更新 GitHub 热�
         for current, label, href in links
     )
     dialog = link_dialog() if active == "catalog" else ""
+    analytics_script, visit_counter = analytics_markup()
     return f"""<!doctype html>
 <html lang="zh-CN" data-type="software">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
 <meta name="description" content="{escape(description, quote=True)}">
 <meta name="theme-color" content="#f8fafb">
 <meta name="page-type" content="software">
@@ -125,9 +167,10 @@ def page(title, root, content, active="", description="持续更新 GitHub 热�
 <main id="main">{content}</main>
 <footer class="footer"><div class="wrap footer-inner">
 <span>{BRAND}</span>
-<div class="footer-links"><a href="{root}trending/">热门榜</a><a href="{REPOSITORY}">源码</a></div>
+<div class="footer-links">{visit_counter}<a href="{root}trending/">热门榜</a><a href="{REPOSITORY}">源码</a></div>
 </div></footer>
 {dialog}
+{analytics_script}
 </body></html>"""
 
 
@@ -322,7 +365,47 @@ def weekly_picks(trending_data, skills):
     return "".join(rows)
 
 
-def homepage(skills, trending_data):
+def home_recommendations(skills, imported_state):
+    by_id = {skill.get("id"): skill for skill in skills if skill.get("id")}
+    by_repo = {skill.get("repo", "").casefold(): skill for skill in skills if skill.get("repo")}
+    editorial = {item["repo"].casefold(): item for item in HOME_RECOMMENDATIONS}
+    selected = []
+    seen = set()
+
+    def add(skill, preset=None):
+        if not skill or skill.get("id") in seen:
+            return
+        preset = preset or {}
+        summary = preset.get("summary") or skill.get("summary", "")
+        if not any("\u4e00" <= char <= "\u9fff" for char in summary):
+            summary = "打开详情，看看这项技能能帮你做什么。"
+        selected.append({
+            "id": skill["id"],
+            "title": preset.get("title") or skill.get("title", skill.get("name", "AI Skill")),
+            "summary": summary,
+        })
+        seen.add(skill["id"])
+
+    sources = imported_state.get("sources", {})
+    # Newly submitted links become recommendations automatically after the sync workflow publishes them.
+    for source in reversed(list(sources.values())):
+        if not source.get("pinned"):
+            continue
+        for skill_id in source.get("ids", []):
+            skill = by_id.get(skill_id)
+            preset = editorial.get(skill.get("repo", "").casefold()) if skill else None
+            add(skill, preset)
+            if len(selected) >= 4:
+                return selected
+
+    for item in HOME_RECOMMENDATIONS:
+        add(by_repo.get(item["repo"].casefold()), item)
+        if len(selected) >= 4:
+            break
+    return selected
+
+
+def homepage(skills, trending_data, imported_state):
     updated = trending_data.get("updated", "")
     published = updated[:10].replace("-", ".") if updated else ""
     ranking = trending_data.get("ranking", [])
@@ -336,6 +419,21 @@ def homepage(skills, trending_data):
         note = "这周暂无进入增长榜的技能，先看看社区近期发现。"
     else:
         note = "近 7 天数据正在积累，本周先展示社区近期发现的技能。"
+    recommendations = []
+    for index, item in enumerate(home_recommendations(skills, imported_state), 1):
+        destination = f'skills/{item["id"]}/'
+        recommendations.append(
+            f'<li class="featured-row"><span class="featured-index">{index:02}</span>'
+            f'<a class="featured-link" href="{escape(destination, quote=True)}">'
+            f'<span class="featured-title">{escape(item["title"])}<span aria-hidden="true">↗</span></span>'
+            f'<span class="featured-summary">{escape(item["summary"])}</span></a></li>'
+        )
+    feature_panel = (
+        '<aside class="featured-panel" aria-labelledby="featured-heading">'
+        '<div class="featured-panel-head"><h2 id="featured-heading">精选推荐</h2>'
+        '<a href="catalog/?import=1">添加技能 <span aria-hidden="true">↗</span></a></div>'
+        f'<ol class="featured-list">{"".join(recommendations)}</ol></aside>'
+    )
     return f"""
 <div class="wrap home-edition">
 <section class="edition-intro" aria-labelledby="home-heading">
@@ -345,7 +443,10 @@ def homepage(skills, trending_data):
 <p>每日追踪 GitHub 热度，精选实用 AI 技能。中文说明、直接下载，也可按指引添加到豆包工作。</p>
 <a class="edition-guide" href="guide/">豆包安装方法</a>
 </div>
+<div class="edition-visual">
 <figure class="edition-art"><img src="assets/paper-flight.webp" width="1200" height="800" alt="" fetchpriority="high"></figure>
+{feature_panel}
+</div>
 </section>
 <section class="weekly-section" aria-labelledby="weekly-heading">
 <header class="weekly-heading">
@@ -584,7 +685,7 @@ def main():
             except OSError:
                 pass
     write(".nojekyll", "")
-    write("index.html", page(BRAND, "./", homepage(skills, trend), "home"))
+    write("index.html", page(BRAND, "./", homepage(skills, trend, imported_state), "home"))
     write("catalog/index.html", page(f"技能库 · {BRAND}", "../", catalog(skills), "catalog"))
     matches = []
     for skill in skills:

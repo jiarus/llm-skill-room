@@ -27,9 +27,13 @@ python3 -m http.server 8000 --directory docs
 
 ## 使用链接自动收录
 
-在技能库粘贴公开仓库、技能目录或 `SKILL.md` 链接。若未收录，可提交请求；提交需要登录 GitHub，之后由工作流自动检查、同步并在请求页回复结果。一个仓库里的多个技能会分别出现在目录里。
+在技能库点“搜索 GitHub 技能”，粘贴公开仓库、技能目录或 `SKILL.md` 链接并提交收录请求。登录 GitHub 后，工作流会自动检查、同步、重建并发布页面；新提交的技能会进入技能库和首页推荐，无需手动改代码或重新部署。一个仓库里的多个技能会分别出现在目录里。
 
 维护者可在工作流 **Update skills and publish Pages** 中填写 `skill_url`，或将固定来源写入 `site/sync-sources.json`。自动导入的目录和来源记录保存在 `data/imported.json`。定时运行会检查已收录来源有无新版本。
+
+## 访问量统计
+
+项目支持 GoatCounter 的免费托管统计。创建 GoatCounter 站点并打开 **Allow adding visitor counts on your website** 后，在 GitHub 仓库的 **Settings → Secrets and variables → Actions → Variables** 添加 `GOATCOUNTER_CODE`，值填写账号子域名（例如 `my-site`，不含 `.goatcounter.com`）。下次自动发布时会启用全站访问计数；没有配置时不加载统计脚本。统计服务暂时不可用时，网页内容仍可正常访问。
 
 自动镜像限可识别的 MIT 和 Apache-2.0 技能，保留上游许可和固定版本。其他技能保留可搜索的来源链接。同步只读取上游 ZIP，技能文件在构建期间不执行。
 
