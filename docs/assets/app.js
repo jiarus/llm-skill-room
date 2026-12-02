@@ -502,18 +502,12 @@ for (const button of document.querySelectorAll("[data-copy-text]")) {
 
 const doubaoDialog = document.querySelector("#doubao-dialog");
 const doubaoCopyButton = doubaoDialog?.querySelector("[data-install-copy]");
-const doubaoDownloadLink = doubaoDialog?.querySelector("[data-install-download]");
-const doubaoNoPackage = doubaoDialog?.querySelector("[data-no-install-package]");
 const doubaoGithubLink = doubaoDialog?.querySelector("[data-install-github]");
 document.querySelectorAll("[data-open-doubao]").forEach((button) => button.addEventListener("click", () => {
   if (!doubaoDialog) return;
   const skillLink = button.dataset.skillLink;
   doubaoCopyButton.dataset.copyText = `请先阅读并使用这个技能，帮我完成接下来的任务：\n${skillLink}`;
   doubaoCopyButton.dataset.copySuccess = "消息已复制。打开豆包任意对话，粘贴并发送即可。";
-  const archive = button.dataset.downloadUrl;
-  doubaoDownloadLink.hidden = !archive;
-  doubaoNoPackage.hidden = Boolean(archive);
-  if (archive) doubaoDownloadLink.href = `../../downloads/${encodeURIComponent(archive)}`;
   doubaoGithubLink.href = button.dataset.githubUrl || "#";
   doubaoDialog.showModal();
 }));

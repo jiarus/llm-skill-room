@@ -131,11 +131,9 @@ def skill_share_links(skill_id, github_url=None):
 
 def doubao_install_button(skill):
     site_url = f"{PUBLIC_SITE_URL}skills/{skill['id']}/"
-    download = f"{skill['archive']}" if skill.get("archive") else ""
     return (
         f'<button class="button button-outline" type="button" data-open-doubao '
         f'data-skill-link="{escape(site_url, quote=True)}" '
-        f'data-download-url="{escape(download, quote=True)}" '
         f'data-github-url="{escape(skill.get("url", ""), quote=True)}" '
         'title="查看手机和电脑端的豆包使用方式">安装到豆包</button>'
     )
@@ -241,20 +239,13 @@ def doubao_dialog():
 <button class="close-button" aria-label="关闭" type="button" data-close-doubao>×</button>
 <p class="eyebrow">豆包使用方式</p>
 <h2 id="doubao-title">把这个技能交给豆包</h2>
-<p>手机和电脑先用聊天链接；要长期添加，再看你的豆包工作版本是否支持上传技能包。</p>
+<p>复制一条消息，发给豆包就能开始使用。</p>
 <section class="doubao-route doubao-chat-route">
 <p class="doubao-route-label">手机 / 电脑 · 直接聊天</p>
 <h3>复制一条消息，发给豆包</h3>
 <ol><li>复制下面的消息</li><li>打开豆包任意对话，粘贴并发送</li></ol>
 <button class="button button-primary" type="button" data-copy-text="" data-install-copy>复制消息给豆包</button>
 <p class="doubao-copy-status" data-copy-status aria-live="polite"></p>
-</section>
-<section class="doubao-route doubao-persistent-route">
-<p class="doubao-route-label">电脑 · 长期使用</p>
-<h3>在豆包工作中添加</h3>
-<p>下载技能包后，在豆包工作里找到技能管理或添加入口，按页面提示上传。入口名称和权限会随版本变化。</p>
-<a class="button button-outline" data-install-download hidden download>下载技能包</a>
-<p class="doubao-no-package" data-no-install-package hidden>这个技能暂时没有可下载的本站安装包，可以先用上面的聊天方式。</p>
 </section>
 <a class="doubao-source-link" data-install-github href="" target="_blank" rel="noopener">查看 GitHub 原文 ↗</a>
 </div>
@@ -580,7 +571,7 @@ def homepage(skills, trending_data, imported_state):
 <div class="edition-copy">
 <p class="edition-label">技能手记{week_number} <span>{published}</span></p>
 <h1 id="home-heading">实时更新<br>GitHub 热门技能</h1>
-<p>每日追踪 GitHub 热度，精选实用 AI 技能。中文说明、直接下载，也可按指引添加到豆包工作。</p>
+<p>每日追踪 GitHub 热门 AI 技能，提供中文说明和直接下载，也可以把技能链接发给豆包使用。</p>
 <a class="edition-guide" href="guide/">豆包安装方法</a>
 </div>
 <div class="edition-visual">
