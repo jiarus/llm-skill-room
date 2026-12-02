@@ -5,7 +5,7 @@
       "ids": [
         "github-ask-matt-a629a3fc82"
       ],
-      "checked": "2026-12-01T10:12Z",
+      "checked": "2026-12-02T03:15Z",
       "pinned": false,
       "automatic": true
     },
@@ -14,16 +14,16 @@
       "ids": [
         "github-brainstorming-d5ce24201c"
       ],
-      "checked": "2026-12-01T10:12Z",
+      "checked": "2026-12-02T03:15Z",
       "pinned": false,
       "automatic": true
     },
     "https://github.com/anthropics/skills/tree/main/skills/frontend-design": {
-      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
       "ids": [
         "github-frontend-design-96d2e2b9cc"
       ],
-      "checked": "2026-12-01T10:12Z",
+      "checked": "2026-12-02T03:15Z",
       "pinned": false,
       "automatic": true
     },
@@ -32,7 +32,7 @@
       "ids": [
         "github-ponytail-audit-caf02f324b"
       ],
-      "checked": "2026-12-01T10:12Z",
+      "checked": "2026-12-02T03:15Z",
       "pinned": false,
       "automatic": true
     },
@@ -41,7 +41,7 @@
       "ids": [
         "github-cavecrew-7652c7c099"
       ],
-      "checked": "2026-12-01T10:12Z",
+      "checked": "2026-12-02T03:15Z",
       "pinned": false,
       "automatic": true
     },
@@ -50,7 +50,7 @@
       "ids": [
         "github-design-taste-frontend-04703c0e78"
       ],
-      "checked": "2026-12-01T10:12Z",
+      "checked": "2026-12-02T03:15Z",
       "pinned": false,
       "automatic": true
     },
@@ -59,16 +59,16 @@
       "ids": [
         "github-accessibility-engineering-490da3b83f"
       ],
-      "checked": "2026-12-01T10:12Z",
+      "checked": "2026-12-02T03:15Z",
       "pinned": false,
       "automatic": true
     },
     "https://github.com/career-ops-hq/career-ops/tree/main/.agents/skills/career-ops": {
-      "commit": "5087604265387ae959442f890ac65891ef450299",
+      "commit": "3a8f03f34e6a5140743451e83db59264fc2b05c4",
       "ids": [
         "github-career-ops-327ebeb71f"
       ],
-      "checked": "2026-12-01T10:12Z",
+      "checked": "2026-12-02T03:15Z",
       "pinned": false,
       "automatic": true
     },
@@ -77,7 +77,7 @@
       "ids": [
         "github-security-audit-97457a012c"
       ],
-      "checked": "2026-12-01T10:12Z",
+      "checked": "2026-12-02T03:15Z",
       "pinned": false,
       "automatic": true
     },
@@ -86,16 +86,16 @@
       "ids": [
         "github-artifacts-builder-41d318fe50"
       ],
-      "checked": "2026-12-01T10:12Z",
+      "checked": "2026-12-02T03:15Z",
       "pinned": false,
       "automatic": true
     },
     "https://github.com/mvanhorn/last30days-skill/tree/main/skills/last30days": {
-      "commit": "28fc8d4f40f8a9b53278e562075b78fe333ee417",
+      "commit": "d82c139d808e7bf707c77253cc3b90a040f3764a",
       "ids": [
         "github-last30days-09c614f017"
       ],
-      "checked": "2026-12-01T10:12Z",
+      "checked": "2026-12-02T03:15Z",
       "pinned": false,
       "automatic": true
     },
@@ -545,7 +545,7 @@
       "ids": [
         "github-ai-behavior-trees-utility-ai-b2b4fb8590"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-02T03:15Z",
       "pinned": false,
       "automatic": true
     },
@@ -605,11 +605,11 @@
       "repo": "anthropics/skills",
       "path": "skills/frontend-design",
       "ref": "",
-      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
       "license": "Apache-2.0",
-      "url": "https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/frontend-design",
+      "url": "https://github.com/anthropics/skills/tree/6e83444ffacecd38b93d1be8381967de84a427f6/skills/frontend-design",
       "default_branch": "main",
-      "archive": "github-frontend-design-96d2e2b9cc-e4bb5d960d87.zip"
+      "archive": "github-frontend-design-96d2e2b9cc-6e83444fface.zip"
     },
     "github-ponytail-audit-caf02f324b": {
       "id": "github-ponytail-audit-caf02f324b",
@@ -675,11 +675,11 @@
       "repo": "career-ops-hq/career-ops",
       "path": ".agents/skills/career-ops",
       "ref": "",
-      "commit": "5087604265387ae959442f890ac65891ef450299",
+      "commit": "3a8f03f34e6a5140743451e83db59264fc2b05c4",
       "license": "MIT",
-      "url": "https://github.com/career-ops-hq/career-ops/tree/5087604265387ae959442f890ac65891ef450299/.agents/skills/career-ops",
+      "url": "https://github.com/career-ops-hq/career-ops/tree/3a8f03f34e6a5140743451e83db59264fc2b05c4/.agents/skills/career-ops",
       "default_branch": "main",
-      "archive": "github-career-ops-327ebeb71f-508760426538.zip"
+      "archive": "github-career-ops-327ebeb71f-3a8f03f34e6a.zip"
     },
     "github-security-audit-97457a012c": {
       "id": "github-security-audit-97457a012c",
@@ -717,9 +717,9 @@
       "repo": "mvanhorn/last30days-skill",
       "path": "skills/last30days",
       "ref": "",
-      "commit": "28fc8d4f40f8a9b53278e562075b78fe333ee417",
+      "commit": "d82c139d808e7bf707c77253cc3b90a040f3764a",
       "license": "MIT",
-      "url": "https://github.com/mvanhorn/last30days-skill/tree/28fc8d4f40f8a9b53278e562075b78fe333ee417/skills/last30days",
+      "url": "https://github.com/mvanhorn/last30days-skill/tree/d82c139d808e7bf707c77253cc3b90a040f3764a/skills/last30days",
       "default_branch": "main",
       "link_reason": "这个技能包的文件结构或大小超出镜像范围。"
     },

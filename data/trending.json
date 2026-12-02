@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02 11:09",
+  "updated": "2026-12-02 11:14",
   "has_baseline": false,
   "ranking": [],
   "candidates": [
@@ -12,7 +12,7 @@
       "path": ".agents/skills/rea-analysis-optimization",
       "ref": "main",
       "license": "MIT",
-      "stars": 486217,
+      "stars": 486222,
       "details_path": "data/skill-details/63098faf8454997d40d8.md"
     },
     {
@@ -24,7 +24,7 @@
       "path": "skills/engineering/ask-matt",
       "ref": "main",
       "license": "MIT",
-      "stars": 337249,
+      "stars": 337252,
       "details_path": "data/skill-details/1ab5bc2f1aa74bc782ab.md"
     },
     {
@@ -36,7 +36,7 @@
       "path": "skills/brainstorming",
       "ref": "main",
       "license": "MIT",
-      "stars": 330670,
+      "stars": 330672,
       "details_path": "data/skill-details/91edd5c1bb0b95edfb0e.md"
     },
     {
@@ -72,7 +72,7 @@
       "path": "skills/ponytail-audit",
       "ref": "main",
       "license": "MIT",
-      "stars": 203028,
+      "stars": 203032,
       "details_path": "data/skill-details/99cf8729b9067c37f2f1.md"
     },
     {
@@ -84,7 +84,7 @@
       "path": "agent_skills/advisor-orchestrator-worker",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 146521,
+      "stars": 146522,
       "details_path": "data/skill-details/a8506d688399233361fe.md"
     },
     {
@@ -108,7 +108,7 @@
       "path": "skills/cavecrew",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 124254,
+      "stars": 124255,
       "details_path": "data/skill-details/52ce9eef9fd4aec22b61.md"
     },
     {
@@ -120,7 +120,7 @@
       "path": "skills/taste-skill",
       "ref": "main",
       "license": "MIT",
-      "stars": 124211,
+      "stars": 124213,
       "details_path": "data/skill-details/d4f894d1570b3aa57642.md"
     },
     {
@@ -144,7 +144,7 @@
       "path": "openclaw",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 121210,
+      "stars": 121212,
       "details_path": "data/skill-details/2a711c197fafe0f6d7a2.md"
     },
     {
@@ -156,7 +156,7 @@
       "path": ".agent/skills/impeccable",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 120389,
+      "stars": 120392,
       "details_path": "data/skill-details/ae196ec7ea53d4ff25e8.md"
     },
     {
@@ -168,7 +168,7 @@
       "path": "skills/agentmail",
       "ref": "master",
       "license": "MIT",
-      "stars": 118743,
+      "stars": 118744,
       "details_path": "data/skill-details/27f79889ae1fb7198c56.md"
     },
     {
@@ -204,7 +204,7 @@
       "path": "skills/figma",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 94199,
+      "stars": 94203,
       "details_path": "data/skill-details/b50dfc7b042720c5c34b.md"
     },
     {
@@ -240,7 +240,7 @@
       "path": "skills/security-audit",
       "ref": "main",
       "license": "MIT",
-      "stars": 81263,
+      "stars": 81264,
       "details_path": "data/skill-details/3d2e2d2c192588ec2d29.md"
     },
     {
@@ -264,7 +264,7 @@
       "path": "skills/last30days",
       "ref": "main",
       "license": "MIT",
-      "stars": 79012,
+      "stars": 79013,
       "details_path": "data/skill-details/2562a2db26cf980ab0dc.md"
     },
     {
@@ -276,7 +276,7 @@
       "path": "skills/diagram-design",
       "ref": "main",
       "license": "MIT",
-      "stars": 77232,
+      "stars": 77239,
       "details_path": "data/skill-details/8b5bee9be297be4e0df3.md"
     },
     {
@@ -288,7 +288,7 @@
       "path": "",
       "ref": "main",
       "license": "MIT",
-      "stars": 75948,
+      "stars": 75951,
       "details_path": "data/skill-details/445d52ce1ef9ef067b13.md"
     },
     {
@@ -348,7 +348,7 @@
       "path": "skills/13c-metabolic-flux",
       "ref": "main",
       "license": "MIT",
-      "stars": 59204,
+      "stars": 59205,
       "details_path": "data/skill-details/d41998ad7ac3b7c3a796.md"
     },
     {
@@ -360,7 +360,7 @@
       "path": "skills/open-code-review-delegate",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 57731,
+      "stars": 57733,
       "details_path": "data/skill-details/f9a7e65b6b7987eb4c51.md"
     },
     {
@@ -372,7 +372,7 @@
       "path": "plugins/obsidian/skills/defuddle",
       "ref": "main",
       "license": "MIT",
-      "stars": 55646,
+      "stars": 55648,
       "details_path": "data/skill-details/d11dd65c8b4f88c49c27.md"
     },
     {
@@ -408,7 +408,7 @@
       "path": "skills/image-generation",
       "ref": "master",
       "license": "MIT",
-      "stars": 48171,
+      "stars": 48170,
       "details_path": "data/skill-details/2c941be8e4d73b001ab9.md"
     },
     {
@@ -432,7 +432,7 @@
       "path": ".agents/skills/fill-translations",
       "ref": "main",
       "license": "MIT",
-      "stars": 46279,
+      "stars": 46280,
       "details_path": "data/skill-details/bf06d27c421af531664b.md"
     },
     {
@@ -456,7 +456,7 @@
       "path": "agent-plugins/skills/openviking-memory",
       "ref": "main",
       "license": "AGPL-3.0",
-      "stars": 43108,
+      "stars": 43109,
       "details_path": "data/skill-details/8e2abe4ca353e22fbeb3.md"
     },
     {
@@ -492,7 +492,7 @@
       "path": "skills/find-skills",
       "ref": "main",
       "license": "MIT",
-      "stars": 41690,
+      "stars": 41689,
       "details_path": "data/skill-details/c75af3189b2bddf382d6.md"
     },
     {
@@ -624,7 +624,7 @@
       "path": "skills/apk-redteam-pipeline",
       "ref": "main",
       "license": "MIT",
-      "stars": 31896,
+      "stars": 31900,
       "details_path": "data/skill-details/3ab5208fc9e42d85e0cf.md"
     },
     {
@@ -636,7 +636,7 @@
       "path": "",
       "ref": "master",
       "license": "MIT",
-      "stars": 31423,
+      "stars": 31425,
       "details_path": "data/skill-details/647393efbc5caa711db1.md"
     },
     {
@@ -696,7 +696,7 @@
       "path": "",
       "ref": "main",
       "license": "MIT",
-      "stars": 30067,
+      "stars": 30068,
       "details_path": "data/skill-details/5eccccec72026ed0acc8.md"
     },
     {
@@ -792,7 +792,7 @@
       "path": "skills/ego-browser",
       "ref": "main",
       "license": "MIT",
-      "stars": 25675,
+      "stars": 25677,
       "details_path": "data/skill-details/1bff56a4f6a4c870d362.md"
     },
     {
@@ -804,7 +804,7 @@
       "path": "skills/ads/data-manager-api-audience-ingestion",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 25411,
+      "stars": 25412,
       "details_path": "data/skill-details/83f6cbefc6a110519b60.md"
     },
     {
@@ -828,7 +828,7 @@
       "path": "",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 24070,
+      "stars": 24071,
       "details_path": "data/skill-details/7e7cf7e6fd24dc16a69c.md"
     },
     {
@@ -840,7 +840,7 @@
       "path": "tools/directory",
       "ref": "main",
       "license": "NOASSERTION",
-      "stars": 23736,
+      "stars": 23737,
       "details_path": "data/skill-details/66194bfeb39d8748c3b7.md"
     },
     {
@@ -912,7 +912,7 @@
       "path": "skills/ablation-planner",
       "ref": "main",
       "license": "MIT",
-      "stars": 20271,
+      "stars": 20272,
       "details_path": "data/skill-details/92f8f36701e66b83c6c0.md"
     },
     {
@@ -984,7 +984,7 @@
       "path": "skills/openmotion-design",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 18182,
+      "stars": 18185,
       "details_path": "data/skill-details/d221173e9c2005199b87.md"
     },
     {
@@ -1020,7 +1020,7 @@
       "path": "skills/autoresearch",
       "ref": "main",
       "license": "MIT",
-      "stars": 16885,
+      "stars": 16886,
       "details_path": "data/skill-details/34f2770af82b469cc6a5.md"
     },
     {
@@ -1056,7 +1056,7 @@
       "path": "skills/rea-video",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 15436,
+      "stars": 15438,
       "details_path": "data/skill-details/7afd701a561ec986a289.md"
     },
     {
@@ -1068,7 +1068,7 @@
       "path": "plugins/stitch-build/skills/react-components",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 15315,
+      "stars": 15317,
       "details_path": "data/skill-details/094a3b9623ff83a89b59.md"
     },
     {
@@ -1104,7 +1104,7 @@
       "path": "skills/krillinai-cli",
       "ref": "master",
       "license": "Apache-2.0",
-      "stars": 14626,
+      "stars": 14629,
       "details_path": "data/skill-details/396e66d335f021ef3372.md"
     },
     {
@@ -1116,7 +1116,7 @@
       "path": "socratic-tutor",
       "ref": "master",
       "license": "MIT",
-      "stars": 13826,
+      "stars": 13829,
       "details_path": "data/skill-details/b37745de1d162c4d6fef.md"
     },
     {
@@ -1140,7 +1140,7 @@
       "path": "",
       "ref": "main",
       "license": "MIT",
-      "stars": 13419,
+      "stars": 13420,
       "details_path": "data/skill-details/810733bbe50389190bed.md"
     },
     {
@@ -1164,7 +1164,7 @@
       "path": "skills/afk",
       "ref": "main",
       "license": "MIT",
-      "stars": 13180,
+      "stars": 13181,
       "details_path": "data/skill-details/160b91f0ac1c8e6256ae.md"
     },
     {
@@ -1176,7 +1176,7 @@
       "path": "skills/rust-anything",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 12718,
+      "stars": 12722,
       "details_path": "data/skill-details/82f754708e410abd257d.md"
     },
     {
@@ -1188,7 +1188,7 @@
       "path": "skills/disciplines/ai-behavior-trees-utility-ai",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 12704,
+      "stars": 12705,
       "details_path": "data/skill-details/eb8bf6af80d4c5bf524d.md"
     },
     {
