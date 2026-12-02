@@ -81,12 +81,13 @@
       ]
     },
     "garrytan/gstack::": {
-      "fingerprint": "a1eeb2585c77d71e16898a1e6579e67744dfc404aadf2a46e93e00aacc8fe057",
+      "fingerprint": "b0671ebd8322e197a50eaaf5414981e83ebced5ddef5f853754264cb5de8bc59",
       "title_zh": "Gstack 路由技能",
       "summary_zh": "根据请求路由到相应的 Gstack 技能，如规划、审查、QA、发布、文档、安全或设计",
       "summary_fingerprint": "0d26e5c2bb8b217477faf7079fd0f47712bd0e0ada477b0299b530177cf49fe5",
-      "details_fingerprint": "0337a3dabff1f837a36fce88a12d490541619196064e3f16688dda807ca8d793",
+      "details_fingerprint": "72eb34bfaeb73ced2a43f59060dfbfb929000c50a97a6c22d22c5902c5073df2",
       "details_zh_chunks": [
+        "",
         "",
         "",
         "",
@@ -278,11 +279,8 @@
       ]
     },
     "mvanhorn/last30days-skill::skills/last30days": {
-      "fingerprint": "949893bcecba3b7c25588ba6b1b012e95dd9a6a92bfaa5e316df3bff6a77bcb6",
-      "title_zh": "最近30天研究工具",
-      "summary_zh": "用于研究最近30天的各种话题和事件",
-      "summary_fingerprint": "3803384bdba6b3d6360c9a2ce8115c34e10ce33e1a60e6dbd44db9041b420279",
-      "details_fingerprint": "ef9f8aa13e3fd42d7149d7273deb6016755511c6cbec096c811712ba64574e0c",
+      "fingerprint": "d059cb58f5df75be8961372b93f2093f48b57ef895adedb9b094ee2f1a8726b9",
+      "details_fingerprint": "67ec73834fd959646ff144348d82e443286bd34f3fd33057dd890fc206f0c985",
       "details_zh_chunks": [
         "",
         "",
@@ -563,18 +561,8 @@
     },
     "virgiliojr94/book-to-skill::": {
       "fingerprint": "75d0d46523eaed7b74167476091a135cba761ee3cf86321814359c78fb87cc31",
-      "details_fingerprint": "944bb535ff68808d02325cc78b45e88e30fccd70f673539d72178ea2486439d2",
+      "details_fingerprint": "daf8d81f9818167e544b2e634472b5e501deebe630176040b8a75c1c43e8b9c3",
       "details_zh_chunks": [
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
         "",
         "",
         "",
@@ -1275,8 +1263,9 @@
     },
     "genspark-ai/genoffice::skills/genoffice": {
       "fingerprint": "1a6155129573799bbb7a3a6fdc44da8508567ea02baa5ff7e20dd513c3e83761",
-      "details_fingerprint": "3b9fc6a0c57b07c6abf07dfdd1d010d54b83e60dc1ddc4b733612f7368f94159",
+      "details_fingerprint": "e95cc6b6029231cf165cc5d2fb048f08c36b6abe93f39f5caedb7f058cda6884",
       "details_zh_chunks": [
+        "",
         "",
         "",
         "",
@@ -1340,7 +1329,7 @@
     },
     "erkamyaman/rust-anything::skills/rust-anything": {
       "fingerprint": "2f2ea0a1c99af754add3f45b6b684013f96f134a19006192b12e0979a5845277",
-      "details_fingerprint": "03c3a5ad579199b27f169065c5d71c3213a5d93471cc6686bea409c10209d5a6",
+      "details_fingerprint": "5f117a248da4b4cb228a67254828e62f5f4ea6454b0fbd9f74b768f6991582a6",
       "details_zh_chunks": [
         "",
         "",
