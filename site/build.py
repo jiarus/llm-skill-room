@@ -161,22 +161,24 @@ def github_star_icon():
     return '<svg class="github-star" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2 10.1 5.5l4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7-3.4-3.3 4.7-.7L8 1.2Z"/></svg>'
 
 
-def skill_share_links(skill_id, github_url=None):
-    site_url = f"{PUBLIC_SITE_URL}skills/{skill_id}/"
-    links = [f'<button class="copy-link" type="button" data-copy-text="{site_url}">复制本站链接</button>']
-    if github_url:
-        links.append(f'<button class="copy-link" type="button" data-copy-text="{escape(github_url, quote=True)}">复制 GitHub 链接</button>')
-    return "".join(links)
-
-
-def doubao_install_button(skill):
-    site_url = f"{PUBLIC_SITE_URL}skills/{skill['id']}/"
+def ai_copy_button(skill_url, label="复制给 AI", class_name="copy-link"):
     return (
-        f'<button class="button button-outline" type="button" data-open-doubao '
-        f'data-skill-link="{escape(site_url, quote=True)}" '
-        f'data-github-url="{escape(skill.get("url", ""), quote=True)}" '
-        'title="查看手机和电脑端的豆包使用方式">安装到豆包</button>'
+        f'<button class="{escape(class_name, quote=True)}" type="button" '
+        f'data-copy-skill-url="{escape(skill_url, quote=True)}" '
+        'data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">'
+        f'{escape(label)}</button>'
     )
+
+
+def skill_share_links(skill_id, github_url=None):
+    if not github_url:
+        return ""
+    return ai_copy_button(github_url, "复制 GitHub 原文指令")
+
+
+def skill_copy_button(skill):
+    site_url = f"{PUBLIC_SITE_URL}skills/{skill['id']}/"
+    return ai_copy_button(site_url, "复制给 AI", "button button-primary")
 
 
 def analytics_markup():
@@ -196,8 +198,8 @@ def analytics_markup():
     return script, counter
 
 
-def page(title, root, content, active="", description="持续更新 GitHub 热门 AI 技能，提供中文说明、技能包下载和豆包安装指南。"):
-    links = (("home", "本周精选", ""), ("catalog", "技能库", "catalog/"), ("guide", "豆包上手", "guide/"))
+def page(title, root, content, active="", description="中文精选 AI 技能。复制一条带安装说明的消息，发给豆包或任意 AI 即可使用。"):
+    links = (("home", "本周精选", ""), ("catalog", "技能库", "catalog/"), ("guide", "使用方法", "guide/"))
     nav = "".join(
         f'<a href="{root}{href}"' + (' aria-current="page"' if current == active else "") + f'>{label}</a>'
         for current, label, href in links
@@ -205,8 +207,6 @@ def page(title, root, content, active="", description="持续更新 GitHub 热�
     dialogs = []
     if active == "catalog":
         dialogs.append(link_dialog())
-    if 'data-open-doubao' in content:
-        dialogs.append(doubao_dialog())
     dialog = "".join(dialogs)
     analytics_script, visit_counter = analytics_markup()
     return f"""<!doctype html>
@@ -229,7 +229,7 @@ def page(title, root, content, active="", description="持续更新 GitHub 热�
 <a class="brand" href="{root}"><span class="logo" aria-hidden="true"><i></i></span>{BRAND}</a>
 <nav class="site-nav" aria-label="主导航">{nav}</nav>
 </div></header>
-<main id="main">{content}</main>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>{content}</main>
 <footer class="footer"><div class="wrap footer-inner">
 <span>{BRAND}</span>
 <div class="footer-links">{visit_counter}<a href="{root}trending/">热门榜</a><a href="{REPOSITORY}">源码</a></div>
@@ -268,28 +268,12 @@ def link_dialog():
 </div>
 </form>
 <div id="link-result" class="link-result" aria-live="polite"></div>
+<p class="sr-only" data-copy-status aria-live="polite"></p>
 </section>
 </div>
 </dialog>"""
 
 
-def doubao_dialog():
-    return """<dialog id="doubao-dialog" aria-labelledby="doubao-title">
-<div class="dialog-inner doubao-dialog-inner">
-<button class="close-button" aria-label="关闭" type="button" data-close-doubao>×</button>
-<p class="eyebrow">豆包使用方式</p>
-<h2 id="doubao-title">把这个技能交给豆包</h2>
-<p>复制一条消息，发给豆包就能开始使用。</p>
-<section class="doubao-route doubao-chat-route">
-<p class="doubao-route-label">手机 / 电脑 · 直接聊天</p>
-<h3>复制一条消息，发给豆包</h3>
-<ol><li>复制下面的消息</li><li>打开豆包任意对话，粘贴并发送</li></ol>
-<button class="button button-primary" type="button" data-copy-text="" data-install-copy>复制消息给豆包</button>
-<p class="doubao-copy-status" data-copy-status aria-live="polite"></p>
-</section>
-<a class="doubao-source-link" data-install-github href="" target="_blank" rel="noopener">查看 GitHub 原文 ↗</a>
-</div>
-</dialog>"""
 
 
 def card(skill):
@@ -300,11 +284,12 @@ def card(skill):
     label = escape(USE_CATEGORY_LABELS.get(category_key, "其他"))
     keywords = " ".join([skill["title"], skill["summary"], skill.get("title_zh", ""), skill.get("summary_zh", ""), skill["author"], slug, *skill["keywords"]])
     repo = escape(skill.get("repo", "").lower(), quote=True)
-    download = ""
     if skill.get("archive"):
         download = f'<a class="download-link" href="../downloads/{skill["archive"]}" download aria-label="下载 {title}">下载</a>'
     else:
         download = f'<a class="download-link" href="../skills/{slug}/">查看来源</a>'
+    site_url = f"{PUBLIC_SITE_URL}skills/{slug}/"
+    send_button = ai_copy_button(site_url, "发给 AI", "card-copy-ai")
     return f"""<article class="skill-card" data-category="{category}" data-repo="{repo}" data-search="{escape(keywords, quote=True)}">
 <div class="card-top">
 <span class="card-category">{label}</span>
@@ -313,7 +298,7 @@ def card(skill):
 <p>{escape(chinese_summary(skill.get('repo'), skill.get('summary_zh'), skill.get('summary')))}</p>
 <div class="card-foot">
 <span>{escape(skill['author'])}</span>
-{download}
+<div class="card-actions">{send_button}{download}</div>
 </div></article>"""
 
 
@@ -483,6 +468,8 @@ def weekly_picks(trending_data, skills, kind="all"):
             action = f'<a class="pick-action" download href="downloads/{skill["archive"]}">下载技能包</a>'
         else:
             action = f'<a class="pick-action" href="{destination}">查看技能</a>'
+        copy_url = f"{PUBLIC_SITE_URL}skills/{skill['id']}/" if skill else (skill_doc_url(source) or source.get("url", ""))
+        copy_action = ai_copy_button(copy_url, "发给 AI", "pick-action pick-copy-ai")
         chart = star_chart(source["repo"], stars)
         rows.append(
             f'''<li class="pick-row">
@@ -492,7 +479,7 @@ def weekly_picks(trending_data, skills, kind="all"):
 <p class="pick-summary">{summary}</p>
 <p class="pick-source">{escape(source["repo"])}</p></div>
 {chart}
-<div class="pick-controls">{action}</div>
+<div class="pick-controls">{action}{copy_action}</div>
 </li>'''
         )
     if not rows:
@@ -620,8 +607,8 @@ def homepage(skills, trending_data, imported_state):
 <div class="edition-copy">
 <p class="edition-label">技能手记{week_number} <span>{published}</span></p>
 <h1 id="home-heading">实时更新<br>GitHub 热门技能</h1>
-<p>每日追踪 GitHub 热门 AI 技能，提供中文说明和直接下载，也可以把技能链接发给豆包使用。</p>
-<a class="edition-guide" href="guide/">豆包安装方法</a>
+<p>每日追踪 GitHub 热门 AI 技能，提供中文说明。复制一条消息，发给豆包或任意 AI 即可使用。</p>
+<a class="edition-guide" href="guide/"><span class="edition-guide-title">使用方法 <span aria-hidden="true">↗</span></span><small>复制技能地址，发送给豆包或任意 AI 即可</small></a>
 </div>
 <div class="edition-visual">
 <figure class="edition-art"><img src="assets/paper-flight.webp" width="1200" height="800" alt="" fetchpriority="high"></figure>
@@ -696,7 +683,7 @@ def detail(skill):
     github_url = None
     if "repo" in skill:
         url = f"https://github.com/{skill['repo']}/tree/{skill['commit']}/{skill['path']}"
-        github_url = url
+        github_url = skill_doc_url(skill) or url
         source = (
             f'<dt>许可证</dt><dd>{escape(skill["license"])}</dd>'
             f'<dt>源版本</dt><dd><code>{skill["commit"][:12]}</code></dd>'
@@ -713,8 +700,9 @@ def detail(skill):
 <p class="eyebrow">{escape(skill['category'])}</p>
 <h1>{title}</h1>
 <p class="lede">{summary}</p>
-<div class="detail-actions"><a class="button button-primary" download href="{root}downloads/{skill['archive']}">下载技能包</a>
-{doubao_install_button(skill)}{skill_share_links(skill['id'], github_url)}</div>
+<div class="detail-actions">{skill_copy_button(skill)}
+<a class="button button-outline" download href="{root}downloads/{skill['archive']}">下载技能包</a>
+{skill_share_links(skill['id'], github_url)}</div>
 </section>
 {f'<section class="panel detail-trend">{chart}</section>' if chart else ''}
 {skill_details_section(skill) if skill.get('details') or skill.get('details_path') or skill.get('archive') else ''}
@@ -722,7 +710,7 @@ def detail(skill):
 <div class="example"><div><h3>输入</h3><p>{escape(skill['input'])}</p></div>
 <div><h3>示例输出</h3><p>{escape(skill['output'])}</p></div></div>
 <div class="prompt-row"><p id="example-prompt">{escape(skill['prompt'])}</p><button type="button" class="button button-outline" data-copy="example-prompt">复制示例指令</button></div>
-<p id="copy-status" class="sr-only" aria-live="polite"></p></section>
+</section>
 <details class="panel source-panel"><summary>使用条件与来源</summary><p>{escape(skill['requirements'])}</p>
 <dl class="metadata"><dt>作者</dt><dd>{escape(skill['author'])}</dd>{source}</dl>
 <details><summary>文件校验值</summary><code class="checksum">SHA-256 {skill['checksum']}</code></details>
@@ -737,9 +725,9 @@ def imported_detail(skill):
     download = ""
     verification = ""
     if skill.get("archive"):
-        download = f'<a class="button button-primary" download href="../../downloads/{skill["archive"]}">下载技能包</a>'
+        download = f'<a class="button button-outline" download href="../../downloads/{skill["archive"]}">下载技能包</a>'
         verification = f'<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 {skill["checksum"]}</code></details>'
-    share_links = skill_share_links(skill["id"], skill.get("url"))
+    share_links = skill_share_links(skill["id"], skill_doc_url(skill) or skill.get("url"))
     source_filter = f'../../catalog/?repo={quote(skill["repo"].lower(), safe="")}'
     reason = f'<p>{escape(skill["link_reason"])}</p>' if skill.get("link_reason") else ""
     chart = star_chart(skill["repo"], skill.get("stars"), "detail")
@@ -750,8 +738,8 @@ def imported_detail(skill):
 <h1>{title}</h1>
 <p class="lede">{summary}</p>
 {reason}
-<div class="detail-actions">{download}{doubao_install_button(skill)}{share_links}</div>
-<p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="detail-actions">{skill_copy_button(skill)}{download}{share_links}</div>
+
 </section>
 <section class="panel detail-trend">{chart}</section>
 {skill_details_section(skill)}
@@ -773,8 +761,9 @@ def trend_row(item, rank=None):
     rank_html = f'<span class="rank">{rank:02}</span>' if rank else '<span class="skill-icon blue" aria-hidden="true">⌘</span>'
     desc = escape(chinese_summary(item["repo"], item.get("summary_zh"), item.get("description")))
     stars = f"{compact_count(item.get('stars'))} 收藏 {github_star_icon()}"
+    send_button = ai_copy_button(skill_doc_url(item) or item["url"], "发给 AI", "trend-copy-ai")
     return f"""<li class="trend-item">{rank_html}<div class="trend-body">
-<a href="{source_url}">{title}</a><span>{repo}</span><p>{desc}</p></div>
+<a href="{source_url}">{title}</a><span>{repo}</span><p>{desc}</p>{send_button}</div>
 <div class="trend-stars">{change}<small>{stars}</small></div></li>"""
 
 
@@ -902,7 +891,7 @@ def main():
     write("skills-index.json", json.dumps(matches, ensure_ascii=False, separators=(",", ":")) + "\n")
     write("trending/index.html", page(f"GitHub 周榜 · {BRAND}", "../", trending(trend), "trending"))
     guide = (ROOT / "site" / "guide.html").read_text(encoding="utf-8")
-    write("guide/index.html", page(f"豆包怎么用 · {BRAND}", "../", guide, "guide"))
+    write("guide/index.html", page(f"使用方法 · {BRAND}", "../", guide, "guide"))
 
 
 if __name__ == "__main__":

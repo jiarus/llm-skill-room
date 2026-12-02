@@ -236,6 +236,22 @@ function skillFolderUrl(repository, branch, folder) {
   return `https://github.com/${repository}/tree/${branchPath}${folderPath}`;
 }
 
+function skillDocumentUrl(repository, branch, skillPath) {
+  const branchPath = encodeURIComponent(branch || "main").split("%2F").join("/");
+  const filePath = skillPath.split("/").map(encodeURIComponent).join("/");
+  return `https://github.com/${repository}/blob/${branchPath}/${filePath}`;
+}
+
+function copySkillButton(url) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "button button-outline";
+  button.textContent = "发给 AI";
+  button.dataset.copySkillUrl = url;
+  button.dataset.copySuccess = "已复制安装说明和技能地址，可粘贴给豆包或任意 AI。";
+  return button;
+}
+
 function skillFolderName(path, repository) {
   const folder = path === "SKILL.md" ? repository.split("/").at(-1) : path.slice(0, -"/SKILL.md".length).split("/").at(-1);
   return folder.replace(/[-_]+/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
@@ -327,7 +343,8 @@ function searchRepositoryCard(repository, skills) {
     view.className = "button button-outline";
     view.target = "_blank";
     view.rel = "noopener noreferrer";
-    actions.append(add, view);
+    const copy = copySkillButton(skillDocumentUrl(repository.full_name, repository.default_branch, skill.path));
+    actions.append(add, view, copy);
     item.append(heading, description, actions);
     list.append(item);
   }
@@ -465,53 +482,77 @@ for (const button of document.querySelectorAll("[data-copy]")) {
   });
 }
 
-for (const button of document.querySelectorAll("[data-copy-text]")) {
-  button.addEventListener("click", async () => {
-    const status = button.closest("dialog")?.querySelector("[data-copy-status]")
-      || document.querySelector("#copy-status");
-    const original = button.textContent;
-    let copied = false;
-    try {
-      await navigator.clipboard.writeText(button.dataset.copyText);
-      copied = true;
-    } catch {
-      try {
-        const field = document.createElement("textarea");
-        field.value = button.dataset.copyText;
-        field.setAttribute("readonly", "");
-        field.style.position = "fixed";
-        field.style.opacity = "0";
-        document.body.append(field);
-        field.select();
-        copied = document.execCommand("copy");
-        field.remove();
-      } catch {
-        copied = false;
-      }
-    }
-    if (copied) {
-      button.textContent = "已复制";
-      if (status) status.textContent = button.dataset.copySuccess || "已复制技能链接，可以发给豆包。";
-    } else {
-      button.textContent = original;
-      if (status) status.textContent = "复制失败，请长按选择链接后手动复制。";
-    }
-    window.setTimeout(() => { button.textContent = original; }, 1600);
-  });
+function skillInstallPrompt(url) {
+  return `请读取这个技能，并在当前平台安装或启用；如果无法安装，请直接按技能说明在本对话中使用。接下来我会提供具体任务。\n${url}`;
 }
 
-const doubaoDialog = document.querySelector("#doubao-dialog");
-const doubaoCopyButton = doubaoDialog?.querySelector("[data-install-copy]");
-const doubaoGithubLink = doubaoDialog?.querySelector("[data-install-github]");
-document.querySelectorAll("[data-open-doubao]").forEach((button) => button.addEventListener("click", () => {
-  if (!doubaoDialog) return;
-  const skillLink = button.dataset.skillLink;
-  doubaoCopyButton.dataset.copyText = `请先阅读并使用这个技能，帮我完成接下来的任务：\n${skillLink}`;
-  doubaoCopyButton.dataset.copySuccess = "消息已复制。打开豆包任意对话，粘贴并发送即可。";
-  doubaoGithubLink.href = button.dataset.githubUrl || "#";
-  doubaoDialog.showModal();
-}));
-doubaoDialog?.querySelector("[data-close-doubao]")?.addEventListener("click", () => doubaoDialog.close());
+document.addEventListener("click", async (event) => {
+  const button = event.target instanceof Element
+    ? event.target.closest("[data-copy-text], [data-copy-skill-url]")
+    : null;
+  if (!button) return;
+  const status = button.closest("dialog")?.querySelector("[data-copy-status]")
+    || document.querySelector("#copy-status");
+  const original = button.textContent;
+  const copyText = button.dataset.copyText || skillInstallPrompt(button.dataset.copySkillUrl || "");
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(copyText);
+    copied = true;
+  } catch {
+    try {
+      const field = document.createElement("textarea");
+      field.value = copyText;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.append(field);
+      field.select();
+      copied = document.execCommand("copy");
+      field.remove();
+    } catch {
+      copied = false;
+    }
+  }
+  if (copied) {
+    button.textContent = "已复制";
+    if (status) status.textContent = button.dataset.copySuccess || "指令已复制，粘贴给豆包或任意 AI 即可。";
+  } else {
+    button.textContent = original;
+    if (status) status.textContent = "复制失败，请检查浏览器剪贴板权限后重试。";
+  }
+  window.setTimeout(() => { button.textContent = original; }, 1600);
+});
+
+const promptForm = document.querySelector("#skill-prompt-form");
+const promptInput = document.querySelector("#skill-prompt-input");
+const promptResult = document.querySelector("#skill-prompt-result");
+const promptPreview = document.querySelector("[data-prompt-preview]");
+const promptCopyButton = document.querySelector("[data-prompt-copy]");
+const promptStatus = document.querySelector("#skill-prompt-status");
+promptForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const value = promptInput?.value.trim() || "";
+  let parsed;
+  try {
+    parsed = new URL(value);
+  } catch {
+    if (promptStatus) promptStatus.textContent = "请粘贴有效的技能网址。";
+    return;
+  }
+  if (parsed.protocol !== "https:") {
+    if (promptStatus) promptStatus.textContent = "请使用以 https:// 开头的技能网址。";
+    return;
+  }
+  const message = skillInstallPrompt(value);
+  if (promptPreview) promptPreview.textContent = message;
+  if (promptCopyButton) {
+    promptCopyButton.dataset.copyText = message;
+    promptCopyButton.dataset.copySuccess = "指令已复制，粘贴给豆包或任意 AI 即可。";
+  }
+  if (promptResult) promptResult.hidden = false;
+  if (promptStatus) promptStatus.textContent = "已生成消息，复制后发给豆包或任意 AI。";
+});
 
 const weeklyTabs = [...document.querySelectorAll("[data-weekly-tab]")];
 const weeklyPanels = [...document.querySelectorAll("[data-weekly-panel]")];
