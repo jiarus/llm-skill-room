@@ -62,20 +62,62 @@ def document(item):
 
 
 def parse_result(content):
-    text = str(content or "").strip()
-    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.IGNORECASE)
-    try:
-        value = json.loads(text)
-    except json.JSONDecodeError:
-        return None
-    if not isinstance(value, dict):
-        return None
-    title = " ".join(str(value.get("title_zh", "")).split())[:60]
-    summary = " ".join(str(value.get("summary_zh", "")).split())[:140]
-    if not title or not summary or not contains_chinese(title) or not contains_chinese(summary):
-        return None
-    return {"title_zh": title, "summary_zh": summary}
+    def parse_value(value, depth=0):
+        if depth > 6:
+            return None
+        if isinstance(value, list):
+            for part in value:
+                parsed = parse_value(part, depth + 1)
+                if parsed:
+                    return parsed
+            return None
+        if isinstance(value, dict):
+            title_value = value.get("title_zh") or value.get("name_zh") or value.get("title") or value.get("name")
+            summary_value = (
+                value.get("summary_zh")
+                or value.get("description_zh")
+                or value.get("summary")
+                or value.get("description")
+            )
+            if title_value and summary_value:
+                title = " ".join(str(title_value).split())[:60]
+                summary = " ".join(str(summary_value).split())[:140]
+                if title and summary and contains_chinese(title) and contains_chinese(summary):
+                    return {"title_zh": title, "summary_zh": summary}
+            for key in ("response", "text", "content", "output", "data", "result", "choices", "message"):
+                if key in value:
+                    parsed = parse_value(value[key], depth + 1)
+                    if parsed:
+                        return parsed
+            return None
+        if not isinstance(value, str):
+            return None
 
+        text = value.strip()
+        if not text:
+            return None
+        text = re.sub(r"<think>[\s\S]*?</think>", " ", text, flags=re.IGNORECASE)
+        fence = chr(96) * 3
+        text = re.sub(rf"^{re.escape(fence)}(?:json)?\s*|\s*{re.escape(fence)}$", "", text, flags=re.IGNORECASE)
+        decoder = json.JSONDecoder()
+        for match in re.finditer(r"\{", text):
+            try:
+                candidate, _ = decoder.raw_decode(text[match.start():])
+            except json.JSONDecodeError:
+                continue
+            parsed = parse_value(candidate, depth + 1)
+            if parsed:
+                return parsed
+
+        title_match = re.search(r"""(?:title_zh|标题)\s*[:：]\s*['"“]?([^\r\n,}]+)""", text, flags=re.IGNORECASE)
+        summary_match = re.search(r"""(?:summary_zh|用途说明|简介)\s*[:：]\s*['"“]?([^\r\n}]+)""", text, flags=re.IGNORECASE)
+        if title_match and summary_match:
+            title = title_match.group(1).strip().strip("\"'“” ,")
+            summary = summary_match.group(1).strip().strip("\"'“” ,")
+            return parse_value({"title_zh": title, "summary_zh": summary}, depth + 1)
+        return None
+
+    return parse_value(content)
 
 def translate(item, api_token, account_id):
     model = DEFAULT_MODEL
@@ -123,7 +165,10 @@ def translate(item, api_token, account_id):
             if content is None:
                 choices = output.get("choices", [])
                 content = choices[0].get("message", {}).get("content") if choices else None
-            return parse_result(content)
+            parsed = parse_result(content)
+            if not parsed:
+                print(f"Translation skipped for {item['repo']}: model response had no usable Chinese title/summary")
+            return parsed
         except HTTPError as error:
             if error.code not in {429, 500, 502, 503, 504} or attempt == 2:
                 print(f"Translation skipped for {item['repo']}: API returned HTTP {error.code}")
@@ -223,8 +268,12 @@ def main():
 
     if not api_token or not account_id:
         print("Cloudflare Workers AI is not configured; using existing Chinese or English descriptions.")
-    elif translated == 0:
-        print("No new translations were needed or the provider did not return a usable result.")
+    elif translated:
+        print(f"Cloudflare Workers AI translated {translated} skill summaries from {attempted} attempted.")
+    elif attempted:
+        print(f"Cloudflare Workers AI was called for {attempted} skills but returned no usable Chinese summaries.")
+    else:
+        print("No new translations were needed.")
     save_json(trending_path, trending)
     save_json(imported_path, imported)
     save_json(CACHE_PATH, cache)
