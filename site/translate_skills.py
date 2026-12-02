@@ -10,7 +10,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE_PATH = ROOT / "data" / "skill-translations.json"
-DEFAULT_MODEL = "@cf/qwen/qwen3.8-27b"
+DEFAULT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 MAX_SOURCE_CHARS = 4200
 DEFAULT_RUN_LIMIT = 25
 
@@ -128,6 +128,18 @@ def translate(item, api_token, account_id):
     payload = {
         "temperature": 0.2,
         "max_tokens": 180,
+        "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+                "type": "object",
+                "properties": {
+                    "title_zh": {"type": "string"},
+                    "summary_zh": {"type": "string"},
+                },
+                "required": ["title_zh", "summary_zh"],
+                "additionalProperties": False,
+            },
+        },
         "messages": [
             {
                 "role": "system",
