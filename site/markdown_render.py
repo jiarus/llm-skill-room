@@ -52,18 +52,18 @@ def render_skill_details(markdown):
         cells = table_cells(line)
         return len(cells) > 1 and all(re.fullmatch(r":?-+:?", cell.replace(" ", "")) for cell in cells)
 
-    def parse_list(start):
-        first = list_marker.match(lines[start])
+    def parse_list(list_lines, start):
+        first = list_marker.match(list_lines[start])
         base_indent = len(first.group(1).expandtabs(4))
         list_tag = "ol" if first.group(2)[0].isdigit() else "ul"
         items = []
         index = start
-        while index < len(lines):
-            match = list_marker.match(lines[index])
+        while index < len(list_lines):
+            match = list_marker.match(list_lines[index])
             if not match:
-                if (not lines[index].strip() and index + 1 < len(lines)
-                        and list_marker.match(lines[index + 1])
-                        and len(list_marker.match(lines[index + 1]).group(1).expandtabs(4)) >= base_indent):
+                if (not list_lines[index].strip() and index + 1 < len(list_lines)
+                        and list_marker.match(list_lines[index + 1])
+                        and len(list_marker.match(list_lines[index + 1]).group(1).expandtabs(4)) >= base_indent):
                     index += 1
                     continue
                 break
@@ -73,7 +73,7 @@ def render_skill_details(markdown):
             if indent > base_indent:
                 if not items:
                     break
-                nested, index = parse_list(index)
+                nested, index = parse_list(list_lines, index)
                 items[-1] += nested
                 continue
             marker_tag = "ol" if match.group(2)[0].isdigit() else "ul"
@@ -88,11 +88,11 @@ def render_skill_details(markdown):
                 value = inline_markdown(value)
             items.append(f"<li>{value}")
             index += 1
-            while index < len(lines) and lines[index].strip():
-                if list_marker.match(lines[index]):
+            while index < len(list_lines) and list_lines[index].strip():
+                if list_marker.match(list_lines[index]):
                     break
-                if len(lines[index]) - len(lines[index].lstrip()) > base_indent:
-                    items[-1] += f"<br>{inline_markdown(lines[index].strip())}"
+                if len(list_lines[index]) - len(list_lines[index].lstrip()) > base_indent:
+                    items[-1] += f"<br>{inline_markdown(list_lines[index].strip())}"
                     index += 1
                 else:
                     break
@@ -167,7 +167,7 @@ def render_skill_details(markdown):
                 continue
 
             if list_marker.match(raw):
-                result, index = parse_list(index)
+                result, index = parse_list(block_lines, index)
                 blocks.append(result)
                 continue
 
