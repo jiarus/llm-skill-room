@@ -311,16 +311,16 @@
       "ids": [
         "github-code-review-c805d56420"
       ],
-      "checked": "2026-12-01T13:36Z",
+      "checked": "2026-12-02T03:48Z",
       "pinned": false,
       "automatic": true
     },
     "https://github.com/nvidia/skillspector/tree/main/skills/skill-inspector": {
-      "commit": "aadffa3c4284877924df1b63e559ec3e8318281c",
+      "commit": "6fbea4d5f2500435ae0cd66ee9ca794d89afe927",
       "ids": [
         "github-skill-inspector-de0c2a9650"
       ],
-      "checked": "2026-12-01T13:36Z",
+      "checked": "2026-12-02T03:48Z",
       "pinned": false,
       "automatic": true
     },
@@ -329,7 +329,7 @@
       "ids": [
         "github-planning-with-files-613f88ae42"
       ],
-      "checked": "2026-12-02T02:39Z",
+      "checked": "2026-12-02T03:48Z",
       "pinned": false,
       "automatic": true
     },
@@ -338,7 +338,7 @@
       "ids": [
         "github-baoyu-article-illustrator-f07e0ddc5d"
       ],
-      "checked": "2026-12-02T02:39Z",
+      "checked": "2026-12-02T03:48Z",
       "pinned": false,
       "automatic": true
     },
@@ -347,7 +347,7 @@
       "ids": [
         "github-distilly-17afd3fa08"
       ],
-      "checked": "2026-12-02T02:39Z",
+      "checked": "2026-12-02T03:48Z",
       "pinned": false,
       "automatic": true
     },
@@ -356,7 +356,7 @@
       "ids": [
         "github-ego-browser-58c32a4d22"
       ],
-      "checked": "2026-12-02T02:39Z",
+      "checked": "2026-12-02T03:48Z",
       "pinned": false,
       "automatic": true
     },
@@ -365,7 +365,7 @@
       "ids": [
         "github-data-manager-api-audience-ingestion-5171d3fbe7"
       ],
-      "checked": "2026-12-02T02:39Z",
+      "checked": "2026-12-02T03:48Z",
       "pinned": false,
       "automatic": true
     },
@@ -374,7 +374,7 @@
       "ids": [
         "github-egm-bootstrap-e4aa84c2d6"
       ],
-      "checked": "2026-12-02T02:39Z",
+      "checked": "2026-12-02T03:48Z",
       "pinned": false,
       "automatic": true
     },
@@ -383,7 +383,7 @@
       "ids": [
         "github-aihot-7fc080c9a4"
       ],
-      "checked": "2026-12-02T02:39Z",
+      "checked": "2026-12-02T03:48Z",
       "pinned": false,
       "automatic": true
     },
@@ -392,7 +392,7 @@
       "ids": [
         "github-update-default-models-6cd960e334"
       ],
-      "checked": "2026-12-02T02:39Z",
+      "checked": "2026-12-02T03:48Z",
       "pinned": false,
       "automatic": true
     },
@@ -401,7 +401,7 @@
       "ids": [
         "github-notebooklm-ac63544574"
       ],
-      "checked": "2026-12-02T02:39Z",
+      "checked": "2026-12-02T03:48Z",
       "pinned": false,
       "automatic": true
     },
@@ -410,7 +410,7 @@
       "ids": [
         "github-ablation-planner-9a500e647d"
       ],
-      "checked": "2026-12-02T02:39Z",
+      "checked": "2026-12-02T03:48Z",
       "pinned": false,
       "automatic": true
     },
@@ -1085,11 +1085,11 @@
       "repo": "NVIDIA/SkillSpector",
       "path": "skills/skill-inspector",
       "ref": "",
-      "commit": "aadffa3c4284877924df1b63e559ec3e8318281c",
+      "commit": "6fbea4d5f2500435ae0cd66ee9ca794d89afe927",
       "license": "Apache-2.0",
-      "url": "https://github.com/nvidia/skillspector/tree/aadffa3c4284877924df1b63e559ec3e8318281c/skills/skill-inspector",
+      "url": "https://github.com/nvidia/skillspector/tree/6fbea4d5f2500435ae0cd66ee9ca794d89afe927/skills/skill-inspector",
       "default_branch": "main",
-      "archive": "github-skill-inspector-de0c2a9650-aadffa3c4284.zip"
+      "archive": "github-skill-inspector-de0c2a9650-6fbea4d5f250.zip"
     },
     "github-planning-with-files-613f88ae42": {
       "id": "github-planning-with-files-613f88ae42",
