@@ -97,15 +97,30 @@ if (input) {
 const dialog = document.querySelector("#link-dialog");
 const linkInput = document.querySelector("#github-link");
 const linkResult = document.querySelector("#link-result");
+const githubSearchInput = document.querySelector("#github-search-input");
+const githubSearchResults = document.querySelector("#github-search-results");
+
+function selectDialogTab(name) {
+  for (const button of dialog.querySelectorAll("[data-dialog-tab]")) {
+    const selected = button.dataset.dialogTab === name;
+    button.setAttribute("aria-selected", String(selected));
+    dialog.querySelector(`[data-dialog-panel="${button.dataset.dialogTab}"]`).hidden = !selected;
+  }
+  (name === "search" ? githubSearchInput : linkInput)?.focus();
+}
+
+dialog?.querySelectorAll("[data-dialog-tab]").forEach((button) => button.addEventListener("click", () => {
+  selectDialogTab(button.dataset.dialogTab);
+}));
 
 document.querySelectorAll("[data-open-links]").forEach((button) => button.addEventListener("click", () => {
   dialog.showModal();
-  linkInput.focus();
+  selectDialogTab("search");
 }));
 document.querySelector("[data-close-links]")?.addEventListener("click", () => dialog.close());
 if (dialog && currentUrl.searchParams.get("import") === "1") {
   dialog.showModal();
-  linkInput.focus();
+  selectDialogTab("search");
 }
 
 function parseGitHubLink(value) {
@@ -200,6 +215,164 @@ document.querySelector("#link-form")?.addEventListener("submit", async (event) =
     }
   } catch {
     if (request === lookup) linkResult.textContent = "技能目录加载失败，请稍后再试。";
+  }
+});
+
+let githubSearchRequest = 0;
+
+async function githubJson(url) {
+  const response = await fetch(url, {headers: {Accept: "application/vnd.github+json"}});
+  if (!response.ok) {
+    const error = new Error(`GitHub API returned ${response.status}`);
+    error.status = response.status;
+    throw error;
+  }
+  return response.json();
+}
+
+function skillFolderUrl(repository, branch, folder) {
+  const branchPath = encodeURIComponent(branch).split("%2F").join("/");
+  const folderPath = folder ? `/${folder.split("/").map(encodeURIComponent).join("/")}` : "";
+  return `https://github.com/${repository}/tree/${branchPath}${folderPath}`;
+}
+
+function skillFolderName(path, repository) {
+  const folder = path === "SKILL.md" ? repository.split("/").at(-1) : path.slice(0, -"/SKILL.md".length).split("/").at(-1);
+  return folder.replace(/[-_]+/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+function addSkillIssue(sourceUrl) {
+  const issue = new URL("https://github.com/jiarus/llm-skill-room/issues/new");
+  issue.searchParams.set("title", "自动收录技能");
+  issue.searchParams.set("body", sourceUrl);
+  return issue.href;
+}
+
+function searchSkillCard(repository, description, stars, skillPath, branch) {
+  const folder = skillPath === "SKILL.md" ? "" : skillPath.slice(0, -"/SKILL.md".length);
+  const sourceUrl = skillFolderUrl(repository, branch, folder);
+  const card = document.createElement("article");
+  card.className = "github-skill-result";
+  const header = document.createElement("header");
+  const title = document.createElement("h3");
+  const source = link(`${repository} · ${skillFolderName(skillPath, repository)}`, sourceUrl);
+  source.target = "_blank";
+  source.rel = "noopener noreferrer";
+  title.append(source);
+  const meta = document.createElement("span");
+  meta.className = "github-result-meta";
+  meta.textContent = `★ ${Number(stars || 0).toLocaleString("zh-CN")}`;
+  header.append(title, meta);
+  const summary = document.createElement("p");
+  summary.textContent = description || `已确认仓库包含 ${skillPath}`;
+  const actions = document.createElement("div");
+  actions.className = "github-skill-actions";
+  const add = link("添加这个技能", addSkillIssue(sourceUrl));
+  add.className = "button button-primary";
+  add.target = "_blank";
+  add.rel = "noopener noreferrer";
+  const view = link("查看 GitHub 原文", sourceUrl);
+  view.className = "button button-outline";
+  view.target = "_blank";
+  view.rel = "noopener noreferrer";
+  actions.append(add, view);
+  card.append(header, summary, actions);
+  return card;
+}
+
+document.querySelector("#github-search-form")?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const request = ++githubSearchRequest;
+  const keyword = githubSearchInput.value.trim().slice(0, 100);
+  githubSearchResults.replaceChildren();
+  if (!keyword) {
+    githubSearchResults.textContent = "输入一个关键词开始搜索。";
+    return;
+  }
+  const loading = document.createElement("p");
+  loading.textContent = "正在搜索 GitHub 并检查技能文件…";
+  githubSearchResults.append(loading);
+
+  try {
+    const query = `${keyword} in:name,description,readme`;
+    const searchUrl = new URL("https://api.github.com/search/repositories");
+    searchUrl.searchParams.set("q", query);
+    searchUrl.searchParams.set("sort", "stars");
+    searchUrl.searchParams.set("order", "desc");
+    searchUrl.searchParams.set("per_page", "10");
+    const found = await githubJson(searchUrl);
+    if (request !== githubSearchRequest) return;
+
+    const repositories = found.items.filter((repo) => !repo.archived && !repo.fork).slice(0, 10);
+    const verified = [];
+    let failed = 0;
+    let partial = false;
+    let nextIndex = 0;
+    const workers = Array.from({length: Math.min(4, repositories.length)}, async () => {
+      while (nextIndex < repositories.length) {
+        const repo = repositories[nextIndex++];
+        const treeUrl = new URL(`https://api.github.com/repos/${repo.full_name}/git/trees/${encodeURIComponent(repo.default_branch)}`);
+        treeUrl.searchParams.set("recursive", "1");
+        try {
+          const tree = await githubJson(treeUrl);
+          if (tree.truncated) {
+            partial = true;
+            continue;
+          }
+          const paths = tree.tree
+            .filter((file) => file.type === "blob" && file.path.split("/").at(-1) === "SKILL.md")
+            .map((file) => file.path)
+            .slice(0, 3);
+          for (const path of paths) verified.push({repo, path});
+        } catch (error) {
+          failed++;
+        }
+      }
+    });
+    await Promise.all(workers);
+    if (request !== githubSearchRequest) return;
+
+    githubSearchResults.replaceChildren();
+    if (!verified.length) {
+      const message = document.createElement("p");
+      message.textContent = failed === repositories.length && failed > 0
+        ? "GitHub 暂时无法完成验证，请稍后再试。"
+        : partial
+          ? "暂时没有确认到技能。部分大型仓库无法完整检查，换个关键词或粘贴技能目录链接试试。"
+          : "这次没有找到含 SKILL.md 的技能，换个关键词试试。";
+      githubSearchResults.append(message);
+      const limitNote = document.createElement("p");
+      limitNote.className = "github-result-note";
+      limitNote.textContent = "搜索来自 GitHub 实时接口；网络或请求频率可能影响结果。";
+      githubSearchResults.append(limitNote);
+      return;
+    }
+
+    const visibleSkills = verified.slice(0, 15);
+    const caption = document.createElement("p");
+    caption.textContent = `找到 ${visibleSkills.length} 个可添加技能`;
+    const cards = document.createElement("div");
+    cards.className = "github-skill-results";
+    for (const item of visibleSkills) {
+      cards.append(searchSkillCard(
+        item.repo.full_name, item.repo.description, item.repo.stargazers_count,
+        item.path, item.repo.default_branch,
+      ));
+    }
+    const note = document.createElement("p");
+    note.className = "github-result-note";
+    note.textContent = partial
+      ? "添加时会打开 GitHub 收录请求；登录并提交后，网站自动检查并同步。部分大型仓库可能无法完整检查。"
+      : "添加时会打开 GitHub 收录请求；登录并提交后，网站自动检查并同步。";
+    githubSearchResults.append(caption, cards, note);
+  } catch (error) {
+    if (request !== githubSearchRequest) return;
+    githubSearchResults.replaceChildren();
+    const message = document.createElement("p");
+    message.textContent = error.status === 403
+      ? "GitHub 搜索暂时达到请求上限，请稍后再试。"
+      : "暂时连不上 GitHub，请检查网络后重试。";
+    githubSearchResults.append(message);
   }
 });
 

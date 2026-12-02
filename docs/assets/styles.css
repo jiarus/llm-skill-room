@@ -200,14 +200,30 @@ p { color: var(--muted); }
 .skill-docs > header { display: flex; align-items: end; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 .skill-docs > header h2 { margin: 2px 0 0; font: 500 1.25rem/1.35 var(--serif); }
 .skill-docs > header > a { flex: none; color: var(--accent-dark); font-size: .78rem; }
-.skill-doc-body { max-width: 70ch; padding-top: 8px; color: #46534f; font-size: .9rem; line-height: 1.8; overflow-wrap: anywhere; }
-.skill-doc-body h3 { margin: 17px 0 5px; color: var(--ink); font: 500 1rem/1.5 var(--serif); }
+.skill-doc-body { max-width: 76ch; padding-top: 8px; color: #46534f; font-size: .9rem; line-height: 1.8; overflow-wrap: anywhere; }
+.skill-doc-body h3, .skill-doc-body h4, .skill-doc-body h5, .skill-doc-body h6 { margin: 19px 0 6px; color: var(--ink); font: 500 1rem/1.5 var(--serif); }
+.skill-doc-body h4 { font-size: .96rem; }
+.skill-doc-body h5, .skill-doc-body h6 { font: 650 .88rem/1.5 var(--sans); }
 .skill-doc-body p { margin-block: 8px; }
 .skill-doc-body ul, .skill-doc-body ol { padding-left: 1.3rem; margin-block: 8px; }
 .skill-doc-body li + li { margin-top: 4px; }
+.skill-doc-body li > ul, .skill-doc-body li > ol { margin-block: 4px; }
+.skill-doc-body input[type="checkbox"] { accent-color: var(--accent-dark); vertical-align: middle; }
 .skill-doc-body code { padding: 1px 4px; border-radius: 4px; background: #edf3ef; font-size: .86em; }
-.skill-doc-body pre { max-height: 240px; overflow: auto; padding: 12px; border-radius: 9px; background: #edf3ef; font-size: .82rem; line-height: 1.6; }
+.skill-doc-body pre { max-width: 100%; overflow: auto; padding: 12px; border-radius: 9px; background: #edf3ef; font-size: .82rem; line-height: 1.6; white-space: pre; }
 .skill-doc-body pre code { padding: 0; background: transparent; }
+.skill-doc-body blockquote { margin: 12px 0; padding: 2px 0 2px 13px; border-left: 2px solid #b6cec4; color: #63716b; }
+.skill-doc-body blockquote > :first-child { margin-top: 0; }
+.skill-doc-body blockquote > :last-child { margin-bottom: 0; }
+.skill-doc-body hr { margin: 19px 0; border: 0; border-top: 1px solid var(--line); }
+.markdown-table-wrap { max-width: 100%; margin-block: 12px; overflow-x: auto; border: 1px solid var(--line); border-radius: 9px; }
+.skill-doc-body table { width: 100%; border-collapse: collapse; font-size: .82rem; line-height: 1.55; }
+.skill-doc-body th, .skill-doc-body td { min-width: 90px; padding: 7px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.skill-doc-body th { color: var(--ink); background: #f3f7f4; font-weight: 650; }
+.skill-doc-body tr:last-child td { border-bottom: 0; }
+.skill-doc-body img { display: block; max-width: min(100%, 680px); height: auto; margin-block: 12px; border-radius: 8px; }
+.skill-doc-body a { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
+.skill-doc-body a:hover { color: var(--ink); }
 .skill-doc-empty, .skill-doc-limit { color: var(--muted); font-size: .82rem; }
 .example { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .example > div { min-width: 0; padding-block: 10px; }
@@ -237,16 +253,30 @@ summary { color: var(--accent-dark); cursor: pointer; }
 .star-metric { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
 .trend-stars .github-star { margin-left: 3px; }
 
-dialog { width: min(540px, calc(100% - 28px)); padding: 0; border: 1px solid var(--line); color: var(--ink); background: var(--page); }
+dialog { width: min(690px, calc(100% - 28px)); max-height: min(88vh, 820px); overflow-y: auto; padding: 0; border: 1px solid var(--line); border-radius: 17px; color: var(--ink); background: var(--page); }
 dialog::backdrop { background: #203a4872; backdrop-filter: blur(2px); }
 .dialog-inner { position: relative; padding: 23px; }
 .dialog-inner h2 { padding-right: 32px; font-size: 1.45rem; }
 .dialog-inner > p { margin-block: 5px 13px; font-size: .9rem; }
 .close-button { position: absolute; top: 8px; right: 8px; width: 42px; height: 42px; border: 0; color: var(--ink); background: transparent; font-size: 1.35rem; }
-#link-form label { display: block; margin-bottom: 5px; font-size: .84rem; font-weight: 650; }
+.dialog-tabs { display: flex; gap: 17px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+.dialog-tabs button { min-height: 39px; padding: 0 2px; border: 0; border-bottom: 2px solid transparent; color: var(--muted); background: transparent; font-size: .85rem; }
+.dialog-tabs button[aria-selected="true"] { border-color: var(--accent-dark); color: var(--accent-dark); font-weight: 650; }
+#link-form label, #github-search-form label { display: block; margin-bottom: 5px; font-size: .84rem; font-weight: 650; }
 .link-fields { display: flex; gap: 8px; }
-#link-form input { min-height: 43px; min-width: 0; flex: 1; padding: 8px 10px; border: 1px solid var(--line); color: var(--ink); background: var(--paper); }
+#link-form input, #github-search-form input { min-height: 43px; min-width: 0; flex: 1; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: var(--paper); }
 .link-result:not(:empty) { margin-top: 14px; }
+.github-search-results > p { margin-bottom: 8px; font-size: .84rem; }
+.github-skill-results { display: grid; gap: 10px; }
+.github-skill-result { padding: 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--paper); }
+.github-skill-result > header { display: flex; justify-content: space-between; gap: 10px; }
+.github-skill-result h3 { min-width: 0; margin: 0; font-size: .96rem; overflow-wrap: anywhere; }
+.github-skill-result h3 a { color: var(--ink); }
+.github-skill-result > p { margin-block: 5px 8px; color: var(--muted); font-size: .78rem; }
+.github-skill-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.github-skill-actions .button { min-height: 34px; padding: 6px 10px; font-size: .77rem; }
+.github-result-meta { flex: none; color: var(--muted); font-size: .75rem; white-space: nowrap; }
+.github-result-note { margin-top: 10px !important; color: var(--muted); font-size: .76rem !important; }
 
 .edition-label {
   color: var(--accent-dark);

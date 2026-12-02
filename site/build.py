@@ -9,6 +9,8 @@ from pathlib import Path
 from urllib.parse import quote
 from zipfile import BadZipFile, ZipFile
 
+from markdown_render import render_skill_details
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs"
 REPOSITORY = "https://github.com/jiarus/llm-skill-room"
@@ -133,8 +135,23 @@ def link_dialog():
     return """<dialog id="link-dialog" aria-labelledby="link-title">
 <div class="dialog-inner">
 <button class="close-button" aria-label="关闭" type="button" data-close-links>×</button>
-<h2 id="link-title">用链接找技能</h2>
-<p>粘贴技能链接，看看这里能不能直接下载。</p>
+<h2 id="link-title">找一个技能</h2>
+<p>只收录含有 <code>SKILL.md</code> 的 GitHub 技能。</p>
+<div class="dialog-tabs" role="tablist" aria-label="查找方式">
+<button type="button" role="tab" id="tab-github-search" aria-selected="true" aria-controls="panel-github-search" data-dialog-tab="search">关键词搜索</button>
+<button type="button" role="tab" id="tab-github-link" aria-selected="false" aria-controls="panel-github-link" data-dialog-tab="link">粘贴链接</button>
+</div>
+<section id="panel-github-search" role="tabpanel" aria-labelledby="tab-github-search" data-dialog-panel="search">
+<form id="github-search-form">
+<label for="github-search-input">技能关键词</label>
+<div class="link-fields">
+<input type="search" id="github-search-input" autocomplete="off" placeholder="例如：网页设计、PPT、写作" maxlength="100" required>
+<button class="button button-primary" type="submit">搜索 GitHub</button>
+</div>
+</form>
+<div id="github-search-results" class="link-result github-search-results" aria-live="polite"></div>
+</section>
+<section id="panel-github-link" role="tabpanel" aria-labelledby="tab-github-link" data-dialog-panel="link" hidden>
 <form id="link-form">
 <label for="github-link">GitHub 链接</label>
 <div class="link-fields">
@@ -143,6 +160,7 @@ def link_dialog():
 </div>
 </form>
 <div id="link-result" class="link-result" aria-live="polite"></div>
+</section>
 </div>
 </dialog>"""
 
@@ -190,90 +208,6 @@ def star_chart(repo, stars=None, mode="compact"):
 </svg></div>'''
 
 
-def inline_markdown(text):
-    content = escape(text)
-    content = re.sub(r"`([^`]+)`", r"<code>\1</code>", content)
-    content = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", content)
-    content = re.sub(r"\[([^\]]+)\]\((https://[^\s)]+)\)",
-                     r'<a href="\2" target="_blank" rel="noopener noreferrer">\1</a>', content)
-    content = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", content)
-    return content
-
-
-def render_skill_details(markdown):
-    """Render a small, safe subset of the upstream SKILL.md as readable HTML."""
-    if not markdown:
-        return '<p class="skill-doc-empty">作者没有提供更长的技能说明，可查看 GitHub 原文。</p>'
-
-    blocks = []
-    paragraph = []
-    list_items = []
-    list_tag = None
-    code_lines = []
-    in_code = False
-
-    def flush_paragraph():
-        if paragraph:
-            blocks.append(f'<p>{inline_markdown(" ".join(paragraph))}</p>')
-            paragraph.clear()
-
-    def flush_list():
-        nonlocal list_tag
-        if list_items:
-            blocks.append(f'<{list_tag}>' + "".join(f"<li>{item}</li>" for item in list_items) + f"</{list_tag}>")
-            list_items.clear()
-        list_tag = None
-
-    def flush_code():
-        if code_lines:
-            blocks.append(f'<pre><code>{escape(chr(10).join(code_lines))}</code></pre>')
-            code_lines.clear()
-
-    for raw_line in markdown[:5000].splitlines():
-        line = raw_line.strip()
-        if line.startswith("```"):
-            flush_paragraph()
-            flush_list()
-            if in_code:
-                flush_code()
-                in_code = False
-            else:
-                in_code = True
-            continue
-        if in_code:
-            code_lines.append(raw_line)
-            continue
-        if not line:
-            flush_paragraph()
-            flush_list()
-            continue
-        heading = re.match(r"^#{1,4}\s+(.+)$", line)
-        if heading:
-            flush_paragraph()
-            flush_list()
-            blocks.append(f'<h3>{inline_markdown(heading.group(1))}</h3>')
-            continue
-        bullet = re.match(r"^(?:[-*+]\s+)(.+)$", line)
-        numbered = re.match(r"^\d+[.)]\s+(.+)$", line)
-        if bullet or numbered:
-            flush_paragraph()
-            target_tag = "ol" if numbered else "ul"
-            if list_tag and list_tag != target_tag:
-                flush_list()
-            list_tag = target_tag
-            list_items.append(inline_markdown((numbered or bullet).group(1)))
-            continue
-        flush_list()
-        paragraph.append(line.lstrip("> "))
-
-    flush_paragraph()
-    flush_list()
-    flush_code()
-    if len(markdown) > 5000:
-        blocks.append('<p class="skill-doc-limit">此处展示作者说明的前 5,000 个字符。<a href="#skill-source">查看技能来源</a></p>')
-    return "".join(blocks)
-
-
 @cache
 def archive_skill_details(archive_name):
     if not archive_name:
@@ -299,7 +233,7 @@ def archive_skill_details(archive_name):
         lines = lines[1:]
     if lines and lines[0].startswith("# "):
         lines = lines[1:]
-    return "\n".join(lines).strip()[:5000]
+    return "\n".join(lines).strip()
 
 
 def skill_doc_url(skill):
@@ -313,7 +247,16 @@ def skill_doc_url(skill):
 
 
 def skill_details_section(skill):
-    details = render_skill_details(skill.get("details") or archive_skill_details(skill.get("archive")))
+    markdown = skill.get("details", "")
+    details_path = skill.get("details_path")
+    if details_path:
+        try:
+            source_file = (ROOT / details_path).resolve()
+            source_file.relative_to(ROOT.resolve())
+            markdown = source_file.read_text(encoding="utf-8")
+        except (OSError, ValueError):
+            pass
+    details = render_skill_details(markdown or archive_skill_details(skill.get("archive")))
     source_url = skill_doc_url(skill)
     source_link = f'<a href="{escape(source_url, quote=True)}" target="_blank" rel="noopener">查看作者原文 ↗</a>' if source_url else ""
     return f'''<section class="panel skill-docs" aria-labelledby="skill-docs-title">
@@ -428,7 +371,7 @@ def catalog(skills):
 <section class="catalog wrap" id="catalog" aria-labelledby="catalog-heading">
 <div class="catalog-heading">
 <h1 id="catalog-heading">技能库</h1>
-<button class="button button-outline" type="button" data-open-links>粘贴 GitHub 链接</button>
+<button class="button button-outline" type="button" data-open-links>搜索 GitHub 技能</button>
 </div>
 <form id="skill-search" class="search" role="search" action="./">
 <label class="sr-only" for="search-input">搜索技能</label>
@@ -441,7 +384,7 @@ def catalog(skills):
 <p id="result-count" tabindex="-1" aria-live="polite">共 {len(skills)} 个技能</p>
 <div class="grid" id="skill-grid">{''.join(card(skill) for skill in skills)}</div>
 <div class="catalog-more"><button class="button button-outline" id="show-more" type="button" hidden>显示更多技能</button></div>
-<div class="empty" id="search-empty" hidden><h3>没找到这个技能</h3><p>试试短一点的词，或粘贴 GitHub 链接让小屋查找。</p><div class="empty-actions"><button class="button button-primary" type="button" data-open-links>粘贴技能链接</button><button class="button button-outline" type="button" data-reset>查看全部技能</button></div></div>
+<div class="empty" id="search-empty" hidden><h3>没找到这个技能</h3><p>可以搜索 GitHub 上的技能，也可以浏览全部技能。</p><div class="empty-actions"><button class="button button-primary" type="button" data-open-links>搜索 GitHub 技能</button><button class="button button-outline" type="button" data-reset>查看全部技能</button></div></div>
 </section>"""
 
 
@@ -475,7 +418,7 @@ def detail(skill):
 {doubao_install_button(skill['id'])}{skill_share_links(skill['id'], github_url)}</div>
 </section>
 {f'<section class="panel detail-trend">{chart}</section>' if chart else ''}
-{skill_details_section(skill) if skill.get('details') else ''}
+{skill_details_section(skill) if skill.get('details') or skill.get('details_path') or skill.get('archive') else ''}
 <section class="panel"><h2>使用示例</h2>
 <div class="example"><div><h3>输入</h3><p>{escape(skill['input'])}</p></div>
 <div><h3>示例输出</h3><p>{escape(skill['output'])}</p></div></div>
@@ -598,6 +541,7 @@ def catalog_skills(trend, imported_state):
             imported=True,
         )
         skill["details"] = source.get("details", "")
+        skill["details_path"] = source.get("details_path", "")
         skill["stars"] = source.get("stars")
         skills.append(skill)
         included_ids.add(skill["id"])

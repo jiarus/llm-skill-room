@@ -1,0 +1,188 @@
+"""A small, escaped Markdown renderer for public SKILL.md documents."""
+import re
+from html import escape
+
+
+def inline_markdown(text):
+    """Render common inline Markdown while keeping raw HTML inert."""
+    tokens = []
+
+    def protect(pattern, render):
+        nonlocal text
+
+        def replace(match):
+            tokens.append(render(match))
+            return f"@@SKILLMD{len(tokens) - 1}@@"
+
+        text = pattern.sub(replace, text)
+
+    protect(re.compile(r"`([^`]+)`"), lambda match: f"<code>{escape(match.group(1))}</code>")
+    protect(
+        re.compile(r"!\[([^\]]*)\]\((https://[^\s)]+)(?:\s+['\"][^)]*['\"])?\)"),
+        lambda match: (f'<img src="{escape(match.group(2), quote=True)}" alt="{escape(match.group(1), quote=True)}" '
+                       'loading="lazy" decoding="async" referrerpolicy="no-referrer">'),
+    )
+    protect(
+        re.compile(r"\[([^\]]+)\]\((https://[^\s)]+)(?:\s+['\"][^)]*['\"])?\)"),
+        lambda match: (f'<a href="{escape(match.group(2), quote=True)}" target="_blank" '
+                       f'rel="noopener noreferrer">{escape(match.group(1))}</a>'),
+    )
+    content = escape(text)
+    content = re.sub(r"\*\*(.+?)\*\*|__(.+?)__", lambda match: f"<strong>{match.group(1) or match.group(2)}</strong>", content)
+    content = re.sub(r"~~(.+?)~~", r"<del>\1</del>", content)
+    content = re.sub(r"(?<!\*)\*([^*\n]+)\*|(?<!_)_([^_\n]+)_", lambda match: f"<em>{match.group(1) or match.group(2)}</em>", content)
+    for index, token in enumerate(tokens):
+        content = content.replace(f"@@SKILLMD{index}@@", token)
+    return content
+
+
+def render_skill_details(markdown):
+    """Render headings, lists, tables, quotes, links, images, and code safely."""
+    if not markdown:
+        return '<p class="skill-doc-empty">作者没有提供更长的技能说明，可查看 GitHub 原文。</p>'
+
+    lines = markdown.splitlines()
+    list_marker = re.compile(r"^(\s*)([-+*]|\d+[.)])\s+(.*)$")
+    fence_marker = re.compile(r"^\s*(`{3,}|~{3,})\s*([^\s`]*)?.*$")
+
+    def table_cells(line):
+        return [cell.strip() for cell in line.strip().strip("|").split("|")]
+
+    def is_table_delimiter(line):
+        cells = table_cells(line)
+        return len(cells) > 1 and all(re.fullmatch(r":?-+:?", cell.replace(" ", "")) for cell in cells)
+
+    def parse_list(start):
+        first = list_marker.match(lines[start])
+        base_indent = len(first.group(1).expandtabs(4))
+        list_tag = "ol" if first.group(2)[0].isdigit() else "ul"
+        items = []
+        index = start
+        while index < len(lines):
+            match = list_marker.match(lines[index])
+            if not match:
+                if (not lines[index].strip() and index + 1 < len(lines)
+                        and list_marker.match(lines[index + 1])
+                        and len(list_marker.match(lines[index + 1]).group(1).expandtabs(4)) >= base_indent):
+                    index += 1
+                    continue
+                break
+            indent = len(match.group(1).expandtabs(4))
+            if indent < base_indent:
+                break
+            if indent > base_indent:
+                if not items:
+                    break
+                nested, index = parse_list(index)
+                items[-1] += nested
+                continue
+            marker_tag = "ol" if match.group(2)[0].isdigit() else "ul"
+            if marker_tag != list_tag:
+                break
+            value = match.group(3)
+            task = re.match(r"^\[([ xX])\]\s+(.*)$", value)
+            if task:
+                checked = " checked" if task.group(1).lower() == "x" else ""
+                value = f'<input type="checkbox" disabled{checked}> {inline_markdown(task.group(2))}'
+            else:
+                value = inline_markdown(value)
+            items.append(f"<li>{value}")
+            index += 1
+            while index < len(lines) and lines[index].strip():
+                if list_marker.match(lines[index]):
+                    break
+                if len(lines[index]) - len(lines[index].lstrip()) > base_indent:
+                    items[-1] += f"<br>{inline_markdown(lines[index].strip())}"
+                    index += 1
+                else:
+                    break
+        return f"<{list_tag}>" + "".join(f"{item}</li>" for item in items) + f"</{list_tag}>", index
+
+    def render_blocks(block_lines):
+        blocks = []
+        index = 0
+        while index < len(block_lines):
+            raw = block_lines[index]
+            line = raw.strip()
+            if not line:
+                index += 1
+                continue
+
+            fence = fence_marker.match(raw)
+            if fence:
+                marker = fence.group(1)
+                language = (fence.group(2) or "").lower()
+                code = []
+                index += 1
+                while index < len(block_lines) and not re.match(rf"^\s*{re.escape(marker[0])}{{{len(marker)},}}\s*$", block_lines[index]):
+                    code.append(block_lines[index])
+                    index += 1
+                if index < len(block_lines):
+                    index += 1
+                language_class = f' class="language-{escape(language, quote=True)}"' if re.fullmatch(r"[a-z0-9_+-]{1,30}", language) else ""
+                blocks.append(f"<pre><code{language_class}>{escape(chr(10).join(code))}</code></pre>")
+                continue
+
+            heading = re.match(r"^(#{1,6})\s+(.+?)\s*#*\s*$", line)
+            if heading:
+                tag = min(6, 2 + len(heading.group(1)))
+                blocks.append(f"<h{tag}>{inline_markdown(heading.group(2))}</h{tag}>")
+                index += 1
+                continue
+
+            if re.fullmatch(r"(?:-{3,}|\*{3,}|_{3,})", line):
+                blocks.append("<hr>")
+                index += 1
+                continue
+
+            if line.startswith(">"):
+                quote = []
+                while index < len(block_lines) and block_lines[index].strip().startswith(">"):
+                    quote.append(re.sub(r"^\s*>\s?", "", block_lines[index]))
+                    index += 1
+                blocks.append(f"<blockquote>{render_blocks(quote)}</blockquote>")
+                continue
+
+            if index + 1 < len(block_lines) and "|" in line and is_table_delimiter(block_lines[index + 1].strip()):
+                headers = table_cells(line)
+                alignments = [
+                    "center" if cell.startswith(":") and cell.endswith(":") else
+                    "right" if cell.endswith(":") else "left"
+                    for cell in table_cells(block_lines[index + 1].strip())
+                ]
+                rows = []
+                index += 2
+                while index < len(block_lines) and "|" in block_lines[index] and block_lines[index].strip():
+                    rows.append(table_cells(block_lines[index]))
+                    index += 1
+                head = "".join(
+                    f'<th scope="col" style="text-align:{alignments[i] if i < len(alignments) else "left"}">{inline_markdown(value)}</th>'
+                    for i, value in enumerate(headers)
+                )
+                body = "".join("<tr>" + "".join(
+                    f'<td style="text-align:{alignments[i] if i < len(alignments) else "left"}">{inline_markdown(value)}</td>'
+                    for i, value in enumerate(row[:len(headers)])
+                ) + "</tr>" for row in rows)
+                blocks.append(f'<div class="markdown-table-wrap"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>')
+                continue
+
+            if list_marker.match(raw):
+                result, index = parse_list(index)
+                blocks.append(result)
+                continue
+
+            paragraph = [line]
+            index += 1
+            while index < len(block_lines) and block_lines[index].strip():
+                next_line = block_lines[index].strip()
+                if (fence_marker.match(block_lines[index]) or re.match(r"^#{1,6}\s+", next_line)
+                        or next_line.startswith(">") or list_marker.match(block_lines[index])
+                        or re.fullmatch(r"(?:-{3,}|\*{3,}|_{3,})", next_line)
+                        or (index + 1 < len(block_lines) and "|" in next_line and is_table_delimiter(block_lines[index + 1].strip()))):
+                    break
+                paragraph.append(next_line)
+                index += 1
+            blocks.append(f"<p>{inline_markdown(' '.join(paragraph))}</p>")
+        return "".join(blocks)
+
+    return render_blocks(lines)

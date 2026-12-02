@@ -1,4 +1,5 @@
 """Discover public Agent Skills and compute rolling 7-day net Star growth."""
+import hashlib
 import json
 import os
 import re
@@ -88,7 +89,14 @@ def candidate(repo):
     if not SKILL_NAME.fullmatch(skill_name):
         skill_name = repo["name"]
     manifest = github(f"/repos/{name}/contents/{quote(selected, safe='/')}", ref=branch)
-    content = b64decode(manifest.get("content", "")).decode("utf-8-sig", errors="replace")
+    if manifest.get("encoding") == "base64":
+        content = b64decode(manifest.get("content", "")).decode("utf-8-sig", errors="replace")
+    elif manifest.get("download_url"):
+        request = Request(manifest["download_url"], headers={"User-Agent": "llm-skill-room-weekly"})
+        with urlopen(request, timeout=30) as response:
+            content = response.read().decode("utf-8-sig", errors="replace")
+    else:
+        content = ""
     fields = {}
     lines = content.splitlines()
     if lines and lines[0].strip() == "---":
@@ -110,7 +118,7 @@ def candidate(repo):
             detail_lines = detail_lines[end_frontmatter + 1:]
     while detail_lines and (not detail_lines[0].strip() or detail_lines[0].strip() == f"# {heading}"):
         detail_lines = detail_lines[1:]
-    details = "\n".join(detail_lines).strip()[:5000]
+    details = "\n".join(detail_lines).strip()
     license_info = repo.get("license") or {}
     destination = "tree" if folder else "blob"
     source = folder or selected
@@ -171,6 +179,24 @@ def main():
                 break
     if not candidates or failures > len(candidates):
         raise RuntimeError("Too few candidate repositories could be inspected. Previous data was preserved.")
+
+    details_dir = ROOT / "data" / "skill-details"
+    details_dir.mkdir(parents=True, exist_ok=True)
+    current_details = set()
+    for item in candidates:
+        details = item.pop("details", "")
+        digest = hashlib.sha256(
+            f"{item['repo'].casefold()}\0{item.get('path', '')}".encode("utf-8")
+        ).hexdigest()[:20]
+        relative = f"data/skill-details/{digest}.md"
+        target = ROOT / relative
+        current_details.add(target)
+        if not target.is_file() or target.read_text(encoding="utf-8") != details:
+            target.write_text(details, encoding="utf-8")
+        item["details_path"] = relative
+    for previous in details_dir.glob("*.md"):
+        if previous not in current_details:
+            previous.unlink()
 
     day = today.isoformat()
     week_ago = (today - timedelta(days=7)).isoformat()
