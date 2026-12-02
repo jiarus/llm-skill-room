@@ -830,8 +830,9 @@ def catalog_skills(trend, imported_state):
         )
         skill["title_zh"] = source.get("title_zh") or skill.get("title_zh") or ""
         skill["summary_zh"] = source.get("summary_zh") or skill.get("summary_zh") or ""
-        skill["details"] = source.get("details", "")
-        skill["details_path"] = source.get("details_path", "")
+        for field in ("details", "details_path", "details_zh"):
+            if source.get(field):
+                skill[field] = source[field]
         skill["stars"] = source.get("stars")
         skills.append(skill)
         included_ids.add(skill["id"])
