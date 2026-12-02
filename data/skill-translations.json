@@ -1,4 +1,120 @@
 {
   "version": 1,
-  "entries": {}
+  "entries": {
+    "morluto/rea::.agents/skills/rea-analysis-optimization": {
+      "fingerprint": "0a173589c7b02bef7b73468847352b5c353d910e7cd500c25031ff0b9436f889",
+      "title_zh": "REA 分析优化",
+      "summary_zh": "优化REA提供者和共享分析工作流以提高性能和效率"
+    },
+    "mattpocock/skills::skills/engineering/ask-matt": {
+      "fingerprint": "7641d9e6974757b4a3add4d65617a954aa279a32e413d3867ddf04d3a0be0b8b",
+      "title_zh": "Ask Matt技能导航",
+      "summary_zh": "帮助用户选择合适的技能或流程"
+    },
+    "obra/superpowers::skills/brainstorming": {
+      "fingerprint": "a18db1c8c5e62329fafe5e3bdf2a0b1abccdffd83b84848eba6e1b1a12674330",
+      "title_zh": "头脑风暴",
+      "summary_zh": "帮助用户明确需求和目标，避免误解，确保项目顺利进行"
+    },
+    "affaan-m/ecc::skills/accessibility": {
+      "fingerprint": "c2ebc15f4e8c055306e639f7c72cac75bfc5a152ac99773b615fda9271c80c9a",
+      "title_zh": "无障碍设计（WCAG 2.2）",
+      "summary_zh": "确保数字界面对所有用户都可感知、可操作、可理解和稳健，包括屏幕阅读器和键盘导航用户"
+    },
+    "anthropics/skills::skills/frontend-design": {
+      "fingerprint": "07c90a952b8352c063f42a2b6f59ba09eb8d41ba0292ea2864de52a9849a4849",
+      "title_zh": "前端设计指南",
+      "summary_zh": "提供独特的视觉设计指导，帮助创建新UI或重塑现有UI，注重美学方向、字体和布局选择"
+    },
+    "dietrichgebert/ponytail::skills/ponytail-audit": {
+      "fingerprint": "223e5f859f48300b14779dc2ad009c95dc84e17d6dfd8aa2cb667fe67fc58bbc",
+      "title_zh": "代码审计报告",
+      "summary_zh": "审计代码库，找出错误、安全风险、性能问题和冗余代码"
+    },
+    "garrytan/gstack::": {
+      "fingerprint": "a1eeb2585c77d71e16898a1e6579e67744dfc404aadf2a46e93e00aacc8fe057",
+      "title_zh": "Gstack 路由技能",
+      "summary_zh": "根据请求路由到相应的 Gstack 技能，如规划、审查、QA、发布、文档、安全或设计"
+    },
+    "leonxlnx/taste-skill::skills/taste-skill": {
+      "fingerprint": "b17e2192a20a1c9cbbef2686d5790c7f39bb314fbc6eb2ca28e285172d62b928",
+      "title_zh": "网站设计技能",
+      "summary_zh": "帮助创建高质量网站，遵循特定设计规则和标准"
+    },
+    "juliusbrussee/caveman::skills/cavecrew": {
+      "fingerprint": "a9b907f8af2be1dbaaaef3247aeac63b8944227cb8e09d2beffd1d92813e0db2",
+      "title_zh": "Cavecrew 代码辅助工具",
+      "summary_zh": "帮助开发者快速定位、编辑和审查代码，提供压缩的输出以节省上下文空间"
+    },
+    "addyosmani/agent-skills::skills/accessibility-engineering": {
+      "fingerprint": "fa305e226421aa0feee082c743db8004756a557ba283c4079618b5bf166d7009",
+      "title_zh": "无障碍工程",
+      "summary_zh": "审计和修复界面中的无障碍问题，确保WCAG 2.2 AA合规"
+    },
+    "thedotmack/claude-mem::openclaw": {
+      "fingerprint": "5ce6f6012aa4597ebb57adb8c9809617de0b8b7d2d4daf824be218c677d42581",
+      "title_zh": "Claude-Mem OpenClaw 插件设置指南",
+      "summary_zh": "实现会话间的上下文持久化，捕获并压缩会话数据，注入相关上下文到未来会话"
+    },
+    "pbakaus/impeccable::.agent/skills/impeccable": {
+      "fingerprint": "ac295ef17563926f95471f9b2d8ee4241a853d5d8dc8378a7184d92867b8796b",
+      "title_zh": "前端界面设计优化",
+      "summary_zh": "用于设计、改进和优化前端界面，包括网站、登陆页、仪表盘和产品UI等"
+    },
+    "paperclipai/paperclip::skills/agentmail": {
+      "fingerprint": "d6d49ca716951c815f325130ba10ad6b5fc076e8f9ed7dce0552ac42f881379c",
+      "title_zh": "AgentMail邮箱技能",
+      "summary_zh": "用于读取和发送任务相关的电子邮件"
+    },
+    "nexu-io/open-design::skills/8-bit-orbit-video-template": {
+      "fingerprint": "f149940ce918fbe130f82525898aa6a710038039c1c462faac2233482abddc99",
+      "title_zh": "超级模板视频",
+      "summary_zh": "生成定制的8位轨道视频模板"
+    },
+    "tt-a1i/archify::archify-pr": {
+      "fingerprint": "7ac6418c6013bf5a02fd1c34f55e612240b1b6bdacccb2b950e4ff577bac33ae",
+      "title_zh": "代码变更可视化",
+      "summary_zh": "将代码变更转化为图表，显示变更内容和影响范围"
+    },
+    "heygen-com/hyperframes::skills/figma": {
+      "fingerprint": "e082c37c6728f9dad0a8e8af7644297a8bbf1db57e3b0c493e1ef6efb96dec30",
+      "title_zh": "Figma 到 HyperFrames",
+      "summary_zh": "将 Figma 设计导入 HyperFrames 视频，支持渲染资产、品牌标识、组件和动画"
+    },
+    "career-ops-hq/career-ops::.agents/skills/career-ops": {
+      "fingerprint": "9298429f9e082026e34a28b1b41a02d766e6445a2d30fdcf576d2d177248fa76",
+      "title_zh": "职业搜索助手",
+      "summary_zh": "帮助用户搜索和申请工作，生成简历和跟踪申请状态"
+    },
+    "openmontageinc/openmontage::.agents/skills/3d-asset-generation": {
+      "fingerprint": "38f7e92b1fdeb8e592fa983a0236b9ceb25cdc6a9a569e9bddc47bb899bf3c14",
+      "title_zh": "三维资产生成",
+      "summary_zh": "生成、重建和检查三维资产，适用于需要真实网格的生产环境"
+    },
+    "cloudflare/security-audit-skill::skills/security-audit": {
+      "fingerprint": "5cdfb3122289da68cc4704b861f53a50472fb4da7638b385c4465b01af7a8b5b",
+      "title_zh": "代码安全审计",
+      "summary_zh": "帮助发现代码漏洞，提供安全审计和漏洞评估"
+    },
+    "composiohq/awesome-claude-skills::artifacts-builder": {
+      "fingerprint": "611a7c9e1a3e7c0102c2fd11cb4bcf617edff83823de129f0977b73c645ec1a6",
+      "title_zh": "前端构建工具",
+      "summary_zh": "用于创建复杂的前端HTML工件的工具套件"
+    },
+    "mvanhorn/last30days-skill::skills/last30days": {
+      "fingerprint": "949893bcecba3b7c25588ba6b1b012e95dd9a6a92bfaa5e316df3bff6a77bcb6",
+      "title_zh": "最近30天研究工具",
+      "summary_zh": "用于研究最近30天的各种话题和事件"
+    },
+    "cathrynlavery/diagram-design::skills/diagram-design": {
+      "fingerprint": "c9197dc651983fa26a5456f9eeab7c4b21eef500956d877845150b7ceae052aa",
+      "title_zh": "图表设计",
+      "summary_zh": "创建自包含的HTML图表文件，支持54种视觉类型和编辑设计系统"
+    },
+    "blader/humanizer::": {
+      "fingerprint": "3410b353aac33a2da0e4eccb7d301504435126812f3e07b8f46782582c098fe1",
+      "title_zh": "去除AI写作模式",
+      "summary_zh": "重写AI风格的文本，使其听起来像人类写的"
+    }
+  }
 }

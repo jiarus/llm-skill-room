@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02 16:15",
+  "updated": "2026-12-02 16:27",
   "has_baseline": false,
   "ranking": [],
   "candidates": [
@@ -12,8 +12,10 @@
       "path": ".agents/skills/rea-analysis-optimization",
       "ref": "main",
       "license": "MIT",
-      "stars": 486519,
-      "details_path": "data/skill-details/63098faf8454997d40d8.md"
+      "stars": 486540,
+      "details_path": "data/skill-details/63098faf8454997d40d8.md",
+      "title_zh": "REA 分析优化",
+      "summary_zh": "优化REA提供者和共享分析工作流以提高性能和效率"
     },
     {
       "repo": "mattpocock/skills",
@@ -24,8 +26,10 @@
       "path": "skills/engineering/ask-matt",
       "ref": "main",
       "license": "MIT",
-      "stars": 337399,
-      "details_path": "data/skill-details/1ab5bc2f1aa74bc782ab.md"
+      "stars": 337406,
+      "details_path": "data/skill-details/1ab5bc2f1aa74bc782ab.md",
+      "title_zh": "Ask Matt技能导航",
+      "summary_zh": "帮助用户选择合适的技能或流程"
     },
     {
       "repo": "obra/superpowers",
@@ -36,8 +40,10 @@
       "path": "skills/brainstorming",
       "ref": "main",
       "license": "MIT",
-      "stars": 330844,
-      "details_path": "data/skill-details/91edd5c1bb0b95edfb0e.md"
+      "stars": 330850,
+      "details_path": "data/skill-details/91edd5c1bb0b95edfb0e.md",
+      "title_zh": "头脑风暴",
+      "summary_zh": "帮助用户明确需求和目标，避免误解，确保项目顺利进行"
     },
     {
       "repo": "affaan-m/ECC",
@@ -48,8 +54,10 @@
       "path": "skills/accessibility",
       "ref": "main",
       "license": "MIT",
-      "stars": 314794,
-      "details_path": "data/skill-details/8802a848bd948a433e99.md"
+      "stars": 314801,
+      "details_path": "data/skill-details/8802a848bd948a433e99.md",
+      "title_zh": "无障碍设计（WCAG 2.2）",
+      "summary_zh": "确保数字界面对所有用户都可感知、可操作、可理解和稳健，包括屏幕阅读器和键盘导航用户"
     },
     {
       "repo": "anthropics/skills",
@@ -60,8 +68,10 @@
       "path": "skills/frontend-design",
       "ref": "main",
       "license": "",
-      "stars": 203394,
-      "details_path": "data/skill-details/8664ecae2321fa4a632d.md"
+      "stars": 203402,
+      "details_path": "data/skill-details/8664ecae2321fa4a632d.md",
+      "title_zh": "前端设计指南",
+      "summary_zh": "提供独特的视觉设计指导，帮助创建新UI或重塑现有UI，注重美学方向、字体和布局选择"
     },
     {
       "repo": "DietrichGebert/ponytail",
@@ -72,8 +82,10 @@
       "path": "skills/ponytail-audit",
       "ref": "main",
       "license": "MIT",
-      "stars": 203198,
-      "details_path": "data/skill-details/99cf8729b9067c37f2f1.md"
+      "stars": 203205,
+      "details_path": "data/skill-details/99cf8729b9067c37f2f1.md",
+      "title_zh": "代码审计报告",
+      "summary_zh": "审计代码库，找出错误、安全风险、性能问题和冗余代码"
     },
     {
       "repo": "Shubhamsaboo/awesome-llm-apps",
@@ -84,7 +96,7 @@
       "path": "agent_skills/advisor-orchestrator-worker",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 146545,
+      "stars": 146549,
       "details_path": "data/skill-details/a8506d688399233361fe.md"
     },
     {
@@ -96,8 +108,10 @@
       "path": "",
       "ref": "main",
       "license": "MIT",
-      "stars": 143218,
-      "details_path": "data/skill-details/a9be5b577dedbf0ae988.md"
+      "stars": 143219,
+      "details_path": "data/skill-details/a9be5b577dedbf0ae988.md",
+      "title_zh": "Gstack 路由技能",
+      "summary_zh": "根据请求路由到相应的 Gstack 技能，如规划、审查、QA、发布、文档、安全或设计"
     },
     {
       "repo": "Leonxlnx/taste-skill",
@@ -108,8 +122,10 @@
       "path": "skills/taste-skill",
       "ref": "main",
       "license": "MIT",
-      "stars": 124330,
-      "details_path": "data/skill-details/d4f894d1570b3aa57642.md"
+      "stars": 124334,
+      "details_path": "data/skill-details/d4f894d1570b3aa57642.md",
+      "title_zh": "网站设计技能",
+      "summary_zh": "帮助创建高质量网站，遵循特定设计规则和标准"
     },
     {
       "repo": "JuliusBrussee/caveman",
@@ -120,8 +136,10 @@
       "path": "skills/cavecrew",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 124300,
-      "details_path": "data/skill-details/52ce9eef9fd4aec22b61.md"
+      "stars": 124302,
+      "details_path": "data/skill-details/52ce9eef9fd4aec22b61.md",
+      "title_zh": "Cavecrew 代码辅助工具",
+      "summary_zh": "帮助开发者快速定位、编辑和审查代码，提供压缩的输出以节省上下文空间"
     },
     {
       "repo": "addyosmani/agent-skills",
@@ -132,8 +150,10 @@
       "path": "skills/accessibility-engineering",
       "ref": "main",
       "license": "MIT",
-      "stars": 121928,
-      "details_path": "data/skill-details/2119c23237430fd9a55d.md"
+      "stars": 121930,
+      "details_path": "data/skill-details/2119c23237430fd9a55d.md",
+      "title_zh": "无障碍工程",
+      "summary_zh": "审计和修复界面中的无障碍问题，确保WCAG 2.2 AA合规"
     },
     {
       "repo": "thedotmack/claude-mem",
@@ -145,7 +165,9 @@
       "ref": "main",
       "license": "Apache-2.0",
       "stars": 121260,
-      "details_path": "data/skill-details/2a711c197fafe0f6d7a2.md"
+      "details_path": "data/skill-details/2a711c197fafe0f6d7a2.md",
+      "title_zh": "Claude-Mem OpenClaw 插件设置指南",
+      "summary_zh": "实现会话间的上下文持久化，捕获并压缩会话数据，注入相关上下文到未来会话"
     },
     {
       "repo": "pbakaus/impeccable",
@@ -156,8 +178,10 @@
       "path": ".agent/skills/impeccable",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 120533,
-      "details_path": "data/skill-details/ae196ec7ea53d4ff25e8.md"
+      "stars": 120541,
+      "details_path": "data/skill-details/ae196ec7ea53d4ff25e8.md",
+      "title_zh": "前端界面设计优化",
+      "summary_zh": "用于设计、改进和优化前端界面，包括网站、登陆页、仪表盘和产品UI等"
     },
     {
       "repo": "paperclipai/paperclip",
@@ -168,8 +192,10 @@
       "path": "skills/agentmail",
       "ref": "master",
       "license": "MIT",
-      "stars": 118797,
-      "details_path": "data/skill-details/27f79889ae1fb7198c56.md"
+      "stars": 118800,
+      "details_path": "data/skill-details/27f79889ae1fb7198c56.md",
+      "title_zh": "AgentMail邮箱技能",
+      "summary_zh": "用于读取和发送任务相关的电子邮件"
     },
     {
       "repo": "nexu-io/open-design",
@@ -180,8 +206,10 @@
       "path": "skills/8-bit-orbit-video-template",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 110664,
-      "details_path": "data/skill-details/0f386405a8f3204a2671.md"
+      "stars": 110665,
+      "details_path": "data/skill-details/0f386405a8f3204a2671.md",
+      "title_zh": "超级模板视频",
+      "summary_zh": "生成定制的8位轨道视频模板"
     },
     {
       "repo": "tt-a1i/archify",
@@ -192,8 +220,10 @@
       "path": "archify-pr",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 102279,
-      "details_path": "data/skill-details/0e37cf250e3fcbf0982b.md"
+      "stars": 102280,
+      "details_path": "data/skill-details/0e37cf250e3fcbf0982b.md",
+      "title_zh": "代码变更可视化",
+      "summary_zh": "将代码变更转化为图表，显示变更内容和影响范围"
     },
     {
       "repo": "heygen-com/hyperframes",
@@ -204,8 +234,10 @@
       "path": "skills/figma",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 94339,
-      "details_path": "data/skill-details/b50dfc7b042720c5c34b.md"
+      "stars": 94346,
+      "details_path": "data/skill-details/b50dfc7b042720c5c34b.md",
+      "title_zh": "Figma 到 HyperFrames",
+      "summary_zh": "将 Figma 设计导入 HyperFrames 视频，支持渲染资产、品牌标识、组件和动画"
     },
     {
       "repo": "career-ops-hq/career-ops",
@@ -217,7 +249,9 @@
       "ref": "main",
       "license": "MIT",
       "stars": 86028,
-      "details_path": "data/skill-details/15130b966a8b740f95bb.md"
+      "details_path": "data/skill-details/15130b966a8b740f95bb.md",
+      "title_zh": "职业搜索助手",
+      "summary_zh": "帮助用户搜索和申请工作，生成简历和跟踪申请状态"
     },
     {
       "repo": "OpenMontageInc/OpenMontage",
@@ -228,8 +262,10 @@
       "path": ".agents/skills/3d-asset-generation",
       "ref": "main",
       "license": "AGPL-3.0",
-      "stars": 84973,
-      "details_path": "data/skill-details/487759658865664b092b.md"
+      "stars": 84978,
+      "details_path": "data/skill-details/487759658865664b092b.md",
+      "title_zh": "三维资产生成",
+      "summary_zh": "生成、重建和检查三维资产，适用于需要真实网格的生产环境"
     },
     {
       "repo": "cloudflare/security-audit-skill",
@@ -240,8 +276,10 @@
       "path": "skills/security-audit",
       "ref": "main",
       "license": "MIT",
-      "stars": 81348,
-      "details_path": "data/skill-details/3d2e2d2c192588ec2d29.md"
+      "stars": 81352,
+      "details_path": "data/skill-details/3d2e2d2c192588ec2d29.md",
+      "title_zh": "代码安全审计",
+      "summary_zh": "帮助发现代码漏洞，提供安全审计和漏洞评估"
     },
     {
       "repo": "ComposioHQ/awesome-claude-skills",
@@ -252,8 +290,10 @@
       "path": "artifacts-builder",
       "ref": "master",
       "license": "",
-      "stars": 80822,
-      "details_path": "data/skill-details/2989508fdb790fa9930d.md"
+      "stars": 80824,
+      "details_path": "data/skill-details/2989508fdb790fa9930d.md",
+      "title_zh": "前端构建工具",
+      "summary_zh": "用于创建复杂的前端HTML工件的工具套件"
     },
     {
       "repo": "mvanhorn/last30days-skill",
@@ -264,8 +304,10 @@
       "path": "skills/last30days",
       "ref": "main",
       "license": "MIT",
-      "stars": 79155,
-      "details_path": "data/skill-details/2562a2db26cf980ab0dc.md"
+      "stars": 79160,
+      "details_path": "data/skill-details/2562a2db26cf980ab0dc.md",
+      "title_zh": "最近30天研究工具",
+      "summary_zh": "用于研究最近30天的各种话题和事件"
     },
     {
       "repo": "cathrynlavery/diagram-design",
@@ -276,8 +318,10 @@
       "path": "skills/diagram-design",
       "ref": "main",
       "license": "MIT",
-      "stars": 77406,
-      "details_path": "data/skill-details/8b5bee9be297be4e0df3.md"
+      "stars": 77413,
+      "details_path": "data/skill-details/8b5bee9be297be4e0df3.md",
+      "title_zh": "图表设计",
+      "summary_zh": "创建自包含的HTML图表文件，支持54种视觉类型和编辑设计系统"
     },
     {
       "repo": "blader/humanizer",
@@ -288,8 +332,10 @@
       "path": "",
       "ref": "main",
       "license": "MIT",
-      "stars": 76038,
-      "details_path": "data/skill-details/445d52ce1ef9ef067b13.md"
+      "stars": 76041,
+      "details_path": "data/skill-details/445d52ce1ef9ef067b13.md",
+      "title_zh": "去除AI写作模式",
+      "summary_zh": "重写AI风格的文本，使其听起来像人类写的"
     },
     {
       "repo": "code-yeongyu/oh-my-openagent",
@@ -312,7 +358,7 @@
       "path": "skills/ab-testing",
       "ref": "main",
       "license": "MIT",
-      "stars": 63876,
+      "stars": 63877,
       "details_path": "data/skill-details/538640c4377f2d0cda5c.md"
     },
     {
@@ -324,7 +370,7 @@
       "path": "skills/i-have-adhd",
       "ref": "main",
       "license": "MIT",
-      "stars": 63428,
+      "stars": 63432,
       "details_path": "data/skill-details/f75db0aa9f81bbcaaaac.md"
     },
     {
@@ -336,7 +382,7 @@
       "path": "skills/animate-expo",
       "ref": "main",
       "license": "MIT",
-      "stars": 61986,
+      "stars": 61989,
       "details_path": "data/skill-details/e041e1dfa16ebf1ed18d.md"
     },
     {
@@ -348,7 +394,7 @@
       "path": "skills/13c-metabolic-flux",
       "ref": "main",
       "license": "MIT",
-      "stars": 59240,
+      "stars": 59243,
       "details_path": "data/skill-details/d41998ad7ac3b7c3a796.md"
     },
     {
@@ -360,7 +406,7 @@
       "path": "skills/open-code-review-delegate",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 57793,
+      "stars": 57797,
       "details_path": "data/skill-details/f9a7e65b6b7987eb4c51.md"
     },
     {
@@ -372,7 +418,7 @@
       "path": "plugins/obsidian/skills/defuddle",
       "ref": "main",
       "license": "MIT",
-      "stars": 55711,
+      "stars": 55712,
       "details_path": "data/skill-details/d11dd65c8b4f88c49c27.md"
     },
     {
@@ -456,7 +502,7 @@
       "path": "agent-plugins/skills/openviking-memory",
       "ref": "main",
       "license": "AGPL-3.0",
-      "stars": 43125,
+      "stars": 43126,
       "details_path": "data/skill-details/8e2abe4ca353e22fbeb3.md"
     },
     {
@@ -468,7 +514,7 @@
       "path": "skills/find-skills",
       "ref": "main",
       "license": "MIT",
-      "stars": 41777,
+      "stars": 41780,
       "details_path": "data/skill-details/c75af3189b2bddf382d6.md"
     },
     {
@@ -480,7 +526,7 @@
       "path": "skills/acquire-codebase-knowledge",
       "ref": "main",
       "license": "MIT",
-      "stars": 41759,
+      "stars": 41760,
       "details_path": "data/skill-details/92d4cce6cd16686b38ab.md"
     },
     {
@@ -516,7 +562,7 @@
       "path": "",
       "ref": "master",
       "license": "MIT",
-      "stars": 39497,
+      "stars": 39498,
       "details_path": "data/skill-details/ad03388bde035027ba4d.md"
     },
     {
@@ -552,7 +598,7 @@
       "path": "skills/composition-patterns",
       "ref": "main",
       "license": "",
-      "stars": 35329,
+      "stars": 35330,
       "details_path": "data/skill-details/5132f5adf3d6e9afa4c3.md"
     },
     {
@@ -564,7 +610,7 @@
       "path": ".claude-plugin/skills/owasp-security",
       "ref": "main",
       "license": "MIT",
-      "stars": 34671,
+      "stars": 34672,
       "details_path": "data/skill-details/6099a9a0d1a65de87193.md"
     },
     {
@@ -576,7 +622,7 @@
       "path": "skills/seo-agentic",
       "ref": "main",
       "license": "MIT",
-      "stars": 34058,
+      "stars": 34060,
       "details_path": "data/skill-details/f72f9d4d24bc471b2e0c.md"
     },
     {
@@ -624,7 +670,7 @@
       "path": "skills/apk-redteam-pipeline",
       "ref": "main",
       "license": "MIT",
-      "stars": 32201,
+      "stars": 32214,
       "details_path": "data/skill-details/3ab5208fc9e42d85e0cf.md"
     },
     {
@@ -636,7 +682,7 @@
       "path": "",
       "ref": "master",
       "license": "MIT",
-      "stars": 31456,
+      "stars": 31457,
       "details_path": "data/skill-details/647393efbc5caa711db1.md"
     },
     {
@@ -648,7 +694,7 @@
       "path": "MemoryCore",
       "ref": "feat/server_team",
       "license": "NOASSERTION",
-      "stars": 31308,
+      "stars": 31309,
       "details_path": "data/skill-details/7d051b8e35125d0eebba.md"
     },
     {
@@ -672,7 +718,7 @@
       "path": "loop-library",
       "ref": "main",
       "license": "MIT",
-      "stars": 30790,
+      "stars": 30791,
       "details_path": "data/skill-details/e48795ae05b497308a5d.md"
     },
     {
@@ -684,7 +730,7 @@
       "path": "",
       "ref": "main",
       "license": "AGPL-3.0",
-      "stars": 30745,
+      "stars": 30746,
       "details_path": "data/skill-details/b78ec3ca87d93c39ef73.md"
     },
     {
@@ -696,7 +742,7 @@
       "path": "",
       "ref": "main",
       "license": "MIT",
-      "stars": 30116,
+      "stars": 30120,
       "details_path": "data/skill-details/5eccccec72026ed0acc8.md"
     },
     {
@@ -708,7 +754,7 @@
       "path": "skills/doubao-skill-aitoearn",
       "ref": "main",
       "license": "MIT",
-      "stars": 28956,
+      "stars": 28958,
       "details_path": "data/skill-details/bece414fe75dd857673c.md"
     },
     {
@@ -756,7 +802,7 @@
       "path": "skills/baoyu-article-illustrator",
       "ref": "main",
       "license": "MIT",
-      "stars": 28149,
+      "stars": 28150,
       "details_path": "data/skill-details/9eaeca1dd042065506dd.md"
     },
     {
@@ -792,7 +838,7 @@
       "path": "skills/ego-browser",
       "ref": "main",
       "license": "MIT",
-      "stars": 25759,
+      "stars": 25761,
       "details_path": "data/skill-details/1bff56a4f6a4c870d362.md"
     },
     {
@@ -804,7 +850,7 @@
       "path": "skills/ads/data-manager-api-audience-ingestion",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 25427,
+      "stars": 25428,
       "details_path": "data/skill-details/83f6cbefc6a110519b60.md"
     },
     {
@@ -816,7 +862,7 @@
       "path": "skills/egm-bootstrap",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 24462,
+      "stars": 24464,
       "details_path": "data/skill-details/48eef0efaa899563470f.md"
     },
     {
@@ -828,7 +874,7 @@
       "path": "",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 24130,
+      "stars": 24131,
       "details_path": "data/skill-details/7e7cf7e6fd24dc16a69c.md"
     },
     {
@@ -840,7 +886,7 @@
       "path": "tools/directory",
       "ref": "main",
       "license": "NOASSERTION",
-      "stars": 23859,
+      "stars": 23860,
       "details_path": "data/skill-details/66194bfeb39d8748c3b7.md"
     },
     {
@@ -852,7 +898,7 @@
       "path": "skills/brag-slim",
       "ref": "main",
       "license": "MIT",
-      "stars": 23108,
+      "stars": 23110,
       "details_path": "data/skill-details/abd493e7e75b0ee27240.md"
     },
     {
@@ -864,7 +910,7 @@
       "path": "aihot",
       "ref": "main",
       "license": "MIT",
-      "stars": 22748,
+      "stars": 22749,
       "details_path": "data/skill-details/4bb979bab08e863af6a5.md"
     },
     {
@@ -900,7 +946,7 @@
       "path": "",
       "ref": "main",
       "license": "MIT",
-      "stars": 20457,
+      "stars": 20458,
       "details_path": "data/skill-details/8782d63bfa00e10940b2.md"
     },
     {
@@ -912,7 +958,7 @@
       "path": "skills/ablation-planner",
       "ref": "main",
       "license": "MIT",
-      "stars": 20291,
+      "stars": 20292,
       "details_path": "data/skill-details/92f8f36701e66b83c6c0.md"
     },
     {
@@ -984,7 +1030,7 @@
       "path": "skills/openmotion-design",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 18240,
+      "stars": 18241,
       "details_path": "data/skill-details/d221173e9c2005199b87.md"
     },
     {
@@ -996,7 +1042,7 @@
       "path": "skills/alipay-upload",
       "ref": "main",
       "license": "MIT",
-      "stars": 17183,
+      "stars": 17184,
       "details_path": "data/skill-details/6b65443b9ded23973376.md"
     },
     {
@@ -1044,7 +1090,7 @@
       "path": ".agents/skills/release-announcement",
       "ref": "main",
       "license": "NOASSERTION",
-      "stars": 15692,
+      "stars": 15694,
       "details_path": "data/skill-details/fd0ed4acd3b23598491c.md"
     },
     {
@@ -1056,7 +1102,7 @@
       "path": "skills/rea-video",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 15506,
+      "stars": 15511,
       "details_path": "data/skill-details/7afd701a561ec986a289.md"
     },
     {
@@ -1068,7 +1114,7 @@
       "path": "plugins/stitch-build/skills/react-components",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 15405,
+      "stars": 15411,
       "details_path": "data/skill-details/094a3b9623ff83a89b59.md"
     },
     {
@@ -1104,7 +1150,7 @@
       "path": "skills/krillinai-cli",
       "ref": "master",
       "license": "Apache-2.0",
-      "stars": 14637,
+      "stars": 14638,
       "details_path": "data/skill-details/396e66d335f021ef3372.md"
     },
     {
@@ -1116,7 +1162,7 @@
       "path": "socratic-tutor",
       "ref": "master",
       "license": "MIT",
-      "stars": 13914,
+      "stars": 13919,
       "details_path": "data/skill-details/b37745de1d162c4d6fef.md"
     },
     {
@@ -1140,7 +1186,7 @@
       "path": "",
       "ref": "main",
       "license": "MIT",
-      "stars": 13498,
+      "stars": 13499,
       "details_path": "data/skill-details/810733bbe50389190bed.md"
     },
     {
@@ -1164,7 +1210,7 @@
       "path": "skills/afk",
       "ref": "main",
       "license": "MIT",
-      "stars": 13190,
+      "stars": 13192,
       "details_path": "data/skill-details/160b91f0ac1c8e6256ae.md"
     },
     {
@@ -1188,7 +1234,7 @@
       "path": "skills/disciplines/ai-behavior-trees-utility-ai",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 12767,
+      "stars": 12774,
       "details_path": "data/skill-details/eb8bf6af80d4c5bf524d.md"
     },
     {

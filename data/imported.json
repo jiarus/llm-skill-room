@@ -184,7 +184,7 @@
       "ids": [
         "github-image-generation-67e564caea"
       ],
-      "checked": "2026-12-02T08:17Z",
+      "checked": "2026-12-02T08:28Z",
       "pinned": true,
       "automatic": true,
       "stars": 48172
@@ -322,47 +322,47 @@
       "ids": [
         "github-guizang-ppt-skill-b843ea430f"
       ],
-      "checked": "2026-12-02T05:51Z",
+      "checked": "2026-12-02T08:28Z",
       "pinned": false,
       "automatic": true,
-      "stars": 30734
+      "stars": 30746
     },
     "https://github.com/wheresryan22/anatomy/blob/main/SKILL.md": {
       "commit": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
       "ids": [
         "github-anatomy-6e706ecb26"
       ],
-      "checked": "2026-12-02T06:02Z",
+      "checked": "2026-12-02T08:28Z",
       "pinned": false,
       "automatic": true,
-      "stars": 30094
+      "stars": 30120
     },
     "https://github.com/phuryn/pm-skills/tree/main/pm-ai-shipping/skills/code-review": {
       "commit": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
       "ids": [
         "github-code-review-c805d56420"
       ],
-      "checked": "2026-12-02T06:02Z",
+      "checked": "2026-12-02T08:28Z",
       "pinned": false,
       "automatic": true,
-      "stars": 28444
+      "stars": 28447
     },
     "https://github.com/nvidia/skillspector/tree/main/skills/skill-inspector": {
       "commit": "6fbea4d5f2500435ae0cd66ee9ca794d89afe927",
       "ids": [
         "github-skill-inspector-de0c2a9650"
       ],
-      "checked": "2026-12-02T06:02Z",
+      "checked": "2026-12-02T08:28Z",
       "pinned": false,
       "automatic": true,
-      "stars": 28483
+      "stars": 28499
     },
     "https://github.com/othmanadi/planning-with-files/tree/master/skills/planning-with-files": {
       "commit": "fcd8e8c6657043b540e92665af2dff56237aa221",
       "ids": [
         "github-planning-with-files-613f88ae42"
       ],
-      "checked": "2026-12-02T06:02Z",
+      "checked": "2026-12-02T08:28Z",
       "pinned": false,
       "automatic": true,
       "stars": 28320
@@ -372,79 +372,79 @@
       "ids": [
         "github-baoyu-article-illustrator-f07e0ddc5d"
       ],
-      "checked": "2026-12-02T08:17Z",
+      "checked": "2026-12-02T08:28Z",
       "pinned": true,
       "automatic": true,
-      "stars": 28149
+      "stars": 28150
     },
     "https://github.com/titanwings/distilly/blob/dot-skill/SKILL.md": {
       "commit": "0afc45c29c360ba7bc8260f1bb0bf34e9155f4fa",
       "ids": [
         "github-distilly-17afd3fa08"
       ],
-      "checked": "2026-12-02T06:02Z",
+      "checked": "2026-12-02T08:28Z",
       "pinned": false,
       "automatic": true,
-      "stars": 26980
+      "stars": 26983
     },
     "https://github.com/citrolabs/ego-lite/tree/main/skills/ego-browser": {
       "commit": "56589ea8b98fd3b17a5d2316bfd8ff7b803d3293",
       "ids": [
         "github-ego-browser-58c32a4d22"
       ],
-      "checked": "2026-12-02T06:02Z",
+      "checked": "2026-12-02T08:28Z",
       "pinned": false,
       "automatic": true,
-      "stars": 25725
+      "stars": 25763
     },
     "https://github.com/google/skills/tree/main/skills/ads/data-manager-api-audience-ingestion": {
       "commit": "06c18f1373abf67eae618eb43ce6a82ba345542b",
       "ids": [
         "github-data-manager-api-audience-ingestion-5171d3fbe7"
       ],
-      "checked": "2026-12-02T06:02Z",
+      "checked": "2026-12-02T08:28Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 25428
     },
     "https://github.com/google/elephant-goldfish-model/tree/main/skills/egm-bootstrap": {
-      "commit": "f2211869d31deaff59d2b478b824bf82fd7a6f6a",
+      "commit": "a05c9c7c53e92188ba2c10f8f63a59eab19a2572",
       "ids": [
         "github-egm-bootstrap-e4aa84c2d6"
       ],
-      "checked": "2026-12-02T06:02Z",
+      "checked": "2026-12-02T08:28Z",
       "pinned": false,
-      "automatic": true,
-      "stars": 24435
+      "automatic": true
     },
     "https://github.com/kkkkhazix/khazix-skills/tree/main/aihot": {
       "commit": "76fc0f8e8245b40a809d8eed89b27f04cbcf81bb",
       "ids": [
         "github-aihot-7fc080c9a4"
       ],
-      "checked": "2026-12-02T06:02Z",
+      "checked": "2026-12-02T08:28Z",
       "pinned": false,
       "automatic": true,
-      "stars": 22746
+      "stars": 22749
     },
     "https://github.com/eclipse-theia/theia/tree/master/.agents/skills/update-default-models": {
       "commit": "cc6b386dc4eeab2348ce11da5b82007460eb5918",
       "ids": [
         "github-update-default-models-6cd960e334"
       ],
-      "checked": "2026-12-02T06:02Z",
+      "checked": "2026-12-02T08:28Z",
       "pinned": false,
       "automatic": true,
-      "stars": 21799
+      "stars": 21800
     },
     "https://github.com/teng-lin/notebooklm-py/blob/main/SKILL.md": {
       "commit": "159414513d6ce2bfcc22401b3f7c3ab9e7d9ccc1",
       "ids": [
         "github-notebooklm-ac63544574"
       ],
-      "checked": "2026-12-02T06:02Z",
+      "checked": "2026-12-02T08:28Z",
       "pinned": false,
       "automatic": true,
-      "stars": 20455
+      "stars": 20458
     },
     "https://github.com/wanshuiyin/auto-claude-code-research-in-sleep/tree/main/skills/ablation-planner": {
       "commit": "ae2e4ae49d12ed8cce01f4927c43c7ade97271df",
@@ -629,7 +629,7 @@
       "ids": [
         "github-odyssey-skill-2193abb110"
       ],
-      "checked": "2026-12-02T08:17Z",
+      "checked": "2026-12-02T08:28Z",
       "pinned": true,
       "automatic": false,
       "stars": 45
@@ -639,17 +639,17 @@
       "ids": [
         "github-humanizer-zh-0869d4eb32"
       ],
-      "checked": "2026-12-02T08:17Z",
+      "checked": "2026-12-02T08:28Z",
       "pinned": true,
       "automatic": false,
-      "stars": 24198
+      "stars": 24199
     },
     "https://github.com/kangarooking/cangjie-skill": {
       "commit": "a28de55ba881b9928956a55048f743f7a9e3b23e",
       "ids": [
         "github-cangjie-skill-ec854c467e"
       ],
-      "checked": "2026-12-02T08:17Z",
+      "checked": "2026-12-02T08:28Z",
       "pinned": true,
       "automatic": false,
       "stars": 13500
@@ -659,10 +659,10 @@
       "ids": [
         "github-guizang-ppt-skill-b843ea430f"
       ],
-      "checked": "2026-12-02T08:17Z",
+      "checked": "2026-12-02T08:28Z",
       "pinned": true,
       "automatic": false,
-      "stars": 30745
+      "stars": 30746
     },
     "https://github.com/garrytan/gstack/blob/main/SKILL.md": {
       "commit": "69db874808530954652f6a669b3625242a5e8ea5",
@@ -688,7 +688,9 @@
       "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/ask-matt",
       "default_branch": "main",
       "archive": "github-ask-matt-a629a3fc82-fe3b143d813e.zip",
-      "stars": 337360
+      "stars": 337360,
+      "title_zh": "Ask Matt技能导航",
+      "summary_zh": "帮助用户选择合适的技能或流程"
     },
     "github-brainstorming-d5ce24201c": {
       "id": "github-brainstorming-d5ce24201c",
@@ -703,7 +705,9 @@
       "url": "https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming",
       "default_branch": "main",
       "archive": "github-brainstorming-d5ce24201c-22f0b463e7a5.zip",
-      "stars": 330813
+      "stars": 330813,
+      "title_zh": "头脑风暴",
+      "summary_zh": "帮助用户明确需求和目标，避免误解，确保项目顺利进行"
     },
     "github-frontend-design-96d2e2b9cc": {
       "id": "github-frontend-design-96d2e2b9cc",
@@ -718,7 +722,9 @@
       "url": "https://github.com/anthropics/skills/tree/6e83444ffacecd38b93d1be8381967de84a427f6/skills/frontend-design",
       "default_branch": "main",
       "archive": "github-frontend-design-96d2e2b9cc-6e83444fface.zip",
-      "stars": 203380
+      "stars": 203380,
+      "title_zh": "前端设计指南",
+      "summary_zh": "提供独特的视觉设计指导，帮助创建新UI或重塑现有UI，注重美学方向、字体和布局选择"
     },
     "github-ponytail-audit-caf02f324b": {
       "id": "github-ponytail-audit-caf02f324b",
@@ -733,7 +739,9 @@
       "url": "https://github.com/dietrichgebert/ponytail/tree/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/skills/ponytail-audit",
       "default_branch": "main",
       "archive": "github-ponytail-audit-caf02f324b-ebd8654c2c62.zip",
-      "stars": 203174
+      "stars": 203174,
+      "title_zh": "代码审计报告",
+      "summary_zh": "审计代码库，找出错误、安全风险、性能问题和冗余代码"
     },
     "github-cavecrew-7652c7c099": {
       "id": "github-cavecrew-7652c7c099",
@@ -748,7 +756,9 @@
       "url": "https://github.com/juliusbrussee/caveman/tree/41d4d9afb04a62a4ced3285326998b44895493b1/skills/cavecrew",
       "default_branch": "main",
       "archive": "github-cavecrew-7652c7c099-41d4d9afb04a.zip",
-      "stars": 124292
+      "stars": 124292,
+      "title_zh": "Cavecrew 代码辅助工具",
+      "summary_zh": "帮助开发者快速定位、编辑和审查代码，提供压缩的输出以节省上下文空间"
     },
     "github-design-taste-frontend-04703c0e78": {
       "id": "github-design-taste-frontend-04703c0e78",
@@ -763,7 +773,9 @@
       "url": "https://github.com/leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill",
       "default_branch": "main",
       "link_reason": "这个技能包的文件结构或大小超出镜像范围。",
-      "stars": 124303
+      "stars": 124303,
+      "title_zh": "网站设计技能",
+      "summary_zh": "帮助创建高质量网站，遵循特定设计规则和标准"
     },
     "github-accessibility-engineering-490da3b83f": {
       "id": "github-accessibility-engineering-490da3b83f",
@@ -778,7 +790,9 @@
       "url": "https://github.com/addyosmani/agent-skills/tree/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/accessibility-engineering",
       "default_branch": "main",
       "archive": "github-accessibility-engineering-490da3b83f-e997ac5b9a74.zip",
-      "stars": 121925
+      "stars": 121925,
+      "title_zh": "无障碍工程",
+      "summary_zh": "审计和修复界面中的无障碍问题，确保WCAG 2.2 AA合规"
     },
     "github-career-ops-327ebeb71f": {
       "id": "github-career-ops-327ebeb71f",
@@ -793,7 +807,9 @@
       "url": "https://github.com/career-ops-hq/career-ops/tree/9d29e1a2a15aaebd7fc37b496e7483841469495e/.agents/skills/career-ops",
       "default_branch": "main",
       "stars": 86015,
-      "archive": "github-career-ops-327ebeb71f-9d29e1a2a15a.zip"
+      "archive": "github-career-ops-327ebeb71f-9d29e1a2a15a.zip",
+      "title_zh": "职业搜索助手",
+      "summary_zh": "帮助用户搜索和申请工作，生成简历和跟踪申请状态"
     },
     "github-security-audit-97457a012c": {
       "id": "github-security-audit-97457a012c",
@@ -808,7 +824,9 @@
       "url": "https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8/skills/security-audit",
       "default_branch": "main",
       "archive": "github-security-audit-97457a012c-c1c8a8c14710.zip",
-      "stars": 81336
+      "stars": 81336,
+      "title_zh": "代码安全审计",
+      "summary_zh": "帮助发现代码漏洞，提供安全审计和漏洞评估"
     },
     "github-artifacts-builder-41d318fe50": {
       "id": "github-artifacts-builder-41d318fe50",
@@ -823,7 +841,9 @@
       "url": "https://github.com/composiohq/awesome-claude-skills/tree/be2a406907dbc61b73e6827ded415c96139d13a2/artifacts-builder",
       "default_branch": "master",
       "archive": "github-artifacts-builder-41d318fe50-be2a406907db.zip",
-      "stars": 80822
+      "stars": 80822,
+      "title_zh": "前端构建工具",
+      "summary_zh": "用于创建复杂的前端HTML工件的工具套件"
     },
     "github-last30days-09c614f017": {
       "id": "github-last30days-09c614f017",
@@ -838,7 +858,9 @@
       "url": "https://github.com/mvanhorn/last30days-skill/tree/d82c139d808e7bf707c77253cc3b90a040f3764a/skills/last30days",
       "default_branch": "main",
       "link_reason": "这个技能包的文件结构或大小超出镜像范围。",
-      "stars": 79148
+      "stars": 79148,
+      "title_zh": "最近30天研究工具",
+      "summary_zh": "用于研究最近30天的各种话题和事件"
     },
     "github-diagram-design-7a5834a858": {
       "id": "github-diagram-design-7a5834a858",
@@ -853,7 +875,9 @@
       "url": "https://github.com/cathrynlavery/diagram-design/tree/8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6/skills/diagram-design",
       "default_branch": "main",
       "link_reason": "这个技能包的文件结构或大小超出镜像范围。",
-      "stars": 77400
+      "stars": 77400,
+      "title_zh": "图表设计",
+      "summary_zh": "创建自包含的HTML图表文件，支持54种视觉类型和编辑设计系统"
     },
     "github-humanizer-a7705ef11b": {
       "id": "github-humanizer-a7705ef11b",
@@ -868,7 +892,9 @@
       "url": "https://github.com/blader/humanizer/tree/a32f24407364c74c812b43c15926d638bee1e072",
       "default_branch": "main",
       "archive": "github-humanizer-a7705ef11b-a32f24407364.zip",
-      "stars": 76034
+      "stars": 76034,
+      "title_zh": "去除AI写作模式",
+      "summary_zh": "重写AI风格的文本，使其听起来像人类写的"
     },
     "github-ab-testing-a05e285848": {
       "id": "github-ab-testing-a05e285848",
@@ -1167,7 +1193,7 @@
       "license": null,
       "url": "https://github.com/op7418/guizang-ppt-skill/tree/93d21bf4a73a851907a6eb00acbf30618236667a",
       "default_branch": "main",
-      "stars": 30745,
+      "stars": 30746,
       "link_reason": "这里提供源地址，许可条款以作者原仓库为准。"
     },
     "github-anatomy-6e706ecb26": {
@@ -1183,7 +1209,7 @@
       "url": "https://github.com/wheresryan22/anatomy/tree/1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
       "default_branch": "main",
       "link_reason": "这个技能包的文件结构或大小超出镜像范围。",
-      "stars": 30094
+      "stars": 30120
     },
     "github-code-review-c805d56420": {
       "id": "github-code-review-c805d56420",
@@ -1198,7 +1224,7 @@
       "url": "https://github.com/phuryn/pm-skills/tree/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-ai-shipping/skills/code-review",
       "default_branch": "main",
       "archive": "github-code-review-c805d56420-9af7bfd0bc47.zip",
-      "stars": 28444
+      "stars": 28447
     },
     "github-skill-inspector-de0c2a9650": {
       "id": "github-skill-inspector-de0c2a9650",
@@ -1213,7 +1239,7 @@
       "url": "https://github.com/nvidia/skillspector/tree/6fbea4d5f2500435ae0cd66ee9ca794d89afe927/skills/skill-inspector",
       "default_branch": "main",
       "archive": "github-skill-inspector-de0c2a9650-6fbea4d5f250.zip",
-      "stars": 28483
+      "stars": 28499
     },
     "github-planning-with-files-613f88ae42": {
       "id": "github-planning-with-files-613f88ae42",
@@ -1243,7 +1269,7 @@
       "url": "https://github.com/jimliu/baoyu-skills/tree/bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c/skills/baoyu-article-illustrator",
       "default_branch": "main",
       "archive": "github-baoyu-article-illustrator-f07e0ddc5d-bf1ff076e25f.zip",
-      "stars": 28149
+      "stars": 28150
     },
     "github-distilly-17afd3fa08": {
       "id": "github-distilly-17afd3fa08",
@@ -1258,7 +1284,7 @@
       "url": "https://github.com/titanwings/distilly/tree/0afc45c29c360ba7bc8260f1bb0bf34e9155f4fa",
       "default_branch": "dot-skill",
       "archive": "github-distilly-17afd3fa08-0afc45c29c36.zip",
-      "stars": 26980
+      "stars": 26983
     },
     "github-ego-browser-58c32a4d22": {
       "id": "github-ego-browser-58c32a4d22",
@@ -1273,7 +1299,7 @@
       "url": "https://github.com/citrolabs/ego-lite/tree/56589ea8b98fd3b17a5d2316bfd8ff7b803d3293/skills/ego-browser",
       "default_branch": "main",
       "archive": "github-ego-browser-58c32a4d22-56589ea8b98f.zip",
-      "stars": 25725
+      "stars": 25763
     },
     "github-data-manager-api-audience-ingestion-5171d3fbe7": {
       "id": "github-data-manager-api-audience-ingestion-5171d3fbe7",
@@ -1287,7 +1313,7 @@
       "license": "Apache-2.0",
       "url": "https://github.com/google/skills/tree/06c18f1373abf67eae618eb43ce6a82ba345542b/skills/ads/data-manager-api-audience-ingestion",
       "default_branch": "main",
-      "stars": 25419,
+      "stars": 25428,
       "archive": "github-data-manager-api-audience-ingestion-5171d3fbe7-06c18f1373ab.zip"
     },
     "github-egm-bootstrap-e4aa84c2d6": {
@@ -1298,12 +1324,12 @@
       "repo": "google/elephant-goldfish-model",
       "path": "skills/egm-bootstrap",
       "ref": "",
-      "commit": "f2211869d31deaff59d2b478b824bf82fd7a6f6a",
+      "commit": "a05c9c7c53e92188ba2c10f8f63a59eab19a2572",
       "license": "Apache-2.0",
-      "url": "https://github.com/google/elephant-goldfish-model/tree/f2211869d31deaff59d2b478b824bf82fd7a6f6a/skills/egm-bootstrap",
+      "url": "https://github.com/google/elephant-goldfish-model/tree/a05c9c7c53e92188ba2c10f8f63a59eab19a2572/skills/egm-bootstrap",
       "default_branch": "main",
-      "archive": "github-egm-bootstrap-e4aa84c2d6-f2211869d31d.zip",
-      "stars": 24435
+      "stars": 24464,
+      "archive": "github-egm-bootstrap-e4aa84c2d6-a05c9c7c53e9.zip"
     },
     "github-aihot-7fc080c9a4": {
       "id": "github-aihot-7fc080c9a4",
@@ -1318,7 +1344,7 @@
       "url": "https://github.com/kkkkhazix/khazix-skills/tree/76fc0f8e8245b40a809d8eed89b27f04cbcf81bb/aihot",
       "default_branch": "main",
       "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
-      "stars": 22746
+      "stars": 22749
     },
     "github-update-default-models-6cd960e334": {
       "id": "github-update-default-models-6cd960e334",
@@ -1333,7 +1359,7 @@
       "url": "https://github.com/eclipse-theia/theia/tree/cc6b386dc4eeab2348ce11da5b82007460eb5918/.agents/skills/update-default-models",
       "default_branch": "master",
       "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
-      "stars": 21799
+      "stars": 21800
     },
     "github-notebooklm-ac63544574": {
       "id": "github-notebooklm-ac63544574",
@@ -1348,7 +1374,7 @@
       "url": "https://github.com/teng-lin/notebooklm-py/tree/159414513d6ce2bfcc22401b3f7c3ab9e7d9ccc1",
       "default_branch": "main",
       "archive": "github-notebooklm-ac63544574-159414513d6c.zip",
-      "stars": 20455
+      "stars": 20458
     },
     "github-ablation-planner-9a500e647d": {
       "id": "github-ablation-planner-9a500e647d",
@@ -1648,7 +1674,7 @@
       "url": "https://github.com/op7418/humanizer-zh/tree/f4518a8eab97b8bfebc66a89d34320a89bef6930",
       "default_branch": "main",
       "archive": "github-humanizer-zh-0869d4eb32-f4518a8eab97.zip",
-      "stars": 24198
+      "stars": 24199
     },
     "github-gstack-866116d917": {
       "id": "github-gstack-866116d917",
@@ -1663,7 +1689,9 @@
       "url": "https://github.com/garrytan/gstack/tree/69db874808530954652f6a669b3625242a5e8ea5",
       "default_branch": "main",
       "stars": 143217,
-      "archive": "github-gstack-866116d917-69db87480853.zip"
+      "archive": "github-gstack-866116d917-69db87480853.zip",
+      "title_zh": "Gstack 路由技能",
+      "summary_zh": "根据请求路由到相应的 Gstack 技能，如规划、审查、QA、发布、文档、安全或设计"
     }
   }
 }
