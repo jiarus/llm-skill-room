@@ -257,7 +257,7 @@ def card(skill):
     title = escape(localized_title(skill.get("repo"), skill.get("title_zh") or skill["title"]))
     category = escape(skill["category"])
     label = escape(CATEGORY_LABELS.get(skill["category"], skill["category"]))
-    keywords = " ".join([skill["title"], skill["summary"], skill["author"], slug, *skill["keywords"]])
+    keywords = " ".join([skill["title"], skill["summary"], skill.get("title_zh", ""), skill.get("summary_zh", ""), skill["author"], slug, *skill["keywords"]])
     repo = escape(skill.get("repo", "").lower(), quote=True)
     download = ""
     if skill.get("archive"):

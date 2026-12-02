@@ -69,6 +69,8 @@ def parse_result(content):
         value = json.loads(text)
     except json.JSONDecodeError:
         return None
+    if not isinstance(value, dict):
+        return None
     title = " ".join(str(value.get("title_zh", "")).split())[:60]
     summary = " ".join(str(value.get("summary_zh", "")).split())[:140]
     if not title or not summary or not contains_chinese(title) or not contains_chinese(summary):
@@ -77,7 +79,7 @@ def parse_result(content):
 
 
 def translate(item, api_key):
-    base_url = os.environ.get("DASHSCOPE_API_BASE", DEFAULT_BASE_URL).rstrip("/")
+    base_url = (os.environ.get("DASHSCOPE_API_BASE") or DEFAULT_BASE_URL).rstrip("/")
     endpoint = f"{base_url}/chat/completions"
     model = os.environ.get("DASHSCOPE_MODEL", DEFAULT_MODEL)
     payload = {
