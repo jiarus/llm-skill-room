@@ -1,4 +1,5 @@
-OpenViking is a long-term semantic memory store addressed by `viking://` URIs.
+OpenViking is a persistent context database (memories, resources and skills)
+addressed by `viking://` URIs.
 This client has no lifecycle hooks, so nothing is recalled or captured
 automatically — you drive both halves of the loop with the `openviking` MCP
 tools.

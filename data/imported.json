@@ -179,14 +179,13 @@
       "stars": 55725
     },
     "https://github.com/zhayujie/cowagent/tree/master/skills/image-generation": {
-      "commit": "3d68cb79738cb1cf9d574c77539823ed8c9ef86f",
+      "commit": "fda572f298d45f215de67c7cffeb0c9f9151edf2",
       "ids": [
         "github-image-generation-67e564caea"
       ],
-      "checked": "2026-12-02T10:27Z",
+      "checked": "2026-12-02T11:05Z",
       "pinned": true,
-      "automatic": true,
-      "stars": 48174
+      "automatic": true
     },
     "https://github.com/librechat-ai/librechat/tree/main/.claude/skills/codebase-design": {
       "commit": "bb99552a252732dc4f50f37eff037982c0a7e0ba",
@@ -372,10 +371,10 @@
       "ids": [
         "github-baoyu-article-illustrator-f07e0ddc5d"
       ],
-      "checked": "2026-12-02T10:27Z",
+      "checked": "2026-12-02T11:05Z",
       "pinned": true,
       "automatic": true,
-      "stars": 28151
+      "stars": 28152
     },
     "https://github.com/titanwings/distilly/blob/dot-skill/SKILL.md": {
       "commit": "0afc45c29c360ba7bc8260f1bb0bf34e9155f4fa",
@@ -432,7 +431,7 @@
       "ids": [
         "github-update-default-models-6cd960e334"
       ],
-      "checked": "2026-12-02T08:28Z",
+      "checked": "2026-12-02T11:05Z",
       "pinned": false,
       "automatic": true,
       "stars": 21800
@@ -442,27 +441,27 @@
       "ids": [
         "github-notebooklm-ac63544574"
       ],
-      "checked": "2026-12-02T08:28Z",
+      "checked": "2026-12-02T11:05Z",
       "pinned": false,
       "automatic": true,
-      "stars": 20458
+      "stars": 20457
     },
     "https://github.com/wanshuiyin/auto-claude-code-research-in-sleep/tree/main/skills/ablation-planner": {
       "commit": "ae2e4ae49d12ed8cce01f4927c43c7ade97271df",
       "ids": [
         "github-ablation-planner-9a500e647d"
       ],
-      "checked": "2026-12-02T09:18Z",
+      "checked": "2026-12-02T11:05Z",
       "pinned": false,
       "automatic": true,
-      "stars": 20292
+      "stars": 20294
     },
     "https://github.com/tanweai/pua/tree/main/skills/ding": {
       "commit": "e6e6cd237ad17750d179674bff52f8184abea8fd",
       "ids": [
         "github-ding-6a4e7fd590"
       ],
-      "checked": "2026-12-02T09:18Z",
+      "checked": "2026-12-02T11:05Z",
       "pinned": false,
       "automatic": true,
       "stars": 19918
@@ -472,26 +471,27 @@
       "ids": [
         "github-skillopt-sleep-2c71080c3a"
       ],
-      "checked": "2026-12-02T09:18Z",
+      "checked": "2026-12-02T11:05Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 19505
     },
     "https://github.com/greensock/gsap-skills/tree/main/skills/gsap-core": {
       "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
       "ids": [
         "github-gsap-core-564abd3322"
       ],
-      "checked": "2026-12-02T09:18Z",
+      "checked": "2026-12-02T11:05Z",
       "pinned": false,
       "automatic": true,
-      "stars": 19409
+      "stars": 19412
     },
     "https://github.com/muratcankoylan/agent-skills-for-context-engineering/blob/main/SKILL.md": {
       "commit": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
       "ids": [
         "github-context-engineering-collection-c4f1e735c4"
       ],
-      "checked": "2026-12-02T09:18Z",
+      "checked": "2026-12-02T11:05Z",
       "pinned": false,
       "automatic": true,
       "stars": 18472
@@ -501,17 +501,17 @@
       "ids": [
         "github-lark-approval-132c6f6fae"
       ],
-      "checked": "2026-12-02T09:18Z",
+      "checked": "2026-12-02T11:05Z",
       "pinned": false,
       "automatic": true,
-      "stars": 18273
+      "stars": 18272
     },
     "https://github.com/dreammis/social-auto-upload/tree/main/skills/alipay-upload": {
       "commit": "ea113097bd14956975129f0008ecccd221d02218",
       "ids": [
         "github-alipay-upload-19a3901fb0"
       ],
-      "checked": "2026-12-02T09:18Z",
+      "checked": "2026-12-02T11:05Z",
       "pinned": false,
       "automatic": true,
       "stars": 17186
@@ -521,30 +521,30 @@
       "ids": [
         "github-autoresearch-893213fe0f"
       ],
-      "checked": "2026-12-02T09:18Z",
+      "checked": "2026-12-02T11:05Z",
       "pinned": false,
       "automatic": true,
-      "stars": 16892
+      "stars": 16894
     },
     "https://github.com/eigent-ai/eigent/tree/main/resources/example-skills/docx": {
       "commit": "aebffc0ef4d080232688876b1e6515646c049b05",
       "ids": [
         "github-docx-baf772994f"
       ],
-      "checked": "2026-12-02T09:18Z",
+      "checked": "2026-12-02T11:05Z",
       "pinned": false,
       "automatic": true,
-      "stars": 15950
+      "stars": 15952
     },
     "https://github.com/google-labs-code/stitch-skills/tree/main/plugins/stitch-build/skills/react-components": {
       "commit": "347cd50212b2a293fadb84f106f5f5b79fabf4d8",
       "ids": [
         "github-react-components-e0eb24d73f"
       ],
-      "checked": "2026-12-02T09:18Z",
+      "checked": "2026-12-02T11:05Z",
       "pinned": false,
       "automatic": true,
-      "stars": 15426
+      "stars": 15452
     },
     "https://github.com/orchestra-research/ai-research-skills/tree/main/0-autoresearch-skill": {
       "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
@@ -630,7 +630,7 @@
       "ids": [
         "github-odyssey-skill-2193abb110"
       ],
-      "checked": "2026-12-02T10:27Z",
+      "checked": "2026-12-02T11:05Z",
       "pinned": true,
       "automatic": false,
       "stars": 45
@@ -640,30 +640,30 @@
       "ids": [
         "github-humanizer-zh-0869d4eb32"
       ],
-      "checked": "2026-12-02T10:27Z",
+      "checked": "2026-12-02T11:05Z",
       "pinned": true,
       "automatic": false,
-      "stars": 24216
+      "stars": 24217
     },
     "https://github.com/kangarooking/cangjie-skill": {
       "commit": "a28de55ba881b9928956a55048f743f7a9e3b23e",
       "ids": [
         "github-cangjie-skill-ec854c467e"
       ],
-      "checked": "2026-12-02T10:27Z",
+      "checked": "2026-12-02T11:05Z",
       "pinned": true,
       "automatic": false,
-      "stars": 13503
+      "stars": 13504
     },
     "https://github.com/op7418/guizang-ppt-skill": {
       "commit": "93d21bf4a73a851907a6eb00acbf30618236667a",
       "ids": [
         "github-guizang-ppt-skill-b843ea430f"
       ],
-      "checked": "2026-12-02T10:27Z",
+      "checked": "2026-12-02T11:05Z",
       "pinned": true,
       "automatic": false,
-      "stars": 30754
+      "stars": 30755
     },
     "https://github.com/garrytan/gstack/blob/main/SKILL.md": {
       "commit": "63000abdb9250abc5d489c5cc578514bf15088cb",
@@ -988,12 +988,12 @@
       "repo": "zhayujie/CowAgent",
       "path": "skills/image-generation",
       "ref": "",
-      "commit": "3d68cb79738cb1cf9d574c77539823ed8c9ef86f",
+      "commit": "fda572f298d45f215de67c7cffeb0c9f9151edf2",
       "license": "MIT",
-      "url": "https://github.com/zhayujie/cowagent/tree/3d68cb79738cb1cf9d574c77539823ed8c9ef86f/skills/image-generation",
+      "url": "https://github.com/zhayujie/cowagent/tree/fda572f298d45f215de67c7cffeb0c9f9151edf2/skills/image-generation",
       "default_branch": "master",
       "stars": 48174,
-      "archive": "github-image-generation-67e564caea-3d68cb79738c.zip",
+      "archive": "github-image-generation-67e564caea-fda572f298d4.zip",
       "title_zh": "图像生成",
       "summary_zh": "使用AI模型生成或编辑图像，支持多种模型和参数"
     },
@@ -1224,7 +1224,7 @@
       "license": null,
       "url": "https://github.com/op7418/guizang-ppt-skill/tree/93d21bf4a73a851907a6eb00acbf30618236667a",
       "default_branch": "main",
-      "stars": 30754,
+      "stars": 30755,
       "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
       "title_zh": "网页PPT生成",
       "summary_zh": "生成单文件HTML的横向翻页PPT，提供两种风格：电子杂志和瑞士国际主义"
@@ -1310,7 +1310,7 @@
       "url": "https://github.com/jimliu/baoyu-skills/tree/bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c/skills/baoyu-article-illustrator",
       "default_branch": "main",
       "archive": "github-baoyu-article-illustrator-f07e0ddc5d-bf1ff076e25f.zip",
-      "stars": 28151,
+      "stars": 28152,
       "title_zh": "文章插图生成",
       "summary_zh": "分析文章结构，生成插图，适合需要为文章添加视觉辅助的用户"
     },
@@ -1425,7 +1425,7 @@
       "url": "https://github.com/teng-lin/notebooklm-py/tree/159414513d6ce2bfcc22401b3f7c3ab9e7d9ccc1",
       "default_branch": "main",
       "archive": "github-notebooklm-ac63544574-159414513d6c.zip",
-      "stars": 20458,
+      "stars": 20457,
       "title_zh": "Gemini Notebook 自动化",
       "summary_zh": "通过命令行或Python API安装、认证、故障排除和操作Gemini Notebook，用于笔记本和源管理、对话和研究、生成文物等"
     },
@@ -1441,7 +1441,7 @@
       "license": "MIT",
       "url": "https://github.com/wanshuiyin/auto-claude-code-research-in-sleep/tree/ae2e4ae49d12ed8cce01f4927c43c7ade97271df/skills/ablation-planner",
       "default_branch": "main",
-      "stars": 20292,
+      "stars": 20294,
       "archive": "github-ablation-planner-9a500e647d-ae2e4ae49d12.zip",
       "title_zh": "消融研究规划",
       "summary_zh": "系统设计消融研究以回答审稿人可能提出的问题"
@@ -1475,7 +1475,7 @@
       "license": "MIT",
       "url": "https://github.com/microsoft/skillopt/tree/8e17c253209a834be2adf89119bea7ec571f36fe/plugins/openclaw",
       "default_branch": "main",
-      "stars": 19501,
+      "stars": 19505,
       "archive": "github-skillopt-sleep-2c71080c3a-8e17c253209a.zip",
       "title_zh": "SkillOpt-Sleep OpenClaw 参考适配",
       "summary_zh": "提供 SkillOpt-Sleep 与 OpenClaw 的参考适配，用于学习或移植 DeepSeek 包装器"
@@ -1493,7 +1493,7 @@
       "url": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-core",
       "default_branch": "main",
       "archive": "github-gsap-core-564abd3322-aed9cfd32777.zip",
-      "stars": 19409,
+      "stars": 19412,
       "title_zh": "GSAP Core 动画库",
       "summary_zh": "用于创建复杂动画和交互的 JavaScript 库"
     },
@@ -1527,7 +1527,7 @@
       "url": "https://github.com/larksuite/cli/tree/c5fbf1a52df77d5cb9cac2b1501770b2fb9af7d2/skills/lark-approval",
       "default_branch": "main",
       "archive": "github-lark-approval-132c6f6fae-c5fbf1a52df7.zip",
-      "stars": 18273
+      "stars": 18272
     },
     "github-alipay-upload-19a3901fb0": {
       "id": "github-alipay-upload-19a3901fb0",
@@ -1559,7 +1559,7 @@
       "url": "https://github.com/agricidaniel/claude-obsidian/tree/2e545563172f97f02ecaaaab376ceea1246a0583/skills/autoresearch",
       "default_branch": "main",
       "archive": "github-autoresearch-893213fe0f-2e545563172f.zip",
-      "stars": 16892,
+      "stars": 16894,
       "title_zh": "自限自动研究",
       "summary_zh": "运行自限的研究循环，生成草稿报告，并可选地提出合并请求"
     },
@@ -1576,7 +1576,7 @@
       "url": "https://github.com/eigent-ai/eigent/tree/aebffc0ef4d080232688876b1e6515646c049b05/resources/example-skills/docx",
       "default_branch": "main",
       "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
-      "stars": 15950,
+      "stars": 15952,
       "title_zh": "DOCX创建、编辑和分析",
       "summary_zh": "用于创建、读取、编辑或操作Word文档（.docx文件）"
     },
@@ -1593,7 +1593,7 @@
       "url": "https://github.com/google-labs-code/stitch-skills/tree/347cd50212b2a293fadb84f106f5f5b79fabf4d8/plugins/stitch-build/skills/react-components",
       "default_branch": "main",
       "archive": "github-react-components-e0eb24d73f-347cd50212b2.zip",
-      "stars": 15426
+      "stars": 15452
     },
     "github-autoresearch-efa61f3393": {
       "id": "github-autoresearch-efa61f3393",
@@ -1641,7 +1641,7 @@
       "license": "MIT",
       "url": "https://github.com/kangarooking/cangjie-skill/tree/a28de55ba881b9928956a55048f743f7a9e3b23e",
       "default_branch": "main",
-      "stars": 13503,
+      "stars": 13504,
       "link_reason": "这个技能包的文件结构或大小超出镜像范围。",
       "title_zh": "cangjie-skill — 把一本书蒸馏成一组可执行 skills 的元 skill",
       "summary_zh": "Distill a book, long-video transcript, podcast, course, or interview into a coherent set of executable skills. Use when the user asks to \"拆书\" / \"蒸馏一本书\" / \"把 XX 书做成 skill\" / \"把这个视频/播客/课程蒸馏成 skill\" / \"turn a book or video"
@@ -1759,7 +1759,7 @@
       "url": "https://github.com/op7418/humanizer-zh/tree/f4518a8eab97b8bfebc66a89d34320a89bef6930",
       "default_branch": "main",
       "archive": "github-humanizer-zh-0869d4eb32-f4518a8eab97.zip",
-      "stars": 24216
+      "stars": 24217
     },
     "github-gstack-866116d917": {
       "id": "github-gstack-866116d917",

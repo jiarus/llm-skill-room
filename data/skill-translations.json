@@ -507,15 +507,12 @@
       "summary_fingerprint": "1fd97f6573329024ebae304974ab851af4286f560783fad33993eaede348d050"
     },
     "volcengine/openviking::agent-plugins/skills/openviking-memory": {
-      "fingerprint": "4a0391e39ed32e6a2ed34f15bdc801bca9b68840a45865f8fea3a164adf655b2",
-      "details_fingerprint": "5af22ad648916ed9ec25bb5a7e4c1ce1cdeb5408abe5bcae548c425a65e25b31",
+      "fingerprint": "f700514b6bfed9e669193f0bcd0cf11025e2ec5b7d8b648cfa5f261dfcdec4c2",
+      "details_fingerprint": "6043a7f386b807411b67b5db2914e2ea75c96448f0ffeb0b2d55719a8374dc36",
       "details_zh_chunks": [
         "",
         ""
-      ],
-      "title_zh": "OpenViking 记忆",
-      "summary_zh": "辅助开发者回忆和保存长期记忆，提高工作效率",
-      "summary_fingerprint": "4c2bed1e0a0ae3aa7c12bb7f89230e5b079a111d7031714eb3d9b91b222086b3"
+      ]
     },
     "vercel-labs/skills::skills/find-skills": {
       "fingerprint": "e5b9cfbb6dda5c5f72222198963d78e29cab70ab1c2efd6af9e777420ef946cf",
