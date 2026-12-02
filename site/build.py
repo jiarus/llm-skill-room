@@ -126,11 +126,10 @@ def analytics_markup():
     script = (
         f'<script data-goatcounter="{counter_url}" async '
         'src="https://gc.zgo.at/count.js"></script>'
-        '<script>(function pollCount(){'
-        'if(window.goatcounter&&window.goatcounter.visit_count){'
-        'window.goatcounter.visit_count({append:"#site-visit-count",path:"TOTAL",no_branding:true});'
-        '}else{window.setTimeout(pollCount,100)}'
-        '})();</script>'
+        f'<script>fetch("https://{code}.goatcounter.com/counter/TOTAL.json")'
+        '.then(response=>response.ok?response.json():Promise.reject())'
+        '.then(data=>{const target=document.querySelector("#site-visit-count");if(target)target.textContent=data.count})'
+        '.catch(()=>{const target=document.querySelector("#site-visit-count");if(target)target.textContent="—"});</script>'
     )
     counter = '<span class="visit-stats"><span>累计访问</span><strong id="site-visit-count" aria-live="polite">统计中</strong></span>'
     return script, counter
@@ -377,8 +376,6 @@ def home_recommendations(skills, imported_state):
             return
         preset = preset or {}
         summary = preset.get("summary") or skill.get("summary", "")
-        if not any("\u4e00" <= char <= "\u9fff" for char in summary):
-            summary = "打开详情，看看这项技能能帮你做什么。"
         selected.append({
             "id": skill["id"],
             "title": preset.get("title") or skill.get("title", skill.get("name", "AI Skill")),
