@@ -51,7 +51,7 @@
       "summary_fingerprint": "fb36fb6785975f858a10463c039d32cc2901a5573147ec482f1f90486c8a5e3e",
       "details_fingerprint": "587ee802818cdc3ce5e00ec4bdfa1b3b54e5d6501d6ffde7a9f2166bd154219b",
       "details_zh_chunks": [
-        "",
+        "本技能确保数字接口对于所有用户（包括使用屏幕阅读器、开关控制或键盘导航的人）是可感知的、可操作的、可理解的和强大的（POUR）。它专注于WCAG 2.2成功标准的技术实现。\n\n## 何时使用\n\n- 为Web、iOS或Android定义UI组件规范。\n- 审计现有代码以查找无障碍障碍或合规性差距。\n- 实现新的WCAG 2.2标准，例如目标大小（最小）和焦点外观。\n- 将高级设计要求映射到技术属性（ARIA角色、特征、提示）。\n\n## 核心概念\n\n- **POUR原则**：WCAG的基础（可感知、可操作、可理解、强大）。\n- **语义映射**：使用本机元素而不是通用容器来提供内置无障碍功能。\n- **无障碍树**：辅助技术实际“读取”的UI表示。\n- **焦点管理**：控制键盘/屏幕阅读器光标的顺序和可见性。\n- **标签和提示**：通过`aria-label`、`accessibilityLabel`和`contentDescription`提供上下文。\n\n## 工作原理\n\n### 步骤1：确定组件角色\n\n确定功能目的（例如，这是一个按钮、一个链接还是一个选项卡？）。在使用自定义角色之前，使用最语义化的本机元素。\n\n### 步骤2：定义可感知属性\n\n- 确保文本对比度满足**4.5:1**（正常）或**3:1**（大/ UI）。\n- 为非文本内容（图像、图标）添加文本替代。\n- 实现响应式重排（最高400％缩放，无功能丧失）。\n\n### 步骤3：实现可操作控件\n\n- 确保最小**24x24 CSS像素**目标大小（WCAG 2.2 SC 2.5.8）。\n- 验证所有交互元素都可以通过键盘访问，并且具有可见的焦点指示器（SC 2.4.11）。\n- 为拖动动作提供单指替代。\n\n### 步骤4：确保可理解逻辑\n\n- 使用一致的导航模式。\n- 提供描述性错误消息和更正建议（SC 3.3.3）。\n- 实现“冗余输入”（SC 3.3.7）以防止要求输入相同数据两次。\n\n### 步骤5：验证强大的兼容性\n\n- 使用正确的`Name, Role, Value`模式。\n- 实现`aria-live`或实时区域以进行动态状态更新。\n\n## 无障碍架构图\n\n```mermaid\nflowchart TD\n  UI[\"UI组件\"] --> 平台{平台？}\n  平台 -->|Web| ARIA[\"WAI-ARIA + HTML5\"]\n  平台 -->|iOS| SwiftUI[\"Accessibility特征 + 标签\"]\n  平台 -->|Android| Compose[\"语义 + 内容描述\"]\n\n  ARIA --> AT[\"辅助技术（屏幕阅读器、开关）\"]\n  SwiftUI --> AT\n  Compose --> AT\n\n```\n\n## 跨平台映射\n\n",
         "",
         ""
       ]
@@ -134,10 +134,10 @@
       "summary_fingerprint": "82a0e12f8b3fb3676237935dc287eb66ad135de71b2f4cd1d4a58d93855225a8",
       "details_fingerprint": "15fed1b59a4357ab1a9696530d641e431292a99f6fb77cdd20954d4966e4fb1f",
       "details_zh_chunks": [
-        "",
-        "",
-        "",
-        ""
+        "## 概述\n\n可访问性不是一个抛光步骤 —— 它是许多司法管辖区的法律要求、工程质量标准和交付的先决条件。这个技能审计现有的接口，整理发现的内容，并修复已验证的违规。目标是通过自动化工具和手动测试支持的WCAG 2.2 AA合规性。\n\n## 何时使用\n\n- 在需要可访问性审计的用户面向变化之前\n- 当报告了a11y问题（例如“屏幕阅读器无法读取此内容”，“键盘导航破坏”）\n- 当对现有接口进行合规性审计时\n- 当整理axe-core或pa11y发现时\n- 当修复已验证的可访问性违规时\n\n**不要**用于从头开始构建新的UI组件；对于构造指导，请使用`frontend-ui-engineering`。不要用于后端更改、CLI或没有UI输出的库代码。\n\n## 工作流\n\n### 阶段1：路由新UI工作\n\n对于组件构造、交互模式和焦点管理指导，请使用`../frontend-ui-engineering/SKILL.md`。不要在这里重申该技能。一旦接口存在并需要审计或修复，请返回到此工作流。\n\n### 阶段2：运行自动审计\n\n按照以下顺序执行可访问性检查：\n\n```bash\n# 通过固定@axe-core/cli（axe-core包不带CLI）的axe-core规则\nnpx --yes @axe-core/cli@4.13.0 http://localhost:3000 --exit\n\n# 为可访问性审计员保留JSON\nnpx --yes @axe-core/cli@4.13.0 http://localhost:3000 --dir ./a11y-reports --save axe.json\n\n# 固定pa11y用于HTML验证（通过HTML_CodeSniffer的WCAG2AA规则）\nnpx --yes pa11y@9.1.1 http://localhost:3000\n```\n\n对于组合报告，请相对于此技能的目录解决[scripts/audit-a11y.sh](scripts/audit-a11y.sh)，然后运行`bash \"<absolute-skill-directory>/scripts/audit-a11y.sh\" url <url> --json`。将`<absolute-skill-directory>`替换为加载此`SKILL.md`的目录的绝对路径；插件或每个技能的安装可能会将其放在被审计的项目之外。它运行两个固定工具，记录它们的状态和版本，并且如果任一工具未产生有效报告，则失败，而不是报告干净的结果。\n\n查看按严重程度分组的违规行为：\n- **关键** —— 完全阻止屏幕阅读器访问（信息图像缺少alt文本，空按钮）\n- **严重** —— 使内容难以或无法访问（对比度低，缺少标签）\n- **中等** —— 引起混淆或额外努力（标题级别跳过，冗余的ARIA）\n- **次要** —— 容貌或渐进增强（内部元素缺少lang属性）\n\n对于每个违规行为，通过在浏览器中检查元素来验证它是一个真正的问题（而不是假阳性）。\n\n### 阶段3：手动测试\n\n",
+        "自动检查是一个烟雾测试，而不是符合性证明。手动完成审计。\n\n**键盘审计：**\n1. 通过每个交互元素 - 你能看到你在哪里吗？\n2. 使用 Enter/Space 激活按钮和链接\n3. 使用 Escape 关闭模态窗口\n4. 使用箭头键导航列表\n5. 验证没有键盘陷阱存在\n\n**屏幕阅读器审计（macOS上的VoiceOver，Windows上的NVDA）：**\n1. 按标题导航（VoiceOver：Ctrl+Option+Cmd+H）- 结构是否合乎逻辑？\n2. 按区域导航（打开轮子以Ctrl+Option+U，选择区域）- 区域是否标记？\n3. 按链接导航（打开轮子以Ctrl+Option+U，选择链接）- 链接描述是否在上下文中有意义？\n4. 与表单交互 - 标签是否被宣布？ 错误消息是否被读取？\n5. 导航动态更新 - 更改是否被宣布？\n\n**视觉审计：**\n1. 验证颜色对比度（4.5:1 文本，3:1 大文本，3:1 UI 组件）\n2. 将缩放至 200% - 布局是否破坏或重叠？\n3. 使用强制颜色/高对比度模式（Windows 高对比度）测试\n4. 减少运动（prefers-reduced-motion）- 动画是否被禁用？\n5. 测试焦点可见性 - 焦点环是否在所有背景下可见？\n\n### 第 4 阶段：修复违规\n\n对于每个发现，按顺序应用补救措施：\n\n1. **修复根源** - 用 `<button>` 替换 `<div>`，添加 `<label>`，设置 `alt` 文本\n2. **添加 ARIA 作为桥梁** - 如果本机 HTML 不能表达模式，添加 ARIA 属性\n3. **测试修复** - 重新运行自动检查和手动验证\n\n将可访问性检查清单 (`references/shared/accessibility-checklist.md`) 作为最低基线应用。\n\n## 常见理性化\n\n",
+        "| 合理化 | 现实 |\n|---|---|\n| \"稍后再解决无障碍问题\" | 延迟的修复会在组件中累积并可能产生法律责任。在发布前进行审计。|\n| \"自动化工具已经捕获了所有问题\" | 自动化检查无法证明键盘或屏幕阅读器的行为。手动测试是必需的。|\n| \"屏幕阅读器用户是少数\" | 无障碍是要求，而不是使用份额的计算。键盘导航、字幕和清晰的结构也可以帮助用户在不同环境中。|\n| \"这是一个内部工具，不需要无障碍\" | 内部工具也受相同的法规约束。残疾员工和承包商需要访问。|\n| \"我只会在所有地方使用 aria-label\" | ARIA 是桥梁，而不是基础。首先使用语义 HTML。过度使用 ARIA 会产生维护负担并使情况恶化。|\n| \"设计系统处理无障碍\" | 设计系统提供无障碍的基本组件。您如何组合它们决定了结果是否无障碍。|\n| \"审计通过了 axe-core，所以我们完成了\" | 通过 axe-core 作为烟雾测试，然后使用屏幕阅读器和键盘进行测试。绿色的灯塔评分不是干净的健康状况。|\n\n## 红旗\n\n- 看起来可以点击但不能使用键盘焦点的元素|\n- 使用颜色作为状态的唯一指示器（红色表示错误，绿色表示成功）|\n- 删除焦点轮廓而没有可见的替代品|\n- 表单输入字段缺少标签|\n- 没有标题层次结构或跳过标题级别|\n- 空或未标记的按钮和链接|\n- 模态框不捕获焦点或在关闭时恢复焦点|\n- 有意义的图像缺少 `alt` 文本（或装饰性图像缺少 `alt=\"\"`）|\n- 触摸目标未满足 SC 2.5.8 的 24x24 CSS px 大小或间距要求且不符合例外（AA；44x44 是 AAA 目标，SC 2.5.5）|\n- 自动播放视频或音频且没有控制|\n- 文本对比度低（尤其是在悬停、禁用状态、占位符）|\n\n## 参见\n\n- `references/shared/accessibility-checklist.md` — WCAG 2.2 AA 快速参考|\n- `../frontend-ui-engineering/SKILL.md` — 从一开始构建无障碍组件|\n- `../../agents/accessibility-auditor.md` — 专用 a11y 审计人员用于深入审查|\n\n## 验证\n\n完成无障碍工作流程后：|\n\n",
+        "- [ ] 自动审计通过，无严重或严重违规\n- [ ] 所有交互元素都可以使用键盘访问（Tab、Enter、Escape、箭头键）\n- [ ] 使用命名浏览器 + 辅助技术对屏幕阅读器导航进行了标题、地标和链接的验证（或记录为 `manual` 未经测试 —— 从不报告为已验证）\n- [ ] 焦点顺序与视觉顺序匹配\n- [ ] 颜色对比度通过 4.5:1 文本 / 3:1 大文本 / 3:1 UI 组件\n- [ ] 所有表单输入都有关联标签\n- [ ] 所有图像都有适当的 `alt` 文本\n- [ ] 动态内容更改被宣布（aria-live）\n- [ ] 页面在 200% 缩放时可用且无内容丢失\n- [ ] 触摸目标满足 SC 2.5.8 的 24x24 CSS 像素大小或间距要求，或规范性异常（AA）；44x44 是增强的 AAA 目标（SC 2.5.5）"
       ]
     },
     "thedotmack/claude-mem::openclaw": {
@@ -1155,14 +1155,20 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "DOCX创建、编辑和分析",
+      "summary_zh": "用于创建、读取、编辑或操作Word文档（.docx文件）",
+      "summary_fingerprint": "633335b7bcddd3890c6a2119362c1270f1b7a1526d275464faf0ba7e42d00a5f"
     },
     "nanmicoder/cc-haha::.agents/skills/release-announcement": {
       "fingerprint": "2935bd6512c2ea5510c050c77f393651f8370ffd1f3b3276271111c023946245",
       "details_fingerprint": "c30833c4a8fd67ef2f1d80d4c653f1a0a364f3ca4a7b39e854b12ea0e1160620",
       "details_zh_chunks": [
         ""
-      ]
+      ],
+      "title_zh": "版本发布公告生成",
+      "summary_zh": "根据项目release-notes生成微信群发布短文案和长图",
+      "summary_fingerprint": "5b0be270dae2fe6a38d0f1ac93f1e94f059516ae34a9fb333dca1d03bcd4627a"
     },
     "juneyaooo/rea-video::skills/rea-video": {
       "title_zh": "rea-video：视频制作方式逆向拆解",
@@ -1186,7 +1192,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "将设计转换为React组件",
+      "summary_zh": "将Stitch设计转换为干净的React代码，确保代码质量和设计一致性",
+      "summary_fingerprint": "71172f5cd273701a4f6b3b4dcb93215adca685f38a0cdc7f6c95894c557f1477"
     },
     "orchestra-research/ai-research-skills::0-autoresearch-skill": {
       "fingerprint": "81b82187b09881f6c668ab2cd11cc0d1a7440c4272f6906801aaeca09396acb4",
@@ -1201,7 +1210,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "自动研究编排",
+      "summary_zh": "用于AI研究项目的自动编排和管理，实现从文献调研到论文发表的全生命周期管理",
+      "summary_fingerprint": "eb10929bf080d33323a960fea5eed83df4012ca1ca9e08aa1f3e0c5482a02a56"
     },
     "nevamind-ai/memu::": {
       "fingerprint": "1143216146088918d8e2b6ce9ebc8b35eac38f3103f0941d527ebae6308c7793",
@@ -1210,7 +1222,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "安装 memU",
+      "summary_zh": "帮助代理安装或卸载 memU，并提供相应的配置指南",
+      "summary_fingerprint": "5244ed9483e3deb2fbf7b53581a0fddb21284eded4380426b93608814b769cad"
     },
     "krillinai/opencreator::skills/krillinai-cli": {
       "fingerprint": "330bf55b0c3528422702530fb51c33d8590dce014bfe119494f018d323c52505",
@@ -1218,7 +1233,10 @@
       "details_zh_chunks": [
         "",
         ""
-      ]
+      ],
+      "title_zh": "KrillinAI 命令行工具",
+      "summary_zh": "用于构建和操作KrillinAI的命令行接口，支持多种命令和输出解析",
+      "summary_fingerprint": "c2c011e48431fb0e231902808d27eb7bde9960aaca48b77207a07fd45caf6e67"
     },
     "janestreet/agent_skills::socratic-tutor": {
       "fingerprint": "2989ae52c994fc891a53433025254e1a4a351280433eecc7bf8dd694160c8f31",
@@ -1226,7 +1244,10 @@
       "details_zh_chunks": [
         "",
         ""
-      ]
+      ],
+      "title_zh": "苏格拉底导师",
+      "summary_zh": "通过提问帮助用户掌握特定话题，提供诊断、练习和评估",
+      "summary_fingerprint": "ccb8b924607d1ae953ba131f3cd6c41a29cfbc1ae4a58bf090693c063f926e1d"
     },
     "kajisho5/ffmpeg-skill::": {
       "fingerprint": "659b5ef8019ececa8a3a74bf6b4e118c9f68db564f804a892ee28d849ce64401",
@@ -1238,7 +1259,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "视频音频编辑",
+      "summary_zh": "使用FFmpeg编辑视频和音频，支持剪切、合并、加速、字幕、水印等功能",
+      "summary_fingerprint": "5e85410505fad5e66271b541fc3357d38067e24a1a0231a22c1b21a24c43b383"
     },
     "kangarooking/cangjie-skill::": {
       "title_zh": "cangjie-skill — 把一本书蒸馏成一组可执行 skills 的元 skill",
@@ -1298,7 +1322,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "GenOffice 命令行工具",
+      "summary_zh": "创建、转换、读取和编辑 Office 文档",
+      "summary_fingerprint": "7e4c493772bdb6b600d088761df3a7262dce832e445dc9328f1757c8c470baf4"
     },
     "jakubkrehel/skills::skills/afk": {
       "fingerprint": "2b4163d4a2040cff60c2a60d8e238e0295fd35f0ab101e963a9d0530f70da634",
@@ -1309,11 +1336,14 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "自动项目改进",
+      "summary_zh": "自动探索和改进项目，生成新想法并构建在本地分支，留下报告",
+      "summary_fingerprint": "96161e27b2879f7a16d10d5feafba2bda9d19b0cb1759415970879a477668eb7"
     },
     "erkamyaman/rust-anything::skills/rust-anything": {
-      "fingerprint": "acc7841d7a0d9c60ec019a755eb113df00aaf2816c8258f5715525e414fef75c",
-      "details_fingerprint": "daf37235089e48969672024760b5d14a77571a1157546f270d9eb8c667538c84",
+      "fingerprint": "2f2ea0a1c99af754add3f45b6b684013f96f134a19006192b12e0979a5845277",
+      "details_fingerprint": "03c3a5ad579199b27f169065c5d71c3213a5d93471cc6686bea409c10209d5a6",
       "details_zh_chunks": [
         "",
         "",
@@ -1321,8 +1351,12 @@
         "",
         "",
         "",
+        "",
         ""
-      ]
+      ],
+      "title_zh": "Rust迁移工具",
+      "summary_zh": "将其他语言迁移到Rust，支持多种语言和CLI工具",
+      "summary_fingerprint": "0fd1b264966f270b914f2b6c8734998f21731d2f2d4649feeb0bc85ffc0a0177"
     },
     "gamedev-skills/awesome-gamedev-agent-skills::skills/disciplines/ai-behavior-trees-utility-ai": {
       "fingerprint": "69ade7b3b7439d7ee7be8c458079154f4b66dca1f6920de362e8632e3bfcfafe",
@@ -1332,7 +1366,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "行为树和效用AI",
+      "summary_zh": "用于创建智能代理的行为树和效用AI框架，实现决策和动作选择",
+      "summary_fingerprint": "5391a5432ec5d003c6a723a02ba4a8ed55b8d407127e3185f4b759cd8962fb15"
     },
     "tw93/kami::skills/kami": {
       "title_zh": "kami · 紙",
@@ -1353,7 +1390,10 @@
       ]
     },
     "yaosiyuuu6/odyssey-skill::odyssey-skill": {
-      "fingerprint": "d3f08e69dd5f83b8a80c862344fcb0a5245b5d2da280728feea00420deee720f"
+      "fingerprint": "d3f08e69dd5f83b8a80c862344fcb0a5245b5d2da280728feea00420deee720f",
+      "title_zh": "奥德赛 Skill",
+      "summary_zh": "提供人生决策参考和建议",
+      "summary_fingerprint": "cd404408f309002ff23a400512356a76b42f3803eb204c1044b4dca40dedc7b6"
     },
     "op7418/humanizer-zh::": {
       "fingerprint": "e25dcb3f1129012a317ccc7c61f4e366ff5d4dc1a098ccb19d628cb43671f3ff",

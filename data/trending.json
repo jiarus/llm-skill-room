@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02 17:40",
+  "updated": "2026-12-02 17:59",
   "has_baseline": true,
   "star_history_source": "github",
   "star_history_partial": false,
@@ -13,8 +13,8 @@
       "path": "skills/apk-redteam-pipeline",
       "ref": "main",
       "license": "MIT",
-      "stars": 32300,
-      "growth": 8937,
+      "stars": 32325,
+      "growth": 8966,
       "details_path": "data/skill-details/3ab5208fc9e42d85e0cf.md",
       "title_zh": "Android 应用安全审计",
       "summary_zh": "自动化获取和分析 Android 应用包，提取敏感信息"
@@ -28,8 +28,8 @@
       "path": ".agents/skills/rea-analysis-optimization",
       "ref": "main",
       "license": "MIT",
-      "stars": 486602,
-      "growth": 8181,
+      "stars": 486616,
+      "growth": 8200,
       "details_path": "data/skill-details/63098faf8454997d40d8.md",
       "title_zh": "REA 分析优化",
       "summary_zh": "优化REA提供者和共享分析工作流以提高性能和效率"
@@ -43,8 +43,8 @@
       "path": "skills/brainstorming",
       "ref": "main",
       "license": "MIT",
-      "stars": 330911,
-      "growth": 5491,
+      "stars": 330923,
+      "growth": 5504,
       "details_path": "data/skill-details/91edd5c1bb0b95edfb0e.md",
       "title_zh": "头脑风暴",
       "summary_zh": "帮助用户明确需求和目标，避免误解，确保项目顺利进行"
@@ -58,8 +58,8 @@
       "path": "skills/engineering/ask-matt",
       "ref": "main",
       "license": "MIT",
-      "stars": 337450,
-      "growth": 4573,
+      "stars": 337471,
+      "growth": 4593,
       "details_path": "data/skill-details/1ab5bc2f1aa74bc782ab.md",
       "title_zh": "Ask Matt技能导航",
       "summary_zh": "帮助用户选择合适的技能或流程"
@@ -73,8 +73,8 @@
       "path": "skills/ponytail-audit",
       "ref": "main",
       "license": "MIT",
-      "stars": 203255,
-      "growth": 4510,
+      "stars": 203266,
+      "growth": 4522,
       "details_path": "data/skill-details/99cf8729b9067c37f2f1.md",
       "title_zh": "代码审计报告",
       "summary_zh": "审计代码库，找出错误、安全风险、性能问题和冗余代码"
@@ -88,8 +88,8 @@
       "path": "skills/accessibility",
       "ref": "main",
       "license": "MIT",
-      "stars": 314825,
-      "growth": 4208,
+      "stars": 314837,
+      "growth": 4223,
       "details_path": "data/skill-details/8802a848bd948a433e99.md",
       "title_zh": "无障碍设计（WCAG 2.2）",
       "summary_zh": "确保数字界面对所有用户都可感知、可操作、可理解和稳健，包括屏幕阅读器和键盘导航用户"
@@ -103,8 +103,8 @@
       "path": "skills/diagram-design",
       "ref": "main",
       "license": "MIT",
-      "stars": 77453,
-      "growth": 4201,
+      "stars": 77465,
+      "growth": 4215,
       "details_path": "data/skill-details/8b5bee9be297be4e0df3.md",
       "title_zh": "图表设计",
       "summary_zh": "创建自包含的HTML图表文件，支持54种视觉类型和编辑设计系统"
@@ -118,8 +118,8 @@
       "path": "skills/figma",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 94377,
-      "growth": 4111,
+      "stars": 94388,
+      "growth": 4124,
       "details_path": "data/skill-details/b50dfc7b042720c5c34b.md",
       "title_zh": "Figma 到 HyperFrames",
       "summary_zh": "将 Figma 设计导入 HyperFrames 视频，支持渲染资产、品牌标识、组件和动画"
@@ -133,8 +133,8 @@
       "path": "skills/last30days",
       "ref": "main",
       "license": "MIT",
-      "stars": 79198,
-      "growth": 3963,
+      "stars": 79209,
+      "growth": 3976,
       "details_path": "data/skill-details/2562a2db26cf980ab0dc.md",
       "title_zh": "最近30天研究工具",
       "summary_zh": "用于研究最近30天的各种话题和事件"
@@ -148,8 +148,8 @@
       "path": ".agent/skills/impeccable",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 120576,
-      "growth": 3590,
+      "stars": 120588,
+      "growth": 3602,
       "details_path": "data/skill-details/ae196ec7ea53d4ff25e8.md",
       "title_zh": "前端界面设计优化",
       "summary_zh": "用于设计、改进和优化前端界面，包括网站、登陆页、仪表盘和产品UI等"
@@ -163,9 +163,11 @@
       "path": "skills/rust-anything",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 12870,
-      "growth": 3144,
-      "details_path": "data/skill-details/82f754708e410abd257d.md"
+      "stars": 12875,
+      "growth": 3150,
+      "details_path": "data/skill-details/82f754708e410abd257d.md",
+      "title_zh": "Rust迁移工具",
+      "summary_zh": "将其他语言迁移到Rust，支持多种语言和CLI工具"
     },
     {
       "repo": "cloudflare/security-audit-skill",
@@ -176,8 +178,8 @@
       "path": "skills/security-audit",
       "ref": "main",
       "license": "MIT",
-      "stars": 81380,
-      "growth": 2969,
+      "stars": 81386,
+      "growth": 2976,
       "details_path": "data/skill-details/3d2e2d2c192588ec2d29.md",
       "title_zh": "代码安全审计",
       "summary_zh": "帮助发现代码漏洞，提供安全审计和漏洞评估"
@@ -191,8 +193,8 @@
       "path": "skills/frontend-design",
       "ref": "main",
       "license": "",
-      "stars": 203427,
-      "growth": 2863,
+      "stars": 203431,
+      "growth": 2870,
       "details_path": "data/skill-details/8664ecae2321fa4a632d.md",
       "title_zh": "前端设计指南",
       "summary_zh": "提供独特的视觉设计指导，帮助创建新UI或重塑现有UI，注重美学方向、字体和布局选择"
@@ -206,8 +208,8 @@
       "path": "skills/taste-skill",
       "ref": "main",
       "license": "MIT",
-      "stars": 124361,
-      "growth": 2777,
+      "stars": 124369,
+      "growth": 2787,
       "details_path": "data/skill-details/d4f894d1570b3aa57642.md",
       "title_zh": "网站设计技能",
       "summary_zh": "帮助创建高质量网站，遵循特定设计规则和标准"
@@ -221,8 +223,8 @@
       "path": "tools/directory",
       "ref": "main",
       "license": "NOASSERTION",
-      "stars": 23891,
-      "growth": 2631,
+      "stars": 23898,
+      "growth": 2638,
       "details_path": "data/skill-details/66194bfeb39d8748c3b7.md",
       "title_zh": "Lemo-Opuscar短片制作",
       "summary_zh": "使用代码制作短片，支持多种风格，如油画、水彩、浮世绘等"
@@ -236,8 +238,8 @@
       "path": "",
       "ref": "main",
       "license": "MIT",
-      "stars": 76066,
-      "growth": 2414,
+      "stars": 76070,
+      "growth": 2417,
       "details_path": "data/skill-details/445d52ce1ef9ef067b13.md",
       "title_zh": "去除AI写作模式",
       "summary_zh": "重写AI风格的文本，使其听起来像人类写的"
@@ -251,9 +253,11 @@
       "path": "plugins/stitch-build/skills/react-components",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 15432,
-      "growth": 2359,
-      "details_path": "data/skill-details/094a3b9623ff83a89b59.md"
+      "stars": 15435,
+      "growth": 2363,
+      "details_path": "data/skill-details/094a3b9623ff83a89b59.md",
+      "title_zh": "将设计转换为React组件",
+      "summary_zh": "将Stitch设计转换为干净的React代码，确保代码质量和设计一致性"
     },
     {
       "repo": "emilkowalski/skills",
@@ -265,7 +269,7 @@
       "ref": "main",
       "license": "MIT",
       "stars": 62009,
-      "growth": 2317,
+      "growth": 2321,
       "details_path": "data/skill-details/e041e1dfa16ebf1ed18d.md",
       "title_zh": "Expo动画构建",
       "summary_zh": "构建适用于Expo和React Native的动画，根据实际需求决定动画的必要性和实现方式"
@@ -279,9 +283,11 @@
       "path": "",
       "ref": "main",
       "license": "MIT",
-      "stars": 13521,
-      "growth": 2294,
-      "details_path": "data/skill-details/810733bbe50389190bed.md"
+      "stars": 13525,
+      "growth": 2299,
+      "details_path": "data/skill-details/810733bbe50389190bed.md",
+      "title_zh": "视频音频编辑",
+      "summary_zh": "使用FFmpeg编辑视频和音频，支持剪切、合并、加速、字幕、水印等功能"
     },
     {
       "repo": "tt-a1i/archify",
@@ -292,8 +298,8 @@
       "path": "archify-pr",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 102302,
-      "growth": 2247,
+      "stars": 102311,
+      "growth": 2254,
       "details_path": "data/skill-details/0e37cf250e3fcbf0982b.md",
       "title_zh": "代码变更可视化",
       "summary_zh": "将代码变更转化为图表，显示变更内容和影响范围"
@@ -307,9 +313,11 @@
       "path": "socratic-tutor",
       "ref": "master",
       "license": "MIT",
-      "stars": 13931,
-      "growth": 2093,
-      "details_path": "data/skill-details/b37745de1d162c4d6fef.md"
+      "stars": 13937,
+      "growth": 2100,
+      "details_path": "data/skill-details/b37745de1d162c4d6fef.md",
+      "title_zh": "苏格拉底导师",
+      "summary_zh": "通过提问帮助用户掌握特定话题，提供诊断、练习和评估"
     },
     {
       "repo": "JuneYaooo/rea-video",
@@ -320,8 +328,8 @@
       "path": "skills/rea-video",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 15528,
-      "growth": 2060,
+      "stars": 15530,
+      "growth": 2064,
       "details_path": "data/skill-details/7afd701a561ec986a289.md",
       "title_zh": "rea-video：视频制作方式逆向拆解",
       "summary_zh": "逆向拆解一条视频是怎么做出来的——逐镜头判断实拍 / 影视片段 / AI 生成 / 3D 渲染 / 2D 动画 / 定格动画 / 代码模板渲染 / 录屏截图 / 静态图推拉 / 静帧，以及实拍是否经过 AI 加工（换脸、对口型、风格化），标出后期叠加层（逐句字幕时间轴、花字、标题、贴纸 / GIF / 表情包、画中画）和用户真实素材，拆解人声、背景音乐、音效（卡在哪个画面事件上）与剪辑节奏，并给出可执行的复刻方案（可用 capsule-"
@@ -335,8 +343,8 @@
       "path": "plugins/obsidian/skills/defuddle",
       "ref": "main",
       "license": "MIT",
-      "stars": 55723,
-      "growth": 1932,
+      "stars": 55726,
+      "growth": 1936,
       "details_path": "data/skill-details/d11dd65c8b4f88c49c27.md"
     },
     {
@@ -363,8 +371,8 @@
       "path": "skills/agentmail",
       "ref": "master",
       "license": "MIT",
-      "stars": 118814,
-      "growth": 1730,
+      "stars": 118818,
+      "growth": 1734,
       "details_path": "data/skill-details/27f79889ae1fb7198c56.md",
       "title_zh": "AgentMail邮箱技能",
       "summary_zh": "用于读取和发送任务相关的电子邮件"
@@ -378,8 +386,8 @@
       "path": "skills/seo-agentic",
       "ref": "main",
       "license": "MIT",
-      "stars": 34070,
-      "growth": 1628,
+      "stars": 34072,
+      "growth": 1631,
       "details_path": "data/skill-details/f72f9d4d24bc471b2e0c.md",
       "title_zh": "智能浏览器准备度",
       "summary_zh": "使网站可被AI浏览器访问和操作，提高网站的智能浏览器兼容性"
@@ -393,8 +401,8 @@
       "path": ".agents/skills/3d-asset-generation",
       "ref": "main",
       "license": "AGPL-3.0",
-      "stars": 84989,
-      "growth": 1615,
+      "stars": 84998,
+      "growth": 1623,
       "details_path": "data/skill-details/487759658865664b092b.md",
       "title_zh": "三维资产生成",
       "summary_zh": "生成、重建和检查三维资产，适用于需要真实网格的生产环境"
@@ -409,7 +417,7 @@
       "ref": "main",
       "license": "Apache-2.0",
       "stars": 121273,
-      "growth": 1552,
+      "growth": 1555,
       "details_path": "data/skill-details/2a711c197fafe0f6d7a2.md",
       "title_zh": "Claude-Mem OpenClaw 插件设置指南",
       "summary_zh": "实现会话间的上下文持久化，捕获并压缩会话数据，注入相关上下文到未来会话"
@@ -423,8 +431,8 @@
       "path": "skills/accessibility-engineering",
       "ref": "main",
       "license": "MIT",
-      "stars": 121941,
-      "growth": 1547,
+      "stars": 121946,
+      "growth": 1553,
       "details_path": "data/skill-details/2119c23237430fd9a55d.md",
       "title_zh": "无障碍工程",
       "summary_zh": "审计和修复界面中的无障碍问题，确保WCAG 2.2 AA合规"
@@ -438,8 +446,8 @@
       "path": "skills/cavecrew",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 124320,
-      "growth": 1523,
+      "stars": 124324,
+      "growth": 1527,
       "details_path": "data/skill-details/52ce9eef9fd4aec22b61.md",
       "title_zh": "Cavecrew 代码辅助工具",
       "summary_zh": "帮助开发者快速定位、编辑和审查代码，提供压缩的输出以节省上下文空间"
@@ -453,8 +461,8 @@
       "path": "",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 24143,
-      "growth": 1504,
+      "stars": 24150,
+      "growth": 1513,
       "details_path": "data/skill-details/7e7cf7e6fd24dc16a69c.md",
       "title_zh": "电影感产品视频制作",
       "summary_zh": "创建电影感产品视频，支持模板、自主创作和共同创作三种模式"
@@ -468,9 +476,11 @@
       "path": "skills/disciplines/ai-behavior-trees-utility-ai",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 12788,
-      "growth": 1435,
-      "details_path": "data/skill-details/eb8bf6af80d4c5bf524d.md"
+      "stars": 12797,
+      "growth": 1444,
+      "details_path": "data/skill-details/eb8bf6af80d4c5bf524d.md",
+      "title_zh": "行为树和效用AI",
+      "summary_zh": "用于创建智能代理的行为树和效用AI框架，实现决策和动作选择"
     },
     {
       "repo": "google/elephant-goldfish-model",
@@ -481,8 +491,8 @@
       "path": "skills/egm-bootstrap",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 24476,
-      "growth": 1433,
+      "stars": 24481,
+      "growth": 1438,
       "details_path": "data/skill-details/48eef0efaa899563470f.md",
       "title_zh": "自动创建和更新README文件",
       "summary_zh": "自动创建和更新项目目录下的README文件，支持多种编程语言和框架"
@@ -496,8 +506,8 @@
       "path": "skills/open-code-review-delegate",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 57812,
-      "growth": 1424,
+      "stars": 57817,
+      "growth": 1429,
       "details_path": "data/skill-details/f9a7e65b6b7987eb4c51.md",
       "title_zh": "代码审查工具",
       "summary_zh": "帮助开发者自动化代码审查流程，提高代码质量和效率"
@@ -511,8 +521,8 @@
       "path": "skills/ego-browser",
       "ref": "main",
       "license": "MIT",
-      "stars": 25774,
-      "growth": 1223,
+      "stars": 25780,
+      "growth": 1228,
       "details_path": "data/skill-details/1bff56a4f6a4c870d362.md",
       "title_zh": "自动化浏览器",
       "summary_zh": "用于打开和操作网站、填写表单、点击按钮等浏览器自动化任务"
@@ -526,8 +536,8 @@
       "path": "skills/ab-testing",
       "ref": "main",
       "license": "MIT",
-      "stars": 63891,
-      "growth": 1214,
+      "stars": 63894,
+      "growth": 1219,
       "details_path": "data/skill-details/538640c4377f2d0cda5c.md",
       "title_zh": "A/B 测试设置",
       "summary_zh": "帮助设计产生统计有效、可行结果的测试"
@@ -541,8 +551,8 @@
       "path": "skills/8-bit-orbit-video-template",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 110670,
-      "growth": 1196,
+      "stars": 110673,
+      "growth": 1202,
       "details_path": "data/skill-details/0f386405a8f3204a2671.md",
       "title_zh": "超级模板视频",
       "summary_zh": "生成定制的8位轨道视频模板"
@@ -556,8 +566,8 @@
       "path": ".agents/skills/career-ops",
       "ref": "main",
       "license": "MIT",
-      "stars": 86041,
-      "growth": 1168,
+      "stars": 86042,
+      "growth": 1170,
       "details_path": "data/skill-details/15130b966a8b740f95bb.md",
       "title_zh": "职业搜索助手",
       "summary_zh": "帮助用户搜索和申请工作，生成简历和跟踪申请状态"
@@ -571,8 +581,8 @@
       "path": "skills/i-have-adhd",
       "ref": "main",
       "license": "MIT",
-      "stars": 63442,
-      "growth": 1066,
+      "stars": 63444,
+      "growth": 1068,
       "details_path": "data/skill-details/f75db0aa9f81bbcaaaac.md",
       "title_zh": "ADHD 友好输出",
       "summary_zh": "根据 ADHD 特点调整输出格式，方便读者快速理解和执行"
@@ -586,8 +596,8 @@
       "path": "skills/find-skills",
       "ref": "main",
       "license": "MIT",
-      "stars": 41800,
-      "growth": 891,
+      "stars": 41807,
+      "growth": 899,
       "details_path": "data/skill-details/c75af3189b2bddf382d6.md",
       "title_zh": "发现技能",
       "summary_zh": "帮助用户发现和安装智能代理技能，扩展代理能力"
@@ -616,7 +626,7 @@
       "path": "agent_skills/advisor-orchestrator-worker",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 146551,
+      "stars": 146550,
       "growth": 885,
       "details_path": "data/skill-details/a8506d688399233361fe.md"
     },
@@ -629,8 +639,8 @@
       "path": ".claude/skills/adopt",
       "ref": "main",
       "license": "MIT",
-      "stars": 41741,
-      "growth": 827,
+      "stars": 41745,
+      "growth": 831,
       "details_path": "data/skill-details/60472d7580753d8c56f4.md",
       "title_zh": "项目模板采纳",
       "summary_zh": "审计项目是否符合模板要求并生成迁移计划"
@@ -659,8 +669,8 @@
       "path": "skills/13c-metabolic-flux",
       "ref": "main",
       "license": "MIT",
-      "stars": 59247,
-      "growth": 778,
+      "stars": 59249,
+      "growth": 780,
       "details_path": "data/skill-details/d41998ad7ac3b7c3a796.md",
       "title_zh": "碳-13代谢通量推断",
       "summary_zh": "估计细胞内代谢通量，使用碳-13同位素追踪测量和验证的原子映射"
@@ -674,8 +684,8 @@
       "path": "skills/ads/data-manager-api-audience-ingestion",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 25435,
-      "growth": 760,
+      "stars": 25436,
+      "growth": 762,
       "details_path": "data/skill-details/83f6cbefc6a110519b60.md",
       "title_zh": "数据管理API受众摄取",
       "summary_zh": "用于摄取和管理Google Ads和Display & Video 360受众数据的API技能"
@@ -689,8 +699,8 @@
       "path": "",
       "ref": "main",
       "license": "MIT",
-      "stars": 143225,
-      "growth": 618,
+      "stars": 143226,
+      "growth": 620,
       "details_path": "data/skill-details/a9be5b577dedbf0ae988.md",
       "title_zh": "Gstack 路由技能",
       "summary_zh": "根据请求路由到相应的 Gstack 技能，如规划、审查、QA、发布、文档、安全或设计"
@@ -704,7 +714,7 @@
       "path": "artifacts-builder",
       "ref": "master",
       "license": "",
-      "stars": 80830,
+      "stars": 80829,
       "growth": 541,
       "details_path": "data/skill-details/2989508fdb790fa9930d.md",
       "title_zh": "前端构建工具",
@@ -719,8 +729,8 @@
       "path": "skills/brag-slim",
       "ref": "main",
       "license": "MIT",
-      "stars": 23114,
-      "growth": 528,
+      "stars": 23116,
+      "growth": 530,
       "details_path": "data/skill-details/abd493e7e75b0ee27240.md",
       "title_zh": "项目推广视频生成",
       "summary_zh": "将项目目录或网站URL转换为短小的推广视频"
@@ -734,8 +744,8 @@
       "path": "",
       "ref": "main",
       "license": "MIT",
-      "stars": 33437,
-      "growth": 525,
+      "stars": 33439,
+      "growth": 526,
       "details_path": "data/skill-details/4a04c5519052969eaf8f.md",
       "title_zh": "前端幻灯片创建工具",
       "summary_zh": "创建动画丰富的HTML演示文稿，无需依赖其他库或工具"
@@ -749,8 +759,8 @@
       "path": "",
       "ref": "main",
       "license": "MIT",
-      "stars": 39543,
-      "growth": 505,
+      "stars": 39544,
+      "growth": 506,
       "details_path": "data/skill-details/018251ca869f707e531d.md",
       "title_zh": "女娲造人术",
       "summary_zh": "创建可运行的认知操作系统，模拟人物的思考方式和行为"
@@ -764,8 +774,8 @@
       "path": "",
       "ref": "master",
       "license": "MIT",
-      "stars": 31468,
-      "growth": 500,
+      "stars": 31469,
+      "growth": 501,
       "details_path": "data/skill-details/647393efbc5caa711db1.md",
       "title_zh": "花叔Design · Huashu-Design",
       "summary_zh": "花叔Design——用HTML做高保真原型、幻灯片、动画、可视化与专家评审。任何新设计100%先出三个方向初稿给用户选（指定风格/品牌也不豁免），选定后才执行。触发词：做原型、App原型、微信小程序、App Store宣传图/商店截图、PPT、幻灯片、动画、设计风格、评审、做个HTML页面、UI mockup、导出MP4/GIF、做个好看的。生产级Web App/需后端的系统不适用。"
@@ -779,8 +789,8 @@
       "path": ".claude-plugin/skills/owasp-security",
       "ref": "main",
       "license": "MIT",
-      "stars": 34674,
-      "growth": 487,
+      "stars": 34672,
+      "growth": 488,
       "details_path": "data/skill-details/6099a9a0d1a65de87193.md",
       "title_zh": "全面OWASP安全技能",
       "summary_zh": "提供六项OWASP标准的安全指导，适合开发者学习Web应用、API、移动应用等安全知识"
@@ -794,8 +804,8 @@
       "path": "",
       "ref": "master",
       "license": "MIT",
-      "stars": 39502,
-      "growth": 466,
+      "stars": 39505,
+      "growth": 469,
       "details_path": "data/skill-details/ad03388bde035027ba4d.md",
       "title_zh": "书籍转技能工具",
       "summary_zh": "将书籍和文档转换为结构化的代理技能"
@@ -809,8 +819,8 @@
       "path": "skills/composition-patterns",
       "ref": "main",
       "license": "",
-      "stars": 35331,
-      "growth": 403,
+      "stars": 35332,
+      "growth": 405,
       "details_path": "data/skill-details/5132f5adf3d6e9afa4c3.md",
       "title_zh": "React 组合模式",
       "summary_zh": "提供灵活、可维护的 React 组件构建模式"
@@ -824,11 +834,26 @@
       "path": "skills/00-andruia-consultant",
       "ref": "main",
       "license": "MIT",
-      "stars": 50709,
+      "stars": 50710,
       "growth": 391,
       "details_path": "data/skill-details/2cf8d47567cec0801958.md",
       "title_zh": "AI 项目诊断与规划",
       "summary_zh": "诊断代码和限制，提出技能建议，制定任务和实施计划"
+    },
+    {
+      "repo": "jakubkrehel/skills",
+      "name": "afk",
+      "title": "AFK",
+      "description": "Works through a project while you're away, finding improvements and new ideas, building the best of them on a local branch and leaving a report for when you're back.",
+      "url": "https://github.com/jakubkrehel/skills/tree/main/skills/afk",
+      "path": "skills/afk",
+      "ref": "main",
+      "license": "MIT",
+      "stars": 13197,
+      "growth": 391,
+      "details_path": "data/skill-details/160b91f0ac1c8e6256ae.md",
+      "title_zh": "自动项目改进",
+      "summary_zh": "自动探索和改进项目，生成新想法并构建在本地分支，留下报告"
     },
     {
       "repo": "wanshuiyin/Auto-claude-code-research-in-sleep",
@@ -844,19 +869,6 @@
       "details_path": "data/skill-details/92f8f36701e66b83c6c0.md",
       "title_zh": "消融研究规划",
       "summary_zh": "系统设计消融研究以回答审稿人可能提出的问题"
-    },
-    {
-      "repo": "jakubkrehel/skills",
-      "name": "afk",
-      "title": "AFK",
-      "description": "Works through a project while you're away, finding improvements and new ideas, building the best of them on a local branch and leaving a report for when you're back.",
-      "url": "https://github.com/jakubkrehel/skills/tree/main/skills/afk",
-      "path": "skills/afk",
-      "ref": "main",
-      "license": "MIT",
-      "stars": 13195,
-      "growth": 389,
-      "details_path": "data/skill-details/160b91f0ac1c8e6256ae.md"
     },
     {
       "repo": "volcengine/OpenViking",
@@ -882,8 +894,8 @@
       "path": "skills/gsap-core",
       "ref": "main",
       "license": "MIT",
-      "stars": 19409,
-      "growth": 338,
+      "stars": 19410,
+      "growth": 339,
       "details_path": "data/skill-details/ef9a254810b0ae94476c.md",
       "title_zh": "GSAP Core 动画库",
       "summary_zh": "用于创建复杂动画和交互的 JavaScript 库"
@@ -897,8 +909,8 @@
       "path": "",
       "ref": "main",
       "license": "AGPL-3.0",
-      "stars": 30750,
-      "growth": 322,
+      "stars": 30751,
+      "growth": 323,
       "details_path": "data/skill-details/b78ec3ca87d93c39ef73.md",
       "title_zh": "网页PPT生成",
       "summary_zh": "生成单文件HTML的横向翻页PPT，提供两种风格：电子杂志和瑞士国际主义"
@@ -927,9 +939,11 @@
       "path": "skills/genoffice",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 13253,
-      "growth": 296,
-      "details_path": "data/skill-details/3adad913ffdd85c73d8a.md"
+      "stars": 13254,
+      "growth": 297,
+      "details_path": "data/skill-details/3adad913ffdd85c73d8a.md",
+      "title_zh": "GenOffice 命令行工具",
+      "summary_zh": "创建、转换、读取和编辑 Office 文档"
     },
     {
       "repo": "JimLiu/baoyu-skills",
@@ -956,7 +970,7 @@
       "ref": "main",
       "license": "Apache-2.0",
       "stars": 37035,
-      "growth": 262,
+      "growth": 263,
       "details_path": "data/skill-details/385a4763f3eab77c8215.md",
       "title_zh": "Windows DPAPI 密码提取",
       "summary_zh": "从Windows系统中提取和解密DPAPI保护的密码和凭据"
@@ -970,8 +984,8 @@
       "path": ".agents/skills/add-model-price",
       "ref": "main",
       "license": "NOASSERTION",
-      "stars": 38100,
-      "growth": 254,
+      "stars": 38102,
+      "growth": 256,
       "details_path": "data/skill-details/8ff03df0ae0bd9f22b8c.md",
       "title_zh": "模型价格更新",
       "summary_zh": "用于更新模型价格和LLM类型的技能"
@@ -985,8 +999,8 @@
       "path": "skills/doubao-skill-aitoearn",
       "ref": "main",
       "license": "MIT",
-      "stars": 28961,
-      "growth": 241,
+      "stars": 28962,
+      "growth": 242,
       "details_path": "data/skill-details/bece414fe75dd857673c.md",
       "title_zh": "全域内容运营助手",
       "summary_zh": "帮助用户创建、编辑和发布内容"
@@ -1000,8 +1014,8 @@
       "path": "plugins/accessibility-compliance/skills/screen-reader-testing",
       "ref": "main",
       "license": "MIT",
-      "stars": 43131,
-      "growth": 239,
+      "stars": 43132,
+      "growth": 240,
       "details_path": "data/skill-details/4f7650ea2beb6e59bcbc.md",
       "title_zh": "屏幕阅读器测试",
       "summary_zh": "测试网页应用与屏幕阅读器的兼容性，确保无障碍支持"
@@ -1015,7 +1029,7 @@
       "path": ".claude/skills/codebase-design",
       "ref": "main",
       "license": "MIT",
-      "stars": 47754,
+      "stars": 47752,
       "growth": 236,
       "details_path": "data/skill-details/ed81b34462e3fc1e24c5.md",
       "title_zh": "代码库设计",
@@ -1030,8 +1044,8 @@
       "path": "plugins/openclaw",
       "ref": "main",
       "license": "MIT",
-      "stars": 19504,
-      "growth": 231,
+      "stars": 19505,
+      "growth": 232,
       "details_path": "data/skill-details/958efeb8a3f0be49633b.md",
       "title_zh": "SkillOpt-Sleep OpenClaw 参考适配",
       "summary_zh": "提供 SkillOpt-Sleep 与 OpenClaw 的参考适配，用于学习或移植 DeepSeek 包装器"
@@ -1045,8 +1059,8 @@
       "path": ".agents/skills/codex-qa",
       "ref": "dev",
       "license": "NOASSERTION",
-      "stars": 71273,
-      "growth": 220,
+      "stars": 71274,
+      "growth": 223,
       "details_path": "data/skill-details/6d3147feb041d0914cca.md"
     },
     {
@@ -1058,8 +1072,8 @@
       "path": ".agents/skills/agent-notes",
       "ref": "main",
       "license": "AGPL-3.0",
-      "stars": 54053,
-      "growth": 220,
+      "stars": 54054,
+      "growth": 221,
       "details_path": "data/skill-details/8ad301f6a6637fe65561.md"
     },
     {
@@ -1116,8 +1130,8 @@
       "path": "skills/alipay-upload",
       "ref": "main",
       "license": "MIT",
-      "stars": 17186,
-      "growth": 198,
+      "stars": 17187,
+      "growth": 200,
       "details_path": "data/skill-details/6b65443b9ded23973376.md",
       "title_zh": "支付宝生活号视频发布",
       "summary_zh": "使用 social-auto-upload 的 `sau alipay` 登录支付宝生活号并发布视频。Use when 用户要向支付宝生活号发布视频或检查创作账号状态。"
@@ -1131,8 +1145,8 @@
       "path": ".agents/skills/fill-translations",
       "ref": "main",
       "license": "MIT",
-      "stars": 46293,
-      "growth": 191,
+      "stars": 46295,
+      "growth": 193,
       "details_path": "data/skill-details/bf06d27c421af531664b.md",
       "title_zh": "填充翻译",
       "summary_zh": "自动填充缺失的翻译内容，确保所有配置的语言和地区的完整性"
@@ -1146,8 +1160,8 @@
       "path": "skills/architect",
       "ref": "main",
       "license": "MIT",
-      "stars": 25941,
-      "growth": 185,
+      "stars": 25942,
+      "growth": 186,
       "details_path": "data/skill-details/382dbf953d83ed7b6be4.md",
       "title_zh": "建筑设计师",
       "summary_zh": "根据简要描述生成建筑、楼层平面和空间设计"
@@ -1161,8 +1175,8 @@
       "path": "",
       "ref": "main",
       "license": "MIT",
-      "stars": 13501,
-      "growth": 173,
+      "stars": 13502,
+      "growth": 174,
       "details_path": "data/skill-details/c99bb618dc5e1a618ccf.md",
       "title_zh": "cangjie-skill — 把一本书蒸馏成一组可执行 skills 的元 skill",
       "summary_zh": "Distill a book, long-video transcript, podcast, course, or interview into a coherent set of executable skills. Use when the user asks to \"拆书\" / \"蒸馏一本书\" / \"把 XX 书做成 skill\" / \"把这个视频/播客/课程蒸馏成 skill\" / \"turn a book or video"
@@ -1178,7 +1192,9 @@
       "license": "NOASSERTION",
       "stars": 15694,
       "growth": 154,
-      "details_path": "data/skill-details/fd0ed4acd3b23598491c.md"
+      "details_path": "data/skill-details/fd0ed4acd3b23598491c.md",
+      "title_zh": "版本发布公告生成",
+      "summary_zh": "根据项目release-notes生成微信群发布短文案和长图"
     },
     {
       "repo": "Orchestra-Research/AI-Research-SKILLs",
@@ -1191,7 +1207,9 @@
       "license": "MIT",
       "stars": 14975,
       "growth": 148,
-      "details_path": "data/skill-details/1ae2b6d511b5d739e82f.md"
+      "details_path": "data/skill-details/1ae2b6d511b5d739e82f.md",
+      "title_zh": "自动研究编排",
+      "summary_zh": "用于AI研究项目的自动编排和管理，实现从文献调研到论文发表的全生命周期管理"
     },
     {
       "repo": "phuryn/pm-skills",
@@ -1217,8 +1235,8 @@
       "path": "MemoryCore",
       "ref": "feat/server_team",
       "license": "NOASSERTION",
-      "stars": 31311,
-      "growth": 140,
+      "stars": 31312,
+      "growth": 141,
       "details_path": "data/skill-details/7d051b8e35125d0eebba.md",
       "title_zh": "OpenClaw记忆插件安装配置",
       "summary_zh": "用于在OpenClaw环境中安装、配置并验证记忆插件，实现本地长期记忆能力"
@@ -1232,8 +1250,8 @@
       "path": "skills/autoresearch",
       "ref": "main",
       "license": "MIT",
-      "stars": 16892,
-      "growth": 131,
+      "stars": 16893,
+      "growth": 132,
       "details_path": "data/skill-details/34f2770af82b469cc6a5.md",
       "title_zh": "自限自动研究",
       "summary_zh": "运行自限的研究循环，生成草稿报告，并可选地提出合并请求"
@@ -1261,7 +1279,7 @@
       "ref": "main",
       "license": "Apache-2.0",
       "stars": 32599,
-      "growth": 114,
+      "growth": 115,
       "details_path": "data/skill-details/2939a90f49de61d05f7c.md"
     },
     {
@@ -1273,8 +1291,8 @@
       "path": "skills/image-generation",
       "ref": "master",
       "license": "MIT",
-      "stars": 48173,
-      "growth": 108,
+      "stars": 48174,
+      "growth": 109,
       "details_path": "data/skill-details/2c941be8e4d73b001ab9.md",
       "title_zh": "图像生成",
       "summary_zh": "使用AI模型生成或编辑图像，支持多种模型和参数"
@@ -1290,7 +1308,9 @@
       "license": "Apache-2.0",
       "stars": 14640,
       "growth": 107,
-      "details_path": "data/skill-details/396e66d335f021ef3372.md"
+      "details_path": "data/skill-details/396e66d335f021ef3372.md",
+      "title_zh": "KrillinAI 命令行工具",
+      "summary_zh": "用于构建和操作KrillinAI的命令行接口，支持多种命令和输出解析"
     },
     {
       "repo": "OthmanAdi/planning-with-files",
@@ -1301,8 +1321,8 @@
       "path": "skills/planning-with-files",
       "ref": "master",
       "license": "MIT",
-      "stars": 28322,
-      "growth": 102,
+      "stars": 28323,
+      "growth": 103,
       "details_path": "data/skill-details/e1f73accc25cfb651323.md",
       "title_zh": "基于文件的规划",
       "summary_zh": "使用持久的Markdown文件进行多步骤AI代理工作的规划"
@@ -1331,9 +1351,11 @@
       "path": "resources/example-skills/docx",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 15950,
-      "growth": 63,
-      "details_path": "data/skill-details/39cd4154c02b886ef3b7.md"
+      "stars": 15951,
+      "growth": 64,
+      "details_path": "data/skill-details/39cd4154c02b886ef3b7.md",
+      "title_zh": "DOCX创建、编辑和分析",
+      "summary_zh": "用于创建、读取、编辑或操作Word文档（.docx文件）"
     },
     {
       "repo": "larksuite/cli",
@@ -1451,7 +1473,9 @@
       "license": "NOASSERTION",
       "stars": 14648,
       "growth": 10,
-      "details_path": "data/skill-details/b503091dbd1b863b5f44.md"
+      "details_path": "data/skill-details/b503091dbd1b863b5f44.md",
+      "title_zh": "安装 memU",
+      "summary_zh": "帮助代理安装或卸载 memU，并提供相应的配置指南"
     },
     {
       "repo": "kubesphere/kubesphere",
@@ -1479,8 +1503,8 @@
       "path": ".agents/skills/rea-analysis-optimization",
       "ref": "main",
       "license": "MIT",
-      "stars": 486602,
-      "growth": 8181,
+      "stars": 486616,
+      "growth": 8200,
       "details_path": "data/skill-details/63098faf8454997d40d8.md",
       "title_zh": "REA 分析优化",
       "summary_zh": "优化REA提供者和共享分析工作流以提高性能和效率"
@@ -1494,8 +1518,8 @@
       "path": "skills/engineering/ask-matt",
       "ref": "main",
       "license": "MIT",
-      "stars": 337450,
-      "growth": 4573,
+      "stars": 337471,
+      "growth": 4593,
       "details_path": "data/skill-details/1ab5bc2f1aa74bc782ab.md",
       "title_zh": "Ask Matt技能导航",
       "summary_zh": "帮助用户选择合适的技能或流程"
@@ -1509,8 +1533,8 @@
       "path": "skills/brainstorming",
       "ref": "main",
       "license": "MIT",
-      "stars": 330911,
-      "growth": 5491,
+      "stars": 330923,
+      "growth": 5504,
       "details_path": "data/skill-details/91edd5c1bb0b95edfb0e.md",
       "title_zh": "头脑风暴",
       "summary_zh": "帮助用户明确需求和目标，避免误解，确保项目顺利进行",
@@ -1525,8 +1549,8 @@
       "path": "skills/accessibility",
       "ref": "main",
       "license": "MIT",
-      "stars": 314825,
-      "growth": 4208,
+      "stars": 314837,
+      "growth": 4223,
       "details_path": "data/skill-details/8802a848bd948a433e99.md",
       "title_zh": "无障碍设计（WCAG 2.2）",
       "summary_zh": "确保数字界面对所有用户都可感知、可操作、可理解和稳健，包括屏幕阅读器和键盘导航用户"
@@ -1540,8 +1564,8 @@
       "path": "skills/frontend-design",
       "ref": "main",
       "license": "",
-      "stars": 203427,
-      "growth": 2863,
+      "stars": 203431,
+      "growth": 2870,
       "details_path": "data/skill-details/8664ecae2321fa4a632d.md",
       "title_zh": "前端设计指南",
       "summary_zh": "提供独特的视觉设计指导，帮助创建新UI或重塑现有UI，注重美学方向、字体和布局选择"
@@ -1555,8 +1579,8 @@
       "path": "skills/ponytail-audit",
       "ref": "main",
       "license": "MIT",
-      "stars": 203255,
-      "growth": 4510,
+      "stars": 203266,
+      "growth": 4522,
       "details_path": "data/skill-details/99cf8729b9067c37f2f1.md",
       "title_zh": "代码审计报告",
       "summary_zh": "审计代码库，找出错误、安全风险、性能问题和冗余代码"
@@ -1570,7 +1594,7 @@
       "path": "agent_skills/advisor-orchestrator-worker",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 146551,
+      "stars": 146550,
       "growth": 885,
       "details_path": "data/skill-details/a8506d688399233361fe.md"
     },
@@ -1583,8 +1607,8 @@
       "path": "",
       "ref": "main",
       "license": "MIT",
-      "stars": 143225,
-      "growth": 618,
+      "stars": 143226,
+      "growth": 620,
       "details_path": "data/skill-details/a9be5b577dedbf0ae988.md",
       "title_zh": "Gstack 路由技能",
       "summary_zh": "根据请求路由到相应的 Gstack 技能，如规划、审查、QA、发布、文档、安全或设计"
@@ -1598,8 +1622,8 @@
       "path": "skills/taste-skill",
       "ref": "main",
       "license": "MIT",
-      "stars": 124361,
-      "growth": 2777,
+      "stars": 124369,
+      "growth": 2787,
       "details_path": "data/skill-details/d4f894d1570b3aa57642.md",
       "title_zh": "网站设计技能",
       "summary_zh": "帮助创建高质量网站，遵循特定设计规则和标准"
@@ -1613,8 +1637,8 @@
       "path": "skills/cavecrew",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 124320,
-      "growth": 1523,
+      "stars": 124324,
+      "growth": 1527,
       "details_path": "data/skill-details/52ce9eef9fd4aec22b61.md",
       "title_zh": "Cavecrew 代码辅助工具",
       "summary_zh": "帮助开发者快速定位、编辑和审查代码，提供压缩的输出以节省上下文空间"
@@ -1628,11 +1652,12 @@
       "path": "skills/accessibility-engineering",
       "ref": "main",
       "license": "MIT",
-      "stars": 121941,
-      "growth": 1547,
+      "stars": 121946,
+      "growth": 1553,
       "details_path": "data/skill-details/2119c23237430fd9a55d.md",
       "title_zh": "无障碍工程",
-      "summary_zh": "审计和修复界面中的无障碍问题，确保WCAG 2.2 AA合规"
+      "summary_zh": "审计和修复界面中的无障碍问题，确保WCAG 2.2 AA合规",
+      "details_zh": "## 概述\n\n可访问性不是一个抛光步骤 —— 它是许多司法管辖区的法律要求、工程质量标准和交付的先决条件。这个技能审计现有的接口，整理发现的内容，并修复已验证的违规。目标是通过自动化工具和手动测试支持的WCAG 2.2 AA合规性。\n\n## 何时使用\n\n- 在需要可访问性审计的用户面向变化之前\n- 当报告了a11y问题（例如“屏幕阅读器无法读取此内容”，“键盘导航破坏”）\n- 当对现有接口进行合规性审计时\n- 当整理axe-core或pa11y发现时\n- 当修复已验证的可访问性违规时\n\n**不要**用于从头开始构建新的UI组件；对于构造指导，请使用`frontend-ui-engineering`。不要用于后端更改、CLI或没有UI输出的库代码。\n\n## 工作流\n\n### 阶段1：路由新UI工作\n\n对于组件构造、交互模式和焦点管理指导，请使用`../frontend-ui-engineering/SKILL.md`。不要在这里重申该技能。一旦接口存在并需要审计或修复，请返回到此工作流。\n\n### 阶段2：运行自动审计\n\n按照以下顺序执行可访问性检查：\n\n```bash\n# 通过固定@axe-core/cli（axe-core包不带CLI）的axe-core规则\nnpx --yes @axe-core/cli@4.13.0 http://localhost:3000 --exit\n\n# 为可访问性审计员保留JSON\nnpx --yes @axe-core/cli@4.13.0 http://localhost:3000 --dir ./a11y-reports --save axe.json\n\n# 固定pa11y用于HTML验证（通过HTML_CodeSniffer的WCAG2AA规则）\nnpx --yes pa11y@9.1.1 http://localhost:3000\n```\n\n对于组合报告，请相对于此技能的目录解决[scripts/audit-a11y.sh](scripts/audit-a11y.sh)，然后运行`bash \"<absolute-skill-directory>/scripts/audit-a11y.sh\" url <url> --json`。将`<absolute-skill-directory>`替换为加载此`SKILL.md`的目录的绝对路径；插件或每个技能的安装可能会将其放在被审计的项目之外。它运行两个固定工具，记录它们的状态和版本，并且如果任一工具未产生有效报告，则失败，而不是报告干净的结果。\n\n查看按严重程度分组的违规行为：\n- **关键** —— 完全阻止屏幕阅读器访问（信息图像缺少alt文本，空按钮）\n- **严重** —— 使内容难以或无法访问（对比度低，缺少标签）\n- **中等** —— 引起混淆或额外努力（标题级别跳过，冗余的ARIA）\n- **次要** —— 容貌或渐进增强（内部元素缺少lang属性）\n\n对于每个违规行为，通过在浏览器中检查元素来验证它是一个真正的问题（而不是假阳性）。\n\n### 阶段3：手动测试\n\n\n\n自动检查是一个烟雾测试，而不是符合性证明。手动完成审计。\n\n**键盘审计：**\n1. 通过每个交互元素 - 你能看到你在哪里吗？\n2. 使用 Enter/Space 激活按钮和链接\n3. 使用 Escape 关闭模态窗口\n4. 使用箭头键导航列表\n5. 验证没有键盘陷阱存在\n\n**屏幕阅读器审计（macOS上的VoiceOver，Windows上的NVDA）：**\n1. 按标题导航（VoiceOver：Ctrl+Option+Cmd+H）- 结构是否合乎逻辑？\n2. 按区域导航（打开轮子以Ctrl+Option+U，选择区域）- 区域是否标记？\n3. 按链接导航（打开轮子以Ctrl+Option+U，选择链接）- 链接描述是否在上下文中有意义？\n4. 与表单交互 - 标签是否被宣布？ 错误消息是否被读取？\n5. 导航动态更新 - 更改是否被宣布？\n\n**视觉审计：**\n1. 验证颜色对比度（4.5:1 文本，3:1 大文本，3:1 UI 组件）\n2. 将缩放至 200% - 布局是否破坏或重叠？\n3. 使用强制颜色/高对比度模式（Windows 高对比度）测试\n4. 减少运动（prefers-reduced-motion）- 动画是否被禁用？\n5. 测试焦点可见性 - 焦点环是否在所有背景下可见？\n\n### 第 4 阶段：修复违规\n\n对于每个发现，按顺序应用补救措施：\n\n1. **修复根源** - 用 `<button>` 替换 `<div>`，添加 `<label>`，设置 `alt` 文本\n2. **添加 ARIA 作为桥梁** - 如果本机 HTML 不能表达模式，添加 ARIA 属性\n3. **测试修复** - 重新运行自动检查和手动验证\n\n将可访问性检查清单 (`references/shared/accessibility-checklist.md`) 作为最低基线应用。\n\n## 常见理性化\n\n\n\n| 合理化 | 现实 |\n|---|---|\n| \"稍后再解决无障碍问题\" | 延迟的修复会在组件中累积并可能产生法律责任。在发布前进行审计。|\n| \"自动化工具已经捕获了所有问题\" | 自动化检查无法证明键盘或屏幕阅读器的行为。手动测试是必需的。|\n| \"屏幕阅读器用户是少数\" | 无障碍是要求，而不是使用份额的计算。键盘导航、字幕和清晰的结构也可以帮助用户在不同环境中。|\n| \"这是一个内部工具，不需要无障碍\" | 内部工具也受相同的法规约束。残疾员工和承包商需要访问。|\n| \"我只会在所有地方使用 aria-label\" | ARIA 是桥梁，而不是基础。首先使用语义 HTML。过度使用 ARIA 会产生维护负担并使情况恶化。|\n| \"设计系统处理无障碍\" | 设计系统提供无障碍的基本组件。您如何组合它们决定了结果是否无障碍。|\n| \"审计通过了 axe-core，所以我们完成了\" | 通过 axe-core 作为烟雾测试，然后使用屏幕阅读器和键盘进行测试。绿色的灯塔评分不是干净的健康状况。|\n\n## 红旗\n\n- 看起来可以点击但不能使用键盘焦点的元素|\n- 使用颜色作为状态的唯一指示器（红色表示错误，绿色表示成功）|\n- 删除焦点轮廓而没有可见的替代品|\n- 表单输入字段缺少标签|\n- 没有标题层次结构或跳过标题级别|\n- 空或未标记的按钮和链接|\n- 模态框不捕获焦点或在关闭时恢复焦点|\n- 有意义的图像缺少 `alt` 文本（或装饰性图像缺少 `alt=\"\"`）|\n- 触摸目标未满足 SC 2.5.8 的 24x24 CSS px 大小或间距要求且不符合例外（AA；44x44 是 AAA 目标，SC 2.5.5）|\n- 自动播放视频或音频且没有控制|\n- 文本对比度低（尤其是在悬停、禁用状态、占位符）|\n\n## 参见\n\n- `references/shared/accessibility-checklist.md` — WCAG 2.2 AA 快速参考|\n- `../frontend-ui-engineering/SKILL.md` — 从一开始构建无障碍组件|\n- `../../agents/accessibility-auditor.md` — 专用 a11y 审计人员用于深入审查|\n\n## 验证\n\n完成无障碍工作流程后：|\n\n\n\n- [ ] 自动审计通过，无严重或严重违规\n- [ ] 所有交互元素都可以使用键盘访问（Tab、Enter、Escape、箭头键）\n- [ ] 使用命名浏览器 + 辅助技术对屏幕阅读器导航进行了标题、地标和链接的验证（或记录为 `manual` 未经测试 —— 从不报告为已验证）\n- [ ] 焦点顺序与视觉顺序匹配\n- [ ] 颜色对比度通过 4.5:1 文本 / 3:1 大文本 / 3:1 UI 组件\n- [ ] 所有表单输入都有关联标签\n- [ ] 所有图像都有适当的 `alt` 文本\n- [ ] 动态内容更改被宣布（aria-live）\n- [ ] 页面在 200% 缩放时可用且无内容丢失\n- [ ] 触摸目标满足 SC 2.5.8 的 24x24 CSS 像素大小或间距要求，或规范性异常（AA）；44x44 是增强的 AAA 目标（SC 2.5.5）"
     },
     {
       "repo": "thedotmack/claude-mem",
@@ -1644,7 +1669,7 @@
       "ref": "main",
       "license": "Apache-2.0",
       "stars": 121273,
-      "growth": 1552,
+      "growth": 1555,
       "details_path": "data/skill-details/2a711c197fafe0f6d7a2.md",
       "title_zh": "Claude-Mem OpenClaw 插件设置指南",
       "summary_zh": "实现会话间的上下文持久化，捕获并压缩会话数据，注入相关上下文到未来会话"
@@ -1658,8 +1683,8 @@
       "path": ".agent/skills/impeccable",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 120576,
-      "growth": 3590,
+      "stars": 120588,
+      "growth": 3602,
       "details_path": "data/skill-details/ae196ec7ea53d4ff25e8.md",
       "title_zh": "前端界面设计优化",
       "summary_zh": "用于设计、改进和优化前端界面，包括网站、登陆页、仪表盘和产品UI等"
@@ -1673,8 +1698,8 @@
       "path": "skills/agentmail",
       "ref": "master",
       "license": "MIT",
-      "stars": 118814,
-      "growth": 1730,
+      "stars": 118818,
+      "growth": 1734,
       "details_path": "data/skill-details/27f79889ae1fb7198c56.md",
       "title_zh": "AgentMail邮箱技能",
       "summary_zh": "用于读取和发送任务相关的电子邮件"
@@ -1688,8 +1713,8 @@
       "path": "skills/8-bit-orbit-video-template",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 110670,
-      "growth": 1196,
+      "stars": 110673,
+      "growth": 1202,
       "details_path": "data/skill-details/0f386405a8f3204a2671.md",
       "title_zh": "超级模板视频",
       "summary_zh": "生成定制的8位轨道视频模板"
@@ -1703,8 +1728,8 @@
       "path": "archify-pr",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 102302,
-      "growth": 2247,
+      "stars": 102311,
+      "growth": 2254,
       "details_path": "data/skill-details/0e37cf250e3fcbf0982b.md",
       "title_zh": "代码变更可视化",
       "summary_zh": "将代码变更转化为图表，显示变更内容和影响范围"
@@ -1718,8 +1743,8 @@
       "path": "skills/figma",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 94377,
-      "growth": 4111,
+      "stars": 94388,
+      "growth": 4124,
       "details_path": "data/skill-details/b50dfc7b042720c5c34b.md",
       "title_zh": "Figma 到 HyperFrames",
       "summary_zh": "将 Figma 设计导入 HyperFrames 视频，支持渲染资产、品牌标识、组件和动画"
@@ -1733,8 +1758,8 @@
       "path": ".agents/skills/career-ops",
       "ref": "main",
       "license": "MIT",
-      "stars": 86041,
-      "growth": 1168,
+      "stars": 86042,
+      "growth": 1170,
       "details_path": "data/skill-details/15130b966a8b740f95bb.md",
       "title_zh": "职业搜索助手",
       "summary_zh": "帮助用户搜索和申请工作，生成简历和跟踪申请状态"
@@ -1748,8 +1773,8 @@
       "path": ".agents/skills/3d-asset-generation",
       "ref": "main",
       "license": "AGPL-3.0",
-      "stars": 84989,
-      "growth": 1615,
+      "stars": 84998,
+      "growth": 1623,
       "details_path": "data/skill-details/487759658865664b092b.md",
       "title_zh": "三维资产生成",
       "summary_zh": "生成、重建和检查三维资产，适用于需要真实网格的生产环境"
@@ -1763,8 +1788,8 @@
       "path": "skills/security-audit",
       "ref": "main",
       "license": "MIT",
-      "stars": 81380,
-      "growth": 2969,
+      "stars": 81386,
+      "growth": 2976,
       "details_path": "data/skill-details/3d2e2d2c192588ec2d29.md",
       "title_zh": "代码安全审计",
       "summary_zh": "帮助发现代码漏洞，提供安全审计和漏洞评估"
@@ -1778,7 +1803,7 @@
       "path": "artifacts-builder",
       "ref": "master",
       "license": "",
-      "stars": 80830,
+      "stars": 80829,
       "growth": 541,
       "details_path": "data/skill-details/2989508fdb790fa9930d.md",
       "title_zh": "前端构建工具",
@@ -1793,8 +1818,8 @@
       "path": "skills/last30days",
       "ref": "main",
       "license": "MIT",
-      "stars": 79198,
-      "growth": 3963,
+      "stars": 79209,
+      "growth": 3976,
       "details_path": "data/skill-details/2562a2db26cf980ab0dc.md",
       "title_zh": "最近30天研究工具",
       "summary_zh": "用于研究最近30天的各种话题和事件"
@@ -1808,8 +1833,8 @@
       "path": "skills/diagram-design",
       "ref": "main",
       "license": "MIT",
-      "stars": 77453,
-      "growth": 4201,
+      "stars": 77465,
+      "growth": 4215,
       "details_path": "data/skill-details/8b5bee9be297be4e0df3.md",
       "title_zh": "图表设计",
       "summary_zh": "创建自包含的HTML图表文件，支持54种视觉类型和编辑设计系统"
@@ -1823,8 +1848,8 @@
       "path": "",
       "ref": "main",
       "license": "MIT",
-      "stars": 76066,
-      "growth": 2414,
+      "stars": 76070,
+      "growth": 2417,
       "details_path": "data/skill-details/445d52ce1ef9ef067b13.md",
       "title_zh": "去除AI写作模式",
       "summary_zh": "重写AI风格的文本，使其听起来像人类写的"
@@ -1838,8 +1863,8 @@
       "path": ".agents/skills/codex-qa",
       "ref": "dev",
       "license": "NOASSERTION",
-      "stars": 71273,
-      "growth": 220,
+      "stars": 71274,
+      "growth": 223,
       "details_path": "data/skill-details/6d3147feb041d0914cca.md"
     },
     {
@@ -1851,8 +1876,8 @@
       "path": "skills/ab-testing",
       "ref": "main",
       "license": "MIT",
-      "stars": 63891,
-      "growth": 1214,
+      "stars": 63894,
+      "growth": 1219,
       "details_path": "data/skill-details/538640c4377f2d0cda5c.md",
       "title_zh": "A/B 测试设置",
       "summary_zh": "帮助设计产生统计有效、可行结果的测试"
@@ -1866,8 +1891,8 @@
       "path": "skills/i-have-adhd",
       "ref": "main",
       "license": "MIT",
-      "stars": 63442,
-      "growth": 1066,
+      "stars": 63444,
+      "growth": 1068,
       "details_path": "data/skill-details/f75db0aa9f81bbcaaaac.md",
       "title_zh": "ADHD 友好输出",
       "summary_zh": "根据 ADHD 特点调整输出格式，方便读者快速理解和执行"
@@ -1882,7 +1907,7 @@
       "ref": "main",
       "license": "MIT",
       "stars": 62009,
-      "growth": 2317,
+      "growth": 2321,
       "details_path": "data/skill-details/e041e1dfa16ebf1ed18d.md",
       "title_zh": "Expo动画构建",
       "summary_zh": "构建适用于Expo和React Native的动画，根据实际需求决定动画的必要性和实现方式"
@@ -1896,8 +1921,8 @@
       "path": "skills/13c-metabolic-flux",
       "ref": "main",
       "license": "MIT",
-      "stars": 59247,
-      "growth": 778,
+      "stars": 59249,
+      "growth": 780,
       "details_path": "data/skill-details/d41998ad7ac3b7c3a796.md",
       "title_zh": "碳-13代谢通量推断",
       "summary_zh": "估计细胞内代谢通量，使用碳-13同位素追踪测量和验证的原子映射"
@@ -1911,8 +1936,8 @@
       "path": "skills/open-code-review-delegate",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 57812,
-      "growth": 1424,
+      "stars": 57817,
+      "growth": 1429,
       "details_path": "data/skill-details/f9a7e65b6b7987eb4c51.md",
       "title_zh": "代码审查工具",
       "summary_zh": "帮助开发者自动化代码审查流程，提高代码质量和效率"
@@ -1926,8 +1951,8 @@
       "path": "plugins/obsidian/skills/defuddle",
       "ref": "main",
       "license": "MIT",
-      "stars": 55723,
-      "growth": 1932,
+      "stars": 55726,
+      "growth": 1936,
       "details_path": "data/skill-details/d11dd65c8b4f88c49c27.md"
     },
     {
@@ -1939,8 +1964,8 @@
       "path": ".agents/skills/agent-notes",
       "ref": "main",
       "license": "AGPL-3.0",
-      "stars": 54053,
-      "growth": 220,
+      "stars": 54054,
+      "growth": 221,
       "details_path": "data/skill-details/8ad301f6a6637fe65561.md"
     },
     {
@@ -1952,7 +1977,7 @@
       "path": "skills/00-andruia-consultant",
       "ref": "main",
       "license": "MIT",
-      "stars": 50709,
+      "stars": 50710,
       "growth": 391,
       "details_path": "data/skill-details/2cf8d47567cec0801958.md",
       "title_zh": "AI 项目诊断与规划",
@@ -1967,8 +1992,8 @@
       "path": "skills/image-generation",
       "ref": "master",
       "license": "MIT",
-      "stars": 48173,
-      "growth": 108,
+      "stars": 48174,
+      "growth": 109,
       "details_path": "data/skill-details/2c941be8e4d73b001ab9.md",
       "title_zh": "图像生成",
       "summary_zh": "使用AI模型生成或编辑图像，支持多种模型和参数"
@@ -1982,7 +2007,7 @@
       "path": ".claude/skills/codebase-design",
       "ref": "main",
       "license": "MIT",
-      "stars": 47754,
+      "stars": 47752,
       "growth": 236,
       "details_path": "data/skill-details/ed81b34462e3fc1e24c5.md",
       "title_zh": "代码库设计",
@@ -1997,8 +2022,8 @@
       "path": ".agents/skills/fill-translations",
       "ref": "main",
       "license": "MIT",
-      "stars": 46293,
-      "growth": 191,
+      "stars": 46295,
+      "growth": 193,
       "details_path": "data/skill-details/bf06d27c421af531664b.md",
       "title_zh": "填充翻译",
       "summary_zh": "自动填充缺失的翻译内容，确保所有配置的语言和地区的完整性"
@@ -2012,8 +2037,8 @@
       "path": "plugins/accessibility-compliance/skills/screen-reader-testing",
       "ref": "main",
       "license": "MIT",
-      "stars": 43131,
-      "growth": 239,
+      "stars": 43132,
+      "growth": 240,
       "details_path": "data/skill-details/4f7650ea2beb6e59bcbc.md",
       "title_zh": "屏幕阅读器测试",
       "summary_zh": "测试网页应用与屏幕阅读器的兼容性，确保无障碍支持"
@@ -2042,8 +2067,8 @@
       "path": "skills/find-skills",
       "ref": "main",
       "license": "MIT",
-      "stars": 41800,
-      "growth": 891,
+      "stars": 41807,
+      "growth": 899,
       "details_path": "data/skill-details/c75af3189b2bddf382d6.md",
       "title_zh": "发现技能",
       "summary_zh": "帮助用户发现和安装智能代理技能，扩展代理能力"
@@ -2072,8 +2097,8 @@
       "path": ".claude/skills/adopt",
       "ref": "main",
       "license": "MIT",
-      "stars": 41741,
-      "growth": 827,
+      "stars": 41745,
+      "growth": 831,
       "details_path": "data/skill-details/60472d7580753d8c56f4.md",
       "title_zh": "项目模板采纳",
       "summary_zh": "审计项目是否符合模板要求并生成迁移计划"
@@ -2087,8 +2112,8 @@
       "path": "",
       "ref": "main",
       "license": "MIT",
-      "stars": 39543,
-      "growth": 505,
+      "stars": 39544,
+      "growth": 506,
       "details_path": "data/skill-details/018251ca869f707e531d.md",
       "title_zh": "女娲造人术",
       "summary_zh": "创建可运行的认知操作系统，模拟人物的思考方式和行为"
@@ -2102,8 +2127,8 @@
       "path": "",
       "ref": "master",
       "license": "MIT",
-      "stars": 39502,
-      "growth": 466,
+      "stars": 39505,
+      "growth": 469,
       "details_path": "data/skill-details/ad03388bde035027ba4d.md",
       "title_zh": "书籍转技能工具",
       "summary_zh": "将书籍和文档转换为结构化的代理技能"
@@ -2117,8 +2142,8 @@
       "path": ".agents/skills/add-model-price",
       "ref": "main",
       "license": "NOASSERTION",
-      "stars": 38100,
-      "growth": 254,
+      "stars": 38102,
+      "growth": 256,
       "details_path": "data/skill-details/8ff03df0ae0bd9f22b8c.md",
       "title_zh": "模型价格更新",
       "summary_zh": "用于更新模型价格和LLM类型的技能"
@@ -2133,7 +2158,7 @@
       "ref": "main",
       "license": "Apache-2.0",
       "stars": 37035,
-      "growth": 262,
+      "growth": 263,
       "details_path": "data/skill-details/385a4763f3eab77c8215.md",
       "title_zh": "Windows DPAPI 密码提取",
       "summary_zh": "从Windows系统中提取和解密DPAPI保护的密码和凭据"
@@ -2147,8 +2172,8 @@
       "path": "skills/composition-patterns",
       "ref": "main",
       "license": "",
-      "stars": 35331,
-      "growth": 403,
+      "stars": 35332,
+      "growth": 405,
       "details_path": "data/skill-details/5132f5adf3d6e9afa4c3.md",
       "title_zh": "React 组合模式",
       "summary_zh": "提供灵活、可维护的 React 组件构建模式"
@@ -2162,8 +2187,8 @@
       "path": ".claude-plugin/skills/owasp-security",
       "ref": "main",
       "license": "MIT",
-      "stars": 34674,
-      "growth": 487,
+      "stars": 34672,
+      "growth": 488,
       "details_path": "data/skill-details/6099a9a0d1a65de87193.md",
       "title_zh": "全面OWASP安全技能",
       "summary_zh": "提供六项OWASP标准的安全指导，适合开发者学习Web应用、API、移动应用等安全知识"
@@ -2177,8 +2202,8 @@
       "path": "skills/seo-agentic",
       "ref": "main",
       "license": "MIT",
-      "stars": 34070,
-      "growth": 1628,
+      "stars": 34072,
+      "growth": 1631,
       "details_path": "data/skill-details/f72f9d4d24bc471b2e0c.md",
       "title_zh": "智能浏览器准备度",
       "summary_zh": "使网站可被AI浏览器访问和操作，提高网站的智能浏览器兼容性"
@@ -2207,8 +2232,8 @@
       "path": "",
       "ref": "main",
       "license": "MIT",
-      "stars": 33437,
-      "growth": 525,
+      "stars": 33439,
+      "growth": 526,
       "details_path": "data/skill-details/4a04c5519052969eaf8f.md",
       "title_zh": "前端幻灯片创建工具",
       "summary_zh": "创建动画丰富的HTML演示文稿，无需依赖其他库或工具"
@@ -2223,7 +2248,7 @@
       "ref": "main",
       "license": "Apache-2.0",
       "stars": 32599,
-      "growth": 114,
+      "growth": 115,
       "details_path": "data/skill-details/2939a90f49de61d05f7c.md"
     },
     {
@@ -2235,8 +2260,8 @@
       "path": "skills/apk-redteam-pipeline",
       "ref": "main",
       "license": "MIT",
-      "stars": 32300,
-      "growth": 8937,
+      "stars": 32325,
+      "growth": 8966,
       "details_path": "data/skill-details/3ab5208fc9e42d85e0cf.md",
       "title_zh": "Android 应用安全审计",
       "summary_zh": "自动化获取和分析 Android 应用包，提取敏感信息"
@@ -2250,8 +2275,8 @@
       "path": "",
       "ref": "master",
       "license": "MIT",
-      "stars": 31468,
-      "growth": 500,
+      "stars": 31469,
+      "growth": 501,
       "details_path": "data/skill-details/647393efbc5caa711db1.md",
       "title_zh": "花叔Design · Huashu-Design",
       "summary_zh": "花叔Design——用HTML做高保真原型、幻灯片、动画、可视化与专家评审。任何新设计100%先出三个方向初稿给用户选（指定风格/品牌也不豁免），选定后才执行。触发词：做原型、App原型、微信小程序、App Store宣传图/商店截图、PPT、幻灯片、动画、设计风格、评审、做个HTML页面、UI mockup、导出MP4/GIF、做个好看的。生产级Web App/需后端的系统不适用。"
@@ -2265,8 +2290,8 @@
       "path": "MemoryCore",
       "ref": "feat/server_team",
       "license": "NOASSERTION",
-      "stars": 31311,
-      "growth": 140,
+      "stars": 31312,
+      "growth": 141,
       "details_path": "data/skill-details/7d051b8e35125d0eebba.md",
       "title_zh": "OpenClaw记忆插件安装配置",
       "summary_zh": "用于在OpenClaw环境中安装、配置并验证记忆插件，实现本地长期记忆能力"
@@ -2310,8 +2335,8 @@
       "path": "",
       "ref": "main",
       "license": "AGPL-3.0",
-      "stars": 30750,
-      "growth": 322,
+      "stars": 30751,
+      "growth": 323,
       "details_path": "data/skill-details/b78ec3ca87d93c39ef73.md",
       "title_zh": "网页PPT生成",
       "summary_zh": "生成单文件HTML的横向翻页PPT，提供两种风格：电子杂志和瑞士国际主义"
@@ -2340,8 +2365,8 @@
       "path": "skills/doubao-skill-aitoearn",
       "ref": "main",
       "license": "MIT",
-      "stars": 28961,
-      "growth": 241,
+      "stars": 28962,
+      "growth": 242,
       "details_path": "data/skill-details/bece414fe75dd857673c.md",
       "title_zh": "全域内容运营助手",
       "summary_zh": "帮助用户创建、编辑和发布内容"
@@ -2385,8 +2410,8 @@
       "path": "skills/planning-with-files",
       "ref": "master",
       "license": "MIT",
-      "stars": 28322,
-      "growth": 102,
+      "stars": 28323,
+      "growth": 103,
       "details_path": "data/skill-details/e1f73accc25cfb651323.md",
       "title_zh": "基于文件的规划",
       "summary_zh": "使用持久的Markdown文件进行多步骤AI代理工作的规划"
@@ -2428,8 +2453,8 @@
       "path": "skills/architect",
       "ref": "main",
       "license": "MIT",
-      "stars": 25941,
-      "growth": 185,
+      "stars": 25942,
+      "growth": 186,
       "details_path": "data/skill-details/382dbf953d83ed7b6be4.md",
       "title_zh": "建筑设计师",
       "summary_zh": "根据简要描述生成建筑、楼层平面和空间设计"
@@ -2443,8 +2468,8 @@
       "path": "skills/ego-browser",
       "ref": "main",
       "license": "MIT",
-      "stars": 25774,
-      "growth": 1223,
+      "stars": 25780,
+      "growth": 1228,
       "details_path": "data/skill-details/1bff56a4f6a4c870d362.md",
       "title_zh": "自动化浏览器",
       "summary_zh": "用于打开和操作网站、填写表单、点击按钮等浏览器自动化任务"
@@ -2458,8 +2483,8 @@
       "path": "skills/ads/data-manager-api-audience-ingestion",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 25435,
-      "growth": 760,
+      "stars": 25436,
+      "growth": 762,
       "details_path": "data/skill-details/83f6cbefc6a110519b60.md",
       "title_zh": "数据管理API受众摄取",
       "summary_zh": "用于摄取和管理Google Ads和Display & Video 360受众数据的API技能"
@@ -2473,8 +2498,8 @@
       "path": "skills/egm-bootstrap",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 24476,
-      "growth": 1433,
+      "stars": 24481,
+      "growth": 1438,
       "details_path": "data/skill-details/48eef0efaa899563470f.md",
       "title_zh": "自动创建和更新README文件",
       "summary_zh": "自动创建和更新项目目录下的README文件，支持多种编程语言和框架"
@@ -2488,8 +2513,8 @@
       "path": "",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 24143,
-      "growth": 1504,
+      "stars": 24150,
+      "growth": 1513,
       "details_path": "data/skill-details/7e7cf7e6fd24dc16a69c.md",
       "title_zh": "电影感产品视频制作",
       "summary_zh": "创建电影感产品视频，支持模板、自主创作和共同创作三种模式"
@@ -2503,8 +2528,8 @@
       "path": "tools/directory",
       "ref": "main",
       "license": "NOASSERTION",
-      "stars": 23891,
-      "growth": 2631,
+      "stars": 23898,
+      "growth": 2638,
       "details_path": "data/skill-details/66194bfeb39d8748c3b7.md",
       "title_zh": "Lemo-Opuscar短片制作",
       "summary_zh": "使用代码制作短片，支持多种风格，如油画、水彩、浮世绘等"
@@ -2518,8 +2543,8 @@
       "path": "skills/brag-slim",
       "ref": "main",
       "license": "MIT",
-      "stars": 23114,
-      "growth": 528,
+      "stars": 23116,
+      "growth": 530,
       "details_path": "data/skill-details/abd493e7e75b0ee27240.md",
       "title_zh": "项目推广视频生成",
       "summary_zh": "将项目目录或网站URL转换为短小的推广视频"
@@ -2623,8 +2648,8 @@
       "path": "plugins/openclaw",
       "ref": "main",
       "license": "MIT",
-      "stars": 19504,
-      "growth": 231,
+      "stars": 19505,
+      "growth": 232,
       "details_path": "data/skill-details/958efeb8a3f0be49633b.md",
       "title_zh": "SkillOpt-Sleep OpenClaw 参考适配",
       "summary_zh": "提供 SkillOpt-Sleep 与 OpenClaw 的参考适配，用于学习或移植 DeepSeek 包装器"
@@ -2638,8 +2663,8 @@
       "path": "skills/gsap-core",
       "ref": "main",
       "license": "MIT",
-      "stars": 19409,
-      "growth": 338,
+      "stars": 19410,
+      "growth": 339,
       "details_path": "data/skill-details/ef9a254810b0ae94476c.md",
       "title_zh": "GSAP Core 动画库",
       "summary_zh": "用于创建复杂动画和交互的 JavaScript 库"
@@ -2698,8 +2723,8 @@
       "path": "skills/alipay-upload",
       "ref": "main",
       "license": "MIT",
-      "stars": 17186,
-      "growth": 198,
+      "stars": 17187,
+      "growth": 200,
       "details_path": "data/skill-details/6b65443b9ded23973376.md",
       "title_zh": "支付宝生活号视频发布",
       "summary_zh": "使用 social-auto-upload 的 `sau alipay` 登录支付宝生活号并发布视频。Use when 用户要向支付宝生活号发布视频或检查创作账号状态。"
@@ -2728,8 +2753,8 @@
       "path": "skills/autoresearch",
       "ref": "main",
       "license": "MIT",
-      "stars": 16892,
-      "growth": 131,
+      "stars": 16893,
+      "growth": 132,
       "details_path": "data/skill-details/34f2770af82b469cc6a5.md",
       "title_zh": "自限自动研究",
       "summary_zh": "运行自限的研究循环，生成草稿报告，并可选地提出合并请求"
@@ -2743,9 +2768,11 @@
       "path": "resources/example-skills/docx",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 15950,
-      "growth": 63,
-      "details_path": "data/skill-details/39cd4154c02b886ef3b7.md"
+      "stars": 15951,
+      "growth": 64,
+      "details_path": "data/skill-details/39cd4154c02b886ef3b7.md",
+      "title_zh": "DOCX创建、编辑和分析",
+      "summary_zh": "用于创建、读取、编辑或操作Word文档（.docx文件）"
     },
     {
       "repo": "NanmiCoder/cc-haha",
@@ -2758,7 +2785,9 @@
       "license": "NOASSERTION",
       "stars": 15694,
       "growth": 154,
-      "details_path": "data/skill-details/fd0ed4acd3b23598491c.md"
+      "details_path": "data/skill-details/fd0ed4acd3b23598491c.md",
+      "title_zh": "版本发布公告生成",
+      "summary_zh": "根据项目release-notes生成微信群发布短文案和长图"
     },
     {
       "repo": "JuneYaooo/rea-video",
@@ -2769,8 +2798,8 @@
       "path": "skills/rea-video",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 15528,
-      "growth": 2060,
+      "stars": 15530,
+      "growth": 2064,
       "details_path": "data/skill-details/7afd701a561ec986a289.md",
       "title_zh": "rea-video：视频制作方式逆向拆解",
       "summary_zh": "逆向拆解一条视频是怎么做出来的——逐镜头判断实拍 / 影视片段 / AI 生成 / 3D 渲染 / 2D 动画 / 定格动画 / 代码模板渲染 / 录屏截图 / 静态图推拉 / 静帧，以及实拍是否经过 AI 加工（换脸、对口型、风格化），标出后期叠加层（逐句字幕时间轴、花字、标题、贴纸 / GIF / 表情包、画中画）和用户真实素材，拆解人声、背景音乐、音效（卡在哪个画面事件上）与剪辑节奏，并给出可执行的复刻方案（可用 capsule-"
@@ -2784,9 +2813,11 @@
       "path": "plugins/stitch-build/skills/react-components",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 15432,
-      "growth": 2359,
-      "details_path": "data/skill-details/094a3b9623ff83a89b59.md"
+      "stars": 15435,
+      "growth": 2363,
+      "details_path": "data/skill-details/094a3b9623ff83a89b59.md",
+      "title_zh": "将设计转换为React组件",
+      "summary_zh": "将Stitch设计转换为干净的React代码，确保代码质量和设计一致性"
     },
     {
       "repo": "Orchestra-Research/AI-Research-SKILLs",
@@ -2799,7 +2830,9 @@
       "license": "MIT",
       "stars": 14975,
       "growth": 148,
-      "details_path": "data/skill-details/1ae2b6d511b5d739e82f.md"
+      "details_path": "data/skill-details/1ae2b6d511b5d739e82f.md",
+      "title_zh": "自动研究编排",
+      "summary_zh": "用于AI研究项目的自动编排和管理，实现从文献调研到论文发表的全生命周期管理"
     },
     {
       "repo": "NevaMind-AI/memU",
@@ -2812,7 +2845,9 @@
       "license": "NOASSERTION",
       "stars": 14648,
       "growth": 10,
-      "details_path": "data/skill-details/b503091dbd1b863b5f44.md"
+      "details_path": "data/skill-details/b503091dbd1b863b5f44.md",
+      "title_zh": "安装 memU",
+      "summary_zh": "帮助代理安装或卸载 memU，并提供相应的配置指南"
     },
     {
       "repo": "krillinai/OpenCreator",
@@ -2825,7 +2860,9 @@
       "license": "Apache-2.0",
       "stars": 14640,
       "growth": 107,
-      "details_path": "data/skill-details/396e66d335f021ef3372.md"
+      "details_path": "data/skill-details/396e66d335f021ef3372.md",
+      "title_zh": "KrillinAI 命令行工具",
+      "summary_zh": "用于构建和操作KrillinAI的命令行接口，支持多种命令和输出解析"
     },
     {
       "repo": "janestreet/agent_skills",
@@ -2836,9 +2873,11 @@
       "path": "socratic-tutor",
       "ref": "master",
       "license": "MIT",
-      "stars": 13931,
-      "growth": 2093,
-      "details_path": "data/skill-details/b37745de1d162c4d6fef.md"
+      "stars": 13937,
+      "growth": 2100,
+      "details_path": "data/skill-details/b37745de1d162c4d6fef.md",
+      "title_zh": "苏格拉底导师",
+      "summary_zh": "通过提问帮助用户掌握特定话题，提供诊断、练习和评估"
     },
     {
       "repo": "kajisho5/ffmpeg-skill",
@@ -2849,9 +2888,11 @@
       "path": "",
       "ref": "main",
       "license": "MIT",
-      "stars": 13521,
-      "growth": 2294,
-      "details_path": "data/skill-details/810733bbe50389190bed.md"
+      "stars": 13525,
+      "growth": 2299,
+      "details_path": "data/skill-details/810733bbe50389190bed.md",
+      "title_zh": "视频音频编辑",
+      "summary_zh": "使用FFmpeg编辑视频和音频，支持剪切、合并、加速、字幕、水印等功能"
     },
     {
       "repo": "kangarooking/cangjie-skill",
@@ -2862,8 +2903,8 @@
       "path": "",
       "ref": "main",
       "license": "MIT",
-      "stars": 13501,
-      "growth": 173,
+      "stars": 13502,
+      "growth": 174,
       "details_path": "data/skill-details/c99bb618dc5e1a618ccf.md",
       "title_zh": "cangjie-skill — 把一本书蒸馏成一组可执行 skills 的元 skill",
       "summary_zh": "Distill a book, long-video transcript, podcast, course, or interview into a coherent set of executable skills. Use when the user asks to \"拆书\" / \"蒸馏一本书\" / \"把 XX 书做成 skill\" / \"把这个视频/播客/课程蒸馏成 skill\" / \"turn a book or video"
@@ -2877,9 +2918,11 @@
       "path": "skills/genoffice",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 13253,
-      "growth": 296,
-      "details_path": "data/skill-details/3adad913ffdd85c73d8a.md"
+      "stars": 13254,
+      "growth": 297,
+      "details_path": "data/skill-details/3adad913ffdd85c73d8a.md",
+      "title_zh": "GenOffice 命令行工具",
+      "summary_zh": "创建、转换、读取和编辑 Office 文档"
     },
     {
       "repo": "jakubkrehel/skills",
@@ -2890,9 +2933,11 @@
       "path": "skills/afk",
       "ref": "main",
       "license": "MIT",
-      "stars": 13195,
-      "growth": 389,
-      "details_path": "data/skill-details/160b91f0ac1c8e6256ae.md"
+      "stars": 13197,
+      "growth": 391,
+      "details_path": "data/skill-details/160b91f0ac1c8e6256ae.md",
+      "title_zh": "自动项目改进",
+      "summary_zh": "自动探索和改进项目，生成新想法并构建在本地分支，留下报告"
     },
     {
       "repo": "erkamyaman/rust-anything",
@@ -2903,9 +2948,11 @@
       "path": "skills/rust-anything",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 12870,
-      "growth": 3144,
-      "details_path": "data/skill-details/82f754708e410abd257d.md"
+      "stars": 12875,
+      "growth": 3150,
+      "details_path": "data/skill-details/82f754708e410abd257d.md",
+      "title_zh": "Rust迁移工具",
+      "summary_zh": "将其他语言迁移到Rust，支持多种语言和CLI工具"
     },
     {
       "repo": "gamedev-skills/awesome-gamedev-agent-skills",
@@ -2916,9 +2963,11 @@
       "path": "skills/disciplines/ai-behavior-trees-utility-ai",
       "ref": "main",
       "license": "Apache-2.0",
-      "stars": 12788,
-      "growth": 1435,
-      "details_path": "data/skill-details/eb8bf6af80d4c5bf524d.md"
+      "stars": 12797,
+      "growth": 1444,
+      "details_path": "data/skill-details/eb8bf6af80d4c5bf524d.md",
+      "title_zh": "行为树和效用AI",
+      "summary_zh": "用于创建智能代理的行为树和效用AI框架，实现决策和动作选择"
     },
     {
       "repo": "tw93/Kami",

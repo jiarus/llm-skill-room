@@ -183,10 +183,10 @@
       "ids": [
         "github-image-generation-67e564caea"
       ],
-      "checked": "2026-12-02T09:41Z",
+      "checked": "2026-12-02T10:01Z",
       "pinned": true,
       "automatic": true,
-      "stars": 48173
+      "stars": 48174
     },
     "https://github.com/librechat-ai/librechat/tree/main/.claude/skills/codebase-design": {
       "commit": "bb99552a252732dc4f50f37eff037982c0a7e0ba",
@@ -213,98 +213,99 @@
       "ids": [
         "github-adopt-dfa7c2a3b1"
       ],
-      "checked": "2026-12-02T08:17Z",
+      "checked": "2026-12-02T10:01Z",
       "pinned": false,
       "automatic": true,
-      "stars": 41732
+      "stars": 41745
     },
     "https://github.com/vercel-labs/skills/tree/main/skills/find-skills": {
       "commit": "e097e34892e30a76539f93a228a84a321321c2f7",
       "ids": [
         "github-find-skills-3f70a05bd3"
       ],
-      "checked": "2026-12-02T08:17Z",
+      "checked": "2026-12-02T10:01Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 41808
     },
     "https://github.com/virgiliojr94/book-to-skill/blob/master/SKILL.md": {
       "commit": "b4af10bce50fdbcc996e02a7e86c6b3c39e0a6d2",
       "ids": [
         "github-book-to-skill-0f73b4294c"
       ],
-      "checked": "2026-12-02T08:17Z",
+      "checked": "2026-12-02T10:01Z",
       "pinned": false,
       "automatic": true,
-      "stars": 39498
+      "stars": 39505
     },
     "https://github.com/langfuse/langfuse/tree/main/.agents/skills/add-model-price": {
-      "commit": "896d83e7f7b0887a54e6d3d7807ca5a2d1c6088e",
+      "commit": "f13c8da90a46455c267f7d34bc6071811c8ea895",
       "ids": [
         "github-add-model-price-1c4428d013"
       ],
-      "checked": "2026-12-02T08:17Z",
+      "checked": "2026-12-02T10:01Z",
       "pinned": false,
-      "automatic": true,
-      "stars": 38096
+      "automatic": true
     },
     "https://github.com/mukul975/anthropic-cybersecurity-skills/tree/main/skills/abusing-dpapi-for-credential-access": {
       "commit": "54a798831d2266a3ca61ce68a7acb80b81160d57",
       "ids": [
         "github-abusing-dpapi-for-credential-access-9c5d29f4ee"
       ],
-      "checked": "2026-12-02T08:17Z",
+      "checked": "2026-12-02T10:01Z",
       "pinned": false,
       "automatic": true,
-      "stars": 37032
+      "stars": 37034
     },
     "https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns": {
       "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
       "ids": [
         "github-vercel-composition-patterns-732bc226fa"
       ],
-      "checked": "2026-12-02T08:17Z",
+      "checked": "2026-12-02T10:01Z",
       "pinned": false,
       "automatic": true,
-      "stars": 35330
+      "stars": 35332
     },
     "https://github.com/agricidaniel/claude-seo/tree/main/skills/seo-agentic": {
       "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
       "ids": [
         "github-seo-agentic-3c090dd093"
       ],
-      "checked": "2026-12-02T08:17Z",
+      "checked": "2026-12-02T10:01Z",
       "pinned": false,
       "automatic": true,
-      "stars": 34058
+      "stars": 34074
     },
     "https://github.com/zarazhangrui/frontend-slides/blob/main/SKILL.md": {
       "commit": "9906a34d640d2111f724544cbc50f7f130569ae1",
       "ids": [
         "github-frontend-slides-f3374f15cc"
       ],
-      "checked": "2026-12-02T08:17Z",
+      "checked": "2026-12-02T10:01Z",
       "pinned": false,
       "automatic": true,
-      "stars": 33428
+      "stars": 33439
     },
     "https://github.com/googleworkspace/cli/tree/main/skills/gws-admin-reports": {
       "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
       "ids": [
         "github-gws-admin-reports-15fbaacdd5"
       ],
-      "checked": "2026-12-02T08:17Z",
+      "checked": "2026-12-02T10:01Z",
       "pinned": false,
       "automatic": true,
-      "stars": 32599
+      "stars": 32600
     },
     "https://github.com/elementalsouls/claude-bughunter/tree/main/skills/apk-redteam-pipeline": {
       "commit": "d7fd6ce39697d6b7f1c2aa777eb3d732e3908be4",
       "ids": [
         "github-apk-redteam-pipeline-22cfe3d747"
       ],
-      "checked": "2026-12-02T08:17Z",
+      "checked": "2026-12-02T10:01Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 32335
     },
     "https://github.com/alirezarezvani/claude-skills/tree/main/loop-library": {
       "commit": "b0f2dfc1c27038155a910f7bc045d68b6e583a93",
@@ -371,7 +372,7 @@
       "ids": [
         "github-baoyu-article-illustrator-f07e0ddc5d"
       ],
-      "checked": "2026-12-02T09:41Z",
+      "checked": "2026-12-02T10:01Z",
       "pinned": true,
       "automatic": true,
       "stars": 28150
@@ -589,10 +590,10 @@
       "ids": [
         "github-socratic-tutor-4f6632214f"
       ],
-      "checked": "2026-12-02T08:02Z",
+      "checked": "2026-12-02T10:01Z",
       "pinned": false,
       "automatic": true,
-      "stars": 13913
+      "stars": 13937
     },
     "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/ai-behavior-trees-utility-ai": {
       "commit": "93d39af1870675611f2542b4aa417cd42b2314a0",
@@ -628,7 +629,7 @@
       "ids": [
         "github-odyssey-skill-2193abb110"
       ],
-      "checked": "2026-12-02T09:41Z",
+      "checked": "2026-12-02T10:01Z",
       "pinned": true,
       "automatic": false,
       "stars": 45
@@ -638,37 +639,37 @@
       "ids": [
         "github-humanizer-zh-0869d4eb32"
       ],
-      "checked": "2026-12-02T09:41Z",
+      "checked": "2026-12-02T10:01Z",
       "pinned": true,
       "automatic": false,
-      "stars": 24212
+      "stars": 24216
     },
     "https://github.com/kangarooking/cangjie-skill": {
       "commit": "a28de55ba881b9928956a55048f743f7a9e3b23e",
       "ids": [
         "github-cangjie-skill-ec854c467e"
       ],
-      "checked": "2026-12-02T09:41Z",
+      "checked": "2026-12-02T10:01Z",
       "pinned": true,
       "automatic": false,
-      "stars": 13501
+      "stars": 13502
     },
     "https://github.com/op7418/guizang-ppt-skill": {
       "commit": "93d21bf4a73a851907a6eb00acbf30618236667a",
       "ids": [
         "github-guizang-ppt-skill-b843ea430f"
       ],
-      "checked": "2026-12-02T09:41Z",
+      "checked": "2026-12-02T10:01Z",
       "pinned": true,
       "automatic": false,
-      "stars": 30750
+      "stars": 30751
     },
     "https://github.com/garrytan/gstack/blob/main/SKILL.md": {
-      "commit": "69db874808530954652f6a669b3625242a5e8ea5",
+      "commit": "63000abdb9250abc5d489c5cc578514bf15088cb",
       "ids": [
         "github-gstack-866116d917"
       ],
-      "checked": "2026-12-02T08:02Z",
+      "checked": "2026-12-02T10:01Z",
       "pinned": false,
       "automatic": true
     }
@@ -792,7 +793,8 @@
       "archive": "github-accessibility-engineering-490da3b83f-e997ac5b9a74.zip",
       "stars": 121941,
       "title_zh": "无障碍工程",
-      "summary_zh": "审计和修复界面中的无障碍问题，确保WCAG 2.2 AA合规"
+      "summary_zh": "审计和修复界面中的无障碍问题，确保WCAG 2.2 AA合规",
+      "details_zh": "## 概述\n\n可访问性不是一个抛光步骤 —— 它是许多司法管辖区的法律要求、工程质量标准和交付的先决条件。这个技能审计现有的接口，整理发现的内容，并修复已验证的违规。目标是通过自动化工具和手动测试支持的WCAG 2.2 AA合规性。\n\n## 何时使用\n\n- 在需要可访问性审计的用户面向变化之前\n- 当报告了a11y问题（例如“屏幕阅读器无法读取此内容”，“键盘导航破坏”）\n- 当对现有接口进行合规性审计时\n- 当整理axe-core或pa11y发现时\n- 当修复已验证的可访问性违规时\n\n**不要**用于从头开始构建新的UI组件；对于构造指导，请使用`frontend-ui-engineering`。不要用于后端更改、CLI或没有UI输出的库代码。\n\n## 工作流\n\n### 阶段1：路由新UI工作\n\n对于组件构造、交互模式和焦点管理指导，请使用`../frontend-ui-engineering/SKILL.md`。不要在这里重申该技能。一旦接口存在并需要审计或修复，请返回到此工作流。\n\n### 阶段2：运行自动审计\n\n按照以下顺序执行可访问性检查：\n\n```bash\n# 通过固定@axe-core/cli（axe-core包不带CLI）的axe-core规则\nnpx --yes @axe-core/cli@4.13.0 http://localhost:3000 --exit\n\n# 为可访问性审计员保留JSON\nnpx --yes @axe-core/cli@4.13.0 http://localhost:3000 --dir ./a11y-reports --save axe.json\n\n# 固定pa11y用于HTML验证（通过HTML_CodeSniffer的WCAG2AA规则）\nnpx --yes pa11y@9.1.1 http://localhost:3000\n```\n\n对于组合报告，请相对于此技能的目录解决[scripts/audit-a11y.sh](scripts/audit-a11y.sh)，然后运行`bash \"<absolute-skill-directory>/scripts/audit-a11y.sh\" url <url> --json`。将`<absolute-skill-directory>`替换为加载此`SKILL.md`的目录的绝对路径；插件或每个技能的安装可能会将其放在被审计的项目之外。它运行两个固定工具，记录它们的状态和版本，并且如果任一工具未产生有效报告，则失败，而不是报告干净的结果。\n\n查看按严重程度分组的违规行为：\n- **关键** —— 完全阻止屏幕阅读器访问（信息图像缺少alt文本，空按钮）\n- **严重** —— 使内容难以或无法访问（对比度低，缺少标签）\n- **中等** —— 引起混淆或额外努力（标题级别跳过，冗余的ARIA）\n- **次要** —— 容貌或渐进增强（内部元素缺少lang属性）\n\n对于每个违规行为，通过在浏览器中检查元素来验证它是一个真正的问题（而不是假阳性）。\n\n### 阶段3：手动测试\n\n\n\n自动检查是一个烟雾测试，而不是符合性证明。手动完成审计。\n\n**键盘审计：**\n1. 通过每个交互元素 - 你能看到你在哪里吗？\n2. 使用 Enter/Space 激活按钮和链接\n3. 使用 Escape 关闭模态窗口\n4. 使用箭头键导航列表\n5. 验证没有键盘陷阱存在\n\n**屏幕阅读器审计（macOS上的VoiceOver，Windows上的NVDA）：**\n1. 按标题导航（VoiceOver：Ctrl+Option+Cmd+H）- 结构是否合乎逻辑？\n2. 按区域导航（打开轮子以Ctrl+Option+U，选择区域）- 区域是否标记？\n3. 按链接导航（打开轮子以Ctrl+Option+U，选择链接）- 链接描述是否在上下文中有意义？\n4. 与表单交互 - 标签是否被宣布？ 错误消息是否被读取？\n5. 导航动态更新 - 更改是否被宣布？\n\n**视觉审计：**\n1. 验证颜色对比度（4.5:1 文本，3:1 大文本，3:1 UI 组件）\n2. 将缩放至 200% - 布局是否破坏或重叠？\n3. 使用强制颜色/高对比度模式（Windows 高对比度）测试\n4. 减少运动（prefers-reduced-motion）- 动画是否被禁用？\n5. 测试焦点可见性 - 焦点环是否在所有背景下可见？\n\n### 第 4 阶段：修复违规\n\n对于每个发现，按顺序应用补救措施：\n\n1. **修复根源** - 用 `<button>` 替换 `<div>`，添加 `<label>`，设置 `alt` 文本\n2. **添加 ARIA 作为桥梁** - 如果本机 HTML 不能表达模式，添加 ARIA 属性\n3. **测试修复** - 重新运行自动检查和手动验证\n\n将可访问性检查清单 (`references/shared/accessibility-checklist.md`) 作为最低基线应用。\n\n## 常见理性化\n\n\n\n| 合理化 | 现实 |\n|---|---|\n| \"稍后再解决无障碍问题\" | 延迟的修复会在组件中累积并可能产生法律责任。在发布前进行审计。|\n| \"自动化工具已经捕获了所有问题\" | 自动化检查无法证明键盘或屏幕阅读器的行为。手动测试是必需的。|\n| \"屏幕阅读器用户是少数\" | 无障碍是要求，而不是使用份额的计算。键盘导航、字幕和清晰的结构也可以帮助用户在不同环境中。|\n| \"这是一个内部工具，不需要无障碍\" | 内部工具也受相同的法规约束。残疾员工和承包商需要访问。|\n| \"我只会在所有地方使用 aria-label\" | ARIA 是桥梁，而不是基础。首先使用语义 HTML。过度使用 ARIA 会产生维护负担并使情况恶化。|\n| \"设计系统处理无障碍\" | 设计系统提供无障碍的基本组件。您如何组合它们决定了结果是否无障碍。|\n| \"审计通过了 axe-core，所以我们完成了\" | 通过 axe-core 作为烟雾测试，然后使用屏幕阅读器和键盘进行测试。绿色的灯塔评分不是干净的健康状况。|\n\n## 红旗\n\n- 看起来可以点击但不能使用键盘焦点的元素|\n- 使用颜色作为状态的唯一指示器（红色表示错误，绿色表示成功）|\n- 删除焦点轮廓而没有可见的替代品|\n- 表单输入字段缺少标签|\n- 没有标题层次结构或跳过标题级别|\n- 空或未标记的按钮和链接|\n- 模态框不捕获焦点或在关闭时恢复焦点|\n- 有意义的图像缺少 `alt` 文本（或装饰性图像缺少 `alt=\"\"`）|\n- 触摸目标未满足 SC 2.5.8 的 24x24 CSS px 大小或间距要求且不符合例外（AA；44x44 是 AAA 目标，SC 2.5.5）|\n- 自动播放视频或音频且没有控制|\n- 文本对比度低（尤其是在悬停、禁用状态、占位符）|\n\n## 参见\n\n- `references/shared/accessibility-checklist.md` — WCAG 2.2 AA 快速参考|\n- `../frontend-ui-engineering/SKILL.md` — 从一开始构建无障碍组件|\n- `../../agents/accessibility-auditor.md` — 专用 a11y 审计人员用于深入审查|\n\n## 验证\n\n完成无障碍工作流程后：|\n\n\n\n- [ ] 自动审计通过，无严重或严重违规\n- [ ] 所有交互元素都可以使用键盘访问（Tab、Enter、Escape、箭头键）\n- [ ] 使用命名浏览器 + 辅助技术对屏幕阅读器导航进行了标题、地标和链接的验证（或记录为 `manual` 未经测试 —— 从不报告为已验证）\n- [ ] 焦点顺序与视觉顺序匹配\n- [ ] 颜色对比度通过 4.5:1 文本 / 3:1 大文本 / 3:1 UI 组件\n- [ ] 所有表单输入都有关联标签\n- [ ] 所有图像都有适当的 `alt` 文本\n- [ ] 动态内容更改被宣布（aria-live）\n- [ ] 页面在 200% 缩放时可用且无内容丢失\n- [ ] 触摸目标满足 SC 2.5.8 的 24x24 CSS 像素大小或间距要求，或规范性异常（AA）；44x44 是增强的 AAA 目标（SC 2.5.5）"
     },
     "github-career-ops-327ebeb71f": {
       "id": "github-career-ops-327ebeb71f",
@@ -989,7 +991,7 @@
       "license": "MIT",
       "url": "https://github.com/zhayujie/cowagent/tree/3d68cb79738cb1cf9d574c77539823ed8c9ef86f/skills/image-generation",
       "default_branch": "master",
-      "stars": 48173,
+      "stars": 48174,
       "archive": "github-image-generation-67e564caea-3d68cb79738c.zip",
       "title_zh": "图像生成",
       "summary_zh": "使用AI模型生成或编辑图像，支持多种模型和参数"
@@ -1041,7 +1043,7 @@
       "url": "https://github.com/donchitos/claude-code-game-studios/tree/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/skills/adopt",
       "default_branch": "main",
       "archive": "github-adopt-dfa7c2a3b1-abc0de79d6ce.zip",
-      "stars": 41732,
+      "stars": 41745,
       "title_zh": "项目模板采纳",
       "summary_zh": "审计项目是否符合模板要求并生成迁移计划"
     },
@@ -1057,7 +1059,7 @@
       "license": "MIT",
       "url": "https://github.com/vercel-labs/skills/tree/e097e34892e30a76539f93a228a84a321321c2f7/skills/find-skills",
       "default_branch": "main",
-      "stars": 41778,
+      "stars": 41808,
       "archive": "github-find-skills-3f70a05bd3-e097e34892e3.zip",
       "title_zh": "发现技能",
       "summary_zh": "帮助用户发现和安装智能代理技能，扩展代理能力"
@@ -1075,7 +1077,7 @@
       "url": "https://github.com/virgiliojr94/book-to-skill/tree/b4af10bce50fdbcc996e02a7e86c6b3c39e0a6d2",
       "default_branch": "master",
       "archive": "github-book-to-skill-0f73b4294c-b4af10bce50f.zip",
-      "stars": 39498,
+      "stars": 39505,
       "title_zh": "书籍转技能工具",
       "summary_zh": "将书籍和文档转换为结构化的代理技能"
     },
@@ -1087,12 +1089,12 @@
       "repo": "langfuse/langfuse",
       "path": ".agents/skills/add-model-price",
       "ref": "",
-      "commit": "896d83e7f7b0887a54e6d3d7807ca5a2d1c6088e",
+      "commit": "f13c8da90a46455c267f7d34bc6071811c8ea895",
       "license": "MIT",
-      "url": "https://github.com/langfuse/langfuse/tree/896d83e7f7b0887a54e6d3d7807ca5a2d1c6088e/.agents/skills/add-model-price",
+      "url": "https://github.com/langfuse/langfuse/tree/f13c8da90a46455c267f7d34bc6071811c8ea895/.agents/skills/add-model-price",
       "default_branch": "main",
-      "archive": "github-add-model-price-1c4428d013-896d83e7f7b0.zip",
-      "stars": 38096,
+      "stars": 38102,
+      "archive": "github-add-model-price-1c4428d013-f13c8da90a46.zip",
       "title_zh": "模型价格更新",
       "summary_zh": "用于更新模型价格和LLM类型的技能"
     },
@@ -1109,7 +1111,7 @@
       "url": "https://github.com/mukul975/anthropic-cybersecurity-skills/tree/54a798831d2266a3ca61ce68a7acb80b81160d57/skills/abusing-dpapi-for-credential-access",
       "default_branch": "main",
       "archive": "github-abusing-dpapi-for-credential-access-9c5d29f4ee-54a798831d22.zip",
-      "stars": 37032,
+      "stars": 37034,
       "title_zh": "Windows DPAPI 密码提取",
       "summary_zh": "从Windows系统中提取和解密DPAPI保护的密码和凭据"
     },
@@ -1126,7 +1128,7 @@
       "url": "https://github.com/vercel-labs/agent-skills/tree/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/composition-patterns",
       "default_branch": "main",
       "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
-      "stars": 35330
+      "stars": 35332
     },
     "github-seo-agentic-3c090dd093": {
       "id": "github-seo-agentic-3c090dd093",
@@ -1141,7 +1143,7 @@
       "url": "https://github.com/agricidaniel/claude-seo/tree/b209a0976b2bf5b1363c537c2505a53c2680316f/skills/seo-agentic",
       "default_branch": "main",
       "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
-      "stars": 34058
+      "stars": 34074
     },
     "github-frontend-slides-f3374f15cc": {
       "id": "github-frontend-slides-f3374f15cc",
@@ -1156,7 +1158,7 @@
       "url": "https://github.com/zarazhangrui/frontend-slides/tree/9906a34d640d2111f724544cbc50f7f130569ae1",
       "default_branch": "main",
       "archive": "github-frontend-slides-f3374f15cc-9906a34d640d.zip",
-      "stars": 33428,
+      "stars": 33439,
       "title_zh": "前端幻灯片创建工具",
       "summary_zh": "创建动画丰富的HTML演示文稿，无需依赖其他库或工具"
     },
@@ -1173,7 +1175,7 @@
       "url": "https://github.com/googleworkspace/cli/tree/8e945eed02a8230af122ec6247cc218d28c1f1ce/skills/gws-admin-reports",
       "default_branch": "main",
       "archive": "github-gws-admin-reports-15fbaacdd5-8e945eed02a8.zip",
-      "stars": 32599
+      "stars": 32600
     },
     "github-apk-redteam-pipeline-22cfe3d747": {
       "id": "github-apk-redteam-pipeline-22cfe3d747",
@@ -1187,7 +1189,7 @@
       "license": "MIT",
       "url": "https://github.com/elementalsouls/claude-bughunter/tree/d7fd6ce39697d6b7f1c2aa777eb3d732e3908be4/skills/apk-redteam-pipeline",
       "default_branch": "main",
-      "stars": 32203,
+      "stars": 32335,
       "archive": "github-apk-redteam-pipeline-22cfe3d747-d7fd6ce39697.zip",
       "title_zh": "Android 应用安全审计",
       "summary_zh": "自动化获取和分析 Android 应用包，提取敏感信息"
@@ -1221,7 +1223,7 @@
       "license": null,
       "url": "https://github.com/op7418/guizang-ppt-skill/tree/93d21bf4a73a851907a6eb00acbf30618236667a",
       "default_branch": "main",
-      "stars": 30750,
+      "stars": 30751,
       "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
       "title_zh": "网页PPT生成",
       "summary_zh": "生成单文件HTML的横向翻页PPT，提供两种风格：电子杂志和瑞士国际主义"
@@ -1573,7 +1575,9 @@
       "url": "https://github.com/eigent-ai/eigent/tree/aebffc0ef4d080232688876b1e6515646c049b05/resources/example-skills/docx",
       "default_branch": "main",
       "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
-      "stars": 15950
+      "stars": 15950,
+      "title_zh": "DOCX创建、编辑和分析",
+      "summary_zh": "用于创建、读取、编辑或操作Word文档（.docx文件）"
     },
     "github-react-components-e0eb24d73f": {
       "id": "github-react-components-e0eb24d73f",
@@ -1603,7 +1607,9 @@
       "url": "https://github.com/orchestra-research/ai-research-skills/tree/773a52944ba4747a18bd4ae9ade53fff041adcbc/0-autoresearch-skill",
       "default_branch": "main",
       "archive": "github-autoresearch-efa61f3393-773a52944ba4.zip",
-      "stars": 14974
+      "stars": 14974,
+      "title_zh": "自动研究编排",
+      "summary_zh": "用于AI研究项目的自动编排和管理，实现从文献调研到论文发表的全生命周期管理"
     },
     "github-install-memu-dfbf800c07": {
       "id": "github-install-memu-dfbf800c07",
@@ -1618,7 +1624,9 @@
       "url": "https://github.com/nevamind-ai/memu/tree/4d5167a513014b9743b0113b2f218633c41863d1",
       "default_branch": "main",
       "link_reason": "这个技能包的文件结构或大小超出镜像范围。",
-      "stars": 14648
+      "stars": 14648,
+      "title_zh": "安装 memU",
+      "summary_zh": "帮助代理安装或卸载 memU，并提供相应的配置指南"
     },
     "github-cangjie-skill-ec854c467e": {
       "id": "github-cangjie-skill-ec854c467e",
@@ -1632,7 +1640,7 @@
       "license": "MIT",
       "url": "https://github.com/kangarooking/cangjie-skill/tree/a28de55ba881b9928956a55048f743f7a9e3b23e",
       "default_branch": "main",
-      "stars": 13501,
+      "stars": 13502,
       "link_reason": "这个技能包的文件结构或大小超出镜像范围。",
       "title_zh": "cangjie-skill — 把一本书蒸馏成一组可执行 skills 的元 skill",
       "summary_zh": "Distill a book, long-video transcript, podcast, course, or interview into a coherent set of executable skills. Use when the user asks to \"拆书\" / \"蒸馏一本书\" / \"把 XX 书做成 skill\" / \"把这个视频/播客/课程蒸馏成 skill\" / \"turn a book or video"
@@ -1650,7 +1658,9 @@
       "url": "https://github.com/jakubkrehel/skills/tree/672ae44ace6aaed65b86cbb1e2fd6fbea0e79578/skills/afk",
       "default_branch": "main",
       "archive": "github-afk-1c4a8ae569-672ae44ace6a.zip",
-      "stars": 13194
+      "stars": 13194,
+      "title_zh": "自动项目改进",
+      "summary_zh": "自动探索和改进项目，生成新想法并构建在本地分支，留下报告"
     },
     "github-socratic-tutor-4f6632214f": {
       "id": "github-socratic-tutor-4f6632214f",
@@ -1665,7 +1675,9 @@
       "url": "https://github.com/janestreet/agent_skills/tree/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor",
       "default_branch": "master",
       "archive": "github-socratic-tutor-4f6632214f-45a7e47ad18b.zip",
-      "stars": 13913
+      "stars": 13937,
+      "title_zh": "苏格拉底导师",
+      "summary_zh": "通过提问帮助用户掌握特定话题，提供诊断、练习和评估"
     },
     "github-ai-behavior-trees-utility-ai-b2b4fb8590": {
       "id": "github-ai-behavior-trees-utility-ai-b2b4fb8590",
@@ -1712,7 +1724,9 @@
       "url": "https://github.com/erkamyaman/rust-anything/tree/a5ae350d7949b468e0be31f8b5c064027c34beef/skills/rust-anything",
       "default_branch": "main",
       "stars": 12870,
-      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。"
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "title_zh": "Rust迁移工具",
+      "summary_zh": "将其他语言迁移到Rust，支持多种语言和CLI工具"
     },
     "github-odyssey-skill-2193abb110": {
       "id": "github-odyssey-skill-2193abb110",
@@ -1727,7 +1741,9 @@
       "url": "https://github.com/yaosiyuuu6/odyssey-skill/tree/ccda0cce655b07ff5c3920c67a77b6e3817f7755/odyssey-skill",
       "default_branch": "main",
       "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
-      "stars": 45
+      "stars": 45,
+      "title_zh": "奥德赛 Skill",
+      "summary_zh": "提供人生决策参考和建议"
     },
     "github-humanizer-zh-0869d4eb32": {
       "id": "github-humanizer-zh-0869d4eb32",
@@ -1742,7 +1758,7 @@
       "url": "https://github.com/op7418/humanizer-zh/tree/f4518a8eab97b8bfebc66a89d34320a89bef6930",
       "default_branch": "main",
       "archive": "github-humanizer-zh-0869d4eb32-f4518a8eab97.zip",
-      "stars": 24212
+      "stars": 24216
     },
     "github-gstack-866116d917": {
       "id": "github-gstack-866116d917",
@@ -1752,14 +1768,12 @@
       "repo": "garrytan/gstack",
       "path": "",
       "ref": "",
-      "commit": "69db874808530954652f6a669b3625242a5e8ea5",
+      "commit": "63000abdb9250abc5d489c5cc578514bf15088cb",
       "license": "MIT",
-      "url": "https://github.com/garrytan/gstack/tree/69db874808530954652f6a669b3625242a5e8ea5",
+      "url": "https://github.com/garrytan/gstack/tree/63000abdb9250abc5d489c5cc578514bf15088cb",
       "default_branch": "main",
-      "stars": 143217,
-      "archive": "github-gstack-866116d917-69db87480853.zip",
-      "title_zh": "Gstack 路由技能",
-      "summary_zh": "根据请求路由到相应的 Gstack 技能，如规划、审查、QA、发布、文档、安全或设计"
+      "stars": 143226,
+      "archive": "github-gstack-866116d917-63000abdb925.zip"
     }
   }
 }

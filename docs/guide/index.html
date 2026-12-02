@@ -3,38 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
-<meta name="description" content="持续更新 GitHub 热门 AI 技能，提供中文说明、技能包下载和豆包安装指南。">
+<meta name="description" content="中文精选 AI 技能。复制一条带安装说明的消息，发给豆包或任意 AI 即可使用。">
 <meta name="theme-color" content="#f8fafb">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
-<title>豆包怎么用 · 大模型技能合集</title>
-<link rel="stylesheet" href="../assets/styles.css?v=858c31b43b10">
+<title>使用方法 · 大模型技能合集</title>
+<link rel="stylesheet" href="../assets/styles.css?v=4e02426efc02">
 <link rel="icon" href="../assets/favicon.png" type="image/png">
-<script defer src="../assets/app.js?v=7319397e2b2f"></script>
+<script defer src="../assets/app.js?v=c4c67a4ad2ea"></script>
 </head>
 <body data-page="guide">
 <a class="skip" href="#main">跳到主要内容</a>
 <header class="topbar"><div class="wrap header-inner">
 <a class="brand" href="../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
-<nav class="site-nav" aria-label="主导航"><a href="../">本周精选</a><a href="../catalog/">技能库</a><a href="../guide/" aria-current="page">豆包上手</a></nav>
+<nav class="site-nav" aria-label="主导航"><a href="../">本周精选</a><a href="../catalog/">技能库</a><a href="../guide/" aria-current="page">使用方法</a></nav>
 </div></header>
-<main id="main"><div class="wrap narrow content-page guide-page">
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p><div class="wrap narrow content-page guide-page">
 <header class="guide-masthead">
-<p class="edition-label">QUICK START / 豆包</p>
-<h1>给豆包一个新技能。</h1>
-<p>最简单：复制技能链接，发到豆包对话里，粘贴并发送。</p>
+<p class="edition-label">使用方法 <span>QUICK START</span></p>
+<h1>把技能交给常用的 AI。</h1>
+<p>在技能详情页点「复制给 AI」，把消息发给豆包或任意 AI 对话。安装说明和技能地址会一起复制。</p>
 <div class="guide-actions">
-<a class="button button-primary" href="https://www.doubao.com/">打开豆包</a>
-<a class="guide-inline-link" href="../catalog/">浏览技能库</a>
+<a class="button button-primary" href="../catalog/">挑一个技能</a>
+<a class="guide-inline-link" href="../catalog/?import=1">收录一个新技能 ↗</a>
 </div>
 </header>
 <section class="guide-section">
-<div class="guide-section-heading"><p class="eyebrow">手机 / 电脑</p><h2>在聊天里直接使用</h2></div>
+<div class="guide-section-heading"><p class="eyebrow">最简单的用法</p><h2>复制 · 粘贴 · 开始使用</h2></div>
 <ol class="guide-steps">
-<li><h3>复制技能链接</h3><p>打开技能详情页，点「安装到豆包」，再点「复制消息给豆包」。</p></li>
-<li><h3>发给豆包</h3><p>在豆包 App 或电脑网页打开任意对话，粘贴并发送，接着告诉豆包你要做什么。</p></li>
+<li><h3>选一个技能</h3><p>按用途浏览，打开你想使用的技能详情。</p></li>
+<li><h3>点「复制给 AI」</h3><p>复制内容已包含安装说明和技能地址。</p></li>
+<li><h3>发到 AI 对话</h3><p>打开豆包、ChatGPT 或其他 AI，粘贴发送，再说你要完成什么。</p></li>
 </ol>
 </section>
+<section class="guide-section guide-generator" aria-labelledby="prompt-generator-heading">
+<div class="guide-section-heading"><p class="eyebrow">随手可用</p><h2 id="prompt-generator-heading">已有技能链接？</h2></div>
+<p class="guide-generator-intro">粘贴本站或 GitHub 的技能地址，生成可直接发给 AI 的消息。</p>
+<form id="skill-prompt-form">
+<label for="skill-prompt-input">技能地址</label>
+<div class="link-fields guide-generator-fields">
+<input id="skill-prompt-input" type="url" inputmode="url" autocomplete="url" placeholder="https://github.com/作者/技能仓库" required>
+<button class="button button-primary" type="submit">生成消息</button>
+</div>
+</form>
+<p id="skill-prompt-status" class="guide-generator-status" aria-live="polite"></p>
+<div id="skill-prompt-result" class="guide-prompt-result" hidden>
+<p>发给 AI 的消息</p>
+<pre data-prompt-preview></pre>
+<button class="button button-primary" type="button" data-copy-text="" data-prompt-copy>复制指令</button>
+</div>
+</section>
+<details class="guide-help">
+<summary>AI 打不开链接时怎么办？</summary>
+<p>在技能详情页下载技能包，上传到当前 AI 对话，再发送消息：「请读取并安装这个技能包，然后用它帮我完成接下来的任务。」</p>
+</details>
 </div>
 </main>
 <footer class="footer"><div class="wrap footer-inner">
