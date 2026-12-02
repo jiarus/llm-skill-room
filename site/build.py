@@ -525,9 +525,7 @@ def home_recommendations(skills, imported_state):
     }
     # Keep the requested Odyssey skill visible, then show other high-interest Chinese skills.
     for item in HOME_RECOMMENDATIONS:
-        skill = by_repo.get(item["repo"].casefold())
-        if skill and skill.get("id") in pinned_ids:
-            add(skill, item)
+        add(by_repo.get(item["repo"].casefold()), item)
         if len(selected) >= 4:
             return selected
 
