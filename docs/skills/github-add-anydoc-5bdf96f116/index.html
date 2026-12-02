@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>Add AnyDoc · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=4fc63a476285">
+<link rel="stylesheet" href="../../assets/styles.css?v=7539b15117a0">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=ee49dfe5a3c1"></script>
+<script defer src="../../assets/app.js?v=80d14947c698"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -28,14 +28,14 @@
 <div class="detail-actions"><a class="button button-primary" download href="../../downloads/github-add-anydoc-5bdf96f116-2867883a4b4b.zip">下载技能包</a><button class="button button-outline" type="button" data-open-doubao data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-add-anydoc-5bdf96f116/" title="复制本站技能地址并打开豆包工作">安装到豆包</button><button class="copy-link" type="button" data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-add-anydoc-5bdf96f116/">复制本站链接</button><button class="copy-link" type="button" data-copy-text="https://github.com/nanocoai/nanoclaw/tree/2867883a4b4b09f72614a620318d213542c50c50/.claude/skills/add-anydoc">复制 GitHub 链接</button></div>
 <p id="copy-status" class="sr-only" aria-live="polite"></p>
 </section>
-<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="nanocoai/nanoclaw" data-star-count="31196" data-chart-mode="detail">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="nanocoai/nanoclaw" data-star-count="31199" data-chart-mode="detail">
 <header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>3.1万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="nanocoai/nanoclaw GitHub 星标增长曲线">
 <defs><linearGradient id="star-area-7e8b2418" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
 <header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/nanocoai/nanoclaw/blob/2867883a4b4b09f72614a620318d213542c50c50/.claude/skills/add-anydoc/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
-<div class="skill-doc-body"><p>Install one pinned CLI and one focused container skill. Keep document conversion inside the agent container; do not change NanoClaw&#x27;s attachment pipeline or add credentials, an MCP server, or a hosted parser.</p><h3>Preflight</h3><ol><li>Read <code>CONTRIBUTING.md</code>, <code>docs/skill-guidelines.md</code>, and the supply-chain section of <code>docs/SECURITY.md</code>.</li><li>Run this check against the official npm registry before changing files:</li></ol><pre><code>   curl -fsSL &quot;https://registry.npmjs.org/@firecrawl%2Fanydoc&quot; | node -e &#x27;
+<div class="skill-doc-body"><p>Install one pinned CLI and one focused container skill. Keep document conversion inside the agent container; do not change NanoClaw&#x27;s attachment pipeline or add credentials, an MCP server, or a hosted parser.</p><h4>Preflight</h4><ol><li>Read <code>CONTRIBUTING.md</code>, <code>docs/skill-guidelines.md</code>, and the supply-chain section of <code>docs/SECURITY.md</code>.</li><li>Run this check against the official npm registry before changing files:</li></ol><pre><code class="language-bash">   curl -fsSL &quot;https://registry.npmjs.org/@firecrawl%2Fanydoc&quot; | node -e &#x27;
      let body = &quot;&quot;;
      process.stdin.setEncoding(&quot;utf8&quot;);
      process.stdin.on(&quot;data&quot;, (chunk) =&gt; (body += chunk));
@@ -51,7 +51,7 @@
        if (Date.now() &lt; eligibleAt) throw new Error(`${version} is gated until ${new Date(eligibleAt).toISOString()}`);
        console.log(`${version} passed the 72-hour release gate`);
      });
-   &#x27;</code></pre><p>Stop on any failure. Do not install a PR commit, add a <code>minimumReleaseAgeExclude</code>, enable lifecycle scripts, or silently substitute another version, unless the user explicitly approves it.</p><ol><li>Inspect <code>container/cli-tools.json</code> for <code>@firecrawl/anydoc</code> before changing files:</li></ol><ul><li>No entry: continue.</li><li>Exactly one entry at <code>0.1.6</code>: leave it unchanged.</li><li>A duplicate or any other version: stop and report the conflict.</li></ul><ol><li>Check whether <code>container/skills/convert-documents-to-markdown/SKILL.md</code> and <code>src/anydoc-manifest.test.ts</code> already exist. Reapplying this skill overwrites only those dedicated files.</li><li>If <code>data/v2.db</code> exists, inspect per-group image pins before changing files. Standard derived images can be rebuilt from the updated shared image. Stop and report any other pin because its owner must decide how to rebuild it:</li></ol><pre><code>   if [ -f data/v2.db ]; then
+   &#x27;</code></pre><p>Stop on any failure. Do not install a PR commit, add a <code>minimumReleaseAgeExclude</code>, enable lifecycle scripts, or silently substitute another version, unless the user explicitly approves it.</p><ol><li>Inspect <code>container/cli-tools.json</code> for <code>@firecrawl/anydoc</code> before changing files:<ul><li>No entry: continue.</li><li>Exactly one entry at <code>0.1.6</code>: leave it unchanged.</li><li>A duplicate or any other version: stop and report the conflict.</li></ul></li><li>Check whether <code>container/skills/convert-documents-to-markdown/SKILL.md</code> and <code>src/anydoc-manifest.test.ts</code> already exist. Reapplying this skill overwrites only those dedicated files.</li><li>If <code>data/v2.db</code> exists, inspect per-group image pins before changing files. Standard derived images can be rebuilt from the updated shared image. Stop and report any other pin because its owner must decide how to rebuild it:</li></ol><pre><code class="language-bash">   if [ -f data/v2.db ]; then
      source setup/lib/install-slug.sh
      image_base=&quot;$(container_image_base)&quot;
      foreign=0
@@ -70,16 +70,16 @@
      done &lt; &lt;(pnpm exec tsx scripts/q.ts data/v2.db \
        &quot;SELECT agent_group_id, image_tag, COALESCE(json_array_length(packages_apt), 0) + COALESCE(json_array_length(packages_npm), 0) FROM container_configs WHERE image_tag IS NOT NULL ORDER BY agent_group_id&quot;)
      [ &quot;$foreign&quot; -eq 0 ]
-   fi</code></pre><h3>Install</h3><p>Resolve this skill&#x27;s bundled files from either Claude Code&#x27;s skill variable or the project skill directory, then copy both files:</p><pre><code>project_root=&quot;$(git rev-parse --show-toplevel)&quot;
+   fi</code></pre><h4>Install</h4><p>Resolve this skill&#x27;s bundled files from either Claude Code&#x27;s skill variable or the project skill directory, then copy both files:</p><pre><code class="language-bash">project_root=&quot;$(git rev-parse --show-toplevel)&quot;
 skill_dir=&quot;${CLAUDE_SKILL_DIR:-$project_root/.claude/skills/add-anydoc}&quot;
 test -f &quot;$skill_dir/container-skills/convert-documents-to-markdown/SKILL.md&quot;
 test -f &quot;$skill_dir/anydoc-manifest.test.ts&quot;
 mkdir -p container/skills/convert-documents-to-markdown
 cp &quot;$skill_dir/container-skills/convert-documents-to-markdown/SKILL.md&quot; \
   container/skills/convert-documents-to-markdown/SKILL.md
-cp &quot;$skill_dir/anydoc-manifest.test.ts&quot; src/anydoc-manifest.test.ts</code></pre><p>If the manifest has no AnyDoc entry, append this exact object to its JSON array. Do not add <code>onlyBuilt</code>; the package and its prebuilt Linux bindings have no install lifecycle script.</p><pre><code>{ &quot;name&quot;: &quot;@firecrawl/anydoc&quot;, &quot;version&quot;: &quot;0.1.6&quot; }</code></pre><h3>Validate and build</h3><p>Run validation before building the image:</p><pre><code>pnpm exec vitest run src/anydoc-manifest.test.ts container/cli-tools.test.ts
+cp &quot;$skill_dir/anydoc-manifest.test.ts&quot; src/anydoc-manifest.test.ts</code></pre><p>If the manifest has no AnyDoc entry, append this exact object to its JSON array. Do not add <code>onlyBuilt</code>; the package and its prebuilt Linux bindings have no install lifecycle script.</p><pre><code class="language-json">{ &quot;name&quot;: &quot;@firecrawl/anydoc&quot;, &quot;version&quot;: &quot;0.1.6&quot; }</code></pre><h4>Validate and build</h4><p>Run validation before building the image:</p><pre><code class="language-bash">pnpm exec vitest run src/anydoc-manifest.test.ts container/cli-tools.test.ts
 pnpm run build
-./container/build.sh</code></pre><p>If pnpm rejects the package as too new, stop. Do not bypass the release-age policy.</p><p>Rebuild standard per-group images so groups with custom packages inherit the updated shared image:</p><pre><code>if [ -f data/v2.db ]; then
+./container/build.sh</code></pre><p>If pnpm rejects the package as too new, stop. Do not bypass the release-age policy.</p><p>Rebuild standard per-group images so groups with custom packages inherit the updated shared image:</p><pre><code class="language-bash">if [ -f data/v2.db ]; then
   source setup/lib/install-slug.sh
   image_base=&quot;$(container_image_base)&quot;
   while IFS=&#x27;|&#x27; read -r group_id image_tag; do
@@ -90,7 +90,17 @@ pnpm run build
     fi
     ncl groups restart --id &quot;$group_id&quot; --rebuild
   done &lt; &lt;(pnpm exec tsx scripts/q.ts data/v2.db \
-    &quot;SELE</code></pre></div>
+    &quot;SELECT agent_group_id, image_tag FROM container_configs WHERE image_tag IS NOT NULL ORDER BY agent_group_id&quot;)
+fi</code></pre><p>Resolve this install&#x27;s image name and exercise the native binding, not only the help path:</p><pre><code class="language-bash">source setup/lib/install-slug.sh
+image=&quot;$(container_image_base):latest&quot;
+docker run --rm --entrypoint anydoc &quot;$image&quot; --version
+printf &#x27;name,count\nalpha,2\n&#x27; | \
+  docker run --rm -i --entrypoint anydoc &quot;$image&quot; - --format csv | grep -q alpha
+docker run --rm --entrypoint sh &quot;$image&quot; -c &#x27;command -v timeout&#x27;</code></pre><p>If <code>timeout</code> is absent, remove its wrapper from the installed container skill; do not add another dependency. Convert local DOCX, PPTX, and XLSX fixtures when available. Do not add private or large binary fixtures to the repository.</p><h4>Restart</h4><p>Restart this NanoClaw service only, so its running containers stop and default <code>skills: &quot;all&quot;</code> groups receive the new shared skill on their next spawn:</p><pre><code class="language-bash">source setup/lib/install-slug.sh
+# macOS
+launchctl kickstart -k &quot;gui/$(id -u)/$(launchd_label)&quot;
+# Linux
+systemctl --user restart &quot;$(systemd_unit)&quot;</code></pre><p>Run only the command for the current platform. If NanoClaw is not service-managed, stop this install&#x27;s running agent containers by their <code>nanoclaw-install=&lt;install-slug&gt;</code> label instead of matching every <code>nanoclaw-v2</code> container on the host.</p><h4>Smoke test</h4><p>Use one real channel attachment and verify the complete path:</p><ol><li>Confirm the message supplies an absolute local path such as <code>/workspace/inbox/&lt;message-id&gt;/&lt;file&gt;</code>, and use that exact path.</li><li>Convert it to <code>/workspace/agent/converted/</code> and summarize only the relevant Markdown sections.</li><li>Confirm an image-only PDF fails clearly and is not uploaded anywhere.</li><li>For agents open to unknown senders, recommend an operator-set <code>CONTAINER_MEMORY_LIMIT</code>; AnyDoc&#x27;s parser caps decompression, but NanoClaw containers have no memory limit by default.</li></ol><p>Report that office documents now convert locally. Call out that scanned PDFs need OCR, embedded visuals may be incomplete, and spreadsheet Markdown is not authoritative for calculations.</p></div>
 </section>
 <details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>

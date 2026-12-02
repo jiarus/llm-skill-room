@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>支付宝生活号视频发布 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=4fc63a476285">
+<link rel="stylesheet" href="../../assets/styles.css?v=7539b15117a0">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=ee49dfe5a3c1"></script>
+<script defer src="../../assets/app.js?v=80d14947c698"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -28,14 +28,14 @@
 <div class="detail-actions"><button class="button button-outline" type="button" data-open-doubao data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-alipay-upload-19a3901fb0/" title="复制本站技能地址并打开豆包工作">安装到豆包</button><button class="copy-link" type="button" data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-alipay-upload-19a3901fb0/">复制本站链接</button><button class="copy-link" type="button" data-copy-text="https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/alipay-upload">复制 GitHub 链接</button></div>
 <p id="copy-status" class="sr-only" aria-live="polite"></p>
 </section>
-<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="dreammis/social-auto-upload" data-star-count="17159" data-chart-mode="detail">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="dreammis/social-auto-upload" data-star-count="17172" data-chart-mode="detail">
 <header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1.7万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="dreammis/social-auto-upload GitHub 星标增长曲线">
 <defs><linearGradient id="star-area-3d80a2ac" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
 <header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/dreammis/social-auto-upload/blob/ea113097bd14956975129f0008ecccd221d02218/skills/alipay-upload/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
-<div class="skill-doc-body"><p>调用现有 <code>sau alipay</code> CLI。首次使用前，用户需要在支付宝内容创作后台登录并确认账号已开通生活号内容创作权限。</p><pre><code>sau alipay login --account creator
+<div class="skill-doc-body"><p>调用现有 <code>sau alipay</code> CLI。首次使用前，用户需要在支付宝内容创作后台登录并确认账号已开通生活号内容创作权限。</p><pre><code class="language-powershell">sau alipay login --account creator
 sau alipay check --account creator
 sau alipay upload-video --account creator --file videos/demo.mp4 --title &quot;标题&quot; --desc &quot;简介&quot; --tags 生活号,测试</code></pre><p>当前仅支持视频，不支持图文和定时发布。可选 <code>--thumbnail</code> 指定封面，<code>--collection</code> 指定已有合集。账号名是本地会话别名；登录需要扫码时，把二维码图片展示给用户。</p><p>发布前核对账号、素材、标题、简介和标签。不要把 CLI 返回“已提交”扩大解释成审核通过或公开可见；结果不确定时先查支付宝后台，不盲目重试。</p></div>
 </section>

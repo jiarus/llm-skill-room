@@ -329,7 +329,7 @@
       "ids": [
         "github-planning-with-files-613f88ae42"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-02T02:39Z",
       "pinned": false,
       "automatic": true
     },
@@ -338,7 +338,7 @@
       "ids": [
         "github-baoyu-article-illustrator-f07e0ddc5d"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-02T02:39Z",
       "pinned": false,
       "automatic": true
     },
@@ -347,7 +347,7 @@
       "ids": [
         "github-distilly-17afd3fa08"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-02T02:39Z",
       "pinned": false,
       "automatic": true
     },
@@ -356,25 +356,25 @@
       "ids": [
         "github-ego-browser-58c32a4d22"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-02T02:39Z",
       "pinned": false,
       "automatic": true
     },
     "https://github.com/google/skills/tree/main/skills/ads/data-manager-api-audience-ingestion": {
-      "commit": "35474caa2b668a8b6900fedb2049e613955efe56",
+      "commit": "68ec117a0c01581e96b1afe948d6548e283f1a91",
       "ids": [
         "github-data-manager-api-audience-ingestion-5171d3fbe7"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-02T02:39Z",
       "pinned": false,
       "automatic": true
     },
     "https://github.com/google/elephant-goldfish-model/tree/main/skills/egm-bootstrap": {
-      "commit": "d306fb1fe813115d2ee5da11abb3fc949f4962ee",
+      "commit": "f2211869d31deaff59d2b478b824bf82fd7a6f6a",
       "ids": [
         "github-egm-bootstrap-e4aa84c2d6"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-02T02:39Z",
       "pinned": false,
       "automatic": true
     },
@@ -383,16 +383,16 @@
       "ids": [
         "github-aihot-7fc080c9a4"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-02T02:39Z",
       "pinned": false,
       "automatic": true
     },
     "https://github.com/eclipse-theia/theia/tree/master/.agents/skills/update-default-models": {
-      "commit": "d77a4dda495fcf884066b72e338cd9f69a283bfe",
+      "commit": "cc6b386dc4eeab2348ce11da5b82007460eb5918",
       "ids": [
         "github-update-default-models-6cd960e334"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-02T02:39Z",
       "pinned": false,
       "automatic": true
     },
@@ -401,16 +401,16 @@
       "ids": [
         "github-notebooklm-ac63544574"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-02T02:39Z",
       "pinned": false,
       "automatic": true
     },
     "https://github.com/wanshuiyin/auto-claude-code-research-in-sleep/tree/main/skills/ablation-planner": {
-      "commit": "5e7ab20680dccef733e4209d7bcae29e93f6f8b7",
+      "commit": "0c9813cb6ee892a946e00446a95eb37c487d48dd",
       "ids": [
         "github-ablation-planner-9a500e647d"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-02T02:39Z",
       "pinned": false,
       "automatic": true
     },
@@ -419,16 +419,16 @@
       "ids": [
         "github-ding-6a4e7fd590"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-02T02:39Z",
       "pinned": false,
       "automatic": true
     },
     "https://github.com/microsoft/skillopt/tree/main/plugins/openclaw": {
-      "commit": "bd8a3bb7591afa6c1e923bc263417c33a5a09909",
+      "commit": "9a4b84873939f1ccbbc90471b37b53861077d81f",
       "ids": [
         "github-skillopt-sleep-2c71080c3a"
       ],
-      "checked": "2026-12-01T09:19Z",
+      "checked": "2026-12-02T02:39Z",
       "pinned": false,
       "automatic": true
     },
@@ -540,28 +540,10 @@
       "pinned": false,
       "automatic": true
     },
-    "https://github.com/jeffallan/claude-skills/tree/main/plugin/skills/angular-architect": {
-      "commit": "111c923e6f2dd4ce293265af55662f1c36deb823",
-      "ids": [
-        "github-angular-architect-1727fbbcf4"
-      ],
-      "checked": "2026-12-01T09:19Z",
-      "pinned": false,
-      "automatic": true
-    },
     "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/ai-behavior-trees-utility-ai": {
       "commit": "93d39af1870675611f2542b4aa417cd42b2314a0",
       "ids": [
         "github-ai-behavior-trees-utility-ai-b2b4fb8590"
-      ],
-      "checked": "2026-12-01T09:19Z",
-      "pinned": false,
-      "automatic": true
-    },
-    "https://github.com/memtensor/memos/tree/main/apps/memos-local-openclaw/site/public": {
-      "commit": "3a16e5fe3048a209f722806f4123fa2e533588fd",
-      "ids": [
-        "github-memos-local-d64b93bbf4"
       ],
       "checked": "2026-12-01T09:19Z",
       "pinned": false,
@@ -573,6 +555,15 @@
         "github-add-anydoc-5bdf96f116"
       ],
       "checked": "2026-12-01T13:28Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/erkamyaman/rust-anything/tree/main/skills/rust-anything": {
+      "commit": "a7cc4501e1b05fb1a06fc13a6ebd5a11cb03c7a3",
+      "ids": [
+        "github-rust-anything-618d6d0e4f"
+      ],
+      "checked": "2026-12-02T02:39Z",
       "pinned": false,
       "automatic": true
     }
@@ -1146,11 +1137,11 @@
       "repo": "google/skills",
       "path": "skills/ads/data-manager-api-audience-ingestion",
       "ref": "",
-      "commit": "35474caa2b668a8b6900fedb2049e613955efe56",
+      "commit": "68ec117a0c01581e96b1afe948d6548e283f1a91",
       "license": "Apache-2.0",
-      "url": "https://github.com/google/skills/tree/35474caa2b668a8b6900fedb2049e613955efe56/skills/ads/data-manager-api-audience-ingestion",
+      "url": "https://github.com/google/skills/tree/68ec117a0c01581e96b1afe948d6548e283f1a91/skills/ads/data-manager-api-audience-ingestion",
       "default_branch": "main",
-      "archive": "github-data-manager-api-audience-ingestion-5171d3fbe7-35474caa2b66.zip"
+      "archive": "github-data-manager-api-audience-ingestion-5171d3fbe7-68ec117a0c01.zip"
     },
     "github-egm-bootstrap-e4aa84c2d6": {
       "id": "github-egm-bootstrap-e4aa84c2d6",
@@ -1160,11 +1151,11 @@
       "repo": "google/elephant-goldfish-model",
       "path": "skills/egm-bootstrap",
       "ref": "",
-      "commit": "d306fb1fe813115d2ee5da11abb3fc949f4962ee",
+      "commit": "f2211869d31deaff59d2b478b824bf82fd7a6f6a",
       "license": "Apache-2.0",
-      "url": "https://github.com/google/elephant-goldfish-model/tree/d306fb1fe813115d2ee5da11abb3fc949f4962ee/skills/egm-bootstrap",
+      "url": "https://github.com/google/elephant-goldfish-model/tree/f2211869d31deaff59d2b478b824bf82fd7a6f6a/skills/egm-bootstrap",
       "default_branch": "main",
-      "archive": "github-egm-bootstrap-e4aa84c2d6-d306fb1fe813.zip"
+      "archive": "github-egm-bootstrap-e4aa84c2d6-f2211869d31d.zip"
     },
     "github-aihot-7fc080c9a4": {
       "id": "github-aihot-7fc080c9a4",
@@ -1188,9 +1179,9 @@
       "repo": "eclipse-theia/theia",
       "path": ".agents/skills/update-default-models",
       "ref": "",
-      "commit": "d77a4dda495fcf884066b72e338cd9f69a283bfe",
+      "commit": "cc6b386dc4eeab2348ce11da5b82007460eb5918",
       "license": null,
-      "url": "https://github.com/eclipse-theia/theia/tree/d77a4dda495fcf884066b72e338cd9f69a283bfe/.agents/skills/update-default-models",
+      "url": "https://github.com/eclipse-theia/theia/tree/cc6b386dc4eeab2348ce11da5b82007460eb5918/.agents/skills/update-default-models",
       "default_branch": "master",
       "link_reason": "这里提供源地址，许可条款以作者原仓库为准。"
     },
@@ -1216,11 +1207,11 @@
       "repo": "wanshuiyin/Auto-claude-code-research-in-sleep",
       "path": "skills/ablation-planner",
       "ref": "",
-      "commit": "5e7ab20680dccef733e4209d7bcae29e93f6f8b7",
+      "commit": "0c9813cb6ee892a946e00446a95eb37c487d48dd",
       "license": "MIT",
-      "url": "https://github.com/wanshuiyin/auto-claude-code-research-in-sleep/tree/5e7ab20680dccef733e4209d7bcae29e93f6f8b7/skills/ablation-planner",
+      "url": "https://github.com/wanshuiyin/auto-claude-code-research-in-sleep/tree/0c9813cb6ee892a946e00446a95eb37c487d48dd/skills/ablation-planner",
       "default_branch": "main",
-      "archive": "github-ablation-planner-9a500e647d-5e7ab20680dc.zip"
+      "archive": "github-ablation-planner-9a500e647d-0c9813cb6ee8.zip"
     },
     "github-ding-6a4e7fd590": {
       "id": "github-ding-6a4e7fd590",
@@ -1244,11 +1235,11 @@
       "repo": "microsoft/SkillOpt",
       "path": "plugins/openclaw",
       "ref": "",
-      "commit": "bd8a3bb7591afa6c1e923bc263417c33a5a09909",
+      "commit": "9a4b84873939f1ccbbc90471b37b53861077d81f",
       "license": "MIT",
-      "url": "https://github.com/microsoft/skillopt/tree/bd8a3bb7591afa6c1e923bc263417c33a5a09909/plugins/openclaw",
+      "url": "https://github.com/microsoft/skillopt/tree/9a4b84873939f1ccbbc90471b37b53861077d81f/plugins/openclaw",
       "default_branch": "main",
-      "archive": "github-skillopt-sleep-2c71080c3a-bd8a3bb7591a.zip"
+      "archive": "github-skillopt-sleep-2c71080c3a-9a4b84873939.zip"
     },
     "github-gsap-core-564abd3322": {
       "id": "github-gsap-core-564abd3322",
@@ -1418,20 +1409,6 @@
       "default_branch": "master",
       "archive": "github-socratic-tutor-4f6632214f-45a7e47ad18b.zip"
     },
-    "github-angular-architect-1727fbbcf4": {
-      "id": "github-angular-architect-1727fbbcf4",
-      "name": "angular-architect",
-      "title": "Angular Architect",
-      "summary": "Generates Angular 21+ standalone components, configures advanced routing with lazy loading and guards, implements NgRx state management, applies RxJS patterns, and optimizes bundle performance. Use when building Angular ",
-      "repo": "Jeffallan/claude-skills",
-      "path": "plugin/skills/angular-architect",
-      "ref": "",
-      "commit": "111c923e6f2dd4ce293265af55662f1c36deb823",
-      "license": "MIT",
-      "url": "https://github.com/jeffallan/claude-skills/tree/111c923e6f2dd4ce293265af55662f1c36deb823/plugin/skills/angular-architect",
-      "default_branch": "main",
-      "archive": "github-angular-architect-1727fbbcf4-111c923e6f2d.zip"
-    },
     "github-ai-behavior-trees-utility-ai-b2b4fb8590": {
       "id": "github-ai-behavior-trees-utility-ai-b2b4fb8590",
       "name": "ai-behavior-trees-utility-ai",
@@ -1446,20 +1423,6 @@
       "default_branch": "main",
       "archive": "github-ai-behavior-trees-utility-ai-b2b4fb8590-93d39af18706.zip"
     },
-    "github-memos-local-d64b93bbf4": {
-      "id": "github-memos-local-d64b93bbf4",
-      "name": "memos-local",
-      "title": "MemOS",
-      "summary": "查看 GitHub 上的技能说明、依赖和适用场景。",
-      "repo": "MemTensor/MemOS",
-      "path": "apps/memos-local-openclaw/site/public",
-      "ref": "",
-      "commit": "3a16e5fe3048a209f722806f4123fa2e533588fd",
-      "license": "Apache-2.0",
-      "url": "https://github.com/memtensor/memos/tree/3a16e5fe3048a209f722806f4123fa2e533588fd/apps/memos-local-openclaw/site/public",
-      "default_branch": "main",
-      "archive": "github-memos-local-d64b93bbf4-3a16e5fe3048.zip"
-    },
     "github-add-anydoc-5bdf96f116": {
       "id": "github-add-anydoc-5bdf96f116",
       "name": "add-anydoc",
@@ -1473,6 +1436,20 @@
       "url": "https://github.com/nanocoai/nanoclaw/tree/2867883a4b4b09f72614a620318d213542c50c50/.claude/skills/add-anydoc",
       "default_branch": "main",
       "archive": "github-add-anydoc-5bdf96f116-2867883a4b4b.zip"
+    },
+    "github-rust-anything-618d6d0e4f": {
+      "id": "github-rust-anything-618d6d0e4f",
+      "name": "rust-anything",
+      "title": "Migration to Rust with rust-anything",
+      "summary": "Port or migrate TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP, C#, PowerShell and Swift to Rust with the rust-anything CLI or MCP tools, from one hot function up to a whole app rewritten as a pure Rust ap",
+      "repo": "erkamyaman/rust-anything",
+      "path": "skills/rust-anything",
+      "ref": "",
+      "commit": "a7cc4501e1b05fb1a06fc13a6ebd5a11cb03c7a3",
+      "license": null,
+      "url": "https://github.com/erkamyaman/rust-anything/tree/a7cc4501e1b05fb1a06fc13a6ebd5a11cb03c7a3/skills/rust-anything",
+      "default_branch": "main",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。"
     }
   }
 }

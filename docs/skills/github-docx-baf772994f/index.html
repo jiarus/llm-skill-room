@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>DOCX creation, editing, and analysis · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=4fc63a476285">
+<link rel="stylesheet" href="../../assets/styles.css?v=7539b15117a0">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=ee49dfe5a3c1"></script>
+<script defer src="../../assets/app.js?v=80d14947c698"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -28,25 +28,25 @@
 <div class="detail-actions"><button class="button button-outline" type="button" data-open-doubao data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-docx-baf772994f/" title="复制本站技能地址并打开豆包工作">安装到豆包</button><button class="copy-link" type="button" data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-docx-baf772994f/">复制本站链接</button><button class="copy-link" type="button" data-copy-text="https://github.com/eigent-ai/eigent/tree/aebffc0ef4d080232688876b1e6515646c049b05/resources/example-skills/docx">复制 GitHub 链接</button></div>
 <p id="copy-status" class="sr-only" aria-live="polite"></p>
 </section>
-<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="eigent-ai/eigent" data-star-count="15945" data-chart-mode="detail">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="eigent-ai/eigent" data-star-count="15948" data-chart-mode="detail">
 <header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1.6万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="eigent-ai/eigent GitHub 星标增长曲线">
 <defs><linearGradient id="star-area-c336e2b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
 <header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/eigent-ai/eigent/blob/aebffc0ef4d080232688876b1e6515646c049b05/resources/example-skills/docx/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
-<div class="skill-doc-body"><h3>Overview</h3><p>A .docx file is a ZIP archive containing XML files.</p><h3>Quick Reference</h3><p>| Task | Approach | |------|----------| | Read/analyze content | <code>pandoc</code> or unpack for raw XML | | Create new document | Use <code>docx-js</code> - see Creating New Documents below | | Edit existing document | Unpack → edit XML → repack - see Editing Existing Documents below |</p><h3>Converting .doc to .docx</h3><p>Legacy <code>.doc</code> files must be converted before editing:</p><pre><code>python scripts/office/soffice.py --headless --convert-to docx document.doc</code></pre><h3>Reading Content</h3><pre><code># Text extraction with tracked changes
+<div class="skill-doc-body"><h4>Overview</h4><p>A .docx file is a ZIP archive containing XML files.</p><h4>Quick Reference</h4><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Task</th><th scope="col" style="text-align:left">Approach</th></tr></thead><tbody><tr><td style="text-align:left">Read/analyze content</td><td style="text-align:left"><code>pandoc</code> or unpack for raw XML</td></tr><tr><td style="text-align:left">Create new document</td><td style="text-align:left">Use <code>docx-js</code> - see Creating New Documents below</td></tr><tr><td style="text-align:left">Edit existing document</td><td style="text-align:left">Unpack → edit XML → repack - see Editing Existing Documents below</td></tr></tbody></table></div><h5>Converting .doc to .docx</h5><p>Legacy <code>.doc</code> files must be converted before editing:</p><pre><code class="language-bash">python scripts/office/soffice.py --headless --convert-to docx document.doc</code></pre><h5>Reading Content</h5><pre><code class="language-bash"># Text extraction with tracked changes
 pandoc --track-changes=all document.docx -o output.md
 
 # Raw XML access
-python scripts/office/unpack.py document.docx unpacked/</code></pre><h3>Converting to Images</h3><pre><code>python scripts/office/soffice.py --headless --convert-to pdf document.docx
-pdftoppm -jpeg -r 150 document.pdf page</code></pre><h3>Accepting Tracked Changes</h3><p>To produce a clean document with all tracked changes accepted (requires LibreOffice):</p><pre><code>python scripts/accept_changes.py input.docx output.docx</code></pre><p>---</p><h3>Creating New Documents</h3><p>Generate .docx files with JavaScript, then validate. Install: <code>npm install -g docx</code></p><h3>Setup</h3><pre><code>const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, ImageRun,
+python scripts/office/unpack.py document.docx unpacked/</code></pre><h5>Converting to Images</h5><pre><code class="language-bash">python scripts/office/soffice.py --headless --convert-to pdf document.docx
+pdftoppm -jpeg -r 150 document.pdf page</code></pre><h5>Accepting Tracked Changes</h5><p>To produce a clean document with all tracked changes accepted (requires LibreOffice):</p><pre><code class="language-bash">python scripts/accept_changes.py input.docx output.docx</code></pre><hr><h4>Creating New Documents</h4><p>Generate .docx files with JavaScript, then validate. Install: <code>npm install -g docx</code></p><h5>Setup</h5><pre><code class="language-javascript">const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, ImageRun,
         Header, Footer, AlignmentType, PageOrientation, LevelFormat, ExternalHyperlink,
         TableOfContents, HeadingLevel, BorderStyle, WidthType, ShadingType,
         VerticalAlign, PageNumber, PageBreak } = require(&#x27;docx&#x27;);
 
 const doc = new Document({ sections: [{ children: [/* content */] }] });
-Packer.toBuffer(doc).then(buffer =&gt; fs.writeFileSync(&quot;doc.docx&quot;, buffer));</code></pre><h3>Validation</h3><p>After creating the file, validate it. If validation fails, unpack, fix the XML, and repack.</p><pre><code>python scripts/office/validate.py doc.docx</code></pre><h3>Page Size</h3><pre><code>// CRITICAL: docx-js defaults to A4, not US Letter
+Packer.toBuffer(doc).then(buffer =&gt; fs.writeFileSync(&quot;doc.docx&quot;, buffer));</code></pre><h5>Validation</h5><p>After creating the file, validate it. If validation fails, unpack, fix the XML, and repack.</p><pre><code class="language-bash">python scripts/office/validate.py doc.docx</code></pre><h5>Page Size</h5><pre><code class="language-javascript">// CRITICAL: docx-js defaults to A4, not US Letter
 // Always set page size explicitly for consistent results
 sections: [{
   properties: {
@@ -59,12 +59,12 @@ sections: [{
     }
   },
   children: [/* content */]
-}]</code></pre><p><strong>Common page sizes (DXA units, 1440 DXA = 1 inch):</strong></p><p>| Paper | Width | Height | Content Width (1&quot; margins) | |-------|-------|--------|---------------------------| | US Letter | 12,240 | 15,840 | 9,360 | | A4 (default) | 11,906 | 16,838 | 9,026 |</p><p><strong>Landscape orientation:</strong> docx-js swaps width/height internally, so pass portrait dimensions and let it handle the swap:</p><pre><code>size: {
+}]</code></pre><p><strong>Common page sizes (DXA units, 1440 DXA = 1 inch):</strong></p><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Paper</th><th scope="col" style="text-align:left">Width</th><th scope="col" style="text-align:left">Height</th><th scope="col" style="text-align:left">Content Width (1&quot; margins)</th></tr></thead><tbody><tr><td style="text-align:left">US Letter</td><td style="text-align:left">12,240</td><td style="text-align:left">15,840</td><td style="text-align:left">9,360</td></tr><tr><td style="text-align:left">A4 (default)</td><td style="text-align:left">11,906</td><td style="text-align:left">16,838</td><td style="text-align:left">9,026</td></tr></tbody></table></div><p><strong>Landscape orientation:</strong> docx-js swaps width/height internally, so pass portrait dimensions and let it handle the swap:</p><pre><code class="language-javascript">size: {
   width: 12240,   // Pass SHORT edge as width
   height: 15840,  // Pass LONG edge as height
   orientation: PageOrientation.LANDSCAPE  // docx-js swaps them in the XML
 },
-// Content width = 15840 - left margin - right margin (uses the long edge)</code></pre><h3>Styles (Override Built-in Headings)</h3><p>Use Arial as the default font (universally supported). Keep titles black for readability.</p><pre><code>const doc = new Document({
+// Content width = 15840 - left margin - right margin (uses the long edge)</code></pre><h5>Styles (Override Built-in Headings)</h5><p>Use Arial as the default font (universally supported). Keep titles black for readability.</p><pre><code class="language-javascript">const doc = new Document({
   styles: {
     default: { document: { run: { font: &quot;Arial&quot;, size: 24 } } }, // 12pt default
     paragraphStyles: [
@@ -82,7 +82,7 @@ sections: [{
       new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun(&quot;Title&quot;)] }),
     ]
   }]
-});</code></pre><h3>Lists (NEVER use unicode bullets)</h3><pre><code>// ❌ WRONG - never manually insert bullet characters
+});</code></pre><h5>Lists (NEVER use unicode bullets)</h5><pre><code class="language-javascript">// ❌ WRONG - never manually insert bullet characters
 new Paragraph({ children: [new TextRun(&quot;• Item&quot;)] })  // BAD
 new Paragraph({ children: [new TextRun(&quot;\u2022 Item&quot;)] })  // BAD
 
@@ -108,7 +108,120 @@ const doc = new Document({
   }]
 });
 
-// ⚠️ Each reference cre</code></pre></div>
+// ⚠️ Each reference creates INDEPENDENT numbering
+// Same reference = continues (1,2,3 then 4,5,6)
+// Different reference = restarts (1,2,3 then 1,2,3)</code></pre><h5>Tables</h5><p><strong>CRITICAL: Tables need dual widths</strong> - set both <code>columnWidths</code> on the table AND <code>width</code> on each cell. Without both, tables render incorrectly on some platforms.</p><pre><code class="language-javascript">// CRITICAL: Always set table width for consistent rendering
+// CRITICAL: Use ShadingType.CLEAR (not SOLID) to prevent black backgrounds
+const border = { style: BorderStyle.SINGLE, size: 1, color: &quot;CCCCCC&quot; };
+const borders = { top: border, bottom: border, left: border, right: border };
+
+new Table({
+  width: { size: 9360, type: WidthType.DXA }, // Always use DXA (percentages break in Google Docs)
+  columnWidths: [4680, 4680], // Must sum to table width (DXA: 1440 = 1 inch)
+  rows: [
+    new TableRow({
+      children: [
+        new TableCell({
+          borders,
+          width: { size: 4680, type: WidthType.DXA }, // Also set on each cell
+          shading: { fill: &quot;D5E8F0&quot;, type: ShadingType.CLEAR }, // CLEAR not SOLID
+          margins: { top: 80, bottom: 80, left: 120, right: 120 }, // Cell padding (internal, not added to width)
+          children: [new Paragraph({ children: [new TextRun(&quot;Cell&quot;)] })]
+        })
+      ]
+    })
+  ]
+})</code></pre><p><strong>Table width calculation:</strong></p><p>Always use <code>WidthType.DXA</code> — <code>WidthType.PERCENTAGE</code> breaks in Google Docs.</p><pre><code class="language-javascript">// Table width = sum of columnWidths = content width
+// US Letter with 1&quot; margins: 12240 - 2880 = 9360 DXA
+width: { size: 9360, type: WidthType.DXA },
+columnWidths: [7000, 2360]  // Must sum to table width</code></pre><p><strong>Width rules:</strong></p><ul><li><strong>Always use <code>WidthType.DXA</code></strong> — never <code>WidthType.PERCENTAGE</code> (incompatible with Google Docs)</li><li>Table width must equal the sum of <code>columnWidths</code></li><li>Cell <code>width</code> must match corresponding <code>columnWidth</code></li><li>Cell <code>margins</code> are internal padding - they reduce content area, not add to cell width</li><li>For full-width tables: use content width (page width minus left and right margins)</li></ul><h5>Images</h5><pre><code class="language-javascript">// CRITICAL: type parameter is REQUIRED
+new Paragraph({
+  children: [new ImageRun({
+    type: &quot;png&quot;, // Required: png, jpg, jpeg, gif, bmp, svg
+    data: fs.readFileSync(&quot;image.png&quot;),
+    transformation: { width: 200, height: 150 },
+    altText: { title: &quot;Title&quot;, description: &quot;Desc&quot;, name: &quot;Name&quot; } // All three required
+  })]
+})</code></pre><h5>Page Breaks</h5><pre><code class="language-javascript">// CRITICAL: PageBreak must be inside a Paragraph
+new Paragraph({ children: [new PageBreak()] })
+
+// Or use pageBreakBefore
+new Paragraph({ pageBreakBefore: true, children: [new TextRun(&quot;New page&quot;)] })</code></pre><h5>Table of Contents</h5><pre><code class="language-javascript">// CRITICAL: Headings must use HeadingLevel ONLY - no custom styles
+new TableOfContents(&quot;Table of Contents&quot;, { hyperlink: true, headingStyleRange: &quot;1-3&quot; })</code></pre><h5>Headers/Footers</h5><pre><code class="language-javascript">sections: [{
+  properties: {
+    page: { margin: { top: 1440, right: 1440, bottom: 1440, left: 1440 } } // 1440 = 1 inch
+  },
+  headers: {
+    default: new Header({ children: [new Paragraph({ children: [new TextRun(&quot;Header&quot;)] })] })
+  },
+  footers: {
+    default: new Footer({ children: [new Paragraph({
+      children: [new TextRun(&quot;Page &quot;), new TextRun({ children: [PageNumber.CURRENT] })]
+    })] })
+  },
+  children: [/* content */]
+}]</code></pre><h5>Critical Rules for docx-js</h5><ul><li><strong>Set page size explicitly</strong> - docx-js defaults to A4; use US Letter (12240 x 15840 DXA) for US documents</li><li><strong>Landscape: pass portrait dimensions</strong> - docx-js swaps width/height internally; pass short edge as <code>width</code>, long edge as <code>height</code>, and set <code>orientation: PageOrientation.LANDSCAPE</code></li><li><strong>Never use <code>\n</code></strong> - use separate Paragraph elements</li><li><strong>Never use unicode bullets</strong> - use <code>LevelFormat.BULLET</code> with numbering config</li><li><strong>PageBreak must be in Paragraph</strong> - standalone creates invalid XML</li><li><strong>ImageRun requires <code>type</code></strong> - always specify png/jpg/etc</li><li><strong>Always set table <code>width</code> with DXA</strong> - never use <code>WidthType.PERCENTAGE</code> (breaks in Google Docs)</li><li><strong>Tables need dual widths</strong> - <code>columnWidths</code> array AND cell <code>width</code>, both must match</li><li><strong>Table width = sum of columnWidths</strong> - for DXA, ensure they add up exactly</li><li><strong>Always add cell margins</strong> - use <code>margins: { top: 80, bottom: 80, left: 120, right: 120 }</code> for readable padding</li><li><strong>Use <code>ShadingType.CLEAR</code></strong> - never SOLID for table shading</li><li><strong>TOC requires HeadingLevel only</strong> - no custom styles on heading paragraphs</li><li><strong>Override built-in styles</strong> - use exact IDs: &quot;Heading1&quot;, &quot;Heading2&quot;, etc.</li><li><strong>Include <code>outlineLevel</code></strong> - required for TOC (0 for H1, 1 for H2, etc.)</li></ul><hr><h4>Editing Existing Documents</h4><p><strong>Follow all 3 steps in order.</strong></p><h5>Step 1: Unpack</h5><pre><code class="language-bash">python scripts/office/unpack.py document.docx unpacked/</code></pre><p>Extracts XML, pretty-prints, merges adjacent runs, and converts smart quotes to XML entities (<code>&amp;#x201C;</code> etc.) so they survive editing. Use <code>--merge-runs false</code> to skip run merging.</p><h5>Step 2: Edit XML</h5><p>Edit files in <code>unpacked/word/</code>. See XML Reference below for patterns.</p><p><strong>Use &quot;Claude&quot; as the author</strong> for tracked changes and comments, unless the user explicitly requests use of a different name.</p><p><strong>Use the Edit tool directly for string replacement. Do not write Python scripts.</strong> Scripts introduce unnecessary complexity. The Edit tool shows exactly what is being replaced.</p><p><strong>CRITICAL: Use smart quotes for new content.</strong> When adding text with apostrophes or quotes, use XML entities to produce smart quotes:</p><pre><code class="language-xml">&lt;!-- Use these entities for professional typography --&gt;
+&lt;w:t&gt;Here&amp;#x2019;s a quote: &amp;#x201C;Hello&amp;#x201D;&lt;/w:t&gt;</code></pre><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Entity</th><th scope="col" style="text-align:left">Character</th></tr></thead><tbody><tr><td style="text-align:left"><code>&amp;#x2018;</code></td><td style="text-align:left">‘ (left single)</td></tr><tr><td style="text-align:left"><code>&amp;#x2019;</code></td><td style="text-align:left">’ (right single / apostrophe)</td></tr><tr><td style="text-align:left"><code>&amp;#x201C;</code></td><td style="text-align:left">“ (left double)</td></tr><tr><td style="text-align:left"><code>&amp;#x201D;</code></td><td style="text-align:left">” (right double)</td></tr></tbody></table></div><p><strong>Adding comments:</strong> Use <code>comment.py</code> to handle boilerplate across multiple XML files (text must be pre-escaped XML):</p><pre><code class="language-bash">python scripts/comment.py unpacked/ 0 &quot;Comment text with &amp;amp; and &amp;#x2019;&quot;
+python scripts/comment.py unpacked/ 1 &quot;Reply text&quot; --parent 0  # reply to comment 0
+python scripts/comment.py unpacked/ 0 &quot;Text&quot; --author &quot;Custom Author&quot;  # custom author name</code></pre><p>Then add markers to document.xml (see Comments in XML Reference).</p><h5>Step 3: Pack</h5><pre><code class="language-bash">python scripts/office/pack.py unpacked/ output.docx --original document.docx</code></pre><p>Validates with auto-repair, condenses XML, and creates DOCX. Use <code>--validate false</code> to skip.</p><p><strong>Auto-repair will fix:</strong></p><ul><li><code>durableId</code> &gt;= 0x7FFFFFFF (regenerates valid ID)</li><li>Missing <code>xml:space=&quot;preserve&quot;</code> on <code>&lt;w:t&gt;</code> with whitespace</li></ul><p><strong>Auto-repair won&#x27;t fix:</strong></p><ul><li>Malformed XML, invalid element nesting, missing relationships, schema violations</li></ul><h5>Common Pitfalls</h5><ul><li><strong>Replace entire <code>&lt;w:r&gt;</code> elements</strong>: When adding tracked changes, replace the whole <code>&lt;w:r&gt;...&lt;/w:r&gt;</code> block with <code>&lt;w:del&gt;...&lt;w:ins&gt;...</code> as siblings. Don&#x27;t inject tracked change tags inside a run.</li><li><strong>Preserve <code>&lt;w:rPr&gt;</code> formatting</strong>: Copy the original run&#x27;s <code>&lt;w:rPr&gt;</code> block into your tracked change runs to maintain bold, font size, etc.</li></ul><hr><h4>XML Reference</h4><h5>Schema Compliance</h5><ul><li><strong>Element order in <code>&lt;w:pPr&gt;</code></strong>: <code>&lt;w:pStyle&gt;</code>, <code>&lt;w:numPr&gt;</code>, <code>&lt;w:spacing&gt;</code>, <code>&lt;w:ind&gt;</code>, <code>&lt;w:jc&gt;</code>, <code>&lt;w:rPr&gt;</code> last</li><li><strong>Whitespace</strong>: Add <code>xml:space=&quot;preserve&quot;</code> to <code>&lt;w:t&gt;</code> with leading/trailing spaces</li><li><strong>RSIDs</strong>: Must be 8-digit hex (e.g., <code>00AB1234</code>)</li></ul><h5>Tracked Changes</h5><p><strong>Insertion:</strong></p><pre><code class="language-xml">&lt;w:ins w:id=&quot;1&quot; w:author=&quot;Claude&quot; w:date=&quot;2025-01-01T00:00:00Z&quot;&gt;
+  &lt;w:r&gt;&lt;w:t&gt;inserted text&lt;/w:t&gt;&lt;/w:r&gt;
+&lt;/w:ins&gt;</code></pre><p><strong>Deletion:</strong></p><pre><code class="language-xml">&lt;w:del w:id=&quot;2&quot; w:author=&quot;Claude&quot; w:date=&quot;2025-01-01T00:00:00Z&quot;&gt;
+  &lt;w:r&gt;&lt;w:delText&gt;deleted text&lt;/w:delText&gt;&lt;/w:r&gt;
+&lt;/w:del&gt;</code></pre><p><strong>Inside <code>&lt;w:del&gt;</code></strong>: Use <code>&lt;w:delText&gt;</code> instead of <code>&lt;w:t&gt;</code>, and <code>&lt;w:delInstrText&gt;</code> instead of <code>&lt;w:instrText&gt;</code>.</p><p><strong>Minimal edits</strong> - only mark what changes:</p><pre><code class="language-xml">&lt;!-- Change &quot;30 days&quot; to &quot;60 days&quot; --&gt;
+&lt;w:r&gt;&lt;w:t&gt;The term is &lt;/w:t&gt;&lt;/w:r&gt;
+&lt;w:del w:id=&quot;1&quot; w:author=&quot;Claude&quot; w:date=&quot;...&quot;&gt;
+  &lt;w:r&gt;&lt;w:delText&gt;30&lt;/w:delText&gt;&lt;/w:r&gt;
+&lt;/w:del&gt;
+&lt;w:ins w:id=&quot;2&quot; w:author=&quot;Claude&quot; w:date=&quot;...&quot;&gt;
+  &lt;w:r&gt;&lt;w:t&gt;60&lt;/w:t&gt;&lt;/w:r&gt;
+&lt;/w:ins&gt;
+&lt;w:r&gt;&lt;w:t&gt; days.&lt;/w:t&gt;&lt;/w:r&gt;</code></pre><p><strong>Deleting entire paragraphs/list items</strong> - when removing ALL content from a paragraph, also mark the paragraph mark as deleted so it merges with the next paragraph. Add <code>&lt;w:del/&gt;</code> inside <code>&lt;w:pPr&gt;&lt;w:rPr&gt;</code>:</p><pre><code class="language-xml">&lt;w:p&gt;
+  &lt;w:pPr&gt;
+    &lt;w:numPr&gt;...&lt;/w:numPr&gt;  &lt;!-- list numbering if present --&gt;
+    &lt;w:rPr&gt;
+      &lt;w:del w:id=&quot;1&quot; w:author=&quot;Claude&quot; w:date=&quot;2025-01-01T00:00:00Z&quot;/&gt;
+    &lt;/w:rPr&gt;
+  &lt;/w:pPr&gt;
+  &lt;w:del w:id=&quot;2&quot; w:author=&quot;Claude&quot; w:date=&quot;2025-01-01T00:00:00Z&quot;&gt;
+    &lt;w:r&gt;&lt;w:delText&gt;Entire paragraph content being deleted...&lt;/w:delText&gt;&lt;/w:r&gt;
+  &lt;/w:del&gt;
+&lt;/w:p&gt;</code></pre><p>Without the <code>&lt;w:del/&gt;</code> in <code>&lt;w:pPr&gt;&lt;w:rPr&gt;</code>, accepting changes leaves an empty paragraph/list item.</p><p><strong>Rejecting another author&#x27;s insertion</strong> - nest deletion inside their insertion:</p><pre><code class="language-xml">&lt;w:ins w:author=&quot;Jane&quot; w:id=&quot;5&quot;&gt;
+  &lt;w:del w:author=&quot;Claude&quot; w:id=&quot;10&quot;&gt;
+    &lt;w:r&gt;&lt;w:delText&gt;their inserted text&lt;/w:delText&gt;&lt;/w:r&gt;
+  &lt;/w:del&gt;
+&lt;/w:ins&gt;</code></pre><p><strong>Restoring another author&#x27;s deletion</strong> - add insertion after (don&#x27;t modify their deletion):</p><pre><code class="language-xml">&lt;w:del w:author=&quot;Jane&quot; w:id=&quot;5&quot;&gt;
+  &lt;w:r&gt;&lt;w:delText&gt;deleted text&lt;/w:delText&gt;&lt;/w:r&gt;
+&lt;/w:del&gt;
+&lt;w:ins w:author=&quot;Claude&quot; w:id=&quot;10&quot;&gt;
+  &lt;w:r&gt;&lt;w:t&gt;deleted text&lt;/w:t&gt;&lt;/w:r&gt;
+&lt;/w:ins&gt;</code></pre><h5>Comments</h5><p>After running <code>comment.py</code> (see Step 2), add markers to document.xml. For replies, use <code>--parent</code> flag and nest markers inside the parent&#x27;s.</p><p><strong>CRITICAL: <code>&lt;w:commentRangeStart&gt;</code> and <code>&lt;w:commentRangeEnd&gt;</code> are siblings of <code>&lt;w:r&gt;</code>, never inside <code>&lt;w:r&gt;</code>.</strong></p><pre><code class="language-xml">&lt;!-- Comment markers are direct children of w:p, never inside w:r --&gt;
+&lt;w:commentRangeStart w:id=&quot;0&quot;/&gt;
+&lt;w:del w:id=&quot;1&quot; w:author=&quot;Claude&quot; w:date=&quot;2025-01-01T00:00:00Z&quot;&gt;
+  &lt;w:r&gt;&lt;w:delText&gt;deleted&lt;/w:delText&gt;&lt;/w:r&gt;
+&lt;/w:del&gt;
+&lt;w:r&gt;&lt;w:t&gt; more text&lt;/w:t&gt;&lt;/w:r&gt;
+&lt;w:commentRangeEnd w:id=&quot;0&quot;/&gt;
+&lt;w:r&gt;&lt;w:rPr&gt;&lt;w:rStyle w:val=&quot;CommentReference&quot;/&gt;&lt;/w:rPr&gt;&lt;w:commentReference w:id=&quot;0&quot;/&gt;&lt;/w:r&gt;
+
+&lt;!-- Comment 0 with reply 1 nested inside --&gt;
+&lt;w:commentRangeStart w:id=&quot;0&quot;/&gt;
+  &lt;w:commentRangeStart w:id=&quot;1&quot;/&gt;
+  &lt;w:r&gt;&lt;w:t&gt;text&lt;/w:t&gt;&lt;/w:r&gt;
+  &lt;w:commentRangeEnd w:id=&quot;1&quot;/&gt;
+&lt;w:commentRangeEnd w:id=&quot;0&quot;/&gt;
+&lt;w:r&gt;&lt;w:rPr&gt;&lt;w:rStyle w:val=&quot;CommentReference&quot;/&gt;&lt;/w:rPr&gt;&lt;w:commentReference w:id=&quot;0&quot;/&gt;&lt;/w:r&gt;
+&lt;w:r&gt;&lt;w:rPr&gt;&lt;w:rStyle w:val=&quot;CommentReference&quot;/&gt;&lt;/w:rPr&gt;&lt;w:commentReference w:id=&quot;1&quot;/&gt;&lt;/w:r&gt;</code></pre><h5>Images</h5><ol><li>Add image file to <code>word/media/</code></li><li>Add relationship to <code>word/_rels/document.xml.rels</code>:</li></ol><pre><code class="language-xml">&lt;Relationship Id=&quot;rId5&quot; Type=&quot;.../image&quot; Target=&quot;media/image1.png&quot;/&gt;</code></pre><ol><li>Add content type to <code>[Content_Types].xml</code>:</li></ol><pre><code class="language-xml">&lt;Default Extension=&quot;png&quot; ContentType=&quot;image/png&quot;/&gt;</code></pre><ol><li>Reference in document.xml:</li></ol><pre><code class="language-xml">&lt;w:drawing&gt;
+  &lt;wp:inline&gt;
+    &lt;wp:extent cx=&quot;914400&quot; cy=&quot;914400&quot;/&gt;  &lt;!-- EMUs: 914400 = 1 inch --&gt;
+    &lt;a:graphic&gt;
+      &lt;a:graphicData uri=&quot;.../picture&quot;&gt;
+        &lt;pic:pic&gt;
+          &lt;pic:blipFill&gt;&lt;a:blip r:embed=&quot;rId5&quot;/&gt;&lt;/pic:blipFill&gt;
+        &lt;/pic:pic&gt;
+      &lt;/a:graphicData&gt;
+    &lt;/a:graphic&gt;
+  &lt;/wp:inline&gt;
+&lt;/w:drawing&gt;</code></pre><hr><h4>Dependencies</h4><ul><li><strong>pandoc</strong>: Text extraction</li><li><strong>docx</strong>: <code>npm install -g docx</code> (new documents)</li><li><strong>LibreOffice</strong>: PDF conversion (auto-configured for sandboxed environments via <code>scripts/office/soffice.py</code>)</li><li><strong>Poppler</strong>: <code>pdftoppm</code> for images</li></ul></div>
 </section>
 <details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
