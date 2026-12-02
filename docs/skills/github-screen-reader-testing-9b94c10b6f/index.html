@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>屏幕阅读器测试 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=e5ff6c5fd840">
+<link rel="stylesheet" href="../../assets/styles.css?v=a918ba3cb4f0">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=03d0c1f09142"></script>
+<script defer src="../../assets/app.js?v=7319397e2b2f"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -35,7 +35,7 @@
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
 <header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/wshobson/agents/blob/c96b5f6552dba32e4492307493ee613581430715/plugins/accessibility-compliance/skills/screen-reader-testing/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
-<div class="skill-doc-body"><p>Practical guide to testing web applications with screen readers for comprehensive accessibility validation.</p><h4>When to Use This Skill</h4><ul><li>Validating screen reader compatibility</li><li>Testing ARIA implementations</li><li>Debugging assistive technology issues</li><li>Verifying form accessibility</li><li>Testing dynamic content announcements</li><li>Ensuring navigation accessibility</li></ul><h4>Core Concepts</h4><h5>1. Major Screen Readers</h5><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Screen Reader</th><th scope="col" style="text-align:left">Platform</th><th scope="col" style="text-align:left">Browser</th><th scope="col" style="text-align:left">Usage</th></tr></thead><tbody><tr><td style="text-align:left"><strong>VoiceOver</strong></td><td style="text-align:left">macOS/iOS</td><td style="text-align:left">Safari</td><td style="text-align:left">~15%</td></tr><tr><td style="text-align:left"><strong>NVDA</strong></td><td style="text-align:left">Windows</td><td style="text-align:left">Firefox/Chrome</td><td style="text-align:left">~31%</td></tr><tr><td style="text-align:left"><strong>JAWS</strong></td><td style="text-align:left">Windows</td><td style="text-align:left">Chrome/IE</td><td style="text-align:left">~40%</td></tr><tr><td style="text-align:left"><strong>TalkBack</strong></td><td style="text-align:left">Android</td><td style="text-align:left">Chrome</td><td style="text-align:left">~10%</td></tr><tr><td style="text-align:left"><strong>Narrator</strong></td><td style="text-align:left">Windows</td><td style="text-align:left">Edge</td><td style="text-align:left">~4%</td></tr></tbody></table></div><h5>2. Testing Priority</h5><pre><code>Minimum Coverage:
+<div class="skill-doc-body"><p>Practical guide to testing web applications with screen readers for comprehensive accessibility validation.</p><p>#</p><h3>When to Use This Skill</h3><ul><li>Validating screen reader compatibility</li><li>Testing ARIA implementations</li><li>Debugging assistive technology issues</li><li>Verifying form accessibility</li><li>Testing dynamic content announcements</li><li>Ensuring navigation accessibility</li></ul><p>#</p><h3>Core Concepts</h3><p>#</p><h4>1. Major Screen Readers</h4><p>| Screen Reader | Platform  | Browser        | Usage |</p><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">------------</th></tr></thead><tbody><tr><td style="text-align:left">-</td></tr><tr><td style="text-align:left">-</td></tr><tr><td style="text-align:left">-</td></tr><tr><td style="text-align:left">**VoiceOver*</td></tr><tr><td style="text-align:left">*</td></tr><tr><td style="text-align:left">**NVDA*</td></tr><tr><td style="text-align:left">*</td></tr><tr><td style="text-align:left">**JAWS*</td></tr><tr><td style="text-align:left">*</td></tr><tr><td style="text-align:left">**TalkBack*</td></tr><tr><td style="text-align:left">*</td></tr><tr><td style="text-align:left">**Narrator*</td></tr><tr><td style="text-align:left">*</td></tr></tbody></table></div><p>#</p><h4>2. Testing Priority</h4><pre><code>Minimum Coverage:
 1. NVDA + Firefox (Windows)
 2. VoiceOver + Safari (macOS)
 3. VoiceOver + Safari (iOS)
@@ -43,7 +43,7 @@
 Comprehensive Coverage:
 + JAWS + Chrome (Windows)
 + TalkBack + Chrome (Android)
-+ Narrator + Edge (Windows)</code></pre><h5>3. Screen Reader Modes</h5><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Mode</th><th scope="col" style="text-align:left">Purpose</th><th scope="col" style="text-align:left">When Used</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Browse/Virtual</strong></td><td style="text-align:left">Read content</td><td style="text-align:left">Default reading</td></tr><tr><td style="text-align:left"><strong>Focus/Forms</strong></td><td style="text-align:left">Interact with controls</td><td style="text-align:left">Filling forms</td></tr><tr><td style="text-align:left"><strong>Application</strong></td><td style="text-align:left">Custom widgets</td><td style="text-align:left">ARIA applications</td></tr></tbody></table></div><p>Before testing on macOS, read [VoiceOver setup, commands, and checklists](references/voiceover.md).</p><p>For the required iOS Safari coverage, read [VoiceOver touch setup and gestures](references/voiceover-ios.md).</p><p>Before testing with NVDA, read [NVDA setup, modes, commands, and test scripts](references/nvda.md).</p><p>Before testing with JAWS or TalkBack, read [platform setup and commands](references/jaws-talkback.md).</p><h4>Common Test Scenarios</h4><h5>1. Modal Dialog</h5><pre><code class="language-html">&lt;!-- Accessible modal structure --&gt;
++ Narrator + Edge (Windows)</code></pre><p>#</p><h4>3. Screen Reader Modes</h4><p>| Mode               | Purpose                | When Used         |</p><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">-----------------</th></tr></thead><tbody><tr><td style="text-align:left">-</td></tr><tr><td style="text-align:left">-</td></tr><tr><td style="text-align:left">**Browse/Virtual*</td></tr><tr><td style="text-align:left">*</td></tr><tr><td style="text-align:left">**Focus/Forms*</td></tr><tr><td style="text-align:left">*</td></tr><tr><td style="text-align:left">**Application*</td></tr><tr><td style="text-align:left">*</td></tr></tbody></table></div><p>Before testing on macOS, read [VoiceOver setup, commands, and checklists](references/voiceover.md).</p><p>For the required iOS Safari coverage, read [VoiceOver touch setup and gestures](references/voiceover-ios.md).</p><p>Before testing with NVDA, read [NVDA setup, modes, commands, and test scripts](references/nvda.md).</p><p>Before testing with JAWS or TalkBack, read [platform setup and commands](references/jaws-talkback.md).</p><p>#</p><h3>Common Test Scenarios</h3><p>#</p><h4>1. Modal Dialog</h4><pre><code class="language-html">&lt;!-- Accessible modal structure --&gt;
 &lt;div
   role=&quot;dialog&quot;
   aria-modal=&quot;true&quot;
@@ -91,7 +91,7 @@ function trapFocus(e) {
   if (e.key === &quot;Escape&quot;) {
     closeModal(modal);
   }
-}</code></pre><h5>2. Live Regions</h5><pre><code class="language-html">&lt;!-- Status messages (polite) --&gt;
+}</code></pre><p>#</p><h4>2. Live Regions</h4><pre><code class="language-html">&lt;!-- Status messages (polite) --&gt;
 &lt;div role=&quot;status&quot; aria-live=&quot;polite&quot; aria-atomic=&quot;true&quot;&gt;
   &lt;!-- Content updates will be announced after current speech --&gt;
 &lt;/div&gt;
@@ -113,7 +113,7 @@ function trapFocus(e) {
 &lt;!-- Log (additions only) --&gt;
 &lt;div role=&quot;log&quot; aria-live=&quot;polite&quot; aria-relevant=&quot;additions&quot;&gt;
   &lt;!-- New messages announced, removals not --&gt;
-&lt;/div&gt;</code></pre><h5>3. Tab Interface</h5><pre><code class="language-html">&lt;div role=&quot;tablist&quot; aria-label=&quot;Product information&quot;&gt;
+&lt;/div&gt;</code></pre><p>#</p><h4>3. Tab Interface</h4><pre><code class="language-html">&lt;div role=&quot;tablist&quot; aria-label=&quot;Product information&quot;&gt;
   &lt;button role=&quot;tab&quot; id=&quot;tab-1&quot; aria-selected=&quot;true&quot; aria-controls=&quot;panel-1&quot;&gt;
     Description
   &lt;/button&gt;
@@ -160,7 +160,7 @@ tablist.addEventListener(&quot;keydown&quot;, (e) =&gt; {
   tabs[newIndex].focus();
   activateTab(tabs[newIndex]);
   e.preventDefault();
-});</code></pre><h4>Debugging Tips</h4><pre><code class="language-javascript">// Log what screen reader sees
+});</code></pre><p>#</p><h3>Debugging Tips</h3><pre><code class="language-javascript">// Log what screen reader sees
 function logAccessibleName(element) {
   const computed = window.getComputedStyle(element);
   console.log({
@@ -177,7 +177,7 @@ function logAccessibleName(element) {
     },
     visible: computed.display !== &quot;none&quot; &amp;&amp; computed.visibility !== &quot;hidden&quot;,
   });
-}</code></pre><h4>Best Practices</h4><h5>Do&#x27;s</h5><ul><li><strong>Test with actual screen readers</strong> - Not just simulators</li><li><strong>Use semantic HTML first</strong> - ARIA is supplemental</li><li><strong>Test in browse and focus modes</strong> - Different experiences</li><li><strong>Verify focus management</strong> - Especially for SPAs</li><li><strong>Test keyboard only first</strong> - Foundation for SR testing</li></ul><h5>Don&#x27;ts</h5><ul><li><strong>Don&#x27;t assume one SR is enough</strong> - Test multiple</li><li><strong>Don&#x27;t ignore mobile</strong> - Growing user base</li><li><strong>Don&#x27;t test only happy path</strong> - Test error states</li><li><strong>Don&#x27;t skip dynamic content</strong> - Most common issues</li><li><strong>Don&#x27;t rely on visual testing</strong> - Different experience</li></ul></div>
+}</code></pre><p>#</p><h3>Best Practices</h3><p>#</p><h4>Do&#x27;s</h4><ul><li>**Test with actual screen readers*</li><li>- Not just simulators</li><li>**Use semantic HTML first*</li><li>- ARIA is supplemental</li><li>**Test in browse and focus modes*</li><li>- Different experiences</li><li>**Verify focus management*</li><li>- Especially for SPAs</li><li>**Test keyboard only first*</li><li>- Foundation for SR testing</li></ul><p>#</p><h4>Don&#x27;ts</h4><ul><li>**Don&#x27;t assume one SR is enough*</li><li>- Test multiple</li><li>**Don&#x27;t ignore mobile*</li><li>- Growing user base</li><li>**Don&#x27;t test only happy path*</li><li>- Test error states</li><li>**Don&#x27;t skip dynamic content*</li><li>- Most common issues</li><li>**Don&#x27;t rely on visual testing*</li><li>- Different experience</li></ul></div>
 </section>
 <details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>

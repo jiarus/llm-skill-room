@@ -591,7 +591,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "书籍转技能工具",
+      "summary_zh": "将书籍和文档转换为结构化的代理技能",
+      "summary_fingerprint": "8ef9de1a69e30307ad94e315d975c08a0c6812a41a39ef12f7af6072b69040f0"
     },
     "langfuse/langfuse::.agents/skills/add-model-price": {
       "fingerprint": "1ce685456a0353aa784b297212c63628fc66f59283879a9a9fe55371ae082c8d",
@@ -599,7 +602,10 @@
       "details_zh_chunks": [
         "",
         ""
-      ]
+      ],
+      "title_zh": "模型价格更新",
+      "summary_zh": "用于更新模型价格和LLM类型的技能",
+      "summary_fingerprint": "17369f7b66c4bc8ed5c24a06bf8b8d3d61c6c80806af6709b1297707d545812d"
     },
     "mukul975/anthropic-cybersecurity-skills::skills/abusing-dpapi-for-credential-access": {
       "fingerprint": "43756d0824a14ec7553224395b5d79dbfa5b45dd30d91ac5889974da9a362cbf",
@@ -609,14 +615,20 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "Windows DPAPI 密码提取",
+      "summary_zh": "从Windows系统中提取和解密DPAPI保护的密码和凭据",
+      "summary_fingerprint": "a5b13fcf86f5487283710e71049f6f0b8dbd172077dadd603b78f6d26809dae4"
     },
     "vercel-labs/agent-skills::skills/composition-patterns": {
       "fingerprint": "54560f4a0c393ca397b1e60f2006c6beaecc1b885bb0d91888b50e6a0575698d",
       "details_fingerprint": "cb12255170c266a4241e4bef3625f84694c5ed58a97fe997faabc97c4ad75649",
       "details_zh_chunks": [
         ""
-      ]
+      ],
+      "title_zh": "React 组合模式",
+      "summary_zh": "提供灵活、可维护的 React 组件构建模式",
+      "summary_fingerprint": "1c81500c35e92e9effc2efb26794f709b76ea74785550fd14127435cbe98f500"
     },
     "davila7/claude-code-templates::.claude-plugin/skills/owasp-security": {
       "fingerprint": "2d6d53c6ff91fb654bf3dc233e3ed5f7917396d144f1b654cfdf9b274fe606a9",
@@ -633,7 +645,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "全面OWASP安全技能",
+      "summary_zh": "提供六项OWASP标准的安全指导，适合开发者学习Web应用、API、移动应用等安全知识",
+      "summary_fingerprint": "6ecddc7bf1acada9c8b3914a2029cc33762afd4450db09d4de8eae102227c33b"
     },
     "agricidaniel/claude-seo::skills/seo-agentic": {
       "fingerprint": "92878f5d000c4c223c980f2836da1ad64c471174ac13626ebc7ab804a31ea252",
@@ -644,7 +659,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "智能浏览器准备度",
+      "summary_zh": "使网站可被AI浏览器访问和操作，提高网站的智能浏览器兼容性",
+      "summary_fingerprint": "c9458fa381f4d33547e7419d689c9df7d4d08503a24014eccf531ee4767f9f1b"
     },
     "topoteretes/cognee::.agents/skills/cognee-cli": {
       "fingerprint": "e1637a298f619131d96f2096cace720a4918a380c5289d9e74097f82db78537b",
@@ -654,7 +672,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "使用 Cognee CLI",
+      "summary_zh": "用于终端管理 Cognee，包括记忆、回忆、忘记和改进命令",
+      "summary_fingerprint": "7c5c3bcc5f039d1df2dfa3c3d9ec31c841a59fb50e98f2078498fce6434cb524"
     },
     "zarazhangrui/frontend-slides::": {
       "fingerprint": "fb1d130648d50b46ff5132f2cfa6e475f0098df0ae69482036345fd9709c3c94",
@@ -671,7 +692,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "前端幻灯片创建工具",
+      "summary_zh": "创建动画丰富的HTML演示文稿，无需依赖其他库或工具",
+      "summary_fingerprint": "3daab81ad6915f78ae080d8efdbae1e3a089a588fd32b8c8bf79e994490cde44"
     },
     "googleworkspace/cli::skills/gws-admin-reports": {
       "fingerprint": "a16c87fc211ae22518d4e691cf5275fa8a28c83cc2cca06e407f153f839a2983",
@@ -691,7 +715,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "Android 应用安全审计",
+      "summary_zh": "自动化获取和分析 Android 应用包，提取敏感信息",
+      "summary_fingerprint": "5e0e29e4ed6002a3271685218ebaf9f1a6801b1da926c61827b0b15bc13d9060"
     },
     "alchaincyf/huashu-design::": {
       "title_zh": "花叔Design · Huashu-Design",
@@ -712,7 +739,10 @@
       "details_zh_chunks": [
         "",
         ""
-      ]
+      ],
+      "title_zh": "OpenClaw记忆插件安装配置",
+      "summary_zh": "用于在OpenClaw环境中安装、配置并验证记忆插件，实现本地长期记忆能力",
+      "summary_fingerprint": "340558104a305477cef39aa3c68e9726c8c6c6baddf703695b1e1b6a3397dc54"
     },
     "nanocoai/nanoclaw::.claude/skills/add-anydoc": {
       "fingerprint": "13a0865936917fa6be5f766a7265a0bc98e4eab700c0905000e765802d3befe8",
@@ -721,7 +751,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "添加AnyDoc文档转换",
+      "summary_zh": "将本地办公文档转换为Markdown格式",
+      "summary_fingerprint": "6355ce7e4c97ae45faec0085e2cbf32920df075cc217c45adf6de7a8cec017c6"
     },
     "alirezarezvani/claude-skills::loop-library": {
       "fingerprint": "b3ab59d1b9464ad734dd51be6782b5077384414bb17ff53c4a2af261debf1e17",
@@ -732,7 +765,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "循环库",
+      "summary_zh": "发现、比较、修复和设计可重复的AI循环",
+      "summary_fingerprint": "5e87cede3353195415d633764c83858d97f82a0616a829bea378f4295bbe18e9"
     },
     "op7418/guizang-ppt-skill::": {
       "fingerprint": "3399693e8d71ee8fad9b681e04a04b22663f356756e375d1c42d0d5d6a2ff65b",
@@ -749,7 +785,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "网页PPT生成",
+      "summary_zh": "生成单文件HTML的横向翻页PPT，提供两种风格：电子杂志和瑞士国际主义",
+      "summary_fingerprint": "7393aa64c7e4cfc3780f09598ef283ff7e8a6b7e29a6145de5f8344ded5c5f26"
     },
     "wheresryan22/anatomy::": {
       "fingerprint": "71506554f61ae335aca9b057f6d37ccf8c24a96de8cd7728c135f4e23ddb9922",
@@ -769,7 +808,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "解剖结构可视化",
+      "summary_zh": "创建交互式的SVG图形来解释技术概念，如机械设备和仪表",
+      "summary_fingerprint": "43bc21d4c938079e97a181e668782acbc2959c57512ba9ce553ae5e6ae197ea0"
     },
     "yikart/aitoearn::skills/doubao-skill-aitoearn": {
       "fingerprint": "ced8214683577dcd3a90434c0a9976d0bc3f628fa2fbb2e9d949d5f36aba1e7b",
@@ -777,7 +819,10 @@
       "details_zh_chunks": [
         "",
         ""
-      ]
+      ],
+      "title_zh": "全域内容运营助手",
+      "summary_zh": "帮助用户创建、编辑和发布内容",
+      "summary_fingerprint": "0c242bfc4ea4ca5532b1de9444075ff3035f13ed2fd93125dd474d8e5ad19374"
     },
     "nvidia/skillspector::skills/skill-inspector": {
       "fingerprint": "1fbb17f2296d038634b256819b6c0e8603657b85c1483e472aa322e1655bc8a2",
@@ -788,14 +833,20 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "技能检查器",
+      "summary_zh": "检查AI技能是否安全可靠，防止潜在风险",
+      "summary_fingerprint": "c2158b0d684abed6d65845757b1fd216585b926cbd4944cf21d4f400b7154367"
     },
     "phuryn/pm-skills::pm-ai-shipping/skills/code-review": {
       "fingerprint": "e5b181bf20a33d8a8a11b52cd693f54be7bf00a0fd97b2af3d9a4511d26dcd4b",
       "details_fingerprint": "909cf62f5fcf56b91769c351c668cef08480a98b8b4d13f587eda894e80f20f2",
       "details_zh_chunks": [
         ""
-      ]
+      ],
+      "title_zh": "代码审查工具",
+      "summary_zh": "用于审查代码变更、查找错误和审计代码库",
+      "summary_fingerprint": "9b67feb0835813495f309bbd580585c7816ef6ea5a046bc06dd224f7ee61adf1"
     },
     "othmanadi/planning-with-files::skills/planning-with-files": {
       "fingerprint": "c3a8d0220e9dccc10c719be0057eae3e7285f18a9149b2984ca5f4c4511ade62",
@@ -816,7 +867,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "基于文件的规划",
+      "summary_zh": "使用持久的Markdown文件进行多步骤AI代理工作的规划",
+      "summary_fingerprint": "5435039457077bf5131a9b7bdd922ee72a1eaf20f1ea94faba2386ecdee3c810"
     },
     "jimliu/baoyu-skills::skills/baoyu-article-illustrator": {
       "fingerprint": "850d1cdb6fd7fbc96098906abb71112ad1308d135a29842e2d1e066d42f12dfc",
@@ -827,7 +881,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "文章插图生成",
+      "summary_zh": "分析文章结构，生成插图，适合需要为文章添加视觉辅助的用户",
+      "summary_fingerprint": "54acf8035c078729b75900262ecf17c7012d86a9b0ff3886e8c1827f17058972"
     },
     "titanwings/distilly::": {
       "fingerprint": "1e1b5e09ba5098ba8a705fd8472f70293a237424c7963ba0de93d5a2f37951e1",
