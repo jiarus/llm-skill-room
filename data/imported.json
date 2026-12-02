@@ -95,88 +95,97 @@
       "ids": [
         "github-artifacts-builder-41d318fe50"
       ],
-      "checked": "2026-12-02T03:15Z",
+      "checked": "2026-12-02T04:49Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 80815
     },
     "https://github.com/mvanhorn/last30days-skill/tree/main/skills/last30days": {
       "commit": "d82c139d808e7bf707c77253cc3b90a040f3764a",
       "ids": [
         "github-last30days-09c614f017"
       ],
-      "checked": "2026-12-02T03:15Z",
+      "checked": "2026-12-02T04:49Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 79062
     },
     "https://github.com/cathrynlavery/diagram-design/tree/main/skills/diagram-design": {
       "commit": "8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6",
       "ids": [
         "github-diagram-design-7a5834a858"
       ],
-      "checked": "2026-12-02T03:34Z",
+      "checked": "2026-12-02T04:49Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 77292
     },
     "https://github.com/blader/humanizer/blob/main/SKILL.md": {
       "commit": "a32f24407364c74c812b43c15926d638bee1e072",
       "ids": [
         "github-humanizer-a7705ef11b"
       ],
-      "checked": "2026-12-02T03:34Z",
+      "checked": "2026-12-02T04:49Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 75978
     },
     "https://github.com/coreyhaines31/marketingskills/tree/main/skills/ab-testing": {
       "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
       "ids": [
         "github-ab-testing-a05e285848"
       ],
-      "checked": "2026-12-02T03:34Z",
+      "checked": "2026-12-02T04:49Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 63845
     },
     "https://github.com/ayghri/i-have-adhd/tree/main/skills/i-have-adhd": {
       "commit": "08ef2113990e2578f5f3097763211f0d53dc0f87",
       "ids": [
         "github-i-have-adhd-cc28808f56"
       ],
-      "checked": "2026-12-02T03:34Z",
+      "checked": "2026-12-02T04:49Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 63386
     },
     "https://github.com/emilkowalski/skills/tree/main/skills/animate-expo": {
       "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
       "ids": [
         "github-animate-expo-479834838a"
       ],
-      "checked": "2026-12-02T03:34Z",
+      "checked": "2026-12-02T04:49Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 61944
     },
     "https://github.com/alibaba/open-code-review/tree/main/skills/open-code-review-delegate": {
       "commit": "af97d1e87dc3ce119891b7dfa2a08cee31795efb",
       "ids": [
         "github-open-code-review-delegate-11d4d7c647"
       ],
-      "checked": "2026-12-02T03:34Z",
+      "checked": "2026-12-02T04:49Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 57758
     },
     "https://github.com/obsidianmd/obsidian-skills/tree/main/plugins/obsidian/skills/defuddle": {
       "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
       "ids": [
         "github-defuddle-931480b504"
       ],
-      "checked": "2026-12-02T03:34Z",
+      "checked": "2026-12-02T04:49Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 55661
     },
     "https://github.com/zhayujie/cowagent/tree/master/skills/image-generation": {
       "commit": "e8e40bbf1c576cea6144dd3fb0a179dd89010956",
       "ids": [
         "github-image-generation-67e564caea"
       ],
-      "checked": "2026-12-02T04:40Z",
+      "checked": "2026-12-02T04:49Z",
       "pinned": true,
       "automatic": true,
       "stars": 48171
@@ -186,18 +195,20 @@
       "ids": [
         "github-codebase-design-b41ee653a6"
       ],
-      "checked": "2026-12-02T03:34Z",
+      "checked": "2026-12-02T04:49Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 47747
     },
     "https://github.com/wshobson/agents/tree/main/plugins/accessibility-compliance/skills/screen-reader-testing": {
       "commit": "c96b5f6552dba32e4492307493ee613581430715",
       "ids": [
         "github-screen-reader-testing-9b94c10b6f"
       ],
-      "checked": "2026-12-02T03:34Z",
+      "checked": "2026-12-02T04:49Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 43120
     },
     "https://github.com/donchitos/claude-code-game-studios/tree/main/.claude/skills/adopt": {
       "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
@@ -348,10 +359,10 @@
       "ids": [
         "github-baoyu-article-illustrator-f07e0ddc5d"
       ],
-      "checked": "2026-12-02T04:40Z",
+      "checked": "2026-12-02T04:49Z",
       "pinned": true,
       "automatic": true,
-      "stars": 28136
+      "stars": 28137
     },
     "https://github.com/titanwings/distilly/blob/dot-skill/SKILL.md": {
       "commit": "0afc45c29c360ba7bc8260f1bb0bf34e9155f4fa",
@@ -559,9 +570,10 @@
       "ids": [
         "github-ai-behavior-trees-utility-ai-b2b4fb8590"
       ],
-      "checked": "2026-12-02T03:15Z",
+      "checked": "2026-12-02T04:49Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 12720
     },
     "https://github.com/nanocoai/nanoclaw/tree/main/.claude/skills/add-anydoc": {
       "commit": "2867883a4b4b09f72614a620318d213542c50c50",
@@ -586,7 +598,7 @@
       "ids": [
         "github-odyssey-skill-2193abb110"
       ],
-      "checked": "2026-12-02T04:40Z",
+      "checked": "2026-12-02T04:49Z",
       "pinned": true,
       "automatic": false,
       "stars": 45
@@ -596,7 +608,7 @@
       "ids": [
         "github-humanizer-zh-0869d4eb32"
       ],
-      "checked": "2026-12-02T04:40Z",
+      "checked": "2026-12-02T04:49Z",
       "pinned": true,
       "automatic": false,
       "stars": 24177
@@ -606,18 +618,20 @@
       "ids": [
         "github-cangjie-skill-ec854c467e"
       ],
-      "checked": "2026-12-02T04:40Z",
+      "checked": "2026-12-02T04:49Z",
       "pinned": true,
-      "automatic": false
+      "automatic": false,
+      "stars": 13494
     },
     "https://github.com/op7418/guizang-ppt-skill": {
       "commit": "93d21bf4a73a851907a6eb00acbf30618236667a",
       "ids": [
         "github-guizang-ppt-skill-b843ea430f"
       ],
-      "checked": "2026-12-02T04:40Z",
+      "checked": "2026-12-02T04:49Z",
       "pinned": true,
-      "automatic": false
+      "automatic": false,
+      "stars": 30732
     }
   },
   "skills": {
@@ -768,7 +782,8 @@
       "license": "Apache-2.0",
       "url": "https://github.com/composiohq/awesome-claude-skills/tree/be2a406907dbc61b73e6827ded415c96139d13a2/artifacts-builder",
       "default_branch": "master",
-      "archive": "github-artifacts-builder-41d318fe50-be2a406907db.zip"
+      "archive": "github-artifacts-builder-41d318fe50-be2a406907db.zip",
+      "stars": 80815
     },
     "github-last30days-09c614f017": {
       "id": "github-last30days-09c614f017",
@@ -782,7 +797,8 @@
       "license": "MIT",
       "url": "https://github.com/mvanhorn/last30days-skill/tree/d82c139d808e7bf707c77253cc3b90a040f3764a/skills/last30days",
       "default_branch": "main",
-      "link_reason": "这个技能包的文件结构或大小超出镜像范围。"
+      "link_reason": "这个技能包的文件结构或大小超出镜像范围。",
+      "stars": 79062
     },
     "github-diagram-design-7a5834a858": {
       "id": "github-diagram-design-7a5834a858",
@@ -796,7 +812,8 @@
       "license": "MIT",
       "url": "https://github.com/cathrynlavery/diagram-design/tree/8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6/skills/diagram-design",
       "default_branch": "main",
-      "link_reason": "这个技能包的文件结构或大小超出镜像范围。"
+      "link_reason": "这个技能包的文件结构或大小超出镜像范围。",
+      "stars": 77292
     },
     "github-humanizer-a7705ef11b": {
       "id": "github-humanizer-a7705ef11b",
@@ -810,7 +827,8 @@
       "license": "MIT",
       "url": "https://github.com/blader/humanizer/tree/a32f24407364c74c812b43c15926d638bee1e072",
       "default_branch": "main",
-      "archive": "github-humanizer-a7705ef11b-a32f24407364.zip"
+      "archive": "github-humanizer-a7705ef11b-a32f24407364.zip",
+      "stars": 75978
     },
     "github-ab-testing-a05e285848": {
       "id": "github-ab-testing-a05e285848",
@@ -824,7 +842,8 @@
       "license": "MIT",
       "url": "https://github.com/coreyhaines31/marketingskills/tree/68882ca594fc09dccb6385118df4b06ded66a26e/skills/ab-testing",
       "default_branch": "main",
-      "archive": "github-ab-testing-a05e285848-68882ca594fc.zip"
+      "archive": "github-ab-testing-a05e285848-68882ca594fc.zip",
+      "stars": 63845
     },
     "github-i-have-adhd-cc28808f56": {
       "id": "github-i-have-adhd-cc28808f56",
@@ -838,7 +857,8 @@
       "license": "MIT",
       "url": "https://github.com/ayghri/i-have-adhd/tree/08ef2113990e2578f5f3097763211f0d53dc0f87/skills/i-have-adhd",
       "default_branch": "main",
-      "archive": "github-i-have-adhd-cc28808f56-08ef2113990e.zip"
+      "archive": "github-i-have-adhd-cc28808f56-08ef2113990e.zip",
+      "stars": 63386
     },
     "github-animate-expo-479834838a": {
       "id": "github-animate-expo-479834838a",
@@ -852,7 +872,8 @@
       "license": "MIT",
       "url": "https://github.com/emilkowalski/skills/tree/cdc447ac47ade70daa931b5134a56f9ba0b26e95/skills/animate-expo",
       "default_branch": "main",
-      "archive": "github-animate-expo-479834838a-cdc447ac47ad.zip"
+      "archive": "github-animate-expo-479834838a-cdc447ac47ad.zip",
+      "stars": 61944
     },
     "github-open-code-review-delegate-11d4d7c647": {
       "id": "github-open-code-review-delegate-11d4d7c647",
@@ -866,7 +887,8 @@
       "license": "Apache-2.0",
       "url": "https://github.com/alibaba/open-code-review/tree/af97d1e87dc3ce119891b7dfa2a08cee31795efb/skills/open-code-review-delegate",
       "default_branch": "main",
-      "archive": "github-open-code-review-delegate-11d4d7c647-af97d1e87dc3.zip"
+      "archive": "github-open-code-review-delegate-11d4d7c647-af97d1e87dc3.zip",
+      "stars": 57758
     },
     "github-defuddle-931480b504": {
       "id": "github-defuddle-931480b504",
@@ -880,7 +902,8 @@
       "license": "MIT",
       "url": "https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/defuddle",
       "default_branch": "main",
-      "archive": "github-defuddle-931480b504-9c9560a870fd.zip"
+      "archive": "github-defuddle-931480b504-9c9560a870fd.zip",
+      "stars": 55661
     },
     "github-image-generation-67e564caea": {
       "id": "github-image-generation-67e564caea",
@@ -909,7 +932,8 @@
       "license": "MIT",
       "url": "https://github.com/librechat-ai/librechat/tree/bb99552a252732dc4f50f37eff037982c0a7e0ba/.claude/skills/codebase-design",
       "default_branch": "main",
-      "archive": "github-codebase-design-b41ee653a6-bb99552a2527.zip"
+      "archive": "github-codebase-design-b41ee653a6-bb99552a2527.zip",
+      "stars": 47747
     },
     "github-screen-reader-testing-9b94c10b6f": {
       "id": "github-screen-reader-testing-9b94c10b6f",
@@ -923,7 +947,8 @@
       "license": "MIT",
       "url": "https://github.com/wshobson/agents/tree/c96b5f6552dba32e4492307493ee613581430715/plugins/accessibility-compliance/skills/screen-reader-testing",
       "default_branch": "main",
-      "archive": "github-screen-reader-testing-9b94c10b6f-c96b5f6552db.zip"
+      "archive": "github-screen-reader-testing-9b94c10b6f-c96b5f6552db.zip",
+      "stars": 43120
     },
     "github-adopt-dfa7c2a3b1": {
       "id": "github-adopt-dfa7c2a3b1",
@@ -1163,7 +1188,7 @@
       "url": "https://github.com/jimliu/baoyu-skills/tree/bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c/skills/baoyu-article-illustrator",
       "default_branch": "main",
       "archive": "github-baoyu-article-illustrator-f07e0ddc5d-bf1ff076e25f.zip",
-      "stars": 28136
+      "stars": 28137
     },
     "github-distilly-17afd3fa08": {
       "id": "github-distilly-17afd3fa08",
@@ -1488,7 +1513,8 @@
       "license": "Apache-2.0",
       "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/ai-behavior-trees-utility-ai",
       "default_branch": "main",
-      "archive": "github-ai-behavior-trees-utility-ai-b2b4fb8590-93d39af18706.zip"
+      "archive": "github-ai-behavior-trees-utility-ai-b2b4fb8590-93d39af18706.zip",
+      "stars": 12720
     },
     "github-add-anydoc-5bdf96f116": {
       "id": "github-add-anydoc-5bdf96f116",
