@@ -25,7 +25,7 @@
 <h1>Ablation Planner</h1>
 <p class="lede">Use when main results pass result-to-claim (claim_supported=yes or partial) and ablation studies are needed for paper submission.</p>
 
-<div class="detail-actions"><a class="button button-primary" download href="../../downloads/github-ablation-planner-9a500e647d-0c9813cb6ee8.zip">下载技能包</a><button class="button button-outline" type="button" data-open-doubao data-skill-link="https://jiarus.github.io/llm-skill-room/skills/github-ablation-planner-9a500e647d/" data-github-url="https://github.com/wanshuiyin/auto-claude-code-research-in-sleep/tree/0c9813cb6ee892a946e00446a95eb37c487d48dd/skills/ablation-planner" title="查看手机和电脑端的豆包使用方式">安装到豆包</button><button class="copy-link" type="button" data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-ablation-planner-9a500e647d/">复制本站链接</button><button class="copy-link" type="button" data-copy-text="https://github.com/wanshuiyin/auto-claude-code-research-in-sleep/tree/0c9813cb6ee892a946e00446a95eb37c487d48dd/skills/ablation-planner">复制 GitHub 链接</button></div>
+<div class="detail-actions"><a class="button button-primary" download href="../../downloads/github-ablation-planner-9a500e647d-ae2e4ae49d12.zip">下载技能包</a><button class="button button-outline" type="button" data-open-doubao data-skill-link="https://jiarus.github.io/llm-skill-room/skills/github-ablation-planner-9a500e647d/" data-github-url="https://github.com/wanshuiyin/auto-claude-code-research-in-sleep/tree/ae2e4ae49d12ed8cce01f4927c43c7ade97271df/skills/ablation-planner" title="查看手机和电脑端的豆包使用方式">安装到豆包</button><button class="copy-link" type="button" data-copy-text="https://jiarus.github.io/llm-skill-room/skills/github-ablation-planner-9a500e647d/">复制本站链接</button><button class="copy-link" type="button" data-copy-text="https://github.com/wanshuiyin/auto-claude-code-research-in-sleep/tree/ae2e4ae49d12ed8cce01f4927c43c7ade97271df/skills/ablation-planner">复制 GitHub 链接</button></div>
 <p id="copy-status" class="sr-only" aria-live="polite"></p>
 </section>
 <section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="wanshuiyin/Auto-claude-code-research-in-sleep" data-star-count="20283" data-chart-mode="detail">
@@ -34,7 +34,7 @@
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/0c9813cb6ee892a946e00446a95eb37c487d48dd/skills/ablation-planner/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/ae2e4ae49d12ed8cce01f4927c43c7ade97271df/skills/ablation-planner/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
 <div class="skill-doc-body"><p>Systematically design ablation studies that answer the questions reviewers will ask. Codex leads the design (reviewer perspective), CC reviews feasibility and implements.</p><h4>Context: $ARGUMENTS</h4><h4>When to Use</h4><ul><li>Main results pass <code>/result-to-claim</code> with claim_supported = yes or partial</li><li>User explicitly requests ablation planning</li><li><code>/auto-review-loop</code> reviewer identifies missing ablations</li></ul><h4>Workflow</h4><h5>Step 1: Prepare Context</h5><p>CC reads available project files to build the full picture:</p><ul><li>Method description and components (from <code>idea-stage/docs/research_contract.md</code>, legacy <code>docs/research_contract.md</code>, or project CLAUDE.md)</li><li>Current experiment results (from EXPERIMENT<em>LOG.md, EXPERIMENT</em>TRACKER.md, or W&amp;B)</li><li>Confirmed and intended claims (from result-to-claim output or project notes)</li><li>Available compute resources (from CLAUDE.md server config, if present)</li></ul><h5>Step 2: Codex Designs Ablations</h5><pre><code>mcp__codex__codex:
   model: gpt-6-astra
   config: {&quot;model_reasoning_effort&quot;: &quot;xhigh&quot;}
@@ -94,11 +94,11 @@
 </section>
 <details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
-<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/wanshuiyin/auto-claude-code-research-in-sleep/tree/0c9813cb6ee892a946e00446a95eb37c487d48dd/skills/ablation-planner">wanshuiyin/Auto-claude-code-research-in-sleep</a></dd>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/wanshuiyin/auto-claude-code-research-in-sleep/tree/ae2e4ae49d12ed8cce01f4927c43c7ade97271df/skills/ablation-planner">wanshuiyin/Auto-claude-code-research-in-sleep</a></dd>
 <dt>技能名称</dt><dd><code>ablation-planner</code></dd>
-<dt>源版本</dt><dd><code>0c9813cb6ee8</code></dd>
+<dt>源版本</dt><dd><code>ae2e4ae49d12</code></dd>
 <dt>许可</dt><dd>MIT</dd></dl>
-<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 fd9170f6fb9ee82ea0d099870536620c9a9bc3a87c868f492e9bb73d19221b1f</code></details>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 87113139719d266ae890ba267495a392564f47642b7c7c53f2280c6176c55beb</code></details>
 </details></div></main>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能合集</span>

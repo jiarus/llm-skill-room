@@ -185,7 +185,7 @@
       "ids": [
         "github-image-generation-67e564caea"
       ],
-      "checked": "2026-12-02T06:02Z",
+      "checked": "2026-12-02T06:06Z",
       "pinned": true,
       "automatic": true,
       "stars": 48171
@@ -373,7 +373,7 @@
       "ids": [
         "github-baoyu-article-illustrator-f07e0ddc5d"
       ],
-      "checked": "2026-12-02T06:02Z",
+      "checked": "2026-12-02T06:06Z",
       "pinned": true,
       "automatic": true,
       "stars": 28139
@@ -448,11 +448,11 @@
       "stars": 20455
     },
     "https://github.com/wanshuiyin/auto-claude-code-research-in-sleep/tree/main/skills/ablation-planner": {
-      "commit": "0c9813cb6ee892a946e00446a95eb37c487d48dd",
+      "commit": "ae2e4ae49d12ed8cce01f4927c43c7ade97271df",
       "ids": [
         "github-ablation-planner-9a500e647d"
       ],
-      "checked": "2026-12-02T03:48Z",
+      "checked": "2026-12-02T06:06Z",
       "pinned": false,
       "automatic": true
     },
@@ -461,99 +461,110 @@
       "ids": [
         "github-ding-6a4e7fd590"
       ],
-      "checked": "2026-12-02T04:02Z",
+      "checked": "2026-12-02T06:06Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 19914
     },
     "https://github.com/microsoft/skillopt/tree/main/plugins/openclaw": {
       "commit": "9a4b84873939f1ccbbc90471b37b53861077d81f",
       "ids": [
         "github-skillopt-sleep-2c71080c3a"
       ],
-      "checked": "2026-12-02T04:02Z",
+      "checked": "2026-12-02T06:06Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 19494
     },
     "https://github.com/greensock/gsap-skills/tree/main/skills/gsap-core": {
       "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
       "ids": [
         "github-gsap-core-564abd3322"
       ],
-      "checked": "2026-12-02T04:02Z",
+      "checked": "2026-12-02T06:06Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 19400
     },
     "https://github.com/muratcankoylan/agent-skills-for-context-engineering/blob/main/SKILL.md": {
       "commit": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
       "ids": [
         "github-context-engineering-collection-c4f1e735c4"
       ],
-      "checked": "2026-12-02T04:02Z",
+      "checked": "2026-12-02T06:06Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 18471
     },
     "https://github.com/larksuite/cli/tree/main/skills/lark-approval": {
       "commit": "c5fbf1a52df77d5cb9cac2b1501770b2fb9af7d2",
       "ids": [
         "github-lark-approval-132c6f6fae"
       ],
-      "checked": "2026-12-02T04:02Z",
+      "checked": "2026-12-02T06:06Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 18270
     },
     "https://github.com/dreammis/social-auto-upload/tree/main/skills/alipay-upload": {
       "commit": "ea113097bd14956975129f0008ecccd221d02218",
       "ids": [
         "github-alipay-upload-19a3901fb0"
       ],
-      "checked": "2026-12-02T04:02Z",
+      "checked": "2026-12-02T06:06Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 17178
     },
     "https://github.com/agricidaniel/claude-obsidian/tree/main/skills/autoresearch": {
       "commit": "2e545563172f97f02ecaaaab376ceea1246a0583",
       "ids": [
         "github-autoresearch-893213fe0f"
       ],
-      "checked": "2026-12-02T04:02Z",
+      "checked": "2026-12-02T06:06Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 16890
     },
     "https://github.com/eigent-ai/eigent/tree/main/resources/example-skills/docx": {
       "commit": "aebffc0ef4d080232688876b1e6515646c049b05",
       "ids": [
         "github-docx-baf772994f"
       ],
-      "checked": "2026-12-02T04:02Z",
+      "checked": "2026-12-02T06:06Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 15949
     },
     "https://github.com/google-labs-code/stitch-skills/tree/main/plugins/stitch-build/skills/react-components": {
       "commit": "347cd50212b2a293fadb84f106f5f5b79fabf4d8",
       "ids": [
         "github-react-components-e0eb24d73f"
       ],
-      "checked": "2026-12-02T04:02Z",
+      "checked": "2026-12-02T06:06Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 15359
     },
     "https://github.com/orchestra-research/ai-research-skills/tree/main/0-autoresearch-skill": {
       "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
       "ids": [
         "github-autoresearch-efa61f3393"
       ],
-      "checked": "2026-12-02T04:02Z",
+      "checked": "2026-12-02T06:06Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 14968
     },
     "https://github.com/nevamind-ai/memu/blob/main/SKILL.md": {
       "commit": "4d5167a513014b9743b0113b2f218633c41863d1",
       "ids": [
         "github-install-memu-dfbf800c07"
       ],
-      "checked": "2026-12-02T04:02Z",
+      "checked": "2026-12-02T06:06Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 14648
     },
     "https://github.com/kangarooking/cangjie-skill/blob/main/SKILL.md": {
       "commit": "a28de55ba881b9928956a55048f743f7a9e3b23e",
@@ -619,7 +630,7 @@
       "ids": [
         "github-odyssey-skill-2193abb110"
       ],
-      "checked": "2026-12-02T06:02Z",
+      "checked": "2026-12-02T06:06Z",
       "pinned": true,
       "automatic": false,
       "stars": 45
@@ -629,17 +640,17 @@
       "ids": [
         "github-humanizer-zh-0869d4eb32"
       ],
-      "checked": "2026-12-02T06:02Z",
+      "checked": "2026-12-02T06:06Z",
       "pinned": true,
       "automatic": false,
-      "stars": 24181
+      "stars": 24182
     },
     "https://github.com/kangarooking/cangjie-skill": {
       "commit": "a28de55ba881b9928956a55048f743f7a9e3b23e",
       "ids": [
         "github-cangjie-skill-ec854c467e"
       ],
-      "checked": "2026-12-02T06:02Z",
+      "checked": "2026-12-02T06:06Z",
       "pinned": true,
       "automatic": false,
       "stars": 13494
@@ -649,7 +660,7 @@
       "ids": [
         "github-guizang-ppt-skill-b843ea430f"
       ],
-      "checked": "2026-12-02T06:02Z",
+      "checked": "2026-12-02T06:06Z",
       "pinned": true,
       "automatic": false,
       "stars": 30734
@@ -1339,11 +1350,12 @@
       "repo": "wanshuiyin/Auto-claude-code-research-in-sleep",
       "path": "skills/ablation-planner",
       "ref": "",
-      "commit": "0c9813cb6ee892a946e00446a95eb37c487d48dd",
+      "commit": "ae2e4ae49d12ed8cce01f4927c43c7ade97271df",
       "license": "MIT",
-      "url": "https://github.com/wanshuiyin/auto-claude-code-research-in-sleep/tree/0c9813cb6ee892a946e00446a95eb37c487d48dd/skills/ablation-planner",
+      "url": "https://github.com/wanshuiyin/auto-claude-code-research-in-sleep/tree/ae2e4ae49d12ed8cce01f4927c43c7ade97271df/skills/ablation-planner",
       "default_branch": "main",
-      "archive": "github-ablation-planner-9a500e647d-0c9813cb6ee8.zip"
+      "stars": 20283,
+      "archive": "github-ablation-planner-9a500e647d-ae2e4ae49d12.zip"
     },
     "github-ding-6a4e7fd590": {
       "id": "github-ding-6a4e7fd590",
@@ -1357,7 +1369,8 @@
       "license": null,
       "url": "https://github.com/tanweai/pua/tree/e6e6cd237ad17750d179674bff52f8184abea8fd/skills/ding",
       "default_branch": "main",
-      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。"
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "stars": 19914
     },
     "github-skillopt-sleep-2c71080c3a": {
       "id": "github-skillopt-sleep-2c71080c3a",
@@ -1371,7 +1384,8 @@
       "license": "MIT",
       "url": "https://github.com/microsoft/skillopt/tree/9a4b84873939f1ccbbc90471b37b53861077d81f/plugins/openclaw",
       "default_branch": "main",
-      "archive": "github-skillopt-sleep-2c71080c3a-9a4b84873939.zip"
+      "archive": "github-skillopt-sleep-2c71080c3a-9a4b84873939.zip",
+      "stars": 19494
     },
     "github-gsap-core-564abd3322": {
       "id": "github-gsap-core-564abd3322",
@@ -1385,7 +1399,8 @@
       "license": "MIT",
       "url": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-core",
       "default_branch": "main",
-      "archive": "github-gsap-core-564abd3322-aed9cfd32777.zip"
+      "archive": "github-gsap-core-564abd3322-aed9cfd32777.zip",
+      "stars": 19400
     },
     "github-context-engineering-collection-c4f1e735c4": {
       "id": "github-context-engineering-collection-c4f1e735c4",
@@ -1399,7 +1414,8 @@
       "license": "MIT",
       "url": "https://github.com/muratcankoylan/agent-skills-for-context-engineering/tree/9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
       "default_branch": "main",
-      "link_reason": "这个技能包的文件结构或大小超出镜像范围。"
+      "link_reason": "这个技能包的文件结构或大小超出镜像范围。",
+      "stars": 18471
     },
     "github-lark-approval-132c6f6fae": {
       "id": "github-lark-approval-132c6f6fae",
@@ -1413,7 +1429,8 @@
       "license": "MIT",
       "url": "https://github.com/larksuite/cli/tree/c5fbf1a52df77d5cb9cac2b1501770b2fb9af7d2/skills/lark-approval",
       "default_branch": "main",
-      "archive": "github-lark-approval-132c6f6fae-c5fbf1a52df7.zip"
+      "archive": "github-lark-approval-132c6f6fae-c5fbf1a52df7.zip",
+      "stars": 18270
     },
     "github-alipay-upload-19a3901fb0": {
       "id": "github-alipay-upload-19a3901fb0",
@@ -1427,7 +1444,8 @@
       "license": null,
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/alipay-upload",
       "default_branch": "main",
-      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。"
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "stars": 17178
     },
     "github-autoresearch-893213fe0f": {
       "id": "github-autoresearch-893213fe0f",
@@ -1441,7 +1459,8 @@
       "license": "MIT",
       "url": "https://github.com/agricidaniel/claude-obsidian/tree/2e545563172f97f02ecaaaab376ceea1246a0583/skills/autoresearch",
       "default_branch": "main",
-      "archive": "github-autoresearch-893213fe0f-2e545563172f.zip"
+      "archive": "github-autoresearch-893213fe0f-2e545563172f.zip",
+      "stars": 16890
     },
     "github-docx-baf772994f": {
       "id": "github-docx-baf772994f",
@@ -1455,7 +1474,8 @@
       "license": null,
       "url": "https://github.com/eigent-ai/eigent/tree/aebffc0ef4d080232688876b1e6515646c049b05/resources/example-skills/docx",
       "default_branch": "main",
-      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。"
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "stars": 15949
     },
     "github-react-components-e0eb24d73f": {
       "id": "github-react-components-e0eb24d73f",
@@ -1469,7 +1489,8 @@
       "license": "Apache-2.0",
       "url": "https://github.com/google-labs-code/stitch-skills/tree/347cd50212b2a293fadb84f106f5f5b79fabf4d8/plugins/stitch-build/skills/react-components",
       "default_branch": "main",
-      "archive": "github-react-components-e0eb24d73f-347cd50212b2.zip"
+      "archive": "github-react-components-e0eb24d73f-347cd50212b2.zip",
+      "stars": 15359
     },
     "github-autoresearch-efa61f3393": {
       "id": "github-autoresearch-efa61f3393",
@@ -1483,7 +1504,8 @@
       "license": "MIT",
       "url": "https://github.com/orchestra-research/ai-research-skills/tree/773a52944ba4747a18bd4ae9ade53fff041adcbc/0-autoresearch-skill",
       "default_branch": "main",
-      "archive": "github-autoresearch-efa61f3393-773a52944ba4.zip"
+      "archive": "github-autoresearch-efa61f3393-773a52944ba4.zip",
+      "stars": 14968
     },
     "github-install-memu-dfbf800c07": {
       "id": "github-install-memu-dfbf800c07",
@@ -1497,7 +1519,8 @@
       "license": "Apache-2.0",
       "url": "https://github.com/nevamind-ai/memu/tree/4d5167a513014b9743b0113b2f218633c41863d1",
       "default_branch": "main",
-      "link_reason": "这个技能包的文件结构或大小超出镜像范围。"
+      "link_reason": "这个技能包的文件结构或大小超出镜像范围。",
+      "stars": 14648
     },
     "github-cangjie-skill-ec854c467e": {
       "id": "github-cangjie-skill-ec854c467e",
@@ -1616,7 +1639,7 @@
       "url": "https://github.com/op7418/humanizer-zh/tree/f4518a8eab97b8bfebc66a89d34320a89bef6930",
       "default_branch": "main",
       "archive": "github-humanizer-zh-0869d4eb32-f4518a8eab97.zip",
-      "stars": 24181
+      "stars": 24182
     }
   }
 }
