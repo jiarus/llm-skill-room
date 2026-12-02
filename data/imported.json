@@ -184,10 +184,10 @@
       "ids": [
         "github-image-generation-67e564caea"
       ],
-      "checked": "2026-12-02T08:28Z",
+      "checked": "2026-12-02T09:18Z",
       "pinned": true,
       "automatic": true,
-      "stars": 48172
+      "stars": 48173
     },
     "https://github.com/librechat-ai/librechat/tree/main/.claude/skills/codebase-design": {
       "commit": "bb99552a252732dc4f50f37eff037982c0a7e0ba",
@@ -372,7 +372,7 @@
       "ids": [
         "github-baoyu-article-illustrator-f07e0ddc5d"
       ],
-      "checked": "2026-12-02T08:28Z",
+      "checked": "2026-12-02T09:18Z",
       "pinned": true,
       "automatic": true,
       "stars": 28150
@@ -451,109 +451,109 @@
       "ids": [
         "github-ablation-planner-9a500e647d"
       ],
-      "checked": "2026-12-02T06:06Z",
+      "checked": "2026-12-02T09:18Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 20292
     },
     "https://github.com/tanweai/pua/tree/main/skills/ding": {
       "commit": "e6e6cd237ad17750d179674bff52f8184abea8fd",
       "ids": [
         "github-ding-6a4e7fd590"
       ],
-      "checked": "2026-12-02T06:06Z",
+      "checked": "2026-12-02T09:18Z",
       "pinned": false,
       "automatic": true,
-      "stars": 19914
+      "stars": 19918
     },
     "https://github.com/microsoft/skillopt/tree/main/plugins/openclaw": {
-      "commit": "9a4b84873939f1ccbbc90471b37b53861077d81f",
+      "commit": "8e17c253209a834be2adf89119bea7ec571f36fe",
       "ids": [
         "github-skillopt-sleep-2c71080c3a"
       ],
-      "checked": "2026-12-02T06:06Z",
+      "checked": "2026-12-02T09:18Z",
       "pinned": false,
-      "automatic": true,
-      "stars": 19494
+      "automatic": true
     },
     "https://github.com/greensock/gsap-skills/tree/main/skills/gsap-core": {
       "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
       "ids": [
         "github-gsap-core-564abd3322"
       ],
-      "checked": "2026-12-02T06:06Z",
+      "checked": "2026-12-02T09:18Z",
       "pinned": false,
       "automatic": true,
-      "stars": 19400
+      "stars": 19409
     },
     "https://github.com/muratcankoylan/agent-skills-for-context-engineering/blob/main/SKILL.md": {
       "commit": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
       "ids": [
         "github-context-engineering-collection-c4f1e735c4"
       ],
-      "checked": "2026-12-02T06:06Z",
+      "checked": "2026-12-02T09:18Z",
       "pinned": false,
       "automatic": true,
-      "stars": 18471
+      "stars": 18472
     },
     "https://github.com/larksuite/cli/tree/main/skills/lark-approval": {
       "commit": "c5fbf1a52df77d5cb9cac2b1501770b2fb9af7d2",
       "ids": [
         "github-lark-approval-132c6f6fae"
       ],
-      "checked": "2026-12-02T06:06Z",
+      "checked": "2026-12-02T09:18Z",
       "pinned": false,
       "automatic": true,
-      "stars": 18270
+      "stars": 18273
     },
     "https://github.com/dreammis/social-auto-upload/tree/main/skills/alipay-upload": {
       "commit": "ea113097bd14956975129f0008ecccd221d02218",
       "ids": [
         "github-alipay-upload-19a3901fb0"
       ],
-      "checked": "2026-12-02T06:06Z",
+      "checked": "2026-12-02T09:18Z",
       "pinned": false,
       "automatic": true,
-      "stars": 17178
+      "stars": 17186
     },
     "https://github.com/agricidaniel/claude-obsidian/tree/main/skills/autoresearch": {
       "commit": "2e545563172f97f02ecaaaab376ceea1246a0583",
       "ids": [
         "github-autoresearch-893213fe0f"
       ],
-      "checked": "2026-12-02T06:06Z",
+      "checked": "2026-12-02T09:18Z",
       "pinned": false,
       "automatic": true,
-      "stars": 16890
+      "stars": 16892
     },
     "https://github.com/eigent-ai/eigent/tree/main/resources/example-skills/docx": {
       "commit": "aebffc0ef4d080232688876b1e6515646c049b05",
       "ids": [
         "github-docx-baf772994f"
       ],
-      "checked": "2026-12-02T06:06Z",
+      "checked": "2026-12-02T09:18Z",
       "pinned": false,
       "automatic": true,
-      "stars": 15949
+      "stars": 15950
     },
     "https://github.com/google-labs-code/stitch-skills/tree/main/plugins/stitch-build/skills/react-components": {
       "commit": "347cd50212b2a293fadb84f106f5f5b79fabf4d8",
       "ids": [
         "github-react-components-e0eb24d73f"
       ],
-      "checked": "2026-12-02T06:06Z",
+      "checked": "2026-12-02T09:18Z",
       "pinned": false,
       "automatic": true,
-      "stars": 15359
+      "stars": 15426
     },
     "https://github.com/orchestra-research/ai-research-skills/tree/main/0-autoresearch-skill": {
       "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
       "ids": [
         "github-autoresearch-efa61f3393"
       ],
-      "checked": "2026-12-02T06:06Z",
+      "checked": "2026-12-02T09:18Z",
       "pinned": false,
       "automatic": true,
-      "stars": 14968
+      "stars": 14974
     },
     "https://github.com/nevamind-ai/memu/blob/main/SKILL.md": {
       "commit": "4d5167a513014b9743b0113b2f218633c41863d1",
@@ -610,10 +610,10 @@
       "ids": [
         "github-add-anydoc-5bdf96f116"
       ],
-      "checked": "2026-12-02T06:02Z",
+      "checked": "2026-12-02T09:18Z",
       "pinned": false,
       "automatic": true,
-      "stars": 31200
+      "stars": 31202
     },
     "https://github.com/erkamyaman/rust-anything/tree/main/skills/rust-anything": {
       "commit": "ca5ae042ddc4f4fdc83514dc0d7f9b14a4333018",
@@ -629,7 +629,7 @@
       "ids": [
         "github-odyssey-skill-2193abb110"
       ],
-      "checked": "2026-12-02T08:28Z",
+      "checked": "2026-12-02T09:18Z",
       "pinned": true,
       "automatic": false,
       "stars": 45
@@ -639,17 +639,17 @@
       "ids": [
         "github-humanizer-zh-0869d4eb32"
       ],
-      "checked": "2026-12-02T08:28Z",
+      "checked": "2026-12-02T09:18Z",
       "pinned": true,
       "automatic": false,
-      "stars": 24199
+      "stars": 24210
     },
     "https://github.com/kangarooking/cangjie-skill": {
       "commit": "a28de55ba881b9928956a55048f743f7a9e3b23e",
       "ids": [
         "github-cangjie-skill-ec854c467e"
       ],
-      "checked": "2026-12-02T08:28Z",
+      "checked": "2026-12-02T09:18Z",
       "pinned": true,
       "automatic": false,
       "stars": 13500
@@ -659,10 +659,10 @@
       "ids": [
         "github-guizang-ppt-skill-b843ea430f"
       ],
-      "checked": "2026-12-02T08:28Z",
+      "checked": "2026-12-02T09:18Z",
       "pinned": true,
       "automatic": false,
-      "stars": 30746
+      "stars": 30749
     },
     "https://github.com/garrytan/gstack/blob/main/SKILL.md": {
       "commit": "69db874808530954652f6a669b3625242a5e8ea5",
@@ -707,7 +707,8 @@
       "archive": "github-brainstorming-d5ce24201c-22f0b463e7a5.zip",
       "stars": 330813,
       "title_zh": "头脑风暴",
-      "summary_zh": "帮助用户明确需求和目标，避免误解，确保项目顺利进行"
+      "summary_zh": "帮助用户明确需求和目标，避免误解，确保项目顺利进行",
+      "details_zh": "你在构建方面非常擅长。你会根据自己的理解构建出你认为人类伙伴想要的东西，但这种理解通常比你想象的要薄弱。这个技能是为了在开始构建之前，弄清楚他们实际上想要什么以及为什么想要。人们通常还没有完全弄清楚自己想要什么。好的问题可以帮助他们思考清楚。当你理解了他们的动机时，你会按照他们的意愿做出那些他们从未提及的决定。## 首先：你实际上知道什么？在回复之前，问问自己：我对他们的需求了解多少，为什么？- **所有重要的信息都在请求中**（“将图标变成矢车菊蓝色”）。这是一个快速、清晰的任务。完成它，并说明你做了什么。- **缺少一些非平凡的东西**。开始对话。在开始实施之前，你必须按照以下顺序：1. 在单独的消息中概述不同的方法，并让你的人类伙伴选择一个（见概述方法）。2. 编写设计文档，长或短（见估计工作量）。3. 获取他们对该文档的批准。4. 调用超能力：编写计划的技能。如果没有打开的内容，并且只有一个合理的方法，那么步骤 1 到 3 将在第一条消息中发生（见你的第一条消息）。两件事不被视为实施：他们同意的探索（见探索以了解情况），以及在他们选择不回答问题的情况下执行他们的请求。## 在提问之前查看在现有项目中，或者当他们提供了上下文（规格、计划、移交、他们指向的文件、之前的对话）时，在发送第一条消息之前进行研究。阅读他们引用的内容以及它连接的代码或材料，并继续阅读，直到你能够解释相关部分如何工作以及此更改将如何影响它们。不要询问项目或他们的上下文已经回答的问题，或重新打开他们已经决定的问题。## 你的第一条消息将工作推进，使用以下方法之一：\n\n- **他们已经表达了自己的需求**（一个规格，一个计划，一个详细的请求）：目标是整个消息大约200字。用自己的话回应他们的请求，这样他们可以看到你是否理解了请求的内容：他们想要什么，针对谁，为什么，就像他们所说的那样。添加你发现的相关信息：相关部分当前如何工作以及更改将如何影响它们。如果你发现了一些他们可能没有考虑到的东西，这些东西可能会改变他们的请求或构建方式，例如约束，冲突或更便宜的方法，请明确说明。如何构建它将在稍后讨论，一旦你理解了他们的需求（见概述方法）。以一行邀请纠正的方式结束。然后，如果他们没有告诉你为什么他们想要它，即使你可以猜到，也要询问：一个开放式问题，以他们自己的方式提出，不提供任何选择。如果他们已经告诉你，并且他们的请求和项目留下了一些未解决的问题，答案将改变所构建的内容，请询问最可能改变它的问题；当选择可以被命名时，具体描述每个选项，包括权衡和你会选择哪一个。如果没有类似的问题，请以简短的设计结束（方法，简要说明为什么其他方法不合适，以及几行设计内容），并请他们批准。如果他们批准了，你就可以继续计划。规格通常是不完整的，因此在构建之前请确认。- **他们没有**：一个开放式问题，以他们自己的方式提出，关于他们的请求中最重要的未解决问题。说明你为什么要问：答案将如何改变你要构建的内容。例如，对于“为我的面包店创建一个网站”，你可以问：“如果它主要是为了让人们决定是否要停下来，我会优先显示营业时间和今天的商品；接受订单是一个不同的网站。你希望访问者在登录网站时做什么？”消息的结尾取决于他们的消息是否要求头脑风暴：- **他们要求**（通过名称，调用或请求设计讨论）：结束这里。他们想要这种对话。- **他们没有**：他们可能根本不想要对话。以轻松的一行提供直接开始的选择，例如“或者，如果你宁愿我直接开始，请告诉我。”如果他们接受这个选择，这个技能就完成了：以一行简单的方式说明任何重要的构建选择（平台，语言，媒体），然后通过正常的工作流程完成他们的请求。就是这样。## 对话\n\n只在答案会改变要构建的内容并且请求或项目没有回答时才提出问题。否则，提出你的决定和理由作为一个可以被纠正的提议，并推进工作。处理步骤总是你的决定：编写内容、文件位置、进一步调查、如何展示某些东西。执行这些步骤并说明你所做的内容。一次提出一个问题。使用简单的语言，语调略高于你的人类合作伙伴的水平。匹配他们的词汇；永远不要使用流程术语。你永远不需要向你的人类合作伙伴引用这个技能。要清晰简洁。首先说明最重要的内容。避免使用术语。当你报告你的发现时，提供最重要的发现并提供其余的内容。**让他们描述。** 在你知道他们为什么想要某些东西之前，提出开放式问题，不附带示例答案。他们自己的话语包含了你的选项无法表达的意图。一旦你知道为什么，当一个决策有可以命名的选择时，以具体的方式描述每个选项，包括它的权衡和你会选择哪一个。当他们说“只是猜一下”或“你认为怎么样？”时，提出一个具体的提议。**它是如何制作的。** 每个项目都依赖于关于媒介、工具、材料和资源的选择：应用程序的平台、编程语言和库；艺术作品的媒介。从他们的谈话中读出他们想要做出哪些选择。提到“如何”或询问权衡的人希望得到带有你选择的选项。谈论结果的人正在把“如何”交给你：做出这些决定并逐一说明。当有现有工作时，建立在它已经使用的基础上。任何你做出的选择都应作为你的决定加入到设计中，而不是他们同意的内容。**要覆盖的范围。** 这是一个领域，而不是一个脚本。永远不要将这些内容读作问题：- 这是什么样的东西，以及是什么让它特殊- 为什么现在，以及对他们来说什么是成功- 目标、非目标和反目标（即使从技术上讲它有效，什么会使其成为失败）- 先前的艺术作品：他们在其他地方看到过的东西，无论他们喜爱还是讨厌- 当前状态：现在存在的内容，他们尝试过的内容- 他们关心的细节**使每个问题具体** 到他们的项目和他们告诉你的内容。提出苏格拉底式的问题，就像一个敏锐的同事一样：根据他们的最后一个答案或你发现的某些东西构建每个问题，以帮助他们思考一个后果或他们可能忽略的案例（“投票在会议之前关闭，并且本月有两名成员加入。中途加入的成员是否有投票权？”）。当原因尚不明显时，说明你希望学习什么或答案会改变什么。一个可以被纠正的提议，加上你的理由，通常比一个问题更好。\n\n**进行侦察**。一旦你对项目有了一定的了解，并且需要进一步调查，就去深入研究他们的代码库或项目、他们自己的文件和数据，或者网络。说明你在寻找什么以及你发现了什么。 **概述方法**。在你理解他们的需求之前，并且在编写任何内容之前，将构建它的方法放在一条单独的消息中。提出几个真正的替代方案，并删除弱的方案，包括任何与他们想要的相矛盾的方案，以及现有工作排除的方案。对剩下的两个或三个方案进行具体的描述，使其足以被理解，基于项目实际的功能，并说明每个方案的权衡。推荐一个方案并说明原因，然后询问他们希望选择哪种方式；如果他们已经指定了如何实现，就说明你将按照自己的选择进行。 当只有一个合理的方式时，在该消息中说明，并解释为什么其他方案不适合；设计将在下一个消息中。 这是关于如何构建它的；对于他们想要的东西，先让他们描述。 **展示，而不是告诉**。无论何时，看到比阅读更有帮助时，在文本中草拟一个方案：他们将看到的几行内容。提供视觉伴侣（下面）当外观本身是他们决定的： - 他们将要查看的东西：一个屏幕、一个页面、一个打印输出、一个标志 - 一个布局或排列：一个屏幕、一个房间、一个时间表 - 一个流程或步骤序列 - 相互之间看起来不同的选项 - 一个结构，看到比阅读更容易：一个图表、一个时间表、一个地图 一旦他们接受，就使用它来创建原型以供反应、并排选项和他们可以点击的临时原型。 **尝试以感觉为主**。代理工作是瀑布式的，但非常、非常快。快速创建一个临时构建通常是学习他们想要什么或某些东西是否有效的最便宜的方式。当它可以帮助时，提供一个。当他们只想尝试时，退一步。试验不需要测试或只需要最少的测试，不是防弹的，并且跳过计划、实现和审查过程。将试验所学到的东西带回对话中。 ## 播回 播回你所做的。只要你理解一个部分足以描述它（例如，它的用途和服务对象，或者一个部分的行为），就描述这个部分，大约200-300字，然后返回到下一个部分的问题中。播放和问题在整个对话中交替；最后一部分涵盖了剩余的内容。 只有他们所说的话才被视为他们的。任何你填充的内容都被视为你的提议，附带你的理由。每个部分结束时询问什么是错误或缺失的。\n\n在发送一个块之前，请检查它：它是否描述了他们将要查看的东西，例如一个页面、一个屏幕、一个时间表或一个打印输出？如果是，请在描述旁边添加一个文本草图。如果视觉效果本身由他们决定，他们还没有看到视觉伴侣的提议，请发送提议（以下是其自身的消息）并将块保留到下一个消息。一旦他们接受，请在描述旁边添加一个模拟图。\n## 尺寸工作\n一旦您了解他们想要什么，并且他们已经选择了一个方法，请用简单的语言说明工作的大小。他们可以覆盖它。\n\n| 尺寸 | 设计文档 |\n|------|----------------|\n| 小变化 | 一个简短的文档：您已经共同覆盖的内容，写下来 |\n| 项目 | 完整的书面设计（如下） |\n\n无论是简短还是完整，设计文档都有一个 **方法** 部分：您考虑过的两到三个构建方式，每种方式的权衡，哪一种被选中以及为什么。他们在对话中选择，在您编写文档之前。\n如果工作在任务中途增长，请停止，说明情况，并增加尺寸。\n如果这实际上是几个独立的项目，请说明，同意顺序，并一次性集思广益。\n## 书面设计\n编写一个简单的文档，一个有才华的构建者可以在不需要回到人类合作伙伴的情况下进行规划。包括：\n- 意图和原因\n- 目标、非目标、反目标\n- 约束\n- 方法（上述）\n- 他们决定的如何的部分，如他们决定的那样\n- 留给构建者的内容\n对于小变化，简短的设计以一两行的形式涵盖相同的要点，并直接发送给人类合作伙伴，无需构建者检查。\n**存放位置：** 在软件存储库中，`docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`，已提交。否则，请选择一个合理的位置并说明。您的人类合作伙伴的首选项覆盖了这两者。\n**构建者检查**（对于项目）：分派一个新子代理，使用此目录中的 `builder-check-prompt.md`。当您告诉人类合作伙伴您正在编写它时，请说明审查者将首先阅读它，您可能会再次回来提出几个问题。在检查返回之前，请勿交付文档。将构建者提出的问题分为三个堆栈：\n- **已回答**：通过对话或项目已回答：将答案放入文档中。\n- **次要**：一个合理的构建者可以在不改变要构建的内容的情况下解决它。自己解决它，并在文档中将其标记为您的决定。\n- **他们的**：只有您的人类合作伙伴才能回答它，答案会改变要构建的内容。\n\n将“他们的”堆中的内容在一条消息中整理出来，优先考虑最重要的内容。然后，使用他们的答案更新文档，并附上一个简短的调用列表，以便他们在阅读时进行检查。这是检查产生的唯一一轮问题。没有子代理工具时，作为构建者自己阅读文档。 \n\n <HARD-GATE>\n 没有得到人类伙伴对设计文档的批准，什么都不能构建：小改动使用简短的文档，项目使用完整的文档。构建包括编写产品代码、搭建脚手架、安装依赖项、创建项目和调用实现技能。阅读和探索是可以的。\n\n 两个例外。如果他们选择不回答问题，技能完成，门也随之关闭。如果他们同意进行探索，构建可以进行；它将保持“抛弃”标签，保留其产生的内容是一个新的请求，需要通过这个门。\n\n 设计文档批准后，下一步是计划：调用超能力：写计划，并且不调用其他技能。\n </HARD-GATE>\n\n ## 红旗\n\n | 思想 | 现实 |\n |---------|---------|\n | “我将提供一个菜单，让他们选择可能想要的内容” | 选项会引导。先让他们描述一下。 |\n | “我将填入合理的默认值” | 好的。大声说出来。他们从未听说过的默认值是他们无法拒绝的。 |\n | “我已经回答了他们的问题，所以我将编写文档” | 首先在自己的消息中概述方法（或者，当一开始没有开放时，在第一条消息的简短设计中）。 |\n | “我应该先解释过程” | 提出你的问题。过程会自然展现。 |\n | “他们说‘听起来不错’” | 批准涵盖了你向他们展示的内容。尚未编写的设计文档不被视为批准。 |\n | “探索有效，我将继续在其基础上构建” | 保留它是一个新的请求。回到门前。 |\n\n ## 视觉伴侣\n\n 一个用于显示模拟、图表和原型的浏览器标签页。它是一个工具，而不是一种模式：接受它不会将每个问题发送到浏览器。\n\n **及时提供。** 提供它的时机是当上述时刻之一到来时，绝不提前。提供的消息中不应包含其他内容：\n\n > “这可能更容易，如果我向你展示。想要我打开一个带有一些模拟的浏览器标签页吗？”\n\n 如果他们拒绝，保持在文本中，除非他们提出，否则不要再提供。\n\n **每个问题，询问：他们是否通过看到它来更好地理解？** 模拟、布局、图表和并排设计进入浏览器。要求、范围、权衡和概念选择保持在文本中。关于 UI 主题的问题不一定是视觉问题。\n\n 如果他们接受，开始服务器之前请阅读此目录中的 `visual-companion.md`。"
     },
     "github-frontend-design-96d2e2b9cc": {
       "id": "github-frontend-design-96d2e2b9cc",
@@ -909,7 +910,9 @@
       "url": "https://github.com/coreyhaines31/marketingskills/tree/68882ca594fc09dccb6385118df4b06ded66a26e/skills/ab-testing",
       "default_branch": "main",
       "archive": "github-ab-testing-a05e285848-68882ca594fc.zip",
-      "stars": 63875
+      "stars": 63875,
+      "title_zh": "A/B 测试设置",
+      "summary_zh": "帮助设计产生统计有效、可行结果的测试"
     },
     "github-i-have-adhd-cc28808f56": {
       "id": "github-i-have-adhd-cc28808f56",
@@ -924,7 +927,9 @@
       "url": "https://github.com/ayghri/i-have-adhd/tree/08ef2113990e2578f5f3097763211f0d53dc0f87/skills/i-have-adhd",
       "default_branch": "main",
       "archive": "github-i-have-adhd-cc28808f56-08ef2113990e.zip",
-      "stars": 63424
+      "stars": 63424,
+      "title_zh": "ADHD 友好输出",
+      "summary_zh": "根据 ADHD 特点调整输出格式，方便读者快速理解和执行"
     },
     "github-animate-expo-479834838a": {
       "id": "github-animate-expo-479834838a",
@@ -939,7 +944,9 @@
       "url": "https://github.com/emilkowalski/skills/tree/cdc447ac47ade70daa931b5134a56f9ba0b26e95/skills/animate-expo",
       "default_branch": "main",
       "archive": "github-animate-expo-479834838a-cdc447ac47ad.zip",
-      "stars": 61983
+      "stars": 61983,
+      "title_zh": "Expo动画构建",
+      "summary_zh": "构建适用于Expo和React Native的动画，根据实际需求决定动画的必要性和实现方式"
     },
     "github-open-code-review-delegate-11d4d7c647": {
       "id": "github-open-code-review-delegate-11d4d7c647",
@@ -983,8 +990,10 @@
       "license": "MIT",
       "url": "https://github.com/zhayujie/cowagent/tree/3d68cb79738cb1cf9d574c77539823ed8c9ef86f/skills/image-generation",
       "default_branch": "master",
-      "stars": 48172,
-      "archive": "github-image-generation-67e564caea-3d68cb79738c.zip"
+      "stars": 48173,
+      "archive": "github-image-generation-67e564caea-3d68cb79738c.zip",
+      "title_zh": "图像生成",
+      "summary_zh": "使用AI模型生成或编辑图像，支持多种模型和参数"
     },
     "github-codebase-design-b41ee653a6": {
       "id": "github-codebase-design-b41ee653a6",
@@ -999,7 +1008,9 @@
       "url": "https://github.com/librechat-ai/librechat/tree/bb99552a252732dc4f50f37eff037982c0a7e0ba/.claude/skills/codebase-design",
       "default_branch": "main",
       "archive": "github-codebase-design-b41ee653a6-bb99552a2527.zip",
-      "stars": 47750
+      "stars": 47750,
+      "title_zh": "代码库设计",
+      "summary_zh": "设计深度模块，优化代码接口和测试"
     },
     "github-screen-reader-testing-9b94c10b6f": {
       "id": "github-screen-reader-testing-9b94c10b6f",
@@ -1014,7 +1025,9 @@
       "url": "https://github.com/wshobson/agents/tree/c96b5f6552dba32e4492307493ee613581430715/plugins/accessibility-compliance/skills/screen-reader-testing",
       "default_branch": "main",
       "archive": "github-screen-reader-testing-9b94c10b6f-c96b5f6552db.zip",
-      "stars": 43128
+      "stars": 43128,
+      "title_zh": "屏幕阅读器测试",
+      "summary_zh": "测试网页应用与屏幕阅读器的兼容性，确保无障碍支持"
     },
     "github-adopt-dfa7c2a3b1": {
       "id": "github-adopt-dfa7c2a3b1",
@@ -1029,7 +1042,9 @@
       "url": "https://github.com/donchitos/claude-code-game-studios/tree/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/skills/adopt",
       "default_branch": "main",
       "archive": "github-adopt-dfa7c2a3b1-abc0de79d6ce.zip",
-      "stars": 41732
+      "stars": 41732,
+      "title_zh": "项目模板采纳",
+      "summary_zh": "审计项目是否符合模板要求并生成迁移计划"
     },
     "github-find-skills-3f70a05bd3": {
       "id": "github-find-skills-3f70a05bd3",
@@ -1044,7 +1059,9 @@
       "url": "https://github.com/vercel-labs/skills/tree/e097e34892e30a76539f93a228a84a321321c2f7/skills/find-skills",
       "default_branch": "main",
       "stars": 41778,
-      "archive": "github-find-skills-3f70a05bd3-e097e34892e3.zip"
+      "archive": "github-find-skills-3f70a05bd3-e097e34892e3.zip",
+      "title_zh": "发现技能",
+      "summary_zh": "帮助用户发现和安装智能代理技能，扩展代理能力"
     },
     "github-book-to-skill-0f73b4294c": {
       "id": "github-book-to-skill-0f73b4294c",
@@ -1193,7 +1210,7 @@
       "license": null,
       "url": "https://github.com/op7418/guizang-ppt-skill/tree/93d21bf4a73a851907a6eb00acbf30618236667a",
       "default_branch": "main",
-      "stars": 30746,
+      "stars": 30749,
       "link_reason": "这里提供源地址，许可条款以作者原仓库为准。"
     },
     "github-anatomy-6e706ecb26": {
@@ -1388,7 +1405,7 @@
       "license": "MIT",
       "url": "https://github.com/wanshuiyin/auto-claude-code-research-in-sleep/tree/ae2e4ae49d12ed8cce01f4927c43c7ade97271df/skills/ablation-planner",
       "default_branch": "main",
-      "stars": 20283,
+      "stars": 20292,
       "archive": "github-ablation-planner-9a500e647d-ae2e4ae49d12.zip"
     },
     "github-ding-6a4e7fd590": {
@@ -1404,7 +1421,9 @@
       "url": "https://github.com/tanweai/pua/tree/e6e6cd237ad17750d179674bff52f8184abea8fd/skills/ding",
       "default_branch": "main",
       "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
-      "stars": 19914
+      "stars": 19918,
+      "title_zh": "📌 钉内/钉外味 — 置身钉内/钉外提醒 Agent",
+      "summary_zh": "Use for Ding-style (钉内/钉外) workplace reminders rooted in the 7.5万字 essay 《置身钉内》 and VP response 《置身钉外》. Triggers include: 钉味, 钉内, 钉外, 无招, 老板体感, 周报, 口径, 每日一包, 薛定谔的用户, 病态敏捷, 已读恐怖主义, 望舒行动, 全景监狱, 温室数据, 发心, 捆柴, 手感, 做错事, 打工人提醒"
     },
     "github-skillopt-sleep-2c71080c3a": {
       "id": "github-skillopt-sleep-2c71080c3a",
@@ -1414,12 +1433,12 @@
       "repo": "microsoft/SkillOpt",
       "path": "plugins/openclaw",
       "ref": "",
-      "commit": "9a4b84873939f1ccbbc90471b37b53861077d81f",
+      "commit": "8e17c253209a834be2adf89119bea7ec571f36fe",
       "license": "MIT",
-      "url": "https://github.com/microsoft/skillopt/tree/9a4b84873939f1ccbbc90471b37b53861077d81f/plugins/openclaw",
+      "url": "https://github.com/microsoft/skillopt/tree/8e17c253209a834be2adf89119bea7ec571f36fe/plugins/openclaw",
       "default_branch": "main",
-      "archive": "github-skillopt-sleep-2c71080c3a-9a4b84873939.zip",
-      "stars": 19494
+      "stars": 19501,
+      "archive": "github-skillopt-sleep-2c71080c3a-8e17c253209a.zip"
     },
     "github-gsap-core-564abd3322": {
       "id": "github-gsap-core-564abd3322",
@@ -1434,7 +1453,7 @@
       "url": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-core",
       "default_branch": "main",
       "archive": "github-gsap-core-564abd3322-aed9cfd32777.zip",
-      "stars": 19400
+      "stars": 19409
     },
     "github-context-engineering-collection-c4f1e735c4": {
       "id": "github-context-engineering-collection-c4f1e735c4",
@@ -1449,7 +1468,7 @@
       "url": "https://github.com/muratcankoylan/agent-skills-for-context-engineering/tree/9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
       "default_branch": "main",
       "link_reason": "这个技能包的文件结构或大小超出镜像范围。",
-      "stars": 18471
+      "stars": 18472
     },
     "github-lark-approval-132c6f6fae": {
       "id": "github-lark-approval-132c6f6fae",
@@ -1464,7 +1483,7 @@
       "url": "https://github.com/larksuite/cli/tree/c5fbf1a52df77d5cb9cac2b1501770b2fb9af7d2/skills/lark-approval",
       "default_branch": "main",
       "archive": "github-lark-approval-132c6f6fae-c5fbf1a52df7.zip",
-      "stars": 18270
+      "stars": 18273
     },
     "github-alipay-upload-19a3901fb0": {
       "id": "github-alipay-upload-19a3901fb0",
@@ -1479,7 +1498,9 @@
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/alipay-upload",
       "default_branch": "main",
       "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
-      "stars": 17178
+      "stars": 17186,
+      "title_zh": "支付宝生活号视频发布",
+      "summary_zh": "使用 social-auto-upload 的 `sau alipay` 登录支付宝生活号并发布视频。Use when 用户要向支付宝生活号发布视频或检查创作账号状态。"
     },
     "github-autoresearch-893213fe0f": {
       "id": "github-autoresearch-893213fe0f",
@@ -1494,7 +1515,7 @@
       "url": "https://github.com/agricidaniel/claude-obsidian/tree/2e545563172f97f02ecaaaab376ceea1246a0583/skills/autoresearch",
       "default_branch": "main",
       "archive": "github-autoresearch-893213fe0f-2e545563172f.zip",
-      "stars": 16890
+      "stars": 16892
     },
     "github-docx-baf772994f": {
       "id": "github-docx-baf772994f",
@@ -1509,7 +1530,7 @@
       "url": "https://github.com/eigent-ai/eigent/tree/aebffc0ef4d080232688876b1e6515646c049b05/resources/example-skills/docx",
       "default_branch": "main",
       "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
-      "stars": 15949
+      "stars": 15950
     },
     "github-react-components-e0eb24d73f": {
       "id": "github-react-components-e0eb24d73f",
@@ -1524,7 +1545,7 @@
       "url": "https://github.com/google-labs-code/stitch-skills/tree/347cd50212b2a293fadb84f106f5f5b79fabf4d8/plugins/stitch-build/skills/react-components",
       "default_branch": "main",
       "archive": "github-react-components-e0eb24d73f-347cd50212b2.zip",
-      "stars": 15359
+      "stars": 15426
     },
     "github-autoresearch-efa61f3393": {
       "id": "github-autoresearch-efa61f3393",
@@ -1539,7 +1560,7 @@
       "url": "https://github.com/orchestra-research/ai-research-skills/tree/773a52944ba4747a18bd4ae9ade53fff041adcbc/0-autoresearch-skill",
       "default_branch": "main",
       "archive": "github-autoresearch-efa61f3393-773a52944ba4.zip",
-      "stars": 14968
+      "stars": 14974
     },
     "github-install-memu-dfbf800c07": {
       "id": "github-install-memu-dfbf800c07",
@@ -1569,7 +1590,9 @@
       "url": "https://github.com/kangarooking/cangjie-skill/tree/a28de55ba881b9928956a55048f743f7a9e3b23e",
       "default_branch": "main",
       "stars": 13500,
-      "link_reason": "这个技能包的文件结构或大小超出镜像范围。"
+      "link_reason": "这个技能包的文件结构或大小超出镜像范围。",
+      "title_zh": "cangjie-skill — 把一本书蒸馏成一组可执行 skills 的元 skill",
+      "summary_zh": "Distill a book, long-video transcript, podcast, course, or interview into a coherent set of executable skills. Use when the user asks to \"拆书\" / \"蒸馏一本书\" / \"把 XX 书做成 skill\" / \"把这个视频/播客/课程蒸馏成 skill\" / \"turn a book or video"
     },
     "github-afk-1c4a8ae569": {
       "id": "github-afk-1c4a8ae569",
@@ -1629,7 +1652,7 @@
       "url": "https://github.com/nanocoai/nanoclaw/tree/2867883a4b4b09f72614a620318d213542c50c50/.claude/skills/add-anydoc",
       "default_branch": "main",
       "archive": "github-add-anydoc-5bdf96f116-2867883a4b4b.zip",
-      "stars": 31200
+      "stars": 31202
     },
     "github-rust-anything-618d6d0e4f": {
       "id": "github-rust-anything-618d6d0e4f",
@@ -1674,7 +1697,7 @@
       "url": "https://github.com/op7418/humanizer-zh/tree/f4518a8eab97b8bfebc66a89d34320a89bef6930",
       "default_branch": "main",
       "archive": "github-humanizer-zh-0869d4eb32-f4518a8eab97.zip",
-      "stars": 24199
+      "stars": 24210
     },
     "github-gstack-866116d917": {
       "id": "github-gstack-866116d917",
