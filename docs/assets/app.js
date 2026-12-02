@@ -555,7 +555,7 @@ function drawRandomSkills() {
   randomList.replaceChildren(...shuffled.slice(0, 3).map((skill) => {
     const item = document.createElement("li");
     const link = document.createElement("a");
-    link.href = `skills/${encodeURIComponent(skill.id)}/`;
+    link.href = `../skills/${encodeURIComponent(skill.id)}/`;
     const heading = document.createElement("strong");
     heading.textContent = skill.title;
     const category = document.createElement("span");

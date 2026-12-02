@@ -36,11 +36,48 @@ def inline_markdown(text):
     return content
 
 
+def restore_markdown_structure(markdown):
+    """Recover common block boundaries flattened by translation models."""
+    lines = str(markdown or "").replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    restored = []
+    fence = re.compile(r"^\s*(`{3,}|~{3,})")
+    in_fence = False
+    fence_char = ""
+    fence_length = 0
+    for raw in lines:
+        marker = fence.match(raw)
+        if marker:
+            current = marker.group(1)
+            if not in_fence:
+                in_fence = True
+                fence_char = current[0]
+                fence_length = len(current)
+            elif current[0] == fence_char and len(current) >= fence_length:
+                in_fence = False
+            restored.append(raw)
+            continue
+        if in_fence:
+            restored.append(raw)
+            continue
+
+        code_tokens = []
+        line = re.sub(r"`[^`\n]+`", lambda match: (code_tokens.append(match.group(0)) or f"SKILLINLINETOKEN{len(code_tokens) - 1}"), raw)
+        line = re.sub(r"(?<!^)(#{1,6}\s+)", r"\n\n\1", line)
+        line = re.sub(r"(?<=\S)([-+*])\s+(?=\S)", r"\n\1 ", line)
+        line = re.sub(r"(?<=\S)(\d+[.)])\s+(?=\S)", r"\n\1 ", line)
+        line = re.sub(r"(?<=\S)(>\s+)(?=\S)", r"\n\1", line)
+        for index, token in enumerate(code_tokens):
+            line = line.replace(f"SKILLINLINETOKEN{index}", token)
+        restored.extend(line.split("\n"))
+    return "\n".join(restored)
+
+
 def render_skill_details(markdown):
     """Render headings, lists, tables, quotes, links, images, and code safely."""
     if not markdown:
         return '<p class="skill-doc-empty">作者没有提供更长的技能说明，可查看 GitHub 原文。</p>'
 
+    markdown = restore_markdown_structure(markdown)
     lines = markdown.splitlines()
     list_marker = re.compile(r"^(\s*)([-+*]|\d+[.)])\s+(.*)$")
     fence_marker = re.compile(r"^\s*(`{3,}|~{3,})\s*([^\s`]*)?.*$")

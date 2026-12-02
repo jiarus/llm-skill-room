@@ -25,12 +25,12 @@ USE_CATEGORIES = (
     ("all", "总榜"),
     ("ppt", "PPT"),
     ("video", "视频"),
-    ("writing", "文案"),
-    ("design", "图片"),
+    ("writing", "文案写作"),
+    ("design", "视觉设计"),
     ("coding", "编程"),
-    ("assistant", "助理"),
-    ("knowledge", "知识"),
-    ("thinking", "思考"),
+    ("assistant", "个人助理"),
+    ("knowledge", "知识整理"),
+    ("thinking", "思考决策"),
     ("other", "其他"),
 )
 USE_CATEGORY_LABELS = dict(USE_CATEGORIES)
@@ -295,8 +295,9 @@ def doubao_dialog():
 def card(skill):
     slug = skill["id"]
     title = escape(localized_title(skill.get("repo"), skill.get("title_zh") or skill["title"]))
-    category = escape(skill["category"])
-    label = escape(CATEGORY_LABELS.get(skill["category"], skill["category"]))
+    category_key = use_category(skill, skill)
+    category = escape(category_key, quote=True)
+    label = escape(USE_CATEGORY_LABELS.get(category_key, "其他"))
     keywords = " ".join([skill["title"], skill["summary"], skill.get("title_zh", ""), skill.get("summary_zh", ""), skill["author"], slug, *skill["keywords"]])
     repo = escape(skill.get("repo", "").lower(), quote=True)
     download = ""
@@ -630,16 +631,11 @@ def homepage(skills, trending_data, imported_state):
 <section class="weekly-section" aria-labelledby="weekly-heading">
 <header class="weekly-heading">
 <div><p class="eyebrow">GitHub Star 增长榜</p><h2 id="weekly-heading">近 7 天增长最快</h2></div>
-<div class="weekly-tools"><button class="random-button" type="button" data-random-pick>手气不错 <span aria-hidden="true">✳</span></button>
-<a href="trending/">查看近 7 天热榜</a></div>
+<div class="weekly-tools"><a href="trending/">查看近 7 天热榜</a></div>
 </header>
 <div class="weekly-tabs" role="tablist" aria-label="按技能用途筛选">{category_tabs}</div>
 {category_panels}
-<section id="random-results" class="random-results" aria-labelledby="random-heading" aria-live="polite" hidden>
-<header><h3 id="random-heading">这次抽到</h3><button type="button" data-random-again>再抽一次</button></header>
-<ul data-random-list></ul>
-</section>
-<script id="random-skill-data" type="application/json">{random_skill_data(skills)}</script>
+
 </section>
 <nav class="home-continue" aria-label="继续浏览">
 <a href="catalog/"><span>按用途找技能</span><small>浏览写作、办公、做图等技能</small></a>
@@ -649,15 +645,22 @@ def homepage(skills, trending_data, imported_state):
 
 
 def catalog(skills):
+    present = {use_category(skill, skill) for skill in skills}
     filters = "".join(
-        f'<button type="button" class="filter" data-filter="{category}" aria-pressed="false">{CATEGORY_LABELS[category]}</button>'
-        for category in CATEGORY_ORDER if any(skill["category"] == category for skill in skills)
+        f'<button type="button" class="filter" data-filter="{key}" aria-pressed="false">{escape(label)}</button>'
+        for key, label in USE_CATEGORIES
+        if key != "all" and key in present
     )
     return f"""
 <section class="catalog wrap" id="catalog" aria-labelledby="catalog-heading">
 <div class="catalog-heading">
-<h1 id="catalog-heading">技能库</h1>
-<button class="button button-outline" type="button" data-open-links>搜索 GitHub 技能</button>
+<div><p class="eyebrow">按用途浏览</p><h1 id="catalog-heading">技能库</h1></div>
+<div class="catalog-actions">
+<a class="button button-outline catalog-search-entry" href="#search-input">
+<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.7" cy="8.7" r="5.5"></circle><path d="m13 13 4 4"></path></svg><span>搜索技能</span>
+</a>
+<button class="button button-outline" type="button" data-open-links>添加技能</button>
+</div>
 </div>
 <form id="skill-search" class="search" role="search" action="./">
 <label class="sr-only" for="search-input">搜索技能</label>
@@ -665,7 +668,17 @@ def catalog(skills):
 <input id="search-input" name="q" type="search" placeholder="搜「会议纪要」或「做封面」" autocomplete="off">
 <button class="button button-primary" type="submit">搜索</button></div>
 </form>
-<div class="filters" aria-label="按分类筛选"><button type="button" class="filter" data-filter="" aria-pressed="true">全部技能</button>{filters}</div>
+<section class="catalog-discovery" aria-label="随机发现技能">
+<div><p class="eyebrow">灵感发现</p><h2>不知道选哪个？</h2></div>
+<button class="random-button" type="button" data-random-pick>手气不错 <span aria-hidden="true">✳</span></button>
+</section>
+<section id="random-results" class="random-results catalog-random-results" aria-labelledby="random-heading" aria-live="polite" hidden>
+<header><h3 id="random-heading">这次抽到</h3><button type="button" data-random-again>再抽一次</button></header>
+<ul data-random-list></ul>
+</section>
+<script id="random-skill-data" type="application/json">{random_skill_data(skills)}</script>
+<p class="eyebrow catalog-use-label">按用途分类</p>
+<div class="filters" role="group" aria-label="按技能用途筛选"><button type="button" class="filter" data-filter="" aria-pressed="true">全部技能</button>{filters}</div>
 <div id="repo-filter" class="repo-filter" hidden><p></p><button class="button button-outline" type="button" data-clear-repo>清除仓库筛选</button></div>
 <p id="result-count" tabindex="-1" aria-live="polite">共 {len(skills)} 个技能</p>
 <div class="grid" id="skill-grid">{''.join(card(skill) for skill in skills)}</div>
