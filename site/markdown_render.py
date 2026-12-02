@@ -62,10 +62,7 @@ def restore_markdown_structure(markdown):
 
         code_tokens = []
         line = re.sub(r"`[^`\n]+`", lambda match: (code_tokens.append(match.group(0)) or f"SKILLINLINETOKEN{len(code_tokens) - 1}"), raw)
-        line = re.sub(r"(?<!^)(#{1,6}\s+)", r"\n\n\1", line)
-        line = re.sub(r"(?<=\S)([-+*])\s+(?=\S)", r"\n\1 ", line)
-        line = re.sub(r"(?<=\S)(\d+[.)])\s+(?=\S)", r"\n\1 ", line)
-        line = re.sub(r"(?<=\S)(>\s+)(?=\S)", r"\n\1", line)
+        line = re.sub(r"(?<=\S)[ \t]+(#{1,6}[ \t]+\S)", r"\n\n\1", line)
         for index, token in enumerate(code_tokens):
             line = line.replace(f"SKILLINLINETOKEN{index}", token)
         restored.extend(line.split("\n"))

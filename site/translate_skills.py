@@ -15,6 +15,7 @@ DEFAULT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 MAX_SOURCE_CHARS = 4200
 MAX_DETAIL_CHUNK_CHARS = 2800
 DEFAULT_RUN_LIMIT = 25
+PRIORITY_DETAIL_KEYS = {"obra/superpowers::skills/brainstorming", "emilkowalski/skills::skills/animate-expo"}
 
 
 def read_json(path, default):
@@ -365,7 +366,7 @@ def main():
             entry["details_zh_chunks"] = chunks
             for index, chunk in enumerate(item["details_chunks"]):
                 if not str(chunks[index] or "").strip():
-                    priority = 0 if key == "obra/superpowers::skills/brainstorming" else 1
+                    priority = 0 if key in PRIORITY_DETAIL_KEYS else 1
                     detail_tasks.append((priority, key, index, item, chunk))
         else:
             entry.pop("details_fingerprint", None)
@@ -378,9 +379,9 @@ def main():
         entries[key] = entry
 
     detail_tasks.sort(key=lambda task: (task[0], task[1], task[2]))
-    tasks = [("details", key, index, item, chunk) for _, key, index, item, chunk in detail_tasks if key == "obra/superpowers::skills/brainstorming"]
+    tasks = [("details", key, index, item, chunk) for _, key, index, item, chunk in detail_tasks if key in PRIORITY_DETAIL_KEYS]
     tasks.extend(("summary", key, None, item, "") for key, item in summary_tasks)
-    tasks.extend(("details", key, index, item, chunk) for _, key, index, item, chunk in detail_tasks if key != "obra/superpowers::skills/brainstorming")
+    tasks.extend(("details", key, index, item, chunk) for _, key, index, item, chunk in detail_tasks if key not in PRIORITY_DETAIL_KEYS)
 
     translated_summaries = 0
     translated_details = 0
