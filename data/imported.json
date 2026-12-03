@@ -181,7 +181,7 @@
       "ids": [
         "github-image-generation-67e564caea"
       ],
-      "checked": "2026-12-03T02:27Z",
+      "checked": "2026-12-03T02:35Z",
       "pinned": true,
       "automatic": true,
       "stars": 48182
@@ -197,51 +197,48 @@
       "stars": 47771
     },
     "https://github.com/wshobson/agents/tree/main/plugins/accessibility-compliance/skills/screen-reader-testing": {
-      "commit": "c96b5f6552dba32e4492307493ee613581430715",
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
       "ids": [
         "github-screen-reader-testing-9b94c10b6f"
       ],
-      "checked": "2026-12-02T09:41Z",
+      "checked": "2026-12-03T02:35Z",
       "pinned": false,
-      "automatic": true,
-      "stars": 43132
+      "automatic": true
     },
     "https://github.com/donchitos/claude-code-game-studios/tree/main/.claude/skills/adopt": {
       "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
       "ids": [
         "github-adopt-dfa7c2a3b1"
       ],
-      "checked": "2026-12-02T10:01Z",
+      "checked": "2026-12-03T02:35Z",
       "pinned": false,
       "automatic": true,
-      "stars": 41745
+      "stars": 41810
     },
     "https://github.com/vercel-labs/skills/tree/main/skills/find-skills": {
-      "commit": "e097e34892e30a76539f93a228a84a321321c2f7",
+      "commit": "5c1615eadbde088d8498ae3c36525d27746be006",
       "ids": [
         "github-find-skills-3f70a05bd3"
       ],
-      "checked": "2026-12-02T10:01Z",
+      "checked": "2026-12-03T02:35Z",
       "pinned": false,
-      "automatic": true,
-      "stars": 41808
+      "automatic": true
     },
     "https://github.com/virgiliojr94/book-to-skill/blob/master/SKILL.md": {
-      "commit": "b4af10bce50fdbcc996e02a7e86c6b3c39e0a6d2",
+      "commit": "9f2753ced13dff27a2f3db7861667aab207c730d",
       "ids": [
         "github-book-to-skill-0f73b4294c"
       ],
-      "checked": "2026-12-02T10:01Z",
+      "checked": "2026-12-03T02:35Z",
       "pinned": false,
-      "automatic": true,
-      "stars": 39505
+      "automatic": true
     },
     "https://github.com/langfuse/langfuse/tree/main/.agents/skills/add-model-price": {
-      "commit": "f13c8da90a46455c267f7d34bc6071811c8ea895",
+      "commit": "fe6d595217968e2150d5488d7cc481a76a2fffe6",
       "ids": [
         "github-add-model-price-1c4428d013"
       ],
-      "checked": "2026-12-02T10:01Z",
+      "checked": "2026-12-03T02:35Z",
       "pinned": false,
       "automatic": true
     },
@@ -250,60 +247,60 @@
       "ids": [
         "github-abusing-dpapi-for-credential-access-9c5d29f4ee"
       ],
-      "checked": "2026-12-02T10:01Z",
+      "checked": "2026-12-03T02:35Z",
       "pinned": false,
       "automatic": true,
-      "stars": 37034
+      "stars": 37068
     },
     "https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns": {
       "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
       "ids": [
         "github-vercel-composition-patterns-732bc226fa"
       ],
-      "checked": "2026-12-02T10:01Z",
+      "checked": "2026-12-03T02:35Z",
       "pinned": false,
       "automatic": true,
-      "stars": 35332
+      "stars": 35367
     },
     "https://github.com/agricidaniel/claude-seo/tree/main/skills/seo-agentic": {
       "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
       "ids": [
         "github-seo-agentic-3c090dd093"
       ],
-      "checked": "2026-12-02T10:01Z",
+      "checked": "2026-12-03T02:35Z",
       "pinned": false,
       "automatic": true,
-      "stars": 34074
+      "stars": 34277
     },
     "https://github.com/zarazhangrui/frontend-slides/blob/main/SKILL.md": {
       "commit": "9906a34d640d2111f724544cbc50f7f130569ae1",
       "ids": [
         "github-frontend-slides-f3374f15cc"
       ],
-      "checked": "2026-12-02T10:01Z",
+      "checked": "2026-12-03T02:35Z",
       "pinned": false,
       "automatic": true,
-      "stars": 33439
+      "stars": 33546
     },
     "https://github.com/googleworkspace/cli/tree/main/skills/gws-admin-reports": {
       "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
       "ids": [
         "github-gws-admin-reports-15fbaacdd5"
       ],
-      "checked": "2026-12-02T10:01Z",
+      "checked": "2026-12-03T02:35Z",
       "pinned": false,
       "automatic": true,
-      "stars": 32600
+      "stars": 32613
     },
     "https://github.com/elementalsouls/claude-bughunter/tree/main/skills/apk-redteam-pipeline": {
       "commit": "d7fd6ce39697d6b7f1c2aa777eb3d732e3908be4",
       "ids": [
         "github-apk-redteam-pipeline-22cfe3d747"
       ],
-      "checked": "2026-12-02T10:01Z",
+      "checked": "2026-12-03T02:35Z",
       "pinned": false,
       "automatic": true,
-      "stars": 32335
+      "stars": 33263
     },
     "https://github.com/alirezarezvani/claude-skills/tree/main/loop-library": {
       "commit": "b0f2dfc1c27038155a910f7bc045d68b6e583a93",
@@ -370,7 +367,7 @@
       "ids": [
         "github-baoyu-article-illustrator-f07e0ddc5d"
       ],
-      "checked": "2026-12-03T02:27Z",
+      "checked": "2026-12-03T02:35Z",
       "pinned": true,
       "automatic": true,
       "stars": 28165
@@ -629,7 +626,7 @@
       "ids": [
         "github-odyssey-skill-2193abb110"
       ],
-      "checked": "2026-12-03T02:27Z",
+      "checked": "2026-12-03T02:35Z",
       "pinned": true,
       "automatic": false,
       "stars": 45
@@ -639,17 +636,17 @@
       "ids": [
         "github-humanizer-zh-0869d4eb32"
       ],
-      "checked": "2026-12-03T02:27Z",
+      "checked": "2026-12-03T02:35Z",
       "pinned": true,
       "automatic": false,
-      "stars": 24245
+      "stars": 24248
     },
     "https://github.com/kangarooking/cangjie-skill": {
       "commit": "a28de55ba881b9928956a55048f743f7a9e3b23e",
       "ids": [
         "github-cangjie-skill-ec854c467e"
       ],
-      "checked": "2026-12-03T02:27Z",
+      "checked": "2026-12-03T02:35Z",
       "pinned": true,
       "automatic": false,
       "stars": 13514
@@ -659,10 +656,10 @@
       "ids": [
         "github-guizang-ppt-skill-b843ea430f"
       ],
-      "checked": "2026-12-03T02:27Z",
+      "checked": "2026-12-03T02:35Z",
       "pinned": true,
       "automatic": false,
-      "stars": 30780
+      "stars": 30782
     },
     "https://github.com/garrytan/gstack/blob/main/SKILL.md": {
       "commit": "63000abdb9250abc5d489c5cc578514bf15088cb",
@@ -1019,12 +1016,12 @@
       "repo": "wshobson/agents",
       "path": "plugins/accessibility-compliance/skills/screen-reader-testing",
       "ref": "",
-      "commit": "c96b5f6552dba32e4492307493ee613581430715",
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
       "license": "MIT",
-      "url": "https://github.com/wshobson/agents/tree/c96b5f6552dba32e4492307493ee613581430715/plugins/accessibility-compliance/skills/screen-reader-testing",
+      "url": "https://github.com/wshobson/agents/tree/e66c24f24d475dff3d34cc3042038b4003ced44e/plugins/accessibility-compliance/skills/screen-reader-testing",
       "default_branch": "main",
-      "archive": "github-screen-reader-testing-9b94c10b6f-c96b5f6552db.zip",
-      "stars": 43132,
+      "stars": 43165,
+      "archive": "github-screen-reader-testing-9b94c10b6f-e66c24f24d47.zip",
       "title_zh": "屏幕阅读器测试",
       "summary_zh": "测试网页应用与屏幕阅读器的兼容性，确保无障碍支持"
     },
@@ -1041,7 +1038,7 @@
       "url": "https://github.com/donchitos/claude-code-game-studios/tree/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/skills/adopt",
       "default_branch": "main",
       "archive": "github-adopt-dfa7c2a3b1-abc0de79d6ce.zip",
-      "stars": 41745,
+      "stars": 41810,
       "title_zh": "项目模板采纳",
       "summary_zh": "审计项目是否符合模板要求并生成迁移计划"
     },
@@ -1053,12 +1050,12 @@
       "repo": "vercel-labs/skills",
       "path": "skills/find-skills",
       "ref": "",
-      "commit": "e097e34892e30a76539f93a228a84a321321c2f7",
+      "commit": "5c1615eadbde088d8498ae3c36525d27746be006",
       "license": "MIT",
-      "url": "https://github.com/vercel-labs/skills/tree/e097e34892e30a76539f93a228a84a321321c2f7/skills/find-skills",
+      "url": "https://github.com/vercel-labs/skills/tree/5c1615eadbde088d8498ae3c36525d27746be006/skills/find-skills",
       "default_branch": "main",
-      "stars": 41808,
-      "archive": "github-find-skills-3f70a05bd3-e097e34892e3.zip",
+      "stars": 42036,
+      "archive": "github-find-skills-3f70a05bd3-5c1615eadbde.zip",
       "title_zh": "发现技能",
       "summary_zh": "帮助用户发现和安装智能代理技能，扩展代理能力"
     },
@@ -1070,12 +1067,12 @@
       "repo": "virgiliojr94/book-to-skill",
       "path": "",
       "ref": "",
-      "commit": "b4af10bce50fdbcc996e02a7e86c6b3c39e0a6d2",
+      "commit": "9f2753ced13dff27a2f3db7861667aab207c730d",
       "license": "MIT",
-      "url": "https://github.com/virgiliojr94/book-to-skill/tree/b4af10bce50fdbcc996e02a7e86c6b3c39e0a6d2",
+      "url": "https://github.com/virgiliojr94/book-to-skill/tree/9f2753ced13dff27a2f3db7861667aab207c730d",
       "default_branch": "master",
-      "archive": "github-book-to-skill-0f73b4294c-b4af10bce50f.zip",
-      "stars": 39505,
+      "stars": 39564,
+      "archive": "github-book-to-skill-0f73b4294c-9f2753ced13d.zip",
       "title_zh": "书籍转技能工具",
       "summary_zh": "将书籍和文档转换为结构化的代理技能"
     },
@@ -1087,12 +1084,12 @@
       "repo": "langfuse/langfuse",
       "path": ".agents/skills/add-model-price",
       "ref": "",
-      "commit": "f13c8da90a46455c267f7d34bc6071811c8ea895",
+      "commit": "fe6d595217968e2150d5488d7cc481a76a2fffe6",
       "license": "MIT",
-      "url": "https://github.com/langfuse/langfuse/tree/f13c8da90a46455c267f7d34bc6071811c8ea895/.agents/skills/add-model-price",
+      "url": "https://github.com/langfuse/langfuse/tree/fe6d595217968e2150d5488d7cc481a76a2fffe6/.agents/skills/add-model-price",
       "default_branch": "main",
-      "stars": 38102,
-      "archive": "github-add-model-price-1c4428d013-f13c8da90a46.zip",
+      "stars": 38133,
+      "archive": "github-add-model-price-1c4428d013-fe6d59521796.zip",
       "title_zh": "模型价格更新",
       "summary_zh": "用于更新模型价格和LLM类型的技能"
     },
@@ -1109,7 +1106,7 @@
       "url": "https://github.com/mukul975/anthropic-cybersecurity-skills/tree/54a798831d2266a3ca61ce68a7acb80b81160d57/skills/abusing-dpapi-for-credential-access",
       "default_branch": "main",
       "archive": "github-abusing-dpapi-for-credential-access-9c5d29f4ee-54a798831d22.zip",
-      "stars": 37034,
+      "stars": 37068,
       "title_zh": "Windows DPAPI 密码提取",
       "summary_zh": "从Windows系统中提取和解密DPAPI保护的密码和凭据"
     },
@@ -1126,7 +1123,7 @@
       "url": "https://github.com/vercel-labs/agent-skills/tree/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/composition-patterns",
       "default_branch": "main",
       "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
-      "stars": 35332
+      "stars": 35367
     },
     "github-seo-agentic-3c090dd093": {
       "id": "github-seo-agentic-3c090dd093",
@@ -1141,7 +1138,7 @@
       "url": "https://github.com/agricidaniel/claude-seo/tree/b209a0976b2bf5b1363c537c2505a53c2680316f/skills/seo-agentic",
       "default_branch": "main",
       "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
-      "stars": 34074
+      "stars": 34277
     },
     "github-frontend-slides-f3374f15cc": {
       "id": "github-frontend-slides-f3374f15cc",
@@ -1156,7 +1153,7 @@
       "url": "https://github.com/zarazhangrui/frontend-slides/tree/9906a34d640d2111f724544cbc50f7f130569ae1",
       "default_branch": "main",
       "archive": "github-frontend-slides-f3374f15cc-9906a34d640d.zip",
-      "stars": 33439,
+      "stars": 33546,
       "title_zh": "前端幻灯片创建工具",
       "summary_zh": "创建动画丰富的HTML演示文稿，无需依赖其他库或工具"
     },
@@ -1173,7 +1170,7 @@
       "url": "https://github.com/googleworkspace/cli/tree/8e945eed02a8230af122ec6247cc218d28c1f1ce/skills/gws-admin-reports",
       "default_branch": "main",
       "archive": "github-gws-admin-reports-15fbaacdd5-8e945eed02a8.zip",
-      "stars": 32600
+      "stars": 32613
     },
     "github-apk-redteam-pipeline-22cfe3d747": {
       "id": "github-apk-redteam-pipeline-22cfe3d747",
@@ -1187,7 +1184,7 @@
       "license": "MIT",
       "url": "https://github.com/elementalsouls/claude-bughunter/tree/d7fd6ce39697d6b7f1c2aa777eb3d732e3908be4/skills/apk-redteam-pipeline",
       "default_branch": "main",
-      "stars": 32335,
+      "stars": 33263,
       "archive": "github-apk-redteam-pipeline-22cfe3d747-d7fd6ce39697.zip",
       "title_zh": "Android 应用安全审计",
       "summary_zh": "自动化获取和分析 Android 应用包，提取敏感信息"
@@ -1221,7 +1218,7 @@
       "license": null,
       "url": "https://github.com/op7418/guizang-ppt-skill/tree/93d21bf4a73a851907a6eb00acbf30618236667a",
       "default_branch": "main",
-      "stars": 30780,
+      "stars": 30782,
       "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
       "title_zh": "网页PPT生成",
       "summary_zh": "生成单文件HTML的横向翻页PPT，提供两种风格：电子杂志和瑞士国际主义"
@@ -1756,7 +1753,7 @@
       "url": "https://github.com/op7418/humanizer-zh/tree/f4518a8eab97b8bfebc66a89d34320a89bef6930",
       "default_branch": "main",
       "archive": "github-humanizer-zh-0869d4eb32-f4518a8eab97.zip",
-      "stars": 24245
+      "stars": 24248
     },
     "github-gstack-866116d917": {
       "id": "github-gstack-866116d917",
