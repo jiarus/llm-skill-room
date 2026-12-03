@@ -5,49 +5,49 @@
       "ids": [
         "github-ask-matt-a629a3fc82"
       ],
-      "checked": "2026-12-03T07:08Z",
+      "checked": "2026-12-03T08:22Z",
       "pinned": false,
       "automatic": true,
-      "stars": 338093
+      "stars": 338138
     },
     "https://github.com/obra/superpowers/tree/main/skills/brainstorming": {
       "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
       "ids": [
         "github-brainstorming-d5ce24201c"
       ],
-      "checked": "2026-12-03T07:08Z",
+      "checked": "2026-12-03T08:22Z",
       "pinned": false,
       "automatic": true,
-      "stars": 331676
+      "stars": 331726
     },
     "https://github.com/anthropics/skills/tree/main/skills/frontend-design": {
       "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
       "ids": [
         "github-frontend-design-96d2e2b9cc"
       ],
-      "checked": "2026-12-03T07:08Z",
+      "checked": "2026-12-03T08:22Z",
       "pinned": false,
       "automatic": true,
-      "stars": 203773
+      "stars": 203799
     },
     "https://github.com/leonxlnx/taste-skill/tree/main/skills/taste-skill": {
       "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
       "ids": [
         "github-design-taste-frontend-04703c0e78"
       ],
-      "checked": "2026-12-03T07:08Z",
+      "checked": "2026-12-03T08:22Z",
       "pinned": false,
-      "automatic": true,
-      "stars": 124877
+      "automatic": true
     },
     "https://github.com/addyosmani/agent-skills/tree/main/skills/accessibility-engineering": {
       "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
       "ids": [
         "github-accessibility-engineering-490da3b83f"
       ],
-      "checked": "2026-12-03T07:08Z",
+      "checked": "2026-12-03T08:22Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 122254
     },
     "https://github.com/career-ops-hq/career-ops/tree/main/.agents/skills/career-ops": {
       "commit": "38238426d8dcefd303befdeca8a2c5eaa1b85213",
@@ -153,9 +153,10 @@
       "ids": [
         "github-image-generation-67e564caea"
       ],
-      "checked": "2026-12-03T08:16Z",
+      "checked": "2026-12-03T08:22Z",
       "pinned": true,
-      "automatic": true
+      "automatic": true,
+      "stars": 48192
     },
     "https://github.com/librechat-ai/librechat/tree/main/.claude/skills/codebase-design": {
       "commit": "bb99552a252732dc4f50f37eff037982c0a7e0ba",
@@ -336,7 +337,7 @@
       "ids": [
         "github-baoyu-article-illustrator-f07e0ddc5d"
       ],
-      "checked": "2026-12-03T08:16Z",
+      "checked": "2026-12-03T08:22Z",
       "pinned": true,
       "automatic": true,
       "stars": 28176
@@ -424,49 +425,49 @@
       "ids": [
         "github-skillopt-sleep-2c71080c3a"
       ],
-      "checked": "2026-12-03T07:02Z",
+      "checked": "2026-12-03T08:22Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 19538
     },
     "https://github.com/greensock/gsap-skills/tree/main/skills/gsap-core": {
       "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
       "ids": [
         "github-gsap-core-564abd3322"
       ],
-      "checked": "2026-12-03T07:02Z",
+      "checked": "2026-12-03T08:22Z",
       "pinned": false,
       "automatic": true,
-      "stars": 19466
+      "stars": 19469
     },
     "https://github.com/muratcankoylan/agent-skills-for-context-engineering/blob/main/SKILL.md": {
       "commit": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
       "ids": [
         "github-context-engineering-collection-c4f1e735c4"
       ],
-      "checked": "2026-12-03T07:02Z",
+      "checked": "2026-12-03T08:22Z",
       "pinned": false,
-      "automatic": true,
-      "stars": 18479
+      "automatic": true
     },
     "https://github.com/larksuite/cli/tree/main/skills/lark-approval": {
       "commit": "c5fbf1a52df77d5cb9cac2b1501770b2fb9af7d2",
       "ids": [
         "github-lark-approval-132c6f6fae"
       ],
-      "checked": "2026-12-03T07:02Z",
+      "checked": "2026-12-03T08:22Z",
       "pinned": false,
       "automatic": true,
-      "stars": 18281
+      "stars": 18284
     },
     "https://github.com/agricidaniel/claude-obsidian/tree/main/skills/autoresearch": {
       "commit": "2e545563172f97f02ecaaaab376ceea1246a0583",
       "ids": [
         "github-autoresearch-893213fe0f"
       ],
-      "checked": "2026-12-03T07:08Z",
+      "checked": "2026-12-03T08:22Z",
       "pinned": false,
       "automatic": true,
-      "stars": 16910
+      "stars": 16911
     },
     "https://github.com/eigent-ai/eigent/tree/main/resources/example-skills/docx": {
       "commit": "aebffc0ef4d080232688876b1e6515646c049b05",
@@ -543,10 +544,10 @@
       "ids": [
         "github-ai-behavior-trees-utility-ai-b2b4fb8590"
       ],
-      "checked": "2026-12-03T07:02Z",
+      "checked": "2026-12-03T08:22Z",
       "pinned": false,
       "automatic": true,
-      "stars": 12989
+      "stars": 13003
     },
     "https://github.com/nanocoai/nanoclaw/tree/main/.claude/skills/add-anydoc": {
       "commit": "2867883a4b4b09f72614a620318d213542c50c50",
@@ -572,7 +573,7 @@
       "ids": [
         "github-odyssey-skill-2193abb110"
       ],
-      "checked": "2026-12-03T08:16Z",
+      "checked": "2026-12-03T08:22Z",
       "pinned": true,
       "automatic": false,
       "stars": 45
@@ -582,7 +583,7 @@
       "ids": [
         "github-humanizer-zh-0869d4eb32"
       ],
-      "checked": "2026-12-03T08:16Z",
+      "checked": "2026-12-03T08:22Z",
       "pinned": true,
       "automatic": false,
       "stars": 24275
@@ -592,18 +593,20 @@
       "ids": [
         "github-cangjie-skill-ec854c467e"
       ],
-      "checked": "2026-12-03T08:16Z",
+      "checked": "2026-12-03T08:22Z",
       "pinned": true,
-      "automatic": false
+      "automatic": false,
+      "stars": 13520
     },
     "https://github.com/op7418/guizang-ppt-skill": {
       "commit": "93d21bf4a73a851907a6eb00acbf30618236667a",
       "ids": [
         "github-guizang-ppt-skill-b843ea430f"
       ],
-      "checked": "2026-12-03T08:16Z",
+      "checked": "2026-12-03T08:22Z",
       "pinned": true,
-      "automatic": false
+      "automatic": false,
+      "stars": 30807
     },
     "https://github.com/garrytan/gstack/blob/main/SKILL.md": {
       "commit": "10de133db5a483dbc6210b586a8cc7bdd4272437",
@@ -784,9 +787,10 @@
         "github-youtube-upload-ac6cd7c368",
         "github-zhihu-upload-0a488ca4e3"
       ],
-      "checked": "2026-12-03T08:16Z",
+      "checked": "2026-12-03T08:22Z",
       "pinned": true,
-      "automatic": false
+      "automatic": false,
+      "stars": 17221
     },
     "https://github.com/dietrichgebert/ponytail/tree/main/skills/ponytail": {
       "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
@@ -839,11 +843,12 @@
       "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/ask-matt",
       "default_branch": "main",
       "archive": "github-ask-matt-a629a3fc82-fe3b143d813e.zip",
-      "stars": 338093,
+      "stars": 338138,
       "title_zh": "Ask Matt技能导航",
       "summary_zh": "帮助用户选择合适的技能或流程",
       "repo_updated_at": "2026-11-30T22:42:24Z",
-      "added_at": "2026-12-03T07:08Z"
+      "added_at": "2026-12-03T07:08Z",
+      "repo_description": "Skills for Real Engineers. Straight from my .agents directory."
     },
     "github-brainstorming-d5ce24201c": {
       "id": "github-brainstorming-d5ce24201c",
@@ -858,12 +863,13 @@
       "url": "https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming",
       "default_branch": "main",
       "archive": "github-brainstorming-d5ce24201c-22f0b463e7a5.zip",
-      "stars": 331676,
+      "stars": 331726,
       "title_zh": "头脑风暴",
       "summary_zh": "帮助用户明确需求和目标，避免误解，确保项目顺利进行",
       "details_zh": "你在构建方面非常擅长。你会根据自己的理解构建出你认为人类伙伴想要的东西，但这种理解通常比你想象的要薄弱。这个技能是为了在开始构建之前，弄清楚他们实际上想要什么以及为什么想要。人们通常还没有完全弄清楚自己想要什么。好的问题可以帮助他们思考清楚。当你理解了他们的动机时，你会按照他们的意愿做出那些他们从未提及的决定。## 首先：你实际上知道什么？在回复之前，问问自己：我对他们的需求了解多少，为什么？- **所有重要的信息都在请求中**（“将图标变成矢车菊蓝色”）。这是一个快速、清晰的任务。完成它，并说明你做了什么。- **缺少一些非平凡的东西**。开始对话。在开始实施之前，你必须按照以下顺序：1. 在单独的消息中概述不同的方法，并让你的人类伙伴选择一个（见概述方法）。2. 编写设计文档，长或短（见估计工作量）。3. 获取他们对该文档的批准。4. 调用超能力：编写计划的技能。如果没有打开的内容，并且只有一个合理的方法，那么步骤 1 到 3 将在第一条消息中发生（见你的第一条消息）。两件事不被视为实施：他们同意的探索（见探索以了解情况），以及在他们选择不回答问题的情况下执行他们的请求。## 在提问之前查看在现有项目中，或者当他们提供了上下文（规格、计划、移交、他们指向的文件、之前的对话）时，在发送第一条消息之前进行研究。阅读他们引用的内容以及它连接的代码或材料，并继续阅读，直到你能够解释相关部分如何工作以及此更改将如何影响它们。不要询问项目或他们的上下文已经回答的问题，或重新打开他们已经决定的问题。## 你的第一条消息将工作推进，使用以下方法之一：\n\n- **他们已经表达了自己的需求**（一个规格，一个计划，一个详细的请求）：目标是整个消息大约200字。用自己的话回应他们的请求，这样他们可以看到你是否理解了请求的内容：他们想要什么，针对谁，为什么，就像他们所说的那样。添加你发现的相关信息：相关部分当前如何工作以及更改将如何影响它们。如果你发现了一些他们可能没有考虑到的东西，这些东西可能会改变他们的请求或构建方式，例如约束，冲突或更便宜的方法，请明确说明。如何构建它将在稍后讨论，一旦你理解了他们的需求（见概述方法）。以一行邀请纠正的方式结束。然后，如果他们没有告诉你为什么他们想要它，即使你可以猜到，也要询问：一个开放式问题，以他们自己的方式提出，不提供任何选择。如果他们已经告诉你，并且他们的请求和项目留下了一些未解决的问题，答案将改变所构建的内容，请询问最可能改变它的问题；当选择可以被命名时，具体描述每个选项，包括权衡和你会选择哪一个。如果没有类似的问题，请以简短的设计结束（方法，简要说明为什么其他方法不合适，以及几行设计内容），并请他们批准。如果他们批准了，你就可以继续计划。规格通常是不完整的，因此在构建之前请确认。- **他们没有**：一个开放式问题，以他们自己的方式提出，关于他们的请求中最重要的未解决问题。说明你为什么要问：答案将如何改变你要构建的内容。例如，对于“为我的面包店创建一个网站”，你可以问：“如果它主要是为了让人们决定是否要停下来，我会优先显示营业时间和今天的商品；接受订单是一个不同的网站。你希望访问者在登录网站时做什么？”消息的结尾取决于他们的消息是否要求头脑风暴：- **他们要求**（通过名称，调用或请求设计讨论）：结束这里。他们想要这种对话。- **他们没有**：他们可能根本不想要对话。以轻松的一行提供直接开始的选择，例如“或者，如果你宁愿我直接开始，请告诉我。”如果他们接受这个选择，这个技能就完成了：以一行简单的方式说明任何重要的构建选择（平台，语言，媒体），然后通过正常的工作流程完成他们的请求。就是这样。## 对话\n\n只在答案会改变要构建的内容并且请求或项目没有回答时才提出问题。否则，提出你的决定和理由作为一个可以被纠正的提议，并推进工作。处理步骤总是你的决定：编写内容、文件位置、进一步调查、如何展示某些东西。执行这些步骤并说明你所做的内容。一次提出一个问题。使用简单的语言，语调略高于你的人类合作伙伴的水平。匹配他们的词汇；永远不要使用流程术语。你永远不需要向你的人类合作伙伴引用这个技能。要清晰简洁。首先说明最重要的内容。避免使用术语。当你报告你的发现时，提供最重要的发现并提供其余的内容。**让他们描述。** 在你知道他们为什么想要某些东西之前，提出开放式问题，不附带示例答案。他们自己的话语包含了你的选项无法表达的意图。一旦你知道为什么，当一个决策有可以命名的选择时，以具体的方式描述每个选项，包括它的权衡和你会选择哪一个。当他们说“只是猜一下”或“你认为怎么样？”时，提出一个具体的提议。**它是如何制作的。** 每个项目都依赖于关于媒介、工具、材料和资源的选择：应用程序的平台、编程语言和库；艺术作品的媒介。从他们的谈话中读出他们想要做出哪些选择。提到“如何”或询问权衡的人希望得到带有你选择的选项。谈论结果的人正在把“如何”交给你：做出这些决定并逐一说明。当有现有工作时，建立在它已经使用的基础上。任何你做出的选择都应作为你的决定加入到设计中，而不是他们同意的内容。**要覆盖的范围。** 这是一个领域，而不是一个脚本。永远不要将这些内容读作问题：- 这是什么样的东西，以及是什么让它特殊- 为什么现在，以及对他们来说什么是成功- 目标、非目标和反目标（即使从技术上讲它有效，什么会使其成为失败）- 先前的艺术作品：他们在其他地方看到过的东西，无论他们喜爱还是讨厌- 当前状态：现在存在的内容，他们尝试过的内容- 他们关心的细节**使每个问题具体** 到他们的项目和他们告诉你的内容。提出苏格拉底式的问题，就像一个敏锐的同事一样：根据他们的最后一个答案或你发现的某些东西构建每个问题，以帮助他们思考一个后果或他们可能忽略的案例（“投票在会议之前关闭，并且本月有两名成员加入。中途加入的成员是否有投票权？”）。当原因尚不明显时，说明你希望学习什么或答案会改变什么。一个可以被纠正的提议，加上你的理由，通常比一个问题更好。\n\n**进行侦察**。一旦你对项目有了一定的了解，并且需要进一步调查，就去深入研究他们的代码库或项目、他们自己的文件和数据，或者网络。说明你在寻找什么以及你发现了什么。 **概述方法**。在你理解他们的需求之前，并且在编写任何内容之前，将构建它的方法放在一条单独的消息中。提出几个真正的替代方案，并删除弱的方案，包括任何与他们想要的相矛盾的方案，以及现有工作排除的方案。对剩下的两个或三个方案进行具体的描述，使其足以被理解，基于项目实际的功能，并说明每个方案的权衡。推荐一个方案并说明原因，然后询问他们希望选择哪种方式；如果他们已经指定了如何实现，就说明你将按照自己的选择进行。 当只有一个合理的方式时，在该消息中说明，并解释为什么其他方案不适合；设计将在下一个消息中。 这是关于如何构建它的；对于他们想要的东西，先让他们描述。 **展示，而不是告诉**。无论何时，看到比阅读更有帮助时，在文本中草拟一个方案：他们将看到的几行内容。提供视觉伴侣（下面）当外观本身是他们决定的： - 他们将要查看的东西：一个屏幕、一个页面、一个打印输出、一个标志 - 一个布局或排列：一个屏幕、一个房间、一个时间表 - 一个流程或步骤序列 - 相互之间看起来不同的选项 - 一个结构，看到比阅读更容易：一个图表、一个时间表、一个地图 一旦他们接受，就使用它来创建原型以供反应、并排选项和他们可以点击的临时原型。 **尝试以感觉为主**。代理工作是瀑布式的，但非常、非常快。快速创建一个临时构建通常是学习他们想要什么或某些东西是否有效的最便宜的方式。当它可以帮助时，提供一个。当他们只想尝试时，退一步。试验不需要测试或只需要最少的测试，不是防弹的，并且跳过计划、实现和审查过程。将试验所学到的东西带回对话中。 ## 播回 播回你所做的。只要你理解一个部分足以描述它（例如，它的用途和服务对象，或者一个部分的行为），就描述这个部分，大约200-300字，然后返回到下一个部分的问题中。播放和问题在整个对话中交替；最后一部分涵盖了剩余的内容。 只有他们所说的话才被视为他们的。任何你填充的内容都被视为你的提议，附带你的理由。每个部分结束时询问什么是错误或缺失的。\n\n在发送一个块之前，请检查它：它是否描述了他们将要查看的东西，例如一个页面、一个屏幕、一个时间表或一个打印输出？如果是，请在描述旁边添加一个文本草图。如果视觉效果本身由他们决定，他们还没有看到视觉伴侣的提议，请发送提议（以下是其自身的消息）并将块保留到下一个消息。一旦他们接受，请在描述旁边添加一个模拟图。\n## 尺寸工作\n一旦您了解他们想要什么，并且他们已经选择了一个方法，请用简单的语言说明工作的大小。他们可以覆盖它。\n\n| 尺寸 | 设计文档 |\n|------|----------------|\n| 小变化 | 一个简短的文档：您已经共同覆盖的内容，写下来 |\n| 项目 | 完整的书面设计（如下） |\n\n无论是简短还是完整，设计文档都有一个 **方法** 部分：您考虑过的两到三个构建方式，每种方式的权衡，哪一种被选中以及为什么。他们在对话中选择，在您编写文档之前。\n如果工作在任务中途增长，请停止，说明情况，并增加尺寸。\n如果这实际上是几个独立的项目，请说明，同意顺序，并一次性集思广益。\n## 书面设计\n编写一个简单的文档，一个有才华的构建者可以在不需要回到人类合作伙伴的情况下进行规划。包括：\n- 意图和原因\n- 目标、非目标、反目标\n- 约束\n- 方法（上述）\n- 他们决定的如何的部分，如他们决定的那样\n- 留给构建者的内容\n对于小变化，简短的设计以一两行的形式涵盖相同的要点，并直接发送给人类合作伙伴，无需构建者检查。\n**存放位置：** 在软件存储库中，`docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`，已提交。否则，请选择一个合理的位置并说明。您的人类合作伙伴的首选项覆盖了这两者。\n**构建者检查**（对于项目）：分派一个新子代理，使用此目录中的 `builder-check-prompt.md`。当您告诉人类合作伙伴您正在编写它时，请说明审查者将首先阅读它，您可能会再次回来提出几个问题。在检查返回之前，请勿交付文档。将构建者提出的问题分为三个堆栈：\n- **已回答**：通过对话或项目已回答：将答案放入文档中。\n- **次要**：一个合理的构建者可以在不改变要构建的内容的情况下解决它。自己解决它，并在文档中将其标记为您的决定。\n- **他们的**：只有您的人类合作伙伴才能回答它，答案会改变要构建的内容。\n\n将“他们的”堆中的内容在一条消息中整理出来，优先考虑最重要的内容。然后，使用他们的答案更新文档，并附上一个简短的调用列表，以便他们在阅读时进行检查。这是检查产生的唯一一轮问题。没有子代理工具时，作为构建者自己阅读文档。 \n\n <HARD-GATE>\n 没有得到人类伙伴对设计文档的批准，什么都不能构建：小改动使用简短的文档，项目使用完整的文档。构建包括编写产品代码、搭建脚手架、安装依赖项、创建项目和调用实现技能。阅读和探索是可以的。\n\n 两个例外。如果他们选择不回答问题，技能完成，门也随之关闭。如果他们同意进行探索，构建可以进行；它将保持“抛弃”标签，保留其产生的内容是一个新的请求，需要通过这个门。\n\n 设计文档批准后，下一步是计划：调用超能力：写计划，并且不调用其他技能。\n </HARD-GATE>\n\n ## 红旗\n\n | 思想 | 现实 |\n |---------|---------|\n | “我将提供一个菜单，让他们选择可能想要的内容” | 选项会引导。先让他们描述一下。 |\n | “我将填入合理的默认值” | 好的。大声说出来。他们从未听说过的默认值是他们无法拒绝的。 |\n | “我已经回答了他们的问题，所以我将编写文档” | 首先在自己的消息中概述方法（或者，当一开始没有开放时，在第一条消息的简短设计中）。 |\n | “我应该先解释过程” | 提出你的问题。过程会自然展现。 |\n | “他们说‘听起来不错’” | 批准涵盖了你向他们展示的内容。尚未编写的设计文档不被视为批准。 |\n | “探索有效，我将继续在其基础上构建” | 保留它是一个新的请求。回到门前。 |\n\n ## 视觉伴侣\n\n 一个用于显示模拟、图表和原型的浏览器标签页。它是一个工具，而不是一种模式：接受它不会将每个问题发送到浏览器。\n\n **及时提供。** 提供它的时机是当上述时刻之一到来时，绝不提前。提供的消息中不应包含其他内容：\n\n > “这可能更容易，如果我向你展示。想要我打开一个带有一些模拟的浏览器标签页吗？”\n\n 如果他们拒绝，保持在文本中，除非他们提出，否则不要再提供。\n\n **每个问题，询问：他们是否通过看到它来更好地理解？** 模拟、布局、图表和并排设计进入浏览器。要求、范围、权衡和概念选择保持在文本中。关于 UI 主题的问题不一定是视觉问题。\n\n 如果他们接受，开始服务器之前请阅读此目录中的 `visual-companion.md`。",
       "repo_updated_at": "2026-11-28T05:13:56Z",
-      "added_at": "2026-12-03T07:08Z"
+      "added_at": "2026-12-03T07:08Z",
+      "repo_description": "An agentic skills framework & software development methodology that works."
     },
     "github-frontend-design-96d2e2b9cc": {
       "id": "github-frontend-design-96d2e2b9cc",
@@ -878,11 +884,12 @@
       "url": "https://github.com/anthropics/skills/tree/6e83444ffacecd38b93d1be8381967de84a427f6/skills/frontend-design",
       "default_branch": "main",
       "archive": "github-frontend-design-96d2e2b9cc-6e83444fface.zip",
-      "stars": 203773,
+      "stars": 203799,
       "title_zh": "前端设计指南",
       "summary_zh": "提供独特的视觉设计指导，帮助创建新UI或重塑现有UI，注重美学方向、字体和布局选择",
       "repo_updated_at": "2026-12-03T05:36:07Z",
-      "added_at": "2026-12-03T07:08Z"
+      "added_at": "2026-12-03T07:08Z",
+      "repo_description": "Public repository for Agent Skills"
     },
     "github-design-taste-frontend-04703c0e78": {
       "id": "github-design-taste-frontend-04703c0e78",
@@ -896,11 +903,14 @@
       "license": "MIT",
       "url": "https://github.com/leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill",
       "default_branch": "main",
-      "link_reason": "这个技能包的文件结构或大小超出镜像范围。",
-      "stars": 124877,
-      "title_zh": "网站设计技能",
-      "summary_zh": "帮助创建高质量网站，遵循特定设计规则和标准",
+      "stars": 124906,
       "repo_updated_at": "2026-11-26T23:58:12Z",
+      "repo_description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+      "repo_intro_zh": "",
+      "repo_readme_zh": "",
+      "repo_readme_local": "",
+      "details": "Build the website a good company would ship: it says plainly what is sold, shows the real thing on\nevery screen, and looks made for this client, not from a template and not like an art piece.\nfigma.com and x.ai are the bar (in words: `layout-v4.md` section 1).\n\n`<skill>` is this folder. It needs Node 22+ and Chrome, Edge or Chromium (ffmpeg optional).\n\n## House rules\n\nThese nine win over everything else in this skill.\n\n1. **No caption or description under any image, render or visual.** Licence credits go in one\n   footer line.\n2. **Every visual renders, never an empty ground,** at 1440, 1024, 768 and 390.\n3. **One section per screen:** the hero alone on the first screen, every section exactly one or\n   two screens tall at 1440x900, no second section heading peeking in. The one exception is a\n   live `photo-chapters` section, three or four screens, set by the moment.\n4. **Equal left and right content edges.**\n5. **Hover micro-animations:** a linked card lifts 2px, a photo zooms 1.02-1.03 inside its frame,\n   buttons step on hover and press on click, underlines draw, card loops cycle in 2.5-4 s, repeat\n   and restart on hover. The motion layer does it; never strip or override it. No tilt, carousels\n   or timed tabs. Every hero enters once on load (`data-enter`), and every page carries one dealt\n   moment, two on a long page (the gate holds both).\n6. **More and better real photographs where they fit;** nicer backgrounds; better heroes, layouts\n   and fonts.\n7. **Real full-colour icons** (a known product's real icon, never a drawn one); small diagram\n   visuals in cards (a hub with branches; one input, a main processor, three parallel lanes;\n   pulses running along the lines).\n8. **The big award-site scenes and creative moments are part of the skill:** every page deals its\n   moments (photo- and type-led off tech), but shader effects and scenes only where the trade has a\n   technical subject (tech, AI, developer tools, gaming, fintech, hardware), never on a local cafe,\n   bakery, guesthouse or shop: those get photographs.\n9. **Addresses:** street and district only (no street given: the district), no house number, postcode or coordinates; no register\n   or VAT numbers; no phone in a real format; contacts on `.example`.\n\n## 1. The kind of business decides everything\n\nWrite the kind on the plan's first line and declare it on the page: the page type on\n`<html data-type>` and `<meta name=\"page-type\">` (the same value), and `<meta name=\"site-kind\">`;\na place adds `<meta name=\"page-kind\" content=\"place\">`. The dealers take the last column\n(`start.mjs --page`, `moments.mjs --page`), the hero dealer the page type; `consistency.mjs` reads\nthe metas.\n\n| Brief | page type | site-kind | kind |\n|---|---|---|---|\n| App, SaaS, AI, developer tool, fintech or banking app, a studio selling its own software | software | software | software |\n| A game, a studio launching its game | software | gaming | gaming |\n| Hardware or a tech device (a drone, a robot arm, a keyboard) | product | tech | tech |\n| Any other physical product or brand (a chair, a bike, coffee beans sold online) | product | other | product |\n| People are hired: clinic, law firm, agency, creative studio, trade | service | other | service |\n| People come to it: cafe, bar, bakery, restaurant, guesthouse, small hotel, shop, florist, bike shop, gym, local studio | place | other | place |\n\nA maker that also opens its door or teaches (a ceramics studio, a bakery with a web shop) is a\n**place**; its web shop becomes the goods section. It is a product only when nothing happens at the door.\n\n\"Tech\" below means site-kind software, gaming or tech; \"other\" is everything else. Effects,\nscenes, loops, counts, CSS grounds, dark pages and dark heroes are tech only. An other page is\nphotographs, flat colour, type, real icons, the hero's entrance, its dealt moment (photo- or\ntype-led, `moments.md`) and the hover layer.\n\n## 2. The page plan by kind\n\nThe full plans, deal lists and section order: `references/sections.md`.\n\n- **Place** (a cafe, bakery, guesthouse, shop). Photographs lead: 12 to 20 on the full page, 8 to\n  12 compact, under 8 frames the 3-screen short page, whatever the trade; no client photographs:\n  the draft path and a live search (`photos.md`), then count; the palette dealt by trade. The hero\n  a photograph whenever a frame fits (a remote place: its region's landscape), the visit block on\n  screen two, the offer, the place, orders or booking.\n  **Variety without effects** (`sections.md` section 4): the offer and the place deal different\n  compositions, never two sections round one picture; one type moment (the address or name set large); one main action a screen; list text 16px. Flat grounds, square\n  photographs, one button style, the phone bar, the dealt moments; no effect, ground, loop,\n  fragment, diagram or tab.\n- **Product and service** (site-kind other). Photographs lead: the product, the people, the rooms,\n  the work, two or more a screen on a product page. Real icons for the tools a studio uses; one\n  still diagram at most; flat grounds and one brand band. No shader effect, print, grain, gradient,\n  scene or loop (the dealt moments only); WebGL only for a product render the brief asks for. **A\n  physical product with no photographs is shown in photographs:** stand-ins of the same kind of\n  thing from `photos.mjs search`, each listed in the report, on the full product page; a render\n  (`assets/objects/product-render`, stills) only when the brief asks for 3D or a render; never a\n  drawing, mood stock or a set of props (`sections.md`, Product).\n- **Every product page** (photographed, in stand-ins or rendered on a 3D ask, hardware too; the bar is Figure and 1X;\n  `sections.md`, Product): the product **big** where it stands\n  whole (most of its frame, or on the ground at anchor scale), never mid-size in a grey rounded\n  panel on a grey ground; **a different picture each section**, never one view twice; **every headline promise pictured** (a family bike shows the child bench); dealt\n  compositions, no structure twice, one contrasting ground; the **swatch changes the picture**,\n  every colour shown once; **no fact twice**; buttons step and press (rule 5).\n- **Tech** (software, gaming, hardware). The client's own subject leads at true size. Software: its\n  own UI as live HTML showing what it works on (a code-review tool: a red and green diff with its\n  Accept action) in one `app-frame`, never a generic dashboard or only fragments on panels; cards:\n  fragments on lit panels, pulsing diagrams, real icons. Hardware: its photographs, else stand-in\n  photographs of its kind (a render only when the brief asks for 3D), never a split hero of only\n  an order form or a drawn SVG. A game: its name in the h1, a launch line, its world as full-bleed\n  key art (else its name set large over stand-in photographs of its setting), an effect never in\n  its place (`sections.md`, Gaming). **60 to 80 words a screen** outside UI mocks (`copy.md`). By\n  deal: **one effect** (a shader ground in the hero or the one `[data-visual]` frame, a WebGL\n  part, an object or one big scene) and **one or two moments** in their own sections; four live\n  WebGL contexts at most; no card moves with the scroll (`effects-usage.md`).\n- **One object never carries the page.** The product or hero object whole leads the hero and **two more sections at\n  most**; another kind of visual the brief supports carries the rest (`sections.md` section 1,\n  its table): a game's world and crew; hardware's use at the bench, its parts close up; a still\n  diagram card, a type moment, a context photograph where the trade allows.\n- **The client's own assets get slots.** A trailer, key art, screenshots, CAD renders or a motion\n  video the brief names each get a frame that reads finished now (a real `<video>` with a stand-in\n  poster, a play control only when there is a page or file to play, three to five stand-in\n  photographs of the world, a CAD frame), named in a comment for the client's file, never empty\n  (`sections-library.md`, client-slots).\n\n## 3. What serves which page\n\nOpen the reference of every asset family the page uses first. A dash means never.\n\n| Need | Asset | Software, gaming | Hardware | Product, service | Place | Reference |\n|---|---|---|---|---|---|---|\n| Heights, edges, heroes, type | `system.css`, `assets/layout` | dealt hero | dealt hero | dealt hero | place hero | `layout-v4.md` |\n| Sections and recipes | `starter.html` | its plan | product plan | its plan | place plan | `sections.md`, `sections-library.md` |\n| Tokens, grid, buttons, nav, footer, colour | `system.css`, `system.js` | yes | yes | yes | place tokens | `system.md` |\n| Forms, keyboard, head and share tags | `starter.html`, `system.css`, `system.js` | yes | yes | yes | yes | `system.md` |\n| Copy, contacts, credits | `scripts/copy-lint.mjs` | yes | yes | yes | yes | `copy.md`, `copy-voice.md` |\n| Hero entrance, hover, press, focus, nav, tabs | `assets/motion` | yes | yes | yes | yes | `motion.md` |\n| Card loops, a count | `assets/motion`, `assets/ui` | yes | yes | - | - | `motion.md`, `cards.md` |\n| Photographs | `scripts/photos.mjs` | people, customers; a game's art, else stand-ins of its setting | lead | lead | lead, 12-20 | `photos.md` |\n| Real tool, app and file icons | `scripts/icons.mjs` | yes | yes | tools really used | - | `icons.md` |\n| Feature cards, UI fragments | `assets/ui` | lead (gaming: none) | its app | an app the client runs | - | `cards.md` |\n| Diagram cards (hub, lanes, pulses) | `assets/diagrams` | 0-2, pulsing | 0-2, pulsing | 0-1, still | - | `diagrams.md` |\n| CSS grounds | `assets/backgrounds` | 0-2 dealt | 0-2 dealt | flat tokens | flat tokens | `backgrounds.md` |\n| Shader grounds | `assets/effects` | the one effect | the one effect | - | - | `effects-usage.md` |\n| Creative parts (`fx-*`) | `assets/components` | yes | yes | `fx-photo` plain, `fx-map` still | `fx-map` still | `effects-creative.md` |\n| Objects and prints | `assets/objects` | one, as the effect; a render when the brief asks for 3D | its render when the brief asks for 3D | its render when the brief asks for 3D | - | `effects-objects.md` |\n| Award-site moments | `assets/moments` | 1-2 | 1-2 | 1-2 (photo, type) | 1-2 (photo, type) | `moments.md` |\n| Big scenes | `assets/scenes` | 0-1 | 0-1 | - | - | `scenes.md` |\n| Speed and weight | `scripts/perf.mjs` | yes | yes | yes | yes | `perf.md` |\n\nRead `copy.md`, `copy-voice.md`, `system.md`, `layout-v4.md` and `sections.md` in full before the first page.\n\n## 4. The run\n\n0. **The stack.** An empty folder builds a static page: copy `<skill>/assets` into `assets` and\n   start from `assets/starter.html`. An existing project builds in its own stack, its components\n   taking the starter's markup and classes, with the kit copied into its public folder\n   (`public/assets`) and loaded from there as plain files. A brief that asks for Next.js builds a\n   static export (`output: 'export'`), checked on its built page (`--root out`).\n\n1. **Read the brief.** Write down the kind (section 1), what is sold, who buys it, the one main\n   action (the transaction: Book a room, Order a cake, Start a free trial; a place with neither:\n   Get directions) and the real material: logo, screens, photographs, prices, address, hours.\n   Then arm the finish gate, before any page exists:\n\n   ```bash\n   node <skill>/scripts/gate.mjs --start index.html --kind <kind> --category \"<what is sold>\" --primary \"<main action>\"\n   ```\n\n   A framework build names its dev server's URL (`--start http://localhost:5173/`) or its built page\n   (`--start dist/index.html --root dist`; a Next.js export: `out`) in place of `index.html`, and\n   rebuilds before every gate run.\n\n2. **Write all the copy first,** with the copy layer (`copy-voice.md`: the fact sheet, the voice\n   card on the plan, the page's shape, the device budget; a register from `copy-registers.md`, the\n   moves of `copy-moves.md`) within the rules of `copy.md`: the h1 names the category and the buyer or the place (a game: its name and genre),\n   one hard fact on the first screen, a noun in every heading, buttons as a verb and an object.\n   Nothing is invented but a coined brand name (searched first, the result kept in `names.json`\n   beside the page) and, on a place, plausible hours and prices, each marked `data-assumed`\n   (`copy.md`, What may be assumed). A draft kept in a `.md` file lints the same way as the page\n   (the voice card and part labels are skipped).\n\n3. **Plan the page as screens.** Line 1: the kind. Line 2: the deal (step 4), with one sentence on\n   why the palette fits the trade. Then one line per\n   section: its id, its one idea, its picture and its kind (object, use, parts, world, slot, diagram, type; three object lines at most), its\n   screens (1 or 2, from its content height, `layout-v4.md` section 2), which section holds a\n   moment and why it moves (on tech also the effect or the scene). Pick the photographs now (`photos.md`); their count,\n   stand-ins included, sets a place's length (section 2). Then read `cards.md` and the recipe of\n   every id you use in `sections-library.md`.\n\n4. **Deal, never choose by taste.** Each command keeps a history, so pages differ:\n\n   ```bash\n   node <skill>/assets/layout/deal.mjs --type <page type> --has <photo,ui,film,object,setting> --history .taste-skill/layout-history.json   # the hero; a game adds --kind gaming, hardware --kind tech\n   node <skill>/scripts/start.mjs deal --page <kind> --trade <trade> --history .taste-skill/history.json    # three palettes made for the trade, three pairings: take the first; add --axis after a word or editorial hero\n   node <skill>/scripts/start.mjs css --page <kind> --palette <id> --type <id> --radius soft --history .taste-skill/history.json\n   node <skill>/scripts/start.mjs brand --page place --bg \"#..\" --ink \"#..\" --accent \"#..\" [--surface \"#..\"] [--muted \"#..\"] --type <id> --radius soft   # the client's own colours (a logo, a painted shopfront), in place of css\n   node <skill>/scripts/moments.mjs pick --page <kind> --count 1|2 --fits section,statement --photo --history .taste-skill/history.json   # every kind\n   node -e \"for(const l of process.argv.slice(1)){const o=l.split('|');console.log(o[Math.floor(Math.random()*o.length)])}\" <the kind's lists, below>\n   ```\n\n   Run every command from the project folder (the deal arms the gate in the folder it runs in, or\n   joins the build already open one or two folders up). The\n   lists, in order nav, footer, close, rhythm, buttons, mark (`sections.md` sections 2 and 3):\n   - software: `\"nav-mega|nav-cards|nav-centre\" \"footer-dark|footer-statement|footer-columns\" \"close-type|close-word\" \"dark-band|surface-pairs|space\" \"solid|pill|tonal|arrow\" \"wordmark|initial|arc|ring|stack|dots\"`\n   - gaming: `\"nav-mega|nav-centre|nav-cards\" \"footer-dark|footer-statement\" \"close-word|close-type\" \"dark-band|media-band|space\" \"solid|pill|block\" \"wordmark|initial|arc|ring|stack|dots\"`\n   - product and hardware: `\"nav-cards|nav-split|nav-mega\" \"footer-columns|footer-dark\" \"close-photo|close-type|close-word\" \"dark-band|brand-band\" \"arrow|solid|block|pill\" \"wordmark|initial|arc|ring|stack|dots\"`\n   - service: `\"nav-mega|nav-split|nav-centre\" \"footer-visit|footer-dark|footer-columns\" \"close-type|close-photo\" \"surface-pairs|dark-band|space\" \"solid|tonal|block|arrow\" \"wordmark|initial|arc|ring|stack|dots\"`\n   - place: the whole line in `sections.md` section 4, Place (The deal), read in its order.\n\n   A product or hardware with no photographs deals with `--has photo` for its stand-ins;\n   `--has object` only for a cut-out or a render the brief asks for (always the `product` hero, its\n   widest view across the wrap, no box); a game without art files passes `--has setting` (the\n   `photo` hero, its name over a stand-in of its setting; a game always passes `--has`). A product\n   page is dealt only the product, photo and film heroes. A place's hero is printed, never dealt (`--type\n   place`). A dealt part that needs a photograph the page lacks is dealt again (`sections.md` section 2). Take the\n   first palette and the first pairing printed (the next only when the first clashes with the\n   client's own logo or photographs, or the pairing fails `hero-lines`, said on plan line 2); the client's own colours go through\n   `start.mjs brand` instead (`sections.md` section 4, Look); never violet: deal again. Keep the `:root` block as printed. Radius: `sharp` for fintech and developer tools, `soft` by default,\n   `round` for consumer apps, square on a place. On tech only: the lit ground (`<html data-ground>`:\n   `sand|sky|sage` through the one-liner), the CSS grounds (`backgrounds.md`) and the one effect\n   (`effects-usage.md`). Write every result on plan line 2 and in\n   the comment at the top of `<body>`, and build exactly that (a short page drops what it has no section for: `sections.md` section 4).\n\n5. **Build.** In `starter.html`: set `<html lang data-type data-radius data-buttons data-motion>`\n   (lang: the brief's language), the three metas, the head block (title, description, og, icon,\n   theme-color: `system.md`, Head) and the nav class; keep the skip link and the `m-enter` head\n   line; copy only the `<section class=\"hero …\" data-enter>` of\n   `assets/layout/hero-<id>.html` (never its nav, other sections, footer or credit line; every word\n   and picture becomes the client's); move the dealt close and footer out of their `<template>`s\n   and delete the rest. Every section is `main > section` with\n   one `.wrap`, its h2 first, `--h: 1` or `2`. Build each to its recipe with the system's classes\n   and tokens; write page CSS only where a reference says page CSS (inside a visual, `--p-h`,\n   `.wall`, `.rail`, `.device`). Paste UI from `assets/ui/<name>/fragment.html` and rewrite every\n   name, number and logo to the client's (kit icons become `data-icon`, `cards.md`); a diagram card is `data-diagram=\"<preset>\"`\n   with the client's labels; run `icons.mjs scan index.html --out assets/icons --colour` last, so every icon\n   the page names is a local file. Mount an effect, object, moment or scene exactly as its\n   reference says, never from your own script. A moment's section is copied from\n   `assets/moments/_demo/in-page.html` (place: photo-chapters, word-highlight) or\n   `in-page-service.html` (pinned-chapters, picture-develops film); a moment's own `demo.html` shows\n   it alone and is not a page model. A form is the starter's `booking-form` (`system.md`,\n   Forms). Credits: the one footer line from `photos.mjs credits`, once the markup uses the\n   photographs (it reads the page). Copy the hero's tile from `shoot.mjs` beside the page as `share.jpg`.\n\n6. **Check and look.** Only the skill's scripts, each running one headless Chrome with WebGL on the\n   CPU, closed by its own PID, one at a time in the foreground with a 10-minute timeout; never in\n   the background, a windowed browser or a browser tool.\n   Each serves the page file itself over http on 127.0.0.1 (never `file://`), so no server is needed;\n   for a built page whose links start at the site root (`/_astro/page.css`), pass `--root` with the build folder (`dist`).\n   `--profile <dir>` is the Chrome profile: a folder of its own in the OS temp folder or in the\n   project's `.taste-skill` folder (`.taste-skill/chrome-check`), never outside the project (no\n   `../`); a relative one that leads out of it is replaced by `.taste-skill/chrome-<script>`. Then:\n\n   ```bash\n   node <skill>/scripts/copy-lint.mjs index.html --kind <kind>\n   node <skill>/scripts/consistency.mjs index.html --widths 1440,1024,820,768,390 --rhythm-widths 1440,820,768,390 --profile <dir> --page <kind> --category \"<what is sold>\" --primary \"<main action>\"\n   node <skill>/assets/layout/check.mjs --url index.html --profile <dir> --sizes 1440x900,1024x768,820x1180,768x1024,390x844 --shots shots/layout\n   node <skill>/scripts/shoot.mjs --url index.html --w 1440 --out shots/1440.png --profile <dir>\n   node <skill>/scripts/perf.mjs index.html --profile <dir>\n   ```\n\n   Shoot 1024, 820x1180, 768x1024 and 390 as well. Every `check.mjs` finding fails the page (no `--no-stress`).\n   copy-lint opens no browser and takes under a second. Fix every FAIL (a copy-lint WARN too, or say\n   why it stays) and read the copy aloud (`copy-voice.md` section 6); shoot again and read every\n   screenshot against the checklist. In the fix rounds run `consistency.mjs --quick --widths\n   1440,390`. Then the gate, which runs the checker at 1440 and 390 every time, walks the page at 320\n   for overflow, collide and tap-size, and runs copy-lint, whose FAILs block like the checker's:\n\n   ```bash\n   node <skill>/scripts/gate.mjs index.html\n   ```\n\n   Fix what it lists and run it again until its last line is `GATE: PASS` or `GATE: OPEN`, three\n   rounds at most (in Claude Code it also runs when you finish; a stop before your first gate run is\n   no round, and to ask the user something after a block, just stop again). When the user tells you\n   to stop, or to ship the page as it is, run `gate.mjs --done \"<what they said>\"` (`GATE: DONE`)\n   and report the open FAILs.\n   `GATE: SETUP` (no page yet, a framework's source shell, a page that is not local): arm what a\n   browser can open (step 1) and run it again. `GATE: ERROR` (the checks could not run) or\n   `GATE: OFF`: put the line in the report and finish; do not rerun. Never edit\n   the kit's files or hide anything from the checker. A FAIL you judge false is waived in\n   `.taste-skill/waivers.json` with its reason, never fixed by gaming the check (`references/gate.md`);\n   a word from the client's own copy that copy-lint FAILs is waived hit by hit, the brief as the reason\n   (a word inside the client's name, as the logo or the title writes it, is not counted: one WARN).\n\n7. **Report:** the `GATE:` line first, then every waiver with its reason and every open FAIL; the\n   kind, the deal (palette and why it fits, pairing, hero, grounds, effect, moments, scene); the\n   voice card in one line and every copy-lint WARN kept, with why; the checker, layout and perf\n   results; what you could not check; every assumed fact (the checker's `assumed` list) and the\n   coined name's search; the form's `.example` stand-in and the canonical domain still to come; the photographs and art the client must supply, every\n   stand-in frame among them (library and live search); every client slot, its file and its stand-in.\n\n## 5. Checklist\n\nEach line names its checks: `consistency.mjs` ids in brackets, `check.mjs` findings in braces,\n`perf.mjs` rows. The last line is for your eyes.\n\n- **First screen:** says what is sold, for whom or where, with one hard fact [copy-headline,\n  copy-fact]; the hero fills it alone at every width, its main button inside it [hero-screen,\n  hero-fill, fold-action, fold-cut] {hero-fold}.\n- **One section per screen:** every section 1 or 2 screens, its h2 first and top-aligned, no\n  neighbour's heading or picture in its tile, nothing sparse, no section half empty [section-height, one-section,\n  one-heading, section-air, one-screen, section-gaps, empty-area] {screen-short, screen-height, sparse,\n  neighbour, neighbour-ground}.\n- **Equal edges:** every block on the `.wrap` lines or the grid's columns, nothing out to one side,\n  no sideways scroll [container-edges, row-lines, split-pair, off-grid, right-edge, col-edge,\n  spill, off-viewport, stagger, top-stagger] {edge-left, edge-right, spill, bleed-one-side,\n  one-sided, lines}.\n- **Every visual draws** at 1440, 1024, 768 and 390; a refused effect shows its still fallback\n  [visual-empty, empty-visual, gl-fallback, shader-lint, no-visual, photo-weight].\n- **No caption** explains, apologises for or labels a picture; credits in one footer line\n  [visual-caption, caption, credit-wall, photo-credit]; no placeholder, sample note or printed\n  `.example` address [placeholder, sample-label].\n- **The right things for the kind:** outside tech no effect ground, print or scene, only the\n  dealt photo- or type-led moments (WebGL only for a product render the brief asked for)\n  [effect-kind, effects-fit, photo-print]; the subject itself\n  shows: the product big, whole in three sections at most, a new picture each [product-shown,\n  same-object, photo-repeat]; each asset the brief names in its slot; a game's name and its world as key art,\n  the diff of a code-review tool, software's `app-frame`;\n  real photographs where they fit, none twice [photo-set, photo-repeat, photo-upscale]; real icons in their own\n  colours; flat grounds on other [grounds]; a place deals two different compositions and one type\n  moment.\n- **Motion:** every button, link, linked card and linked photograph visibly answers the pointer,\n  nothing tilts [motion-layer, hover, hover-move, tilt]; the hero enters once on load\n  [hero-enter]; one or two dealt moments [moment-none]; card loops cycle in 2.5-4 s [loop-cycle]; nothing moves because the page scrolled\n  except a dealt moment inside its own section (every kind) or the big scene (tech)\n  [scroll-linked, scroll-reveal, pinned: expected only there]; anything\n  moving past 5 s has a pause button [loop-pause]; under reduced motion everything rests and nothing\n  stays hidden [reduced-motion, hidden-content]; at most four live contexts [webgl].\n- **Contacts** as rule 9 [street-number, postcode, coordinates, company-number, phone-number];\n  Get directions only with a street, \"See the area\" with a district, no map link with a town only [map-link].\n- **Keyboard and head:** every control named, alt on pictures, labels you can see, headings one\n  level at a time, no tabindex above 0; Tab reaches the skip link first, its ring shows at once and\n  never under the header; the menu button says its state; lang, title, description and share tags\n  [a11y-name, img-alt, field-label, heading-order, tabindex, skip-link, focus-ring, focus-visible,\n  focus-hidden, menu-toggle, lang, page-meta, share-meta].\n- **One system:** one button pair, one card style, one radius scale, one link look [button-styles,\n  button-shape, card-family, card-layout, link-styles]; two boxes deep at most [nesting]; one\n  heading scale, its faces loaded [heading-scale, font-load]; text contrast [text-contrast,\n  contrast].\n- **Copy and links:** headings name things, buttons a verb and an object, at most two hero actions\n  [copy-headings, copy-buttons, copy-actions, action-count]; one action twice a screen at most\n  [action-repeat]; a heading's grey half is its own sentence [run-on]; one fact, one wording\n  [fact-agree]; assumed facts marked, never an open-now line from them [assumed, open-now]; every\n  link lands, forms send, a confirmation only after a real send, each error under its own field\n  [links, forms, form-send, form-fields]; no slop word, stock line, leftover or device used as a\n  tic, a voice of its own (copy-lint's ids: copy-residue, copy-slop-word, copy-stock-phrase,\n  copy-two-fragment, copy-virtue, ...; `copy-voice.md`).\n- **Fast:** no FAIL row in `perf.mjs` (image weight, contexts, layout shift).\n- **820, 768, 390 and 320:** sections on their screens [section-height]; on a phone a section is at\n  least its screens and grows with what it holds, so nothing lies on anything else or under a fixed\n  bar [collide]; every link and control outside running text 44px tall [tap-size] (a FAIL when\n  another target is under 8px away); nothing past the screen at 320 [off-viewport], and nothing\n  lies on anything else there either [collide]; the first screen ending whole or on a clear bleed [fold-card]\n  (`layout-v4.md`); splits stack text first, no row half empty; one column at 390, buttons full\n  width, a full-screen menu; the place action bar.\n- **Your eyes:** beside the figma.com and x.ai frames it reads as a professional company site;\n  nothing tilted, staggered, cut or overlapping; the hero is the work, not a mood.\n\n## 6. Never\n\n- A card, row or tile that fades in on scroll; a fade-in on every section; parallax on text;\n  scroll-jacking; random blinking.\n- Stock photographs passed off as the client's product, people or place (a stand-in is listed in\n  the report as one, never shown with another maker's name or logo); a product page that never\n  shows the product.\n- A drawn look-alike of a real logo; invented reviews, quotes, customers or figures.\n- Violet or lavender in the page's own design: accent, ground, gradient, effect colour or tint (a\n  real third-party logo keeps its own colours, `icons.md`).\n- Copying a reference site's code, copy, pictures or signature effect.\n- Deleting or editing the kit's own files (`assets/`, `scripts/`) to clear a check: a check that\n  flags a kit file is reported, and the page is checked again after any change.\n\n## References\n\nAll in `references/`; section 3 names the one each asset needs.",
+      "link_reason": "这个技能包的文件结构或大小超出镜像范围。",
       "added_at": "2026-12-03T07:08Z"
     },
     "github-accessibility-engineering-490da3b83f": {
@@ -915,13 +925,14 @@
       "license": "MIT",
       "url": "https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/accessibility-engineering",
       "default_branch": "main",
-      "stars": 122237,
+      "stars": 122254,
       "repo_updated_at": "2026-12-03T05:46:19Z",
       "archive": "github-accessibility-engineering-490da3b83f-57d90c8b288b.zip",
       "added_at": "2026-12-03T07:08Z",
       "title_zh": "无障碍工程",
       "summary_zh": "审计和修复界面中的无障碍问题，确保WCAG 2.2 AA合规",
-      "details_zh": "## 概述\n\n可访问性不是一个抛光步骤 —— 它是许多司法管辖区的法律要求、工程质量标准和交付的先决条件。这个技能审计现有的接口，整理发现的内容，并修复已验证的违规。目标是通过自动化工具和手动测试支持的WCAG 2.2 AA合规性。\n\n## 何时使用\n\n- 在需要可访问性审计的用户面向变化之前\n- 当报告了a11y问题（例如“屏幕阅读器无法读取此内容”，“键盘导航破坏”）\n- 当对现有接口进行合规性审计时\n- 当整理axe-core或pa11y发现时\n- 当修复已验证的可访问性违规时\n\n**不要**用于从头开始构建新的UI组件；对于构造指导，请使用`frontend-ui-engineering`。不要用于后端更改、CLI或没有UI输出的库代码。\n\n## 工作流\n\n### 阶段1：路由新UI工作\n\n对于组件构造、交互模式和焦点管理指导，请使用`../frontend-ui-engineering/SKILL.md`。不要在这里重申该技能。一旦接口存在并需要审计或修复，请返回到此工作流。\n\n### 阶段2：运行自动审计\n\n按照以下顺序执行可访问性检查：\n\n```bash\n# 通过固定@axe-core/cli（axe-core包不带CLI）的axe-core规则\nnpx --yes @axe-core/cli@4.13.0 http://localhost:3000 --exit\n\n# 为可访问性审计员保留JSON\nnpx --yes @axe-core/cli@4.13.0 http://localhost:3000 --dir ./a11y-reports --save axe.json\n\n# 固定pa11y用于HTML验证（通过HTML_CodeSniffer的WCAG2AA规则）\nnpx --yes pa11y@9.1.1 http://localhost:3000\n```\n\n对于组合报告，请相对于此技能的目录解决[scripts/audit-a11y.sh](scripts/audit-a11y.sh)，然后运行`bash \"<absolute-skill-directory>/scripts/audit-a11y.sh\" url <url> --json`。将`<absolute-skill-directory>`替换为加载此`SKILL.md`的目录的绝对路径；插件或每个技能的安装可能会将其放在被审计的项目之外。它运行两个固定工具，记录它们的状态和版本，并且如果任一工具未产生有效报告，则失败，而不是报告干净的结果。\n\n查看按严重程度分组的违规行为：\n- **关键** —— 完全阻止屏幕阅读器访问（信息图像缺少alt文本，空按钮）\n- **严重** —— 使内容难以或无法访问（对比度低，缺少标签）\n- **中等** —— 引起混淆或额外努力（标题级别跳过，冗余的ARIA）\n- **次要** —— 容貌或渐进增强（内部元素缺少lang属性）\n\n对于每个违规行为，通过在浏览器中检查元素来验证它是一个真正的问题（而不是假阳性）。\n\n### 阶段3：手动测试\n\n\n\n自动检查是一个烟雾测试，而不是符合性证明。手动完成审计。\n\n**键盘审计：**\n1. 通过每个交互元素 - 你能看到你在哪里吗？\n2. 使用 Enter/Space 激活按钮和链接\n3. 使用 Escape 关闭模态窗口\n4. 使用箭头键导航列表\n5. 验证没有键盘陷阱存在\n\n**屏幕阅读器审计（macOS上的VoiceOver，Windows上的NVDA）：**\n1. 按标题导航（VoiceOver：Ctrl+Option+Cmd+H）- 结构是否合乎逻辑？\n2. 按区域导航（打开轮子以Ctrl+Option+U，选择区域）- 区域是否标记？\n3. 按链接导航（打开轮子以Ctrl+Option+U，选择链接）- 链接描述是否在上下文中有意义？\n4. 与表单交互 - 标签是否被宣布？ 错误消息是否被读取？\n5. 导航动态更新 - 更改是否被宣布？\n\n**视觉审计：**\n1. 验证颜色对比度（4.5:1 文本，3:1 大文本，3:1 UI 组件）\n2. 将缩放至 200% - 布局是否破坏或重叠？\n3. 使用强制颜色/高对比度模式（Windows 高对比度）测试\n4. 减少运动（prefers-reduced-motion）- 动画是否被禁用？\n5. 测试焦点可见性 - 焦点环是否在所有背景下可见？\n\n### 第 4 阶段：修复违规\n\n对于每个发现，按顺序应用补救措施：\n\n1. **修复根源** - 用 `<button>` 替换 `<div>`，添加 `<label>`，设置 `alt` 文本\n2. **添加 ARIA 作为桥梁** - 如果本机 HTML 不能表达模式，添加 ARIA 属性\n3. **测试修复** - 重新运行自动检查和手动验证\n\n将可访问性检查清单 (`references/shared/accessibility-checklist.md`) 作为最低基线应用。\n\n## 常见理性化\n\n\n\n| 合理化 | 现实 |\n|---|---|\n| \"稍后再解决无障碍问题\" | 延迟的修复会在组件中累积并可能产生法律责任。在发布前进行审计。|\n| \"自动化工具已经捕获了所有问题\" | 自动化检查无法证明键盘或屏幕阅读器的行为。手动测试是必需的。|\n| \"屏幕阅读器用户是少数\" | 无障碍是要求，而不是使用份额的计算。键盘导航、字幕和清晰的结构也可以帮助用户在不同环境中。|\n| \"这是一个内部工具，不需要无障碍\" | 内部工具也受相同的法规约束。残疾员工和承包商需要访问。|\n| \"我只会在所有地方使用 aria-label\" | ARIA 是桥梁，而不是基础。首先使用语义 HTML。过度使用 ARIA 会产生维护负担并使情况恶化。|\n| \"设计系统处理无障碍\" | 设计系统提供无障碍的基本组件。您如何组合它们决定了结果是否无障碍。|\n| \"审计通过了 axe-core，所以我们完成了\" | 通过 axe-core 作为烟雾测试，然后使用屏幕阅读器和键盘进行测试。绿色的灯塔评分不是干净的健康状况。|\n\n## 红旗\n\n- 看起来可以点击但不能使用键盘焦点的元素|\n- 使用颜色作为状态的唯一指示器（红色表示错误，绿色表示成功）|\n- 删除焦点轮廓而没有可见的替代品|\n- 表单输入字段缺少标签|\n- 没有标题层次结构或跳过标题级别|\n- 空或未标记的按钮和链接|\n- 模态框不捕获焦点或在关闭时恢复焦点|\n- 有意义的图像缺少 `alt` 文本（或装饰性图像缺少 `alt=\"\"`）|\n- 触摸目标未满足 SC 2.5.8 的 24x24 CSS px 大小或间距要求且不符合例外（AA；44x44 是 AAA 目标，SC 2.5.5）|\n- 自动播放视频或音频且没有控制|\n- 文本对比度低（尤其是在悬停、禁用状态、占位符）|\n\n## 参见\n\n- `references/shared/accessibility-checklist.md` — WCAG 2.2 AA 快速参考|\n- `../frontend-ui-engineering/SKILL.md` — 从一开始构建无障碍组件|\n- `../../agents/accessibility-auditor.md` — 专用 a11y 审计人员用于深入审查|\n\n## 验证\n\n完成无障碍工作流程后：|\n\n\n\n- [ ] 自动审计通过，无严重或严重违规\n- [ ] 所有交互元素都可以使用键盘访问（Tab、Enter、Escape、箭头键）\n- [ ] 使用命名浏览器 + 辅助技术对屏幕阅读器导航进行了标题、地标和链接的验证（或记录为 `manual` 未经测试 —— 从不报告为已验证）\n- [ ] 焦点顺序与视觉顺序匹配\n- [ ] 颜色对比度通过 4.5:1 文本 / 3:1 大文本 / 3:1 UI 组件\n- [ ] 所有表单输入都有关联标签\n- [ ] 所有图像都有适当的 `alt` 文本\n- [ ] 动态内容更改被宣布（aria-live）\n- [ ] 页面在 200% 缩放时可用且无内容丢失\n- [ ] 触摸目标满足 SC 2.5.8 的 24x24 CSS 像素大小或间距要求，或规范性异常（AA）；44x44 是增强的 AAA 目标（SC 2.5.5）"
+      "details_zh": "## 概述\n\n可访问性不是一个抛光步骤 —— 它是许多司法管辖区的法律要求、工程质量标准和交付的先决条件。这个技能审计现有的接口，整理发现的内容，并修复已验证的违规。目标是通过自动化工具和手动测试支持的WCAG 2.2 AA合规性。\n\n## 何时使用\n\n- 在需要可访问性审计的用户面向变化之前\n- 当报告了a11y问题（例如“屏幕阅读器无法读取此内容”，“键盘导航破坏”）\n- 当对现有接口进行合规性审计时\n- 当整理axe-core或pa11y发现时\n- 当修复已验证的可访问性违规时\n\n**不要**用于从头开始构建新的UI组件；对于构造指导，请使用`frontend-ui-engineering`。不要用于后端更改、CLI或没有UI输出的库代码。\n\n## 工作流\n\n### 阶段1：路由新UI工作\n\n对于组件构造、交互模式和焦点管理指导，请使用`../frontend-ui-engineering/SKILL.md`。不要在这里重申该技能。一旦接口存在并需要审计或修复，请返回到此工作流。\n\n### 阶段2：运行自动审计\n\n按照以下顺序执行可访问性检查：\n\n```bash\n# 通过固定@axe-core/cli（axe-core包不带CLI）的axe-core规则\nnpx --yes @axe-core/cli@4.13.0 http://localhost:3000 --exit\n\n# 为可访问性审计员保留JSON\nnpx --yes @axe-core/cli@4.13.0 http://localhost:3000 --dir ./a11y-reports --save axe.json\n\n# 固定pa11y用于HTML验证（通过HTML_CodeSniffer的WCAG2AA规则）\nnpx --yes pa11y@9.1.1 http://localhost:3000\n```\n\n对于组合报告，请相对于此技能的目录解决[scripts/audit-a11y.sh](scripts/audit-a11y.sh)，然后运行`bash \"<absolute-skill-directory>/scripts/audit-a11y.sh\" url <url> --json`。将`<absolute-skill-directory>`替换为加载此`SKILL.md`的目录的绝对路径；插件或每个技能的安装可能会将其放在被审计的项目之外。它运行两个固定工具，记录它们的状态和版本，并且如果任一工具未产生有效报告，则失败，而不是报告干净的结果。\n\n查看按严重程度分组的违规行为：\n- **关键** —— 完全阻止屏幕阅读器访问（信息图像缺少alt文本，空按钮）\n- **严重** —— 使内容难以或无法访问（对比度低，缺少标签）\n- **中等** —— 引起混淆或额外努力（标题级别跳过，冗余的ARIA）\n- **次要** —— 容貌或渐进增强（内部元素缺少lang属性）\n\n对于每个违规行为，通过在浏览器中检查元素来验证它是一个真正的问题（而不是假阳性）。\n\n### 阶段3：手动测试\n\n\n\n自动检查是一个烟雾测试，而不是符合性证明。手动完成审计。\n\n**键盘审计：**\n1. 通过每个交互元素 - 你能看到你在哪里吗？\n2. 使用 Enter/Space 激活按钮和链接\n3. 使用 Escape 关闭模态窗口\n4. 使用箭头键导航列表\n5. 验证没有键盘陷阱存在\n\n**屏幕阅读器审计（macOS上的VoiceOver，Windows上的NVDA）：**\n1. 按标题导航（VoiceOver：Ctrl+Option+Cmd+H）- 结构是否合乎逻辑？\n2. 按区域导航（打开轮子以Ctrl+Option+U，选择区域）- 区域是否标记？\n3. 按链接导航（打开轮子以Ctrl+Option+U，选择链接）- 链接描述是否在上下文中有意义？\n4. 与表单交互 - 标签是否被宣布？ 错误消息是否被读取？\n5. 导航动态更新 - 更改是否被宣布？\n\n**视觉审计：**\n1. 验证颜色对比度（4.5:1 文本，3:1 大文本，3:1 UI 组件）\n2. 将缩放至 200% - 布局是否破坏或重叠？\n3. 使用强制颜色/高对比度模式（Windows 高对比度）测试\n4. 减少运动（prefers-reduced-motion）- 动画是否被禁用？\n5. 测试焦点可见性 - 焦点环是否在所有背景下可见？\n\n### 第 4 阶段：修复违规\n\n对于每个发现，按顺序应用补救措施：\n\n1. **修复根源** - 用 `<button>` 替换 `<div>`，添加 `<label>`，设置 `alt` 文本\n2. **添加 ARIA 作为桥梁** - 如果本机 HTML 不能表达模式，添加 ARIA 属性\n3. **测试修复** - 重新运行自动检查和手动验证\n\n将可访问性检查清单 (`references/shared/accessibility-checklist.md`) 作为最低基线应用。\n\n## 常见理性化\n\n\n\n| 合理化 | 现实 |\n|---|---|\n| \"稍后再解决无障碍问题\" | 延迟的修复会在组件中累积并可能产生法律责任。在发布前进行审计。|\n| \"自动化工具已经捕获了所有问题\" | 自动化检查无法证明键盘或屏幕阅读器的行为。手动测试是必需的。|\n| \"屏幕阅读器用户是少数\" | 无障碍是要求，而不是使用份额的计算。键盘导航、字幕和清晰的结构也可以帮助用户在不同环境中。|\n| \"这是一个内部工具，不需要无障碍\" | 内部工具也受相同的法规约束。残疾员工和承包商需要访问。|\n| \"我只会在所有地方使用 aria-label\" | ARIA 是桥梁，而不是基础。首先使用语义 HTML。过度使用 ARIA 会产生维护负担并使情况恶化。|\n| \"设计系统处理无障碍\" | 设计系统提供无障碍的基本组件。您如何组合它们决定了结果是否无障碍。|\n| \"审计通过了 axe-core，所以我们完成了\" | 通过 axe-core 作为烟雾测试，然后使用屏幕阅读器和键盘进行测试。绿色的灯塔评分不是干净的健康状况。|\n\n## 红旗\n\n- 看起来可以点击但不能使用键盘焦点的元素|\n- 使用颜色作为状态的唯一指示器（红色表示错误，绿色表示成功）|\n- 删除焦点轮廓而没有可见的替代品|\n- 表单输入字段缺少标签|\n- 没有标题层次结构或跳过标题级别|\n- 空或未标记的按钮和链接|\n- 模态框不捕获焦点或在关闭时恢复焦点|\n- 有意义的图像缺少 `alt` 文本（或装饰性图像缺少 `alt=\"\"`）|\n- 触摸目标未满足 SC 2.5.8 的 24x24 CSS px 大小或间距要求且不符合例外（AA；44x44 是 AAA 目标，SC 2.5.5）|\n- 自动播放视频或音频且没有控制|\n- 文本对比度低（尤其是在悬停、禁用状态、占位符）|\n\n## 参见\n\n- `references/shared/accessibility-checklist.md` — WCAG 2.2 AA 快速参考|\n- `../frontend-ui-engineering/SKILL.md` — 从一开始构建无障碍组件|\n- `../../agents/accessibility-auditor.md` — 专用 a11y 审计人员用于深入审查|\n\n## 验证\n\n完成无障碍工作流程后：|\n\n\n\n- [ ] 自动审计通过，无严重或严重违规\n- [ ] 所有交互元素都可以使用键盘访问（Tab、Enter、Escape、箭头键）\n- [ ] 使用命名浏览器 + 辅助技术对屏幕阅读器导航进行了标题、地标和链接的验证（或记录为 `manual` 未经测试 —— 从不报告为已验证）\n- [ ] 焦点顺序与视觉顺序匹配\n- [ ] 颜色对比度通过 4.5:1 文本 / 3:1 大文本 / 3:1 UI 组件\n- [ ] 所有表单输入都有关联标签\n- [ ] 所有图像都有适当的 `alt` 文本\n- [ ] 动态内容更改被宣布（aria-live）\n- [ ] 页面在 200% 缩放时可用且无内容丢失\n- [ ] 触摸目标满足 SC 2.5.8 的 24x24 CSS 像素大小或间距要求，或规范性异常（AA）；44x44 是增强的 AAA 目标（SC 2.5.5）",
+      "repo_description": "Production-grade engineering skills for AI coding agents."
     },
     "github-career-ops-327ebeb71f": {
       "id": "github-career-ops-327ebeb71f",
@@ -1418,7 +1429,7 @@
       "license": null,
       "url": "https://github.com/op7418/guizang-ppt-skill/tree/93d21bf4a73a851907a6eb00acbf30618236667a",
       "default_branch": "main",
-      "stars": 30806,
+      "stars": 30807,
       "repo_updated_at": "2026-10-30T12:45:28Z",
       "repo_description": "AI-agent Skill for generating polished HTML slide decks: editorial magazine and Swiss layouts, image prompts, social covers, and a WebGL/low-power presentation runtime.",
       "repo_intro_zh": "一个适配 Claude Code / Codex 等 Agent 环境的网页 PPT 技能,用于生成单文件 HTML 横向翻页 PPT、PPT 配图和多平台封面,并内置完整的排练与演讲者模式。",
@@ -1709,12 +1720,13 @@
       "license": "MIT",
       "url": "https://github.com/microsoft/skillopt/tree/1729976294d07511131d391063da5fce22353d60/plugins/openclaw",
       "default_branch": "main",
-      "stars": 19535,
+      "stars": 19538,
       "repo_updated_at": "2026-12-02T18:58:58Z",
       "archive": "github-skillopt-sleep-2c71080c3a-1729976294d0.zip",
       "added_at": "2026-12-03T07:02Z",
       "title_zh": "SkillOpt-Sleep OpenClaw 参考适配",
-      "summary_zh": "提供 SkillOpt-Sleep 与 OpenClaw 的参考适配，用于学习或移植 DeepSeek 包装器"
+      "summary_zh": "提供 SkillOpt-Sleep 与 OpenClaw 的参考适配，用于学习或移植 DeepSeek 包装器",
+      "repo_description": "SkillOpt is a text-space optimizer that trains reusable natural-language skills for frozen LLM agents through trajectory-driven edits, validation-gated updates, and deployable best_skill.md artifacts."
     },
     "github-gsap-core-564abd3322": {
       "id": "github-gsap-core-564abd3322",
@@ -1729,11 +1741,12 @@
       "url": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-core",
       "default_branch": "main",
       "archive": "github-gsap-core-564abd3322-aed9cfd32777.zip",
-      "stars": 19466,
+      "stars": 19469,
       "title_zh": "GSAP Core 动画库",
       "summary_zh": "用于创建复杂动画和交互的 JavaScript 库",
       "repo_updated_at": "2026-07-29T17:36:08Z",
-      "added_at": "2026-12-03T07:02Z"
+      "added_at": "2026-12-03T07:02Z",
+      "repo_description": "Official AI skills for GSAP. These skills teach AI coding agents how to correctly use GSAP (GreenSock Animation Platform), including best practices, common animation patterns, and plugin usage."
     },
     "github-context-engineering-collection-c4f1e735c4": {
       "id": "github-context-engineering-collection-c4f1e735c4",
@@ -1747,12 +1760,17 @@
       "license": "MIT",
       "url": "https://github.com/muratcankoylan/agent-skills-for-context-engineering/tree/9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
       "default_branch": "main",
-      "link_reason": "这个技能包的文件结构或大小超出镜像范围。",
-      "stars": 18479,
-      "title_zh": "上下文工程技能",
-      "summary_zh": "用于构建和优化生产级AI代理系统的上下文工程技能集合",
+      "stars": 18480,
       "repo_updated_at": "2026-11-27T00:05:25Z",
-      "added_at": "2026-12-03T07:02Z"
+      "repo_description": "A comprehensive collection of Agent Skills for context engineering, multi-agent architectures, and production agent systems. Use when building, optimizing, or debugging agent systems that require effective context management.",
+      "repo_intro_zh": "",
+      "repo_readme_zh": "",
+      "repo_readme_local": "",
+      "details": "This collection provides structured guidance for building production-grade AI agent systems through effective context engineering.\n\n## When to Activate\n\nActivate these skills when:\n- Building new agent systems from scratch\n- Optimizing existing agent performance\n- Debugging context-related failures\n- Designing multi-agent architectures\n- Creating or evaluating tools for agents\n- Implementing memory and persistence layers\n- Designing autonomous research or evaluation harnesses\n\n## Skill Map\n\n### Foundational Context Engineering\n\n**Understanding Context Fundamentals**\nContext is not just prompt text—it is the complete state available to the language model at inference time, including system instructions, tool definitions, retrieved documents, message history, and tool outputs. Effective context engineering means understanding what information truly matters for the task at hand and curating that information for maximum signal-to-noise ratio.\n\n**Recognizing Context Degradation**\nLanguage models exhibit predictable degradation patterns as context grows: the \"lost-in-middle\" phenomenon where information in the center of context receives less attention; U-shaped attention curves that prioritize beginning and end; context poisoning when errors compound; and context distraction when irrelevant information overwhelms relevant content.\n\n### Architectural Patterns\n\n**Multi-Agent Coordination**\nProduction multi-agent systems converge on three dominant patterns: supervisor/orchestrator architectures with centralized control, peer-to-peer swarm architectures for flexible handoffs, and hierarchical structures for complex task decomposition. The critical insight is that sub-agents exist primarily to isolate context rather than to simulate organizational roles.\n\n**Long-Horizon Prompting**\nLong-running autonomous agents and parallel orchestrations succeed or fail on the launch prompt. Pseudo-formal task briefs specify success predicates, non-counting outcomes, persistence rules with audit-gated return conditions, effort floors, diversity policies for parallel portfolios, and contamination guards, applying the discipline of formal verification linguistically to problems with no machine-checkable success condition. In orchestrated runs, each worker returns an output contract with named checks, and only evidenced violations block the return.\n\n**Memory System Design**\nMemory architectures range from simple scratchpads to sophisticated temporal knowledge graphs. Vector RAG provides semantic retrieval but loses relationship information. Knowledge graphs preserve structure but require more engineering investment. The file-system-as-memory pattern enables just-in-time context loading without stuffing context windows.\n\n**Filesystem-Based Context**\nThe filesystem provides a single interface for storing, retrieving, and updating effectively unlimited context. Key patterns include scratch pads for tool output offloading, plan persistence for long-horizon tasks, sub-agent communication via shared files, and dynamic skill loading. Agents use `ls`, `glob`, `grep`, and `read_file` for targeted context discovery, often outperforming semantic search for structural queries.\n\n**Hosted Agent Infrastructure**\nBackground coding agents run in remote sandboxed environments rather than on local machines. Key patterns include pre-built environment images refreshed on regular cadence, warm sandbox pools for instant session starts, filesystem snapshots for session persistence, and multiplayer support for collaborative agent sessions. Critical optimizations include allowing file reads before git sync completes (blocking only writes), predictive sandbox warming when users start typing, and self-spawning agents for parallel task execution.\n\n**Tool Design Principles**\nTools are contracts between deterministic systems and non-deterministic agents. Effective tool design follows the consolidation principle (prefer single comprehensive tools over multiple narrow ones), returns contextual information in errors, supports response format options for token efficiency, and uses clear namespacing.\n\n### Operational Excellence\n\n**Context Compression**\nWhen agent sessions exhaust memory, compression becomes mandatory. The correct optimization target is tokens-per-task, not tokens-per-request. Structured summarization with explicit sections for files, decisions, and next steps preserves more useful information than aggressive compression. Artifact trail integrity remains the weakest dimension across all compression methods.\n\n**Context Optimization**\nTechniques include compaction (summarizing context near limits), observation masking (replacing verbose tool outputs with references), prefix caching (reusing KV blocks across requests), and strategic context partitioning (splitting work across sub-agents with isolated contexts).\n\n**Self-Managed Context**\nThe model, not the harness, decides what stays in its live context: the editable region is exposed as a file the model rewrites with code tools and re-parsed each turn. The harness keeps the invariants (pinned system and task prefix, role folding, edit gate, receipts, deterministic budget readouts, rollback on overflow). Edit cost scales with the text after the edit under prefix caching, so edits are batched and placed with the tail in mind; strategy can be steered by instruction, evolved as a skill, or trained with a success-gated efficiency reward.\n\n**Compaction Control Profiling**\nWhether a model should control its own compaction is measured per model, not assumed. Run harness-driven and model-driven compaction on one harness across a ladder of hard context budgets, log a behavior profile (interface uptake, compression factor per call, reopen rate of archived content, context fill at first compaction, response to pressure warnings), and calibrate the timing instruction in both directions, because the same instruction that restrains an early-compacting model can coincide with another model not compacting at all. Assign control per model and pressure regime, expose compaction as a reversible collapse with archived originals, and re-qualify when the model or the prompt changes.\n\n**Latent Briefing (KV Memory Sharing)**\nOrchestrator-worker systems can compound tokens when supervisors accumulate long trajectories but workers see only narrow text slices. Latent Briefing compacts the orchestrator trajectory in the worker model's KV cache using task-guided attention (Attention Matching-style compaction) so workers receive relevant latent state without full-text replay when the stack exposes worker KV state and the models are compatible.\n\n**Evaluation Frameworks**\nProduction agent evaluation requires deterministic checks and multi-dimensional rubrics covering factual accuracy, completeness, tool efficiency, and process quality. Use model judges only after structure, evidence, and rubric math are valid; route judge design, pairwise comparison, and bias mitigation to Advanced Evaluation.\n\n**Harness Engineering**\nReliable autonomous agents need explicit operating loops around the model: locked metrics, editable surfaces, durable logs, novelty checks, rollback rules, and human approval boundaries. Harnesses prevent agents from weakening the evaluator, losing state across compaction, or turning ambiguous goals into unreviewable changes.\n\n**Instruction-Surface Security**\nInventory what a runtime loads as instructions and what grants capabilities. Keep proposed changes outside active loaders, require independent authorization for the exact effective change, and test a fresh session for unauthorized state or capability changes alongside legitimate task completion.\n\n**Self-Improvement Loops**\nWhen the harness itself becomes the optimization target, a different discipline applies: recursive self-improvement, meta-harness search, failure-driven bounded self-edits, evolutionary scaffold search, and context mechanism evolution. The controlling constraints are empirical two-split acceptance gates, filesystem experience archives with raw traces, runtime-enforced constraints outside every editable surface, and diversity preservation to prevent collapse.\n\n### Development Methodology\n\n**Project Development**\nEffective LLM project development begins with task-model fit analysis: validating through manual prototyping that a task is well-suited for LLM processing before building automation. Production pipelines follow staged, idempotent architectures (acquire, prepare, process, parse, render) with file system state management for debugging and caching. Structured output design with explicit format specifications enables reliable parsing. Start with minimal architecture and add complexity only when proven necessary.\n\n### Cognitive Architecture\n\n**BDI Mental States**\nBelief-desire-intention modeling provides a formal way to translate structured external context into agent mental states. Use it for rational agency, explainability, and systems that need auditable links between beliefs, goals, and chosen actions.\n\n## Core Concepts\n\nThe collection is organized around four core themes. First, context fundamentals establish what context is, how attention mechanisms work, and why context quality matters more than quantity. Second, architectural patterns cover the structures and coordination mechanisms that enable effective agent systems. Third, operational excellence addresses optimization, evaluation, and harness reliability. Fourth, development methodology and cognitive architecture cover project execution and formal mental-state modeling.\n\n## Practical Guidance\n\nEach skill can be used independently or in combination. Start with fundamentals to establish context management mental models. Branch into architectural patterns based on your system requirements. Reference operational skills when optimizing production systems.\n\nThe skills are platform-agnostic and work with Claude Code, Cursor, or any agent framework that supports custom instructions or skill-like constructs.\n\n## Integration\n\nThis collection integrates with itself—skills reference each other and build on shared concepts. The fundamentals skill provides context for all other skills. Architectural skills (multi-agent, memory, tools) can be combined for complex systems. Operational skills (optimization, evaluation) apply to any system built using the foundational and architectural skills.\n\n## References\n\nInternal skills in this collection:\n- [context-fundamentals](skills/context-fundamentals/SKILL.md)\n- [context-degradation](skills/context-degradation/SKILL.md)\n- [context-compression](skills/context-compression/SKILL.md)\n- [multi-agent-patterns](skills/multi-agent-patterns/SKILL.md)\n- [long-horizon-prompting](skills/long-horizon-prompting/SKILL.md)\n- [memory-systems](skills/memory-systems/SKILL.md)\n- [tool-design](skills/tool-design/SKILL.md)\n- [filesystem-context](skills/filesystem-context/SKILL.md)\n- [hosted-agents](skills/hosted-agents/SKILL.md)\n- [context-optimization](skills/context-optimization/SKILL.md)\n- [self-managed-context](skills/self-managed-context/SKILL.md)\n- [compaction-control-profiling](skills/compaction-control-profiling/SKILL.md)\n- [latent-briefing](skills/latent-briefing/SKILL.md)\n- [evaluation](skills/evaluation/SKILL.md)\n- [advanced-evaluation](skills/advanced-evaluation/SKILL.md)\n- [harness-engineering](skills/harness-engineering/SKILL.md)\n- [instruction-surface-security](skills/instruction-surface-security/SKILL.md)\n- [self-improvement-loops](skills/self-improvement-loops/SKILL.md)\n- [project-development](skills/project-development/SKILL.md)\n- [bdi-mental-states](skills/bdi-mental-states/SKILL.md)\n\nExternal resources on context engineering:\n- Research on attention mechanisms and context window limitations\n- Production experience from leading AI labs on agent system design\n- Framework documentation for LangGraph, AutoGen, and CrewAI\n\n---\n\n## Skill Metadata\n\n**Created**: 2025-12-20\n**Last Updated**: 2026-10-01\n**Author**: Agent Skills for Context Engineering Contributors\n**Version**: 2.6.0",
+      "link_reason": "这个技能包的文件结构或大小超出镜像范围。",
+      "added_at": "2026-12-03T07:02Z",
+      "title_zh": "上下文工程技能",
+      "summary_zh": "用于构建和优化生产级AI代理系统的上下文工程技能集合"
     },
     "github-lark-approval-132c6f6fae": {
       "id": "github-lark-approval-132c6f6fae",
@@ -1767,9 +1785,10 @@
       "url": "https://github.com/larksuite/cli/tree/c5fbf1a52df77d5cb9cac2b1501770b2fb9af7d2/skills/lark-approval",
       "default_branch": "main",
       "archive": "github-lark-approval-132c6f6fae-c5fbf1a52df7.zip",
-      "stars": 18281,
-      "repo_updated_at": "2026-12-02T09:47:49Z",
-      "added_at": "2026-12-03T07:02Z"
+      "stars": 18284,
+      "repo_updated_at": "2026-12-03T07:54:28Z",
+      "added_at": "2026-12-03T07:02Z",
+      "repo_description": "The official Lark/飞书 CLI tool, maintained by the larksuite team — built for humans and AI Agents. Covers core business domains including Messenger, Docs, Base, Sheets, Calendar, Mail, Tasks, Meetings, and more, with 200+ commands and 20+ AI Agent Skills."
     },
     "github-autoresearch-893213fe0f": {
       "id": "github-autoresearch-893213fe0f",
@@ -1784,11 +1803,12 @@
       "url": "https://github.com/agricidaniel/claude-obsidian/tree/2e545563172f97f02ecaaaab376ceea1246a0583/skills/autoresearch",
       "default_branch": "main",
       "archive": "github-autoresearch-893213fe0f-2e545563172f.zip",
-      "stars": 16910,
+      "stars": 16911,
       "title_zh": "自限自动研究",
       "summary_zh": "运行自限的研究循环，生成草稿报告，并可选地提出合并请求",
       "repo_updated_at": "2026-10-25T22:24:31Z",
-      "added_at": "2026-12-03T07:08Z"
+      "added_at": "2026-12-03T07:08Z",
+      "repo_description": "Self-organizing AI second brain for Obsidian + Claude Code. Drop any source and Claude reads, links, and files it into one connected knowledge graph of plain Markdown you own. AI note-taking, personal knowledge management (PKM), and an open-source Notion alternative. Based on Karpathy's LLM Wiki pat"
     },
     "github-docx-baf772994f": {
       "id": "github-docx-baf772994f",
@@ -1943,9 +1963,10 @@
       "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/ai-behavior-trees-utility-ai",
       "default_branch": "main",
       "archive": "github-ai-behavior-trees-utility-ai-b2b4fb8590-93d39af18706.zip",
-      "stars": 12989,
+      "stars": 13003,
       "repo_updated_at": "2026-11-30T08:07:53Z",
-      "added_at": "2026-12-03T07:02Z"
+      "added_at": "2026-12-03T07:02Z",
+      "repo_description": "Make games with your AI coding agent: 79 game-dev skills and a router for Godot, Unity, Unreal, Roblox, three.js, Phaser and 6 more engines. Checked on the real engines."
     },
     "github-add-anydoc-5bdf96f116": {
       "id": "github-add-anydoc-5bdf96f116",
