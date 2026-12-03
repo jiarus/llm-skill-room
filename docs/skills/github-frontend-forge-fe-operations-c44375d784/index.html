@@ -8,7 +8,7 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>前端Forge操作 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=070ead0c71f2">
+<link rel="stylesheet" href="../../assets/styles.css?v=9a633fb6dd96">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
 <script defer src="../../assets/app.js?v=6657266fb0a3"></script>
 </head>
@@ -24,6 +24,7 @@
 <section class="detail-head">
 <h1>前端Forge操作</h1>
 <p class="lede">用于创建、更新、重建和管理前端扩展资源</p>
+<div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>The container platform tailored for Kubernetes multi-cloud, datacenter, and edge management ⎈ 🖥 ☁️</p><a href="https://github.com/kubesphere/kubesphere" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
 
 <div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-frontend-forge-fe-operations-c44375d784/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/kubesphere/kubesphere/blob/master/skills/frontend-forge-fe-operations/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
 
@@ -60,6 +61,7 @@ curl -fL &quot;$FE_API/&lt;name&gt;/download&quot; -o &lt;name&gt;.tgz</code></p
 kubectl -n extension-frontend-forge logs deploy/frontend-forge-extension-api --tail=200</code></pre><p>Deployment names can vary by Helm release name. If those commands fail, list deployments with:</p><pre><code class="language-bash">kubectl -n extension-frontend-forge get deploy -l app.kubernetes.io/component=extension-controller
 kubectl -n extension-frontend-forge get deploy -l app.kubernetes.io/component=extension-api</code></pre></div>
 </section>
+
 <details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/kubesphere/kubesphere/tree/master/skills/frontend-forge-fe-operations">kubesphere/kubesphere</a></dd>

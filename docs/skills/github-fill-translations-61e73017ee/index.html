@@ -8,7 +8,7 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>填充翻译 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=070ead0c71f2">
+<link rel="stylesheet" href="../../assets/styles.css?v=9a633fb6dd96">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
 <script defer src="../../assets/app.js?v=6657266fb0a3"></script>
 </head>
@@ -24,6 +24,7 @@
 <section class="detail-head">
 <h1>填充翻译</h1>
 <p class="lede">自动填充缺失的翻译内容，确保所有配置的语言和地区的完整性</p>
+<div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customizable, portable, open-source and free forever. Try it out today!</p><a href="https://github.com/reactive-resume/reactive-resume" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
 
 <div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-fill-translations-61e73017ee/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/reactive-resume/reactive-resume/blob/main/.agents/skills/fill-translations/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
 
@@ -49,6 +50,7 @@ pnpm lint:agent
 pnpm format:check
 git diff --check</code></pre><p><code>lingui:check</code> (both apps&#x27; <code>check sync</code>, also run in CI) proves catalogs reflect current source; an old but fully filled catalog is insufficient. <code>--mode catalog</code> proves each target catalog is filled <strong>before fallback</strong>. Default missing checks and <code>compile --strict</code> allow fallback and cannot replace it. Compilation adds ICU syntax/bundle validation. The tooling test must actually execute its tests; zero tests is not proof.</p><p>Compilation writes locale <code>.js</code> files. Before compiling, back up existing output bytes and record absent output paths. After checking, restore pre-existing outputs to those exact bytes and remove only files created by this invocation. Preserve outputs that were already untracked. If another process changes an output during verification, preserve its change and report the conflict instead of overwriting it. Retain generated PDF section-title and Present-label changes, since those are maintained artifacts. Inspect final status/diff against the initial baseline.</p><p>If synchronization fails, inspect source drift and re-extract from the parent after workers finish, seed again, translate new gaps, and repeat affected gates. If missing checks fail, continue filling. Repair translation-introduced syntax/placeholder errors. Report unrelated pre-existing failures separately; do not change lint policy, fallback config, source strings, or locale lists to manufacture a pass. Never pipe away exit codes or treat a partial, timed-out, or unrun check as passing.</p><p>Stop when all configured web and mobile catalogs are synchronized, all catalog-mode missing checks return zero, changed messages preserve their runtime structure, strict compilation and derived-artifact checks pass, and unrelated work remains intact. If a blocker prevents this, report exact outstanding app/locale/message counts and failed or unrun gates; do not claim completion.</p><h4>Report</h4><p>Keep the handoff short: entries filled by app and locale count; final missing counts; commands/checks that passed or failed; unresolved linguistic uncertainty. State whether native-language review occurred. Mention parallelism only if workers actually ran. A clean catalog proves technical completeness, not native-language quality, browser/native behavior, deployment, or release readiness. Leave changes uncommitted unless asked otherwise.</p></div>
 </section>
+
 <details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/reactive-resume/reactive-resume/tree/main/.agents/skills/fill-translations">reactive-resume/reactive-resume</a></dd>

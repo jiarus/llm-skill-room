@@ -1095,13 +1095,9 @@
     },
     "dreammis/social-auto-upload::skills/alipay-upload": {
       "title_zh": "支付宝生活号视频发布",
-      "summary_zh": "使用 social-auto-upload 的 `sau alipay` 登录支付宝生活号并发布视频。Use when 用户要向支付宝生活号发布视频或检查创作账号状态。",
-      "summary_fingerprint": "b2c1eea06330f6793c3a928afcb1df5a98dc28723ea1d74f34315873b1258066",
-      "fingerprint": "0b5dab37d43dd674152036ac314ab4a2dd1fb9006f27e6208edf953f8c7caab1",
-      "details_fingerprint": "f849b87123b6c7542ca367953e836a73f1b660a62f2a2415718657909d9481a6",
-      "details_zh_chunks": [
-        ""
-      ]
+      "summary_zh": "登录支付宝生活号并发布视频，支持封面与合集。",
+      "summary_fingerprint": "d923925271223012991ffbc9f40d7241036b84c8420fd210b6b715bd637037fe",
+      "fingerprint": "b58fe936373acafca17f388c89782a86384bb8f008e33b65a9f87490e5c80f03"
     },
     "kubesphere/kubesphere::skills/frontend-forge-fe-operations": {
       "fingerprint": "aac0b077857058d15733593db8d07e8266acb2629001687d4ac0157743b9f407",
@@ -3199,6 +3195,241 @@
         "",
         ""
       ]
+    },
+    "dietrichgebert/ponytail::skills/ponytail": {
+      "fingerprint": "b06e694ee7bba6c21fcc51288b23f153a6fb5a11346a57cc41b7d4e6cf97ff68",
+      "details_fingerprint": "2ebb474cb396b39e730f33ef35ea53c27938366e122e3b109f86b729d00cbe06",
+      "details_zh_chunks": [
+        "",
+        ""
+      ]
+    },
+    "juliusbrussee/caveman::skills/caveman": {
+      "fingerprint": "cc9dff71c21f6ec8db1580d02e73f26fbed588adde0bc5c2033ef8cbba4464d1",
+      "details_fingerprint": "552fcdcb5b973ee5cdad8ff7bce2b969751484cdea9c033c39b7c72e05bc6f0d",
+      "details_zh_chunks": [
+        "",
+        ""
+      ]
+    },
+    "paperclipai/paperclip::skills/paperclip": {
+      "fingerprint": "232ab5c4eab4d8a87342d54415faa071263fa5d2cbbb9f3e6a6a4687d220e27b",
+      "details_fingerprint": "22a794ec6aa57e38c79b88c80bd331f3d72adcdb9cd2a73db7b74fa0308565ef",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "heygen-com/hyperframes::skills/hyperframes": {
+      "fingerprint": "6983da3f07a5a2583ddbe5c04fd065be6b6f2412e06303c189c63bcee17023ef",
+      "details_fingerprint": "7288a556afa457b2110f6f05d82a6827777cad9adeeb0c38affe201881ac045c",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "alibaba/open-code-review::skills/open-code-review": {
+      "fingerprint": "b28e9c804f51d6a08bb9e12facb2d9d252a8b7209738e468dae018c63a112f77",
+      "details_fingerprint": "a0787fafe3165069ed65ecde8bb28cf22278f0fd389dfdc2267e3928f01d022b",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "latent-spaces/brag::skills/brag": {
+      "fingerprint": "aeb960d74a996a701700d212c1b0fa06efb18415185c0e0936ab5ae393c9dc3e",
+      "details_fingerprint": "ab671ef3bfe58065c1bb281f1220ed4c69b20426306545d130d0c5425ddbe354",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "tanweai/pua::skills/pua": {
+      "fingerprint": "77ba5080be6458889d801081204f47ad27ee96f9fdfc58afb9ec5d955854e0b0",
+      "details_fingerprint": "926663fbdc9ac2119eabb84172189644cbb96bc033c550c2016ebb5f3e67277b",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "nexu-io/openmotion::skills/openmotion": {
+      "fingerprint": "90891a769fe21f9e620e266b3200749a599746ba037c18fadb49c060c1896b03",
+      "details_fingerprint": "b28256dfcaf803f991bccb130d88ff3b70b2bd0f5a24bc778626d9a3bc35ea3b",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "dreammis/social-auto-upload::skills/social-auto-upload": {
+      "title_zh": "social-auto-upload 总入口",
+      "summary_zh": "按用户指定的平台和内容类型选择发布流程。",
+      "summary_fingerprint": "1523e81bfa6a4ebcce6c5280c93a9b50b0a093c6b639cf55f2bf3e4c58095c6d",
+      "fingerprint": "db98ecfccb07b0184d4d06d6b1ffad7896b0d07161c755ca29dda68dd916d51e",
+      "details_fingerprint": "b865001d02f89be5471729f8ba815418b5f1c201c0c10d3b31c56019fcdf9e0c",
+      "details_zh_chunks": [
+        ""
+      ]
+    },
+    "kajisho5/ffmpeg-skill::skills/ffmpeg-skill": {
+      "fingerprint": "6f5676ac1f6661cdc48b10459c059612788b2a75d9d0dc28826347f209165b4f",
+      "details_fingerprint": "bbf2dc8f92164920e479601aa8a7222123a7d86f07a31e9f8ba8ea6e13a02fdf",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "dreammis/social-auto-upload::skills/baijiahao-upload": {
+      "title_zh": "百家号视频发布",
+      "summary_zh": "登录百家号并发布视频，支持封面和合集。",
+      "summary_fingerprint": "c5ab6c74e128326288716f0f21495f3c5a2cf01697dfb765edd1e3783ec1a758",
+      "fingerprint": "e6503314165b8ec2c469efc5671d0ebe3f530e052738cdf2b13181a946fb73d8"
+    },
+    "dreammis/social-auto-upload::skills/bilibili-upload": {
+      "title_zh": "Bilibili 上传 Skill",
+      "summary_zh": "登录哔哩哔哩并发布视频，支持分区选择。",
+      "summary_fingerprint": "3a65a5e1423fc46ffa070e5ead6609c678d988a9d3887c93c82a5fef069440f6",
+      "fingerprint": "48f0f745983278f10691083a496a558dc91bea0cb613f60375ce9609a4dd0ed7"
+    },
+    "dreammis/social-auto-upload::skills/dayu-upload": {
+      "title_zh": "大鱼号发布",
+      "summary_zh": "发布大鱼号视频和文章，支持定时与结果核验。",
+      "summary_fingerprint": "206f59cb95a237b9866d2afa97550607d6265048e5bda5e85757a55d7bbed0e7",
+      "fingerprint": "37e02f318f78aa5cf85544d706132b7491858c55a30bf772f51d716ae645066d"
+    },
+    "dreammis/social-auto-upload::skills/douyin-upload": {
+      "title_zh": "抖音上传 Skill",
+      "summary_zh": "使用 sau 登录抖音并发布视频或图文。",
+      "summary_fingerprint": "a3473400d989621e68040a6aee818dff4e506ebde69db953a9473eedfc9bf9df",
+      "fingerprint": "88b85a33a40ce389e393d6328a19ceeea6a8932d7ed36d24b04d5ffa9ec36446"
+    },
+    "dreammis/social-auto-upload::skills/facebook-upload": {
+      "title_zh": "Facebook 个人主页发布与删除",
+      "summary_zh": "管理 Facebook 个人主页登录、视频图文发布和作品核验。",
+      "summary_fingerprint": "5ae084d850ea84555e5006688513386943306aa887513e823ffc5966c503505a",
+      "fingerprint": "44683187d72fbb5c51aaa145661d495bedff9ae0a1044139f25782872742ee50"
+    },
+    "dreammis/social-auto-upload::skills/hupu-upload": {
+      "title_zh": "虎扑视频发布",
+      "summary_zh": "登录虎扑并发布视频，可指定封面。",
+      "summary_fingerprint": "57018a0d1a49ac2de92d9268cd611e5605bc8de78b3a1da6472e7ee00a3d0b8d",
+      "fingerprint": "899d0ba28e6100b05f39964c8f0443884457bfc62622c68f0b36c6546ee71acf"
+    },
+    "dreammis/social-auto-upload::skills/instagram-upload": {
+      "title_zh": "Instagram 独立网页发布",
+      "summary_zh": "发布 Instagram Reels、单图或轮播，并核验作品。",
+      "summary_fingerprint": "c5fcf682f86305a610551a95313a19c441f3dfda4158fbd3d71ace5a2bf84986",
+      "fingerprint": "b89817ad2376cd8e4517d39508623facaf75f7dae0de560d1eba670ce721dcb8"
+    },
+    "dreammis/social-auto-upload::skills/kuaishou-upload": {
+      "title_zh": "快手上传 Skill",
+      "summary_zh": "使用 sau 登录快手并发布视频或图文。",
+      "summary_fingerprint": "e8b4e51215c2b169d5f2e06312e34a52ad8d92949375881b9b2da0b4595db297",
+      "fingerprint": "f7ef726eea4778b7b08b3bb31242001c7b7f8a8fd28799444812e1d34e96e515"
+    },
+    "dreammis/social-auto-upload::skills/meta-upload": {
+      "title_zh": "Facebook Page 发布与删除",
+      "summary_zh": "发布 Facebook Page 视频或图文，并管理排期。",
+      "summary_fingerprint": "5bc05986356432993b1e8fd952c80cf7399561525c0ac02cf3f791e794ed15e8",
+      "fingerprint": "36db651fbab1fa46e235e9faae36975e59b7d684a190b3bbb27daebafb15bbeb"
+    },
+    "dreammis/social-auto-upload::skills/tencent-upload": {
+      "title_zh": "视频号发布",
+      "summary_zh": "登录视频号并发布、定时发布或保存视频草稿。",
+      "summary_fingerprint": "7db0f458d687ed057a5afd560b08e3fc35d119060975f8bdaf30203e443505c1",
+      "fingerprint": "2e049ed6c8efda248a9b2648f7a55eafc533496e02f3c6c009bb126c461bd38b"
+    },
+    "dreammis/social-auto-upload::skills/tiktok-upload": {
+      "title_zh": "TikTok 视频发布",
+      "summary_zh": "使用仓库 Chrome 上传器登录并发布 TikTok 视频。",
+      "summary_fingerprint": "655f4d101cabb8c8622d0dddd3024e7058f495a560b745b576e0bca9ada60c08",
+      "fingerprint": "1213b02df3566879adbc835626644560e50fc076b36788b27c21a6b44011bc86"
+    },
+    "dreammis/social-auto-upload::skills/wechat-upload": {
+      "title_zh": "微信公众号图文",
+      "summary_zh": "使用 sau 登录微信公众号并发布图文文章。",
+      "summary_fingerprint": "4532ce22552f7bab90e3ea36daf1c6af9abffffda6b16a27499eb613c943731c",
+      "fingerprint": "1955c04b3961f4616f28741191e319de049d4ba76724c28dfe91a399610a7bb4"
+    },
+    "dreammis/social-auto-upload::skills/weibo-upload": {
+      "title_zh": "微博视频发布",
+      "summary_zh": "使用 sau 登录微博并发布视频，可指定封面。",
+      "summary_fingerprint": "d5bd6b369774946cbc48b6c9f4ee2ac3db3b05c3a9e3779d2937783327013bcc",
+      "fingerprint": "657ba602ed669f5c27e5e3957f3caa34de76fbdb683fd396224693748c7be9d9"
+    },
+    "dreammis/social-auto-upload::skills/xiaohongshu-upload": {
+      "title_zh": "小红书上传 Skill",
+      "summary_zh": "使用 sau 登录小红书并发布视频或图文。",
+      "summary_fingerprint": "bba403c6f13d142875a034f026b158f64e7f0c84d64a30da161a188a0a533f0a",
+      "fingerprint": "c95b2695e29eaf863dd93fcff83cf4c08751c35290a030dfd218b3f77f2c93c8"
+    },
+    "dreammis/social-auto-upload::skills/xueqiu-upload": {
+      "title_zh": "雪球长文",
+      "summary_zh": "发布雪球 HTML、Markdown 或 TXT 长文并核验结果。",
+      "summary_fingerprint": "d3c56660f21825c03007afe7658ec1408ec35a6468793995cb7e9275e04ecc01",
+      "fingerprint": "08f6ffdcefe7a606a0a8dd4fd6270dedfca489c28b164472c776d5637c577a2c"
+    },
+    "dreammis/social-auto-upload::skills/youtube-upload": {
+      "title_zh": "YouTube 视频发布",
+      "summary_zh": "使用 sau 登录 YouTube 并上传或定时发布视频。",
+      "summary_fingerprint": "26e488aa5e80a3c765c1e221310f18cd559e3cb57dbac1da7e3bd3beaa5b207b",
+      "fingerprint": "6e724cf0cf0f7be9c3803a7f5e2297f4dd6e2d541b94bbd279df30691213c0b3"
+    },
+    "dreammis/social-auto-upload::skills/zhihu-upload": {
+      "title_zh": "知乎文章与视频",
+      "summary_zh": "使用 sau 登录知乎并发布文章或视频。",
+      "summary_fingerprint": "f1a1cc16385e429b48eca88509f2b7dec3847a5f07ef5ce92a4667534fd6b518",
+      "fingerprint": "67d8c309c54b5aa90631c153eeafaea8b929b21b36dffa85d9621b2181cddfb3"
     }
   }
 }

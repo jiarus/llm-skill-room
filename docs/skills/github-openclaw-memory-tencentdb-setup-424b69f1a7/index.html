@@ -8,7 +8,7 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>OpenClaw记忆插件安装配置 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=070ead0c71f2">
+<link rel="stylesheet" href="../../assets/styles.css?v=9a633fb6dd96">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
 <script defer src="../../assets/app.js?v=6657266fb0a3"></script>
 </head>
@@ -24,6 +24,7 @@
 <section class="detail-head">
 <h1>OpenClaw记忆插件安装配置</h1>
 <p class="lede">用于在OpenClaw环境中安装、配置并验证记忆插件，实现本地长期记忆能力</p>
+<div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>TencentDB Agent Memory is a team-level memory hub for AI Agents — turning conversations, docs, and code into four reusable memory assets (Chat Memory, Skill, LLM-Wiki, Code-Graph) that are governed, shared, and equipped across agents and frameworks.</p><a href="https://github.com/TencentCloud/TencentDB-Agent-Memory" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
 
 <div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-openclaw-memory-tencentdb-setup-424b69f1a7/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/feat%2Fserver_team/MemoryCore/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
 
@@ -88,6 +89,7 @@ node -v</code></pre><p>若版本不满足，先升级再继续。</p><h5>2) 安�
   }
 }</code></pre><h5>5) 关键配置规则（避免隐性失败）</h5><ul><li><code>embedding.provider = &quot;none&quot;</code> 时，向量能力会禁用，仅保留关键词路径。</li><li>若配置远端 <code>provider</code>（如 <code>openai</code> / <code>deepseek</code>），必须同时提供：<ul><li><code>apiKey</code></li><li><code>baseUrl</code></li><li><code>model</code></li><li><code>dimensions</code></li></ul></li><li>上述任一缺失时，插件会继续运行，但自动降级为非向量模式。</li><li><code>l0l1RetentionDays</code>：<ul><li><code>0</code> 表示不清理</li><li>非 <code>0</code> 时建议 <code>&gt;=3</code></li><li>若设为 <code>1~2</code>，需显式开启 <code>allowAggressiveCleanup</code></li></ul></li></ul><h5>6) 重启并验证生效</h5><p>执行：</p><pre><code class="language-bash">openclaw gateway restart</code></pre><p>检查项：</p><ul><li>Gateway 日志中出现 <code>[memory-tdai]</code> 前缀</li><li>数据目录已创建：<code>~/.openclaw/state/memory-tdai/</code></li><li>至少包含：<code>conversations/</code>、<code>records/</code>、<code>scene_blocks/</code>、<code>vectors.db</code></li></ul><h5>7) 功能冒烟测试</h5><p>执行一次最小对话回路并验证：</p><ol><li>连续对话 2~3 轮，提供可记忆信息（偏好、约束、背景）。</li><li>发起新一轮对话，观察是否出现召回上下文注入。</li><li>在 Agent 中调用：<ul><li><code>tdai_memory_search</code></li><li><code>tdai_conversation_search</code></li></ul></li><li>确认能检索到刚刚产生的内容。</li></ol><h4>故障排查速查</h4><ul><li>插件无日志：检查 <code>openclaw.json</code> 中 <code>memory-tencentdb.enabled</code> 是否为 <code>true</code>，并确认已重启 Gateway。</li><li>有记录无召回：检查 <code>recall.enabled</code>、<code>scoreThreshold</code> 是否过高。</li><li>无向量结果：检查 <code>embedding</code> 四元组（<code>apiKey/baseUrl/model/dimensions</code>）是否齐全。</li><li>清理过猛导致历史过少：检查 <code>l0l1RetentionDays</code> 与 <code>allowAggressiveCleanup</code>。</li><li>配置已改但行为不变：确认修改的是 <code>~/.openclaw/openclaw.json</code>，并再次重启 Gateway。</li></ul><h4>安全与合规约束</h4><ul><li>将 <code>apiKey</code> 视为敏感信息；不在聊天、日志、截图中明文扩散。</li><li>优先使用环境变量注入密钥；配置示例中仅保留占位符。</li><li>仅修改 <code>memory-tencentdb</code> 对应配置段，避免覆盖用户其它插件配置。</li></ul><h4>完成定义（Definition of Done）</h4><p>在结束任务前，必须同时满足：</p><ul><li>插件安装/更新命令执行成功</li><li><code>openclaw.json</code> 已存在有效 <code>memory-tencentdb</code> 配置</li><li>Gateway 已重启</li><li><code>[memory-tdai]</code> 日志可见</li><li>数据目录与关键文件已生成</li><li>至少 1 次检索工具调用成功返回结果</li></ul><h4>交付话术模板</h4><p>可在完成后向用户输出：</p><ul><li>已完成 <code>memory-tencentdb</code> 安装与配置，并重启 Gateway。</li><li>已验证日志与数据目录生效，记忆链路可用。</li><li>如需下一步优化，可继续调优 <code>recall.scoreThreshold</code>、<code>pipeline.everyNConversations</code>、<code>persona.triggerEveryN</code> 与 <code>embedding</code> 模型参数。</li></ul></div>
 </section>
+
 <details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/tree/feat%2Fserver_team/MemoryCore">TencentCloud/TencentDB-Agent-Memory</a></dd>

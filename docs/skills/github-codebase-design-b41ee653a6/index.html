@@ -8,7 +8,7 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>代码库设计 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=070ead0c71f2">
+<link rel="stylesheet" href="../../assets/styles.css?v=9a633fb6dd96">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
 <script defer src="../../assets/app.js?v=6657266fb0a3"></script>
 </head>
@@ -24,6 +24,7 @@
 <section class="detail-head">
 <h1>代码库设计</h1>
 <p class="lede">设计深度模块，优化代码接口和测试</p>
+<div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>The open-source, self-hosted AI platform. Unified access to OpenAI, Claude, Gemini, DeepSeek, local models &amp; more. Features Agents, Subagents, MCP, Skills, Artifacts, Code Interpreter, Web Search, Memory, Projects, Scheduled Chats, Agent Channels, multimodal chat, Voice &amp; Image Generation, and secur</p><a href="https://github.com/LibreChat-AI/LibreChat/tree/bb99552a252732dc4f50f37eff037982c0a7e0ba" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
 
 <div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-codebase-design-b41ee653a6/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-codebase-design-b41ee653a6-bb99552a2527.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/LibreChat-AI/LibreChat/blob/bb99552a252732dc4f50f37eff037982c0a7e0ba/.claude/skills/codebase-design/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
 
@@ -59,6 +60,7 @@
      cart.total -= discount;
    }</code></pre><ol><li><strong>Small surface area.</strong> Fewer methods = fewer tests needed. Fewer params = simpler test setup.</li></ol><h4>Relationships</h4><ul><li>A <strong>Module</strong> has exactly one <strong>Interface</strong> (the surface it presents to callers and tests).</li><li><strong>Depth</strong> is a property of a <strong>Module</strong>, measured against its <strong>Interface</strong>.</li><li>A <strong>Seam</strong> is where a <strong>Module</strong>&#x27;s <strong>Interface</strong> lives.</li><li>An <strong>Adapter</strong> sits at a <strong>Seam</strong> and satisfies the <strong>Interface</strong>.</li><li><strong>Depth</strong> produces <strong>Leverage</strong> for callers and <strong>Locality</strong> for maintainers.</li></ul><h4>Rejected framings</h4><ul><li><strong>Depth as ratio of implementation-lines to interface-lines</strong> (Ousterhout): rewards padding the implementation. We use depth-as-leverage instead.</li><li><strong>&quot;Interface&quot; as the TypeScript <code>interface</code> keyword or a class&#x27;s public methods</strong>: too narrow — interface here includes every fact a caller must know.</li><li><strong>&quot;Boundary&quot;</strong>: overloaded with DDD&#x27;s bounded context. Say <strong>seam</strong> or <strong>interface</strong>.</li></ul><h4>Going deeper</h4><ul><li><strong>Deepening a cluster given its dependencies</strong> — see [DEEPENING.md](DEEPENING.md): dependency categories, seam discipline, and replace-don&#x27;t-layer testing.</li><li><strong>Exploring alternative interfaces</strong> — see [DESIGN-IT-TWICE.md](DESIGN-IT-TWICE.md): spin up parallel sub-agents to design the interface several radically different ways, then compare on depth, locality, and seam placement.</li></ul></div>
 </section>
+
 <details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/librechat-ai/librechat/tree/bb99552a252732dc4f50f37eff037982c0a7e0ba/.claude/skills/codebase-design">LibreChat-AI/LibreChat</a></dd>

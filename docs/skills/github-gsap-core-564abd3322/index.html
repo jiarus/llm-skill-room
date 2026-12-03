@@ -8,7 +8,7 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>GSAP Core 动画库 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=070ead0c71f2">
+<link rel="stylesheet" href="../../assets/styles.css?v=9a633fb6dd96">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
 <script defer src="../../assets/app.js?v=6657266fb0a3"></script>
 </head>
@@ -24,6 +24,7 @@
 <section class="detail-head">
 <h1>GSAP Core 动画库</h1>
 <p class="lede">用于创建复杂动画和交互的 JavaScript 库</p>
+<div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>Official AI skills for GSAP. These skills teach AI coding agents how to correctly use GSAP (GreenSock Animation Platform), including best practices, common animation patterns, and plugin usage.</p><a href="https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
 
 <div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-gsap-core-564abd3322/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-gsap-core-564abd3322-aed9cfd32777.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/greensock/gsap-skills/blob/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-core/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
 
@@ -85,6 +86,7 @@ tween.totalTime(1.5);</code></pre><h4>Function-based values</h4><p>Use a functio
   }
 );</code></pre><p>Respecting <strong>prefers-reduced-motion</strong> is important for users with vestibular disorders. Use <code>duration: 0</code> or skip the animation when <code>reduceMotion</code> is true. Do not nest <strong>gsap.context()</strong> inside matchMedia — matchMedia creates a context internally; use <strong>mm.revert()</strong> only.</p><p>Full docs: <a href="https://gsap.com/docs/v3/GSAP/gsap.matchMedia/" target="_blank" rel="noopener noreferrer">gsap.matchMedia()</a>. For immediate re-run of all matching handlers (e.g. after toggling a reduced-motion control), use <strong>gsap.matchMediaRefresh()</strong>.</p><h4>Official GSAP best practices</h4><ul><li>✅ Use <strong>property names in camelCase</strong> in vars (e.g. <code>backgroundColor</code>, <code>rotationX</code>).</li><li>✅ Prefer <strong>transform aliases</strong> (<code>x</code>, <code>y</code>, <code>scale</code>, <code>rotation</code>, <code>xPercent</code>, <code>yPercent</code>, etc.) over animating the raw <code>transform</code> string; use <strong>autoAlpha</strong> instead of <code>opacity</code> for fade in/out when elements should be hidden and non-interactive at 0.</li><li>✅ Use documented built-in eases; use CustomEase only when a custom curve is needed.</li><li>✅ Store the tween/timeline return value when controlling playback (pause, play, reverse, kill).</li><li>✅ Prefer timelines instead of chaining animations using <code>delay</code>.</li><li>✅ Use <strong>gsap.matchMedia()</strong> for responsive breakpoints and <strong>prefers-reduced-motion</strong> so animations can be reduced or disabled for accessibility.</li></ul><h4>Do Not</h4><ul><li>❌ Animate layout-heavy properties (e.g. <code>width</code>, <code>height</code>, <code>top</code>, <code>left</code>) when transform aliases (<code>x</code>, <code>y</code>, <code>scale</code>, <code>rotation</code>) can achieve the same effect; prefer transforms for better performance.</li><li>❌ Use both <strong>svgOrigin</strong> and <strong>transformOrigin</strong> on the same SVG element; only one applies.</li><li>❌ Rely on the default <strong>immediateRender: true</strong> when stacking multiple <strong>from()</strong> or <strong>fromTo()</strong> tweens on the same property of the same target; set <strong>immediateRender: false</strong> on the later tweens so they animate correctly.</li><li>❌ Use invalid or non-existent ease names; stick to documented eases.</li><li>❌ Forget that <strong>gsap.from()</strong> uses the element’s current state as the end state; the initial values in the tween will be applied immediately unless <code>immediateRender: false</code> is in the <code>vars</code>.</li></ul></div>
 </section>
+
 <details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-core">greensock/gsap-skills</a></dd>

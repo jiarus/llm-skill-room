@@ -8,7 +8,7 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>Claude-Mem OpenClaw 插件设置指南 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=070ead0c71f2">
+<link rel="stylesheet" href="../../assets/styles.css?v=9a633fb6dd96">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
 <script defer src="../../assets/app.js?v=6657266fb0a3"></script>
 </head>
@@ -24,11 +24,12 @@
 <section class="detail-head">
 <h1>Claude-Mem OpenClaw 插件设置指南</h1>
 <p class="lede">实现会话间的上下文持久化，捕获并压缩会话数据，注入相关上下文到未来会话</p>
+<div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>Persistent Context Across Sessions for Every Agent – Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More</p><a href="https://github.com/thedotmack/claude-mem" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
 
 <div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-openclaw-1539049fb3/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/thedotmack/claude-mem/blob/main/openclaw/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
 
 </section>
-<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="thedotmack/claude-mem" data-star-count="121450" data-chart-mode="detail">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="thedotmack/claude-mem" data-star-count="121454" data-chart-mode="detail">
 <header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>12.1万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="thedotmack/claude-mem GitHub 星标增长曲线">
 <defs><linearGradient id="star-area-1ffc8f4b" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
 <path class="pick-chart-track" d="M78 238H742"/>
@@ -148,6 +149,7 @@ Observation feed: connected</code></pre><h5>/claude<em>mem</em>feed</h5><p>Shows
   }
 }</code></pre><p>Leave out <code>hooks</code> on OpenClaw versions without the conversation-hook gate, such as 2026.2.9, which reject it.</p><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Field</th><th scope="col" style="text-align:left">Type</th><th scope="col" style="text-align:left">Default</th><th scope="col" style="text-align:left">Description</th></tr></thead><tbody><tr><td style="text-align:left"><code>project</code></td><td style="text-align:left">string</td><td style="text-align:left"><code>&quot;openclaw&quot;</code></td><td style="text-align:left">Project name scoping observations in the database</td></tr><tr><td style="text-align:left"><code>syncMemoryFile</code></td><td style="text-align:left">boolean</td><td style="text-align:left"><code>true</code></td><td style="text-align:left">Inject observation context into agent system prompt</td></tr><tr><td style="text-align:left"><code>syncMemoryFileExclude</code></td><td style="text-align:left">string[]</td><td style="text-align:left"><code>[]</code></td><td style="text-align:left">Agent IDs excluded from context injection</td></tr><tr><td style="text-align:left"><code>workerPort</code></td><td style="text-align:left">number</td><td style="text-align:left">37700 + (uid % 100)</td><td style="text-align:left">Claude-mem worker service port</td></tr><tr><td style="text-align:left"><code>observationFeed.enabled</code></td><td style="text-align:left">boolean</td><td style="text-align:left"><code>false</code></td><td style="text-align:left">Stream observations to a messaging channel</td></tr><tr><td style="text-align:left"><code>observationFeed.channel</code></td><td style="text-align:left">string</td><td style="text-align:left">—</td><td style="text-align:left">Channel type: <code>telegram</code>, <code>discord</code>, <code>slack</code>, <code>signal</code>, <code>whatsapp</code>, <code>line</code></td></tr><tr><td style="text-align:left"><code>observationFeed.to</code></td><td style="text-align:left">string</td><td style="text-align:left">—</td><td style="text-align:left">Target chat/channel/user ID</td></tr></tbody></table></div></div>
 </section>
+
 <details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/thedotmack/claude-mem/tree/main/openclaw">thedotmack/claude-mem</a></dd>

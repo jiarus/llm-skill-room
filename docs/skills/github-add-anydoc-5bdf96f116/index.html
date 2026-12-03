@@ -8,7 +8,7 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>添加AnyDoc文档转换 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=070ead0c71f2">
+<link rel="stylesheet" href="../../assets/styles.css?v=9a633fb6dd96">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
 <script defer src="../../assets/app.js?v=6657266fb0a3"></script>
 </head>
@@ -24,6 +24,7 @@
 <section class="detail-head">
 <h1>添加AnyDoc文档转换</h1>
 <p class="lede">将本地办公文档转换为Markdown格式</p>
+<div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>Your own always-on AI assistant: self-hosted, open source, lightweight. Each agent runs in its own container on your machine, on the harness you choose (Claude Code, Codex, Cursor, OpenCode). Talk to it from Slack, WhatsApp, Telegram, Discord and more.</p><a href="https://github.com/nanocoai/nanoclaw/tree/2867883a4b4b09f72614a620318d213542c50c50" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
 
 <div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-add-anydoc-5bdf96f116/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-add-anydoc-5bdf96f116-2867883a4b4b.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/nanocoai/nanoclaw/blob/2867883a4b4b09f72614a620318d213542c50c50/.claude/skills/add-anydoc/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
 
@@ -102,6 +103,7 @@ launchctl kickstart -k &quot;gui/$(id -u)/$(launchd_label)&quot;
 # Linux
 systemctl --user restart &quot;$(systemd_unit)&quot;</code></pre><p>Run only the command for the current platform. If NanoClaw is not service-managed, stop this install&#x27;s running agent containers by their <code>nanoclaw-install=&lt;install-slug&gt;</code> label instead of matching every <code>nanoclaw-v2</code> container on the host.</p><h4>Smoke test</h4><p>Use one real channel attachment and verify the complete path:</p><ol><li>Confirm the message supplies an absolute local path such as <code>/workspace/inbox/&lt;message-id&gt;/&lt;file&gt;</code>, and use that exact path.</li><li>Convert it to <code>/workspace/agent/converted/</code> and summarize only the relevant Markdown sections.</li><li>Confirm an image-only PDF fails clearly and is not uploaded anywhere.</li><li>For agents open to unknown senders, recommend an operator-set <code>CONTAINER_MEMORY_LIMIT</code>; AnyDoc&#x27;s parser caps decompression, but NanoClaw containers have no memory limit by default.</li></ol><p>Report that office documents now convert locally. Call out that scanned PDFs need OCR, embedded visuals may be incomplete, and spreadsheet Markdown is not authoritative for calculations.</p></div>
 </section>
+
 <details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/nanocoai/nanoclaw/tree/2867883a4b4b09f72614a620318d213542c50c50/.claude/skills/add-anydoc">nanocoai/nanoclaw</a></dd>

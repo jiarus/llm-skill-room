@@ -8,7 +8,7 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>消融研究规划 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=070ead0c71f2">
+<link rel="stylesheet" href="../../assets/styles.css?v=9a633fb6dd96">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
 <script defer src="../../assets/app.js?v=6657266fb0a3"></script>
 </head>
@@ -24,11 +24,12 @@
 <section class="detail-head">
 <h1>消融研究规划</h1>
 <p class="lede">系统设计消融研究以回答审稿人可能提出的问题</p>
+<div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>ARIS ⚔️ (Auto-Research-In-Sleep) — Lightweight Markdown-only skills for autonomous ML research: cross-model review loops, idea discovery, and experiment automation. No framework, no lock-in — works with Claude Code, Codex, OpenClaw, or any LLM agent.</p><a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/tree/ae2e4ae49d12ed8cce01f4927c43c7ade97271df" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
 
 <div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-ablation-planner-9a500e647d/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-ablation-planner-9a500e647d-ae2e4ae49d12.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/ae2e4ae49d12ed8cce01f4927c43c7ade97271df/skills/ablation-planner/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
 
 </section>
-<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="wanshuiyin/Auto-claude-code-research-in-sleep" data-star-count="20350" data-chart-mode="detail">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="wanshuiyin/Auto-claude-code-research-in-sleep" data-star-count="20351" data-chart-mode="detail">
 <header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>2.0万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="wanshuiyin/Auto-claude-code-research-in-sleep GitHub 星标增长曲线">
 <defs><linearGradient id="star-area-1f4ebdd8" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
 <path class="pick-chart-track" d="M78 238H742"/>
@@ -92,6 +93,7 @@
 ### Estimated Compute
 [Total GPU-hours]</code></pre><h5>Step 4: CC Reviews Feasibility</h5><p>Before running anything, CC checks:</p><ul><li>Compute budget: can we afford all ablations with available GPUs?</li><li>Code changes: which ablations need code modifications vs config-only changes?</li><li>Dependencies: which ablations can run in parallel?</li><li>Cuts: if budget is tight, propose removing lower-priority ablations and ask Codex to confirm</li></ul><h5>Step 5: Implement and Run</h5><ol><li>Create configs/scripts for each ablation (config-only changes first)</li><li>Smoke test each ablation before full run</li><li>Run in suggested order, using descriptive names (e.g., <code>ablation-no-module-X</code>)</li><li>Track results in EXPERIMENT_LOG.md</li><li>After all ablations complete → update findings.md with insights</li></ol><h4>Rules</h4><ul><li><strong>Codex leads the design. CC does not pre-filter or bias the ablation list</strong> before Codex sees it. Codex thinks like a reviewer; CC thinks like an engineer.</li><li>Every ablation must have a clear <code>what_it_tests</code> and <code>expected_if_component_matters</code>. No &quot;just try it&quot; experiments.</li><li>Config-only ablations take priority over those needing code changes (faster, less error-prone).</li><li>If total compute exceeds budget, CC proposes cuts and asks Codex to re-prioritize — don&#x27;t silently drop ablations.</li><li>Component ablations (remove/replace) take priority over hyperparameter sweeps.</li><li>Do not generate ablations for components identical to the baseline (no-op ablations).</li><li>Record all ablation results in EXPERIMENT_LOG.md, including negative results (component removal had no effect = important finding).</li></ul></div>
 </section>
+
 <details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/wanshuiyin/auto-claude-code-research-in-sleep/tree/ae2e4ae49d12ed8cce01f4927c43c7ade97271df/skills/ablation-planner">wanshuiyin/Auto-claude-code-research-in-sleep</a></dd>

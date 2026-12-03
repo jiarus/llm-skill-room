@@ -8,7 +8,7 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>Gemini Notebook 自动化 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=070ead0c71f2">
+<link rel="stylesheet" href="../../assets/styles.css?v=9a633fb6dd96">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
 <script defer src="../../assets/app.js?v=6657266fb0a3"></script>
 </head>
@@ -24,6 +24,7 @@
 <section class="detail-head">
 <h1>Gemini Notebook 自动化</h1>
 <p class="lede">通过命令行或Python API安装、认证、故障排除和操作Gemini Notebook，用于笔记本和源管理、对话和研究、生成文物等</p>
+<div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>Unofficial Python API and agentic skill for Google Gemini Notebook. Full programmatic access to Gemini Notebook&#x27;s features—including capabilities the web UI doesn&#x27;t expose—via Python, CLI, and AI agents like Claude Code, Codex, and OpenClaw.</p><a href="https://github.com/teng-lin/notebooklm-py/tree/d6344c73fe2daa9922e5b30bd2d8efeaec29cf56" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
 
 <div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-notebooklm-ac63544574/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-notebooklm-ac63544574-d6344c73fe2d.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/teng-lin/notebooklm-py/blob/d6344c73fe2daa9922e5b30bd2d8efeaec29cf56/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
 
@@ -77,6 +78,7 @@ notebooklm source list -n {notebook_id} --json
 notebooklm artifact list -n {notebook_id} --json
 notebooklm research status -n {notebook_id} --run-id {research_run_id} --json</code></pre><p>Inspect only the commands relevant to the failed workflow. Do not mutate state during diagnosis.</p><ul><li>Exit 0 means success. Expected command failures use exit 1. A <code>source wait</code> timeout uses exit 2;<br><code>artifact wait</code> and <code>research wait</code> timeouts use exit 1.</li><li>Branch on exit code first. Ordinary handled JSON failures use <code>{error, code, message}</code>, while wait<br>commands return domain envelopes such as <code>{&quot;status&quot;: &quot;timeout&quot;, &quot;error&quot;: &quot;...&quot;}</code>.</li><li>On auth failure, revalidate <code>checks.token_fetch</code>; log in only if it is not <code>true</code>.</li><li>On a wait timeout, report it and inspect the exact source, artifact, or research run.</li><li>Generation is rate-limited by Google. Preserve the task ID, inspect status, and retry only when the<br>user authorizes it; do not loop indefinitely. For an existing failed Studio artifact, inspect<br><code>notebooklm artifact retry &lt;artifact_id&gt; -n {notebook_id} --help</code> before retrying in place.</li><li>On a protocol error, record the installed version, exact command, relevant IDs, and redacted<br>error. Check the project&#x27;s issue tracker when network access exists; do not invent a workaround<br>when it does not.</li></ul><p>Keep progress updates brief and include the relevant returned ID. Never expose credential contents.</p><h4>Skill Installation</h4><p>If this file is already inside an agent skill directory, the skill itself is installed. Otherwise:</p><ul><li><code>notebooklm skill install</code> installs or updates supported local skill targets.</li><li><code>notebooklm skill package</code> builds an uploadable archive for sandboxed agent environments.</li><li><code>notebooklm skill status --json</code> reports installed versions and <code>content_mismatch</code>.</li></ul></div>
 </section>
+
 <details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/teng-lin/notebooklm-py/tree/d6344c73fe2daa9922e5b30bd2d8efeaec29cf56">teng-lin/notebooklm-py</a></dd>

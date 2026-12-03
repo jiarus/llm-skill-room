@@ -30,26 +30,6 @@
       "automatic": true,
       "stars": 203773
     },
-    "https://github.com/dietrichgebert/ponytail/tree/main/skills/ponytail-audit": {
-      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
-      "ids": [
-        "github-ponytail-audit-caf02f324b"
-      ],
-      "checked": "2026-12-03T07:08Z",
-      "pinned": false,
-      "automatic": true,
-      "stars": 203834
-    },
-    "https://github.com/juliusbrussee/caveman/tree/main/skills/cavecrew": {
-      "commit": "41d4d9afb04a62a4ced3285326998b44895493b1",
-      "ids": [
-        "github-cavecrew-7652c7c099"
-      ],
-      "checked": "2026-12-03T07:08Z",
-      "pinned": false,
-      "automatic": true,
-      "stars": 124508
-    },
     "https://github.com/leonxlnx/taste-skill/tree/main/skills/taste-skill": {
       "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
       "ids": [
@@ -70,11 +50,11 @@
       "automatic": true
     },
     "https://github.com/career-ops-hq/career-ops/tree/main/.agents/skills/career-ops": {
-      "commit": "e74d769c0b1582b0a9efa1e99183a0b3dc8b5d40",
+      "commit": "38238426d8dcefd303befdeca8a2c5eaa1b85213",
       "ids": [
         "github-career-ops-327ebeb71f"
       ],
-      "checked": "2026-12-02T22:52Z",
+      "checked": "2026-12-03T07:24Z",
       "pinned": false,
       "automatic": true
     },
@@ -83,83 +63,75 @@
       "ids": [
         "github-security-audit-97457a012c"
       ],
-      "checked": "2026-12-02T22:52Z",
+      "checked": "2026-12-03T07:24Z",
       "pinned": false,
       "automatic": true,
-      "stars": 81637
+      "stars": 81755
     },
     "https://github.com/composiohq/awesome-claude-skills/tree/master/artifacts-builder": {
       "commit": "be2a406907dbc61b73e6827ded415c96139d13a2",
       "ids": [
         "github-artifacts-builder-41d318fe50"
       ],
-      "checked": "2026-12-03T02:27Z",
+      "checked": "2026-12-03T07:24Z",
       "pinned": false,
       "automatic": true,
-      "stars": 80877
+      "stars": 80890
     },
     "https://github.com/mvanhorn/last30days-skill/tree/main/skills/last30days": {
       "commit": "f9dadcaf1797cf5ed38f2c1eb50841f37c2d46c7",
       "ids": [
         "github-last30days-09c614f017"
       ],
-      "checked": "2026-12-03T02:27Z",
+      "checked": "2026-12-03T07:24Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 79779
     },
     "https://github.com/cathrynlavery/diagram-design/tree/main/skills/diagram-design": {
       "commit": "8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6",
       "ids": [
         "github-diagram-design-7a5834a858"
       ],
-      "checked": "2026-12-03T02:27Z",
+      "checked": "2026-12-03T07:24Z",
       "pinned": false,
       "automatic": true,
-      "stars": 77941
+      "stars": 78119
     },
     "https://github.com/blader/humanizer/blob/main/SKILL.md": {
       "commit": "a32f24407364c74c812b43c15926d638bee1e072",
       "ids": [
         "github-humanizer-a7705ef11b"
       ],
-      "checked": "2026-12-03T02:27Z",
+      "checked": "2026-12-03T07:24Z",
       "pinned": false,
       "automatic": true,
-      "stars": 76325
+      "stars": 76414
     },
     "https://github.com/coreyhaines31/marketingskills/tree/main/skills/ab-testing": {
       "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
       "ids": [
         "github-ab-testing-a05e285848"
       ],
-      "checked": "2026-12-03T02:27Z",
+      "checked": "2026-12-03T07:24Z",
       "pinned": false,
       "automatic": true,
-      "stars": 64037
+      "stars": 64076
     },
     "https://github.com/ayghri/i-have-adhd/tree/main/skills/i-have-adhd": {
       "commit": "08ef2113990e2578f5f3097763211f0d53dc0f87",
       "ids": [
         "github-i-have-adhd-cc28808f56"
       ],
-      "checked": "2026-12-03T02:27Z",
+      "checked": "2026-12-03T07:24Z",
       "pinned": false,
       "automatic": true,
-      "stars": 63666
+      "stars": 63746
     },
     "https://github.com/emilkowalski/skills/tree/main/skills/animate-expo": {
       "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "ids": [
         "github-animate-expo-479834838a"
-      ],
-      "checked": "2026-12-03T02:27Z",
-      "pinned": false,
-      "automatic": true
-    },
-    "https://github.com/alibaba/open-code-review/tree/main/skills/open-code-review-delegate": {
-      "commit": "5da9387b4418353db0cf99ea7e5302d310a37bef",
-      "ids": [
-        "github-open-code-review-delegate-11d4d7c647"
       ],
       "checked": "2026-12-03T02:27Z",
       "pinned": false,
@@ -180,10 +152,10 @@
       "ids": [
         "github-image-generation-67e564caea"
       ],
-      "checked": "2026-12-03T07:08Z",
+      "checked": "2026-12-03T07:24Z",
       "pinned": true,
       "automatic": true,
-      "stars": 48190
+      "stars": 48191
     },
     "https://github.com/librechat-ai/librechat/tree/main/.claude/skills/codebase-design": {
       "commit": "bb99552a252732dc4f50f37eff037982c0a7e0ba",
@@ -364,7 +336,7 @@
       "ids": [
         "github-baoyu-article-illustrator-f07e0ddc5d"
       ],
-      "checked": "2026-12-03T07:08Z",
+      "checked": "2026-12-03T07:24Z",
       "pinned": true,
       "automatic": true,
       "stars": 28176
@@ -446,16 +418,6 @@
       "automatic": true,
       "stars": 20350
     },
-    "https://github.com/tanweai/pua/tree/main/skills/ding": {
-      "commit": "e6e6cd237ad17750d179674bff52f8184abea8fd",
-      "ids": [
-        "github-ding-6a4e7fd590"
-      ],
-      "checked": "2026-12-03T07:02Z",
-      "pinned": false,
-      "automatic": true,
-      "stars": 19921
-    },
     "https://github.com/microsoft/skillopt/tree/main/plugins/openclaw": {
       "commit": "1729976294d07511131d391063da5fce22353d60",
       "ids": [
@@ -495,16 +457,6 @@
       "automatic": true,
       "stars": 18281
     },
-    "https://github.com/dreammis/social-auto-upload/tree/main/skills/alipay-upload": {
-      "commit": "ea113097bd14956975129f0008ecccd221d02218",
-      "ids": [
-        "github-alipay-upload-19a3901fb0"
-      ],
-      "checked": "2026-12-03T07:08Z",
-      "pinned": false,
-      "automatic": true,
-      "stars": 17216
-    },
     "https://github.com/agricidaniel/claude-obsidian/tree/main/skills/autoresearch": {
       "commit": "2e545563172f97f02ecaaaab376ceea1246a0583",
       "ids": [
@@ -540,20 +492,20 @@
       "ids": [
         "github-autoresearch-efa61f3393"
       ],
-      "checked": "2026-12-02T22:52Z",
+      "checked": "2026-12-03T07:24Z",
       "pinned": false,
       "automatic": true,
-      "stars": 14983
+      "stars": 14990
     },
     "https://github.com/nevamind-ai/memu/blob/main/SKILL.md": {
       "commit": "4d5167a513014b9743b0113b2f218633c41863d1",
       "ids": [
         "github-install-memu-dfbf800c07"
       ],
-      "checked": "2026-12-02T22:52Z",
+      "checked": "2026-12-03T07:24Z",
       "pinned": false,
       "automatic": true,
-      "stars": 14654
+      "stars": 14656
     },
     "https://github.com/kangarooking/cangjie-skill/blob/main/SKILL.md": {
       "commit": "a28de55ba881b9928956a55048f743f7a9e3b23e",
@@ -600,10 +552,10 @@
       "ids": [
         "github-add-anydoc-5bdf96f116"
       ],
-      "checked": "2026-12-02T22:52Z",
+      "checked": "2026-12-03T07:24Z",
       "pinned": false,
       "automatic": true,
-      "stars": 31203
+      "stars": 31207
     },
     "https://github.com/erkamyaman/rust-anything/tree/main/skills/rust-anything": {
       "commit": "a5ae350d7949b468e0be31f8b5c064027c34beef",
@@ -619,7 +571,7 @@
       "ids": [
         "github-odyssey-skill-2193abb110"
       ],
-      "checked": "2026-12-03T07:08Z",
+      "checked": "2026-12-03T07:24Z",
       "pinned": true,
       "automatic": false,
       "stars": 45
@@ -629,17 +581,17 @@
       "ids": [
         "github-humanizer-zh-0869d4eb32"
       ],
-      "checked": "2026-12-03T07:08Z",
+      "checked": "2026-12-03T07:24Z",
       "pinned": true,
       "automatic": false,
-      "stars": 24267
+      "stars": 24270
     },
     "https://github.com/kangarooking/cangjie-skill": {
       "commit": "a28de55ba881b9928956a55048f743f7a9e3b23e",
       "ids": [
         "github-cangjie-skill-ec854c467e"
       ],
-      "checked": "2026-12-03T07:08Z",
+      "checked": "2026-12-03T07:24Z",
       "pinned": true,
       "automatic": false,
       "stars": 13520
@@ -649,10 +601,10 @@
       "ids": [
         "github-guizang-ppt-skill-b843ea430f"
       ],
-      "checked": "2026-12-03T07:08Z",
+      "checked": "2026-12-03T07:24Z",
       "pinned": true,
       "automatic": false,
-      "stars": 30799
+      "stars": 30802
     },
     "https://github.com/garrytan/gstack/blob/main/SKILL.md": {
       "commit": "10de133db5a483dbc6210b586a8cc7bdd4272437",
@@ -807,6 +759,69 @@
       "checked": "2026-12-03T06:46Z",
       "pinned": true,
       "automatic": false
+    },
+    "https://github.com/dreammis/social-auto-upload": {
+      "commit": "ea113097bd14956975129f0008ecccd221d02218",
+      "ids": [
+        "github-alipay-upload-19a3901fb0",
+        "github-baijiahao-upload-202473102c",
+        "github-bilibili-upload-1cd26e6240",
+        "github-dayu-upload-4b288bf2f2",
+        "github-douyin-upload-98efcc284d",
+        "github-facebook-upload-136a1f1e42",
+        "github-hupu-upload-5822dbb061",
+        "github-instagram-upload-0d55202142",
+        "github-kuaishou-upload-8de5289d85",
+        "github-meta-upload-013be8736a",
+        "github-social-auto-upload-7f802aef92",
+        "github-tencent-upload-7332fc57e8",
+        "github-tiktok-upload-dabbacc6d1",
+        "github-wechat-upload-878a0dcd4c",
+        "github-weibo-upload-a0830eb68f",
+        "github-xiaohongshu-upload-c100b9d5e2",
+        "github-xueqiu-upload-0a2fb15a1c",
+        "github-youtube-upload-ac6cd7c368",
+        "github-zhihu-upload-0a488ca4e3"
+      ],
+      "checked": "2026-12-03T07:24Z",
+      "pinned": true,
+      "automatic": false
+    },
+    "https://github.com/dietrichgebert/ponytail/tree/main/skills/ponytail": {
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "ids": [
+        "github-ponytail-9a388f8576"
+      ],
+      "checked": "2026-12-03T07:24Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/juliusbrussee/caveman/tree/main/skills/caveman": {
+      "commit": "41d4d9afb04a62a4ced3285326998b44895493b1",
+      "ids": [
+        "github-caveman-b722c3267c"
+      ],
+      "checked": "2026-12-03T07:24Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/alibaba/open-code-review/tree/main/skills/open-code-review": {
+      "commit": "704e0dc1856d7c25246963406e6239ae8178dec7",
+      "ids": [
+        "github-open-code-review-51f1b63777"
+      ],
+      "checked": "2026-12-03T07:24Z",
+      "pinned": false,
+      "automatic": true
+    },
+    "https://github.com/tanweai/pua/tree/main/skills/pua": {
+      "commit": "e6e6cd237ad17750d179674bff52f8184abea8fd",
+      "ids": [
+        "github-pua-bdbf692fd6"
+      ],
+      "checked": "2026-12-03T07:24Z",
+      "pinned": false,
+      "automatic": true
     }
   },
   "skills": {
@@ -868,44 +883,6 @@
       "repo_updated_at": "2026-12-03T05:36:07Z",
       "added_at": "2026-12-03T07:08Z"
     },
-    "github-ponytail-audit-caf02f324b": {
-      "id": "github-ponytail-audit-caf02f324b",
-      "name": "ponytail-audit",
-      "title": "ponytail-audit",
-      "summary": "查看 GitHub 上的技能说明、依赖和适用场景。",
-      "repo": "DietrichGebert/ponytail",
-      "path": "skills/ponytail-audit",
-      "ref": "",
-      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
-      "license": "MIT",
-      "url": "https://github.com/dietrichgebert/ponytail/tree/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/skills/ponytail-audit",
-      "default_branch": "main",
-      "archive": "github-ponytail-audit-caf02f324b-ebd8654c2c62.zip",
-      "stars": 203834,
-      "title_zh": "代码审计报告",
-      "summary_zh": "审计代码库，找出错误、安全风险、性能问题和冗余代码",
-      "repo_updated_at": "2026-11-22T02:31:58Z",
-      "added_at": "2026-12-03T07:08Z"
-    },
-    "github-cavecrew-7652c7c099": {
-      "id": "github-cavecrew-7652c7c099",
-      "name": "cavecrew",
-      "title": "cavecrew",
-      "summary": "查看 GitHub 上的技能说明、依赖和适用场景。",
-      "repo": "JuliusBrussee/caveman",
-      "path": "skills/cavecrew",
-      "ref": "",
-      "commit": "41d4d9afb04a62a4ced3285326998b44895493b1",
-      "license": "Apache-2.0",
-      "url": "https://github.com/juliusbrussee/caveman/tree/41d4d9afb04a62a4ced3285326998b44895493b1/skills/cavecrew",
-      "default_branch": "main",
-      "archive": "github-cavecrew-7652c7c099-41d4d9afb04a.zip",
-      "stars": 124508,
-      "title_zh": "Cavecrew 代码辅助工具",
-      "summary_zh": "帮助开发者快速定位、编辑和审查代码，提供压缩的输出以节省上下文空间",
-      "repo_updated_at": "2026-12-01T21:56:58Z",
-      "added_at": "2026-12-03T07:08Z"
-    },
     "github-design-taste-frontend-04703c0e78": {
       "id": "github-design-taste-frontend-04703c0e78",
       "name": "design-taste-frontend",
@@ -953,12 +930,15 @@
       "repo": "career-ops-hq/career-ops",
       "path": ".agents/skills/career-ops",
       "ref": "",
-      "commit": "e74d769c0b1582b0a9efa1e99183a0b3dc8b5d40",
+      "commit": "38238426d8dcefd303befdeca8a2c5eaa1b85213",
       "license": "MIT",
-      "url": "https://github.com/career-ops-hq/career-ops/tree/e74d769c0b1582b0a9efa1e99183a0b3dc8b5d40/.agents/skills/career-ops",
+      "url": "https://github.com/career-ops-hq/career-ops/tree/38238426d8dcefd303befdeca8a2c5eaa1b85213/.agents/skills/career-ops",
       "default_branch": "main",
-      "stars": 86175,
-      "archive": "github-career-ops-327ebeb71f-e74d769c0b15.zip",
+      "stars": 86238,
+      "repo_updated_at": "2026-12-03T07:26:21Z",
+      "repo_description": "Open-source AI job search agent and job finder: scan job boards, score each job 1-5 against your CV before you apply, tailor an ATS-friendly resume and cover letter, get interview prep and an application tracker. It helps you fill in each application; you press Submit. Runs locally in Codex, OpenCod",
+      "archive": "github-career-ops-327ebeb71f-38238426d8dc.zip",
+      "added_at": "2026-12-03T07:24Z",
       "title_zh": "职业搜索助手",
       "summary_zh": "帮助用户搜索和申请工作，生成简历和跟踪申请状态"
     },
@@ -975,9 +955,12 @@
       "url": "https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8/skills/security-audit",
       "default_branch": "main",
       "archive": "github-security-audit-97457a012c-c1c8a8c14710.zip",
-      "stars": 81637,
+      "stars": 81755,
       "title_zh": "代码安全审计",
-      "summary_zh": "帮助发现代码漏洞，提供安全审计和漏洞评估"
+      "summary_zh": "帮助发现代码漏洞，提供安全审计和漏洞评估",
+      "repo_updated_at": "2026-09-14T19:29:02Z",
+      "repo_description": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
+      "added_at": "2026-12-03T07:24Z"
     },
     "github-artifacts-builder-41d318fe50": {
       "id": "github-artifacts-builder-41d318fe50",
@@ -992,9 +975,12 @@
       "url": "https://github.com/composiohq/awesome-claude-skills/tree/be2a406907dbc61b73e6827ded415c96139d13a2/artifacts-builder",
       "default_branch": "master",
       "archive": "github-artifacts-builder-41d318fe50-be2a406907db.zip",
-      "stars": 80877,
+      "stars": 80890,
       "title_zh": "前端构建工具",
-      "summary_zh": "用于创建复杂的前端HTML工件的工具套件"
+      "summary_zh": "用于创建复杂的前端HTML工件的工具套件",
+      "repo_updated_at": "2026-09-18T07:16:11Z",
+      "repo_description": "A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows",
+      "added_at": "2026-12-03T07:24Z"
     },
     "github-last30days-09c614f017": {
       "id": "github-last30days-09c614f017",
@@ -1008,8 +994,11 @@
       "license": "MIT",
       "url": "https://github.com/mvanhorn/last30days-skill/tree/f9dadcaf1797cf5ed38f2c1eb50841f37c2d46c7/skills/last30days",
       "default_branch": "main",
-      "stars": 79633,
-      "link_reason": "这个技能包的文件结构或大小超出镜像范围。"
+      "stars": 79779,
+      "link_reason": "这个技能包的文件结构或大小超出镜像范围。",
+      "repo_updated_at": "2026-12-03T06:41:32Z",
+      "repo_description": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
+      "added_at": "2026-12-03T07:24Z"
     },
     "github-diagram-design-7a5834a858": {
       "id": "github-diagram-design-7a5834a858",
@@ -1024,9 +1013,12 @@
       "url": "https://github.com/cathrynlavery/diagram-design/tree/8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6/skills/diagram-design",
       "default_branch": "main",
       "link_reason": "这个技能包的文件结构或大小超出镜像范围。",
-      "stars": 77941,
+      "stars": 78119,
       "title_zh": "图表设计",
-      "summary_zh": "创建自包含的HTML图表文件，支持54种视觉类型和编辑设计系统"
+      "summary_zh": "创建自包含的HTML图表文件，支持54种视觉类型和编辑设计系统",
+      "repo_updated_at": "2026-12-01T23:45:54Z",
+      "repo_description": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+      "added_at": "2026-12-03T07:24Z"
     },
     "github-humanizer-a7705ef11b": {
       "id": "github-humanizer-a7705ef11b",
@@ -1041,9 +1033,12 @@
       "url": "https://github.com/blader/humanizer/tree/a32f24407364c74c812b43c15926d638bee1e072",
       "default_branch": "main",
       "archive": "github-humanizer-a7705ef11b-a32f24407364.zip",
-      "stars": 76325,
+      "stars": 76414,
       "title_zh": "去除AI写作模式",
-      "summary_zh": "重写AI风格的文本，使其听起来像人类写的"
+      "summary_zh": "重写AI风格的文本，使其听起来像人类写的",
+      "repo_updated_at": "2026-11-19T18:53:14Z",
+      "repo_description": "Agent skill that removes signs of AI-generated writing from text",
+      "added_at": "2026-12-03T07:24Z"
     },
     "github-ab-testing-a05e285848": {
       "id": "github-ab-testing-a05e285848",
@@ -1058,9 +1053,12 @@
       "url": "https://github.com/coreyhaines31/marketingskills/tree/68882ca594fc09dccb6385118df4b06ded66a26e/skills/ab-testing",
       "default_branch": "main",
       "archive": "github-ab-testing-a05e285848-68882ca594fc.zip",
-      "stars": 64037,
+      "stars": 64076,
       "title_zh": "A/B 测试设置",
-      "summary_zh": "帮助设计产生统计有效、可行结果的测试"
+      "summary_zh": "帮助设计产生统计有效、可行结果的测试",
+      "repo_updated_at": "2026-12-03T01:48:50Z",
+      "repo_description": "Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering.",
+      "added_at": "2026-12-03T07:24Z"
     },
     "github-i-have-adhd-cc28808f56": {
       "id": "github-i-have-adhd-cc28808f56",
@@ -1075,9 +1073,12 @@
       "url": "https://github.com/ayghri/i-have-adhd/tree/08ef2113990e2578f5f3097763211f0d53dc0f87/skills/i-have-adhd",
       "default_branch": "main",
       "archive": "github-i-have-adhd-cc28808f56-08ef2113990e.zip",
-      "stars": 63666,
+      "stars": 63746,
       "title_zh": "ADHD 友好输出",
-      "summary_zh": "根据 ADHD 特点调整输出格式，方便读者快速理解和执行"
+      "summary_zh": "根据 ADHD 特点调整输出格式，方便读者快速理解和执行",
+      "repo_updated_at": "2026-12-01T16:31:24Z",
+      "repo_description": "A skill to stop your coding agent from burying the answer. ADHD-friendly output.",
+      "added_at": "2026-12-03T07:24Z"
     },
     "github-animate-expo-479834838a": {
       "id": "github-animate-expo-479834838a",
@@ -1095,21 +1096,6 @@
       "archive": "github-animate-expo-479834838a-f2a50de0df80.zip",
       "title_zh": "Expo动画构建",
       "summary_zh": "构建适用于Expo和React Native的动画，根据实际需求决定动画的必要性和实现方式"
-    },
-    "github-open-code-review-delegate-11d4d7c647": {
-      "id": "github-open-code-review-delegate-11d4d7c647",
-      "name": "open-code-review-delegate",
-      "title": "Open Code Review — Delegation Mode",
-      "summary": "查看 GitHub 上的技能说明、依赖和适用场景。",
-      "repo": "alibaba/open-code-review",
-      "path": "skills/open-code-review-delegate",
-      "ref": "",
-      "commit": "5da9387b4418353db0cf99ea7e5302d310a37bef",
-      "license": "Apache-2.0",
-      "url": "https://github.com/alibaba/open-code-review/tree/5da9387b4418353db0cf99ea7e5302d310a37bef/skills/open-code-review-delegate",
-      "default_branch": "main",
-      "stars": 57916,
-      "archive": "github-open-code-review-delegate-11d4d7c647-5da9387b4418.zip"
     },
     "github-defuddle-931480b504": {
       "id": "github-defuddle-931480b504",
@@ -1138,12 +1124,13 @@
       "license": "MIT",
       "url": "https://github.com/zhayujie/cowagent/tree/3b2818132d6bfeb9e02b2faee20dba763f383810/skills/image-generation",
       "default_branch": "master",
-      "stars": 48190,
+      "stars": 48191,
       "archive": "github-image-generation-67e564caea-3b2818132d6b.zip",
       "title_zh": "图像生成",
       "summary_zh": "使用AI模型生成或编辑图像，支持多种模型和参数",
       "repo_updated_at": "2026-12-03T04:29:35Z",
-      "added_at": "2026-12-03T07:02Z"
+      "added_at": "2026-12-03T07:02Z",
+      "repo_description": "Open-source personal AI assistant & Agent Harness. Plans tasks, runs tools and skills, self-evolves with memory and knowledge. Multi-agent, multi-model, multi-channel. Lightweight, extensible, one-line install."
     },
     "github-codebase-design-b41ee653a6": {
       "id": "github-codebase-design-b41ee653a6",
@@ -1372,12 +1359,13 @@
       "license": null,
       "url": "https://github.com/op7418/guizang-ppt-skill/tree/93d21bf4a73a851907a6eb00acbf30618236667a",
       "default_branch": "main",
-      "stars": 30799,
+      "stars": 30802,
       "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
       "title_zh": "网页PPT生成",
       "summary_zh": "生成单文件HTML的横向翻页PPT，提供两种风格：电子杂志和瑞士国际主义",
       "repo_updated_at": "2026-10-30T12:45:28Z",
-      "added_at": "2026-12-03T07:02Z"
+      "added_at": "2026-12-03T07:02Z",
+      "repo_description": "AI-agent Skill for generating polished HTML slide decks: editorial magazine and Swiss layouts, image prompts, social covers, and a WebGL/low-power presentation runtime."
     },
     "github-anatomy-6e706ecb26": {
       "id": "github-anatomy-6e706ecb26",
@@ -1464,7 +1452,8 @@
       "title_zh": "文章插图生成",
       "summary_zh": "分析文章结构，生成插图，适合需要为文章添加视觉辅助的用户",
       "repo_updated_at": "2026-11-20T05:47:41Z",
-      "added_at": "2026-12-03T07:02Z"
+      "added_at": "2026-12-03T07:02Z",
+      "repo_description": ""
     },
     "github-distilly-17afd3fa08": {
       "id": "github-distilly-17afd3fa08",
@@ -1608,25 +1597,6 @@
       "repo_updated_at": "2026-12-02T05:04:44Z",
       "added_at": "2026-12-03T07:02Z"
     },
-    "github-ding-6a4e7fd590": {
-      "id": "github-ding-6a4e7fd590",
-      "name": "ding",
-      "title": "📌 钉内/钉外味 — 置身钉内/钉外提醒 Agent",
-      "summary": "Use for Ding-style (钉内/钉外) workplace reminders rooted in the 7.5万字 essay 《置身钉内》 and VP response 《置身钉外》. Triggers include: 钉味, 钉内, 钉外, 无招, 老板体感, 周报, 口径, 每日一包, 薛定谔的用户, 病态敏捷, 已读恐怖主义, 望舒行动, 全景监狱, 温室数据, 发心, 捆柴, 手感, 做错事, 打工人提醒",
-      "repo": "tanweai/pua",
-      "path": "skills/ding",
-      "ref": "",
-      "commit": "e6e6cd237ad17750d179674bff52f8184abea8fd",
-      "license": null,
-      "url": "https://github.com/tanweai/pua/tree/e6e6cd237ad17750d179674bff52f8184abea8fd/skills/ding",
-      "default_branch": "main",
-      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
-      "stars": 19921,
-      "title_zh": "📌 钉内/钉外味 — 置身钉内/钉外提醒 Agent",
-      "summary_zh": "Use for Ding-style (钉内/钉外) workplace reminders rooted in the 7.5万字 essay 《置身钉内》 and VP response 《置身钉外》. Triggers include: 钉味, 钉内, 钉外, 无招, 老板体感, 周报, 口径, 每日一包, 薛定谔的用户, 病态敏捷, 已读恐怖主义, 望舒行动, 全景监狱, 温室数据, 发心, 捆柴, 手感, 做错事, 打工人提醒",
-      "repo_updated_at": "2026-09-09T10:28:14Z",
-      "added_at": "2026-12-03T07:02Z"
-    },
     "github-skillopt-sleep-2c71080c3a": {
       "id": "github-skillopt-sleep-2c71080c3a",
       "name": "skillopt-sleep",
@@ -1701,25 +1671,6 @@
       "repo_updated_at": "2026-12-02T09:47:49Z",
       "added_at": "2026-12-03T07:02Z"
     },
-    "github-alipay-upload-19a3901fb0": {
-      "id": "github-alipay-upload-19a3901fb0",
-      "name": "alipay-upload",
-      "title": "支付宝生活号视频发布",
-      "summary": "使用 social-auto-upload 的 `sau alipay` 登录支付宝生活号并发布视频。Use when 用户要向支付宝生活号发布视频或检查创作账号状态。",
-      "repo": "dreammis/social-auto-upload",
-      "path": "skills/alipay-upload",
-      "ref": "",
-      "commit": "ea113097bd14956975129f0008ecccd221d02218",
-      "license": null,
-      "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/alipay-upload",
-      "default_branch": "main",
-      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
-      "stars": 17216,
-      "title_zh": "支付宝生活号视频发布",
-      "summary_zh": "使用 social-auto-upload 的 `sau alipay` 登录支付宝生活号并发布视频。Use when 用户要向支付宝生活号发布视频或检查创作账号状态。",
-      "repo_updated_at": "2026-11-27T03:07:43Z",
-      "added_at": "2026-12-03T07:08Z"
-    },
     "github-autoresearch-893213fe0f": {
       "id": "github-autoresearch-893213fe0f",
       "name": "autoresearch",
@@ -1788,9 +1739,12 @@
       "url": "https://github.com/orchestra-research/ai-research-skills/tree/773a52944ba4747a18bd4ae9ade53fff041adcbc/0-autoresearch-skill",
       "default_branch": "main",
       "archive": "github-autoresearch-efa61f3393-773a52944ba4.zip",
-      "stars": 14983,
+      "stars": 14990,
       "title_zh": "自动研究编排",
-      "summary_zh": "用于AI研究项目的自动编排和管理，实现从文献调研到论文发表的全生命周期管理"
+      "summary_zh": "用于AI研究项目的自动编排和管理，实现从文献调研到论文发表的全生命周期管理",
+      "repo_updated_at": "2026-10-11T02:56:34Z",
+      "repo_description": "Comprehensive open-source library of AI research and engineering skills for any AI model. Package the skills and your claude code/codex/gemini agent will be an AI research agent with full horsepower. Maintained by Orchestra Research.",
+      "added_at": "2026-12-03T07:24Z"
     },
     "github-install-memu-dfbf800c07": {
       "id": "github-install-memu-dfbf800c07",
@@ -1805,9 +1759,12 @@
       "url": "https://github.com/nevamind-ai/memu/tree/4d5167a513014b9743b0113b2f218633c41863d1",
       "default_branch": "main",
       "link_reason": "这个技能包的文件结构或大小超出镜像范围。",
-      "stars": 14654,
+      "stars": 14656,
       "title_zh": "安装 memU",
-      "summary_zh": "帮助代理安装或卸载 memU，并提供相应的配置指南"
+      "summary_zh": "帮助代理安装或卸载 memU，并提供相应的配置指南",
+      "repo_updated_at": "2026-12-01T06:34:34Z",
+      "repo_description": "Personal memory across agents",
+      "added_at": "2026-12-03T07:24Z"
     },
     "github-cangjie-skill-ec854c467e": {
       "id": "github-cangjie-skill-ec854c467e",
@@ -1826,7 +1783,8 @@
       "title_zh": "cangjie-skill — 把一本书蒸馏成一组可执行 skills 的元 skill",
       "summary_zh": "Distill a book, long-video transcript, podcast, course, or interview into a coherent set of executable skills. Use when the user asks to \"拆书\" / \"蒸馏一本书\" / \"把 XX 书做成 skill\" / \"把这个视频/播客/课程蒸馏成 skill\" / \"turn a book or video",
       "repo_updated_at": "2026-10-02T03:17:52Z",
-      "added_at": "2026-12-03T07:02Z"
+      "added_at": "2026-12-03T07:02Z",
+      "repo_description": "把书、长视频、播客等高价值内容蒸馏成可执行的 Agent Skills（Distill high-value content from books, long-form videos, podcasts, and more into executable Agent Skills）"
     },
     "github-afk-1c4a8ae569": {
       "id": "github-afk-1c4a8ae569",
@@ -1892,9 +1850,12 @@
       "url": "https://github.com/nanocoai/nanoclaw/tree/2867883a4b4b09f72614a620318d213542c50c50/.claude/skills/add-anydoc",
       "default_branch": "main",
       "archive": "github-add-anydoc-5bdf96f116-2867883a4b4b.zip",
-      "stars": 31203,
+      "stars": 31207,
       "title_zh": "添加AnyDoc文档转换",
-      "summary_zh": "将本地办公文档转换为Markdown格式"
+      "summary_zh": "将本地办公文档转换为Markdown格式",
+      "repo_updated_at": "2026-12-02T12:37:44Z",
+      "repo_description": "Your own always-on AI assistant: self-hosted, open source, lightweight. Each agent runs in its own container on your machine, on the harness you choose (Claude Code, Codex, Cursor, OpenCode). Talk to it from Slack, WhatsApp, Telegram, Discord and more.",
+      "added_at": "2026-12-03T07:24Z"
     },
     "github-rust-anything-618d6d0e4f": {
       "id": "github-rust-anything-618d6d0e4f",
@@ -1930,7 +1891,8 @@
       "title_zh": "奥德赛 Skill",
       "summary_zh": "提供人生决策参考和建议",
       "repo_updated_at": "2026-06-11T06:35:33Z",
-      "added_at": "2026-12-03T07:02Z"
+      "added_at": "2026-12-03T07:02Z",
+      "repo_description": "真实人生决策筛选器，当你面对人生重大决策时，帮你找到最符合你当下情况的播客/B站视频"
     },
     "github-humanizer-zh-0869d4eb32": {
       "id": "github-humanizer-zh-0869d4eb32",
@@ -1945,9 +1907,10 @@
       "url": "https://github.com/op7418/humanizer-zh/tree/f4518a8eab97b8bfebc66a89d34320a89bef6930",
       "default_branch": "main",
       "archive": "github-humanizer-zh-0869d4eb32-f4518a8eab97.zip",
-      "stars": 24267,
+      "stars": 24270,
       "repo_updated_at": "2026-09-23T02:24:28Z",
-      "added_at": "2026-12-03T07:02Z"
+      "added_at": "2026-12-03T07:02Z",
+      "repo_description": "Humanizer 的汉化版本，Claude Code Skills，旨在消除文本中 AI 生成的痕迹。"
     },
     "github-gstack-866116d917": {
       "id": "github-gstack-866116d917",
@@ -4018,6 +3981,458 @@
       "default_branch": "main",
       "stars": 1414,
       "archive": "github-wstg-web-pentest-e8acca7375-fd7e2e8105e8.zip"
+    },
+    "github-alipay-upload-19a3901fb0": {
+      "id": "github-alipay-upload-19a3901fb0",
+      "name": "alipay-upload",
+      "title": "支付宝生活号视频发布",
+      "summary": "登录支付宝生活号并发布视频，支持封面与合集。",
+      "repo": "dreammis/social-auto-upload",
+      "path": "skills/alipay-upload",
+      "ref": "",
+      "commit": "ea113097bd14956975129f0008ecccd221d02218",
+      "license": null,
+      "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/alipay-upload",
+      "default_branch": "main",
+      "stars": 17217,
+      "repo_updated_at": "2026-11-27T03:07:43Z",
+      "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "added_at": "2026-12-03T07:24Z",
+      "title_zh": "支付宝生活号视频发布",
+      "summary_zh": "登录支付宝生活号并发布视频，支持封面与合集。"
+    },
+    "github-baijiahao-upload-202473102c": {
+      "id": "github-baijiahao-upload-202473102c",
+      "name": "baijiahao-upload",
+      "title": "百家号视频发布",
+      "summary": "登录百家号并发布视频，支持封面和合集。",
+      "repo": "dreammis/social-auto-upload",
+      "path": "skills/baijiahao-upload",
+      "ref": "",
+      "commit": "ea113097bd14956975129f0008ecccd221d02218",
+      "license": null,
+      "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/baijiahao-upload",
+      "default_branch": "main",
+      "stars": 17217,
+      "repo_updated_at": "2026-11-27T03:07:43Z",
+      "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "added_at": "2026-12-03T07:24Z",
+      "title_zh": "百家号视频发布",
+      "summary_zh": "登录百家号并发布视频，支持封面和合集。"
+    },
+    "github-bilibili-upload-1cd26e6240": {
+      "id": "github-bilibili-upload-1cd26e6240",
+      "name": "bilibili-upload",
+      "title": "Bilibili 上传 Skill",
+      "summary": "登录哔哩哔哩并发布视频，支持分区选择。",
+      "repo": "dreammis/social-auto-upload",
+      "path": "skills/bilibili-upload",
+      "ref": "",
+      "commit": "ea113097bd14956975129f0008ecccd221d02218",
+      "license": null,
+      "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/bilibili-upload",
+      "default_branch": "main",
+      "stars": 17217,
+      "repo_updated_at": "2026-11-27T03:07:43Z",
+      "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "added_at": "2026-12-03T07:24Z",
+      "title_zh": "Bilibili 上传 Skill",
+      "summary_zh": "登录哔哩哔哩并发布视频，支持分区选择。"
+    },
+    "github-dayu-upload-4b288bf2f2": {
+      "id": "github-dayu-upload-4b288bf2f2",
+      "name": "dayu-upload",
+      "title": "大鱼号发布",
+      "summary": "发布大鱼号视频和文章，支持定时与结果核验。",
+      "repo": "dreammis/social-auto-upload",
+      "path": "skills/dayu-upload",
+      "ref": "",
+      "commit": "ea113097bd14956975129f0008ecccd221d02218",
+      "license": null,
+      "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/dayu-upload",
+      "default_branch": "main",
+      "stars": 17217,
+      "repo_updated_at": "2026-11-27T03:07:43Z",
+      "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "added_at": "2026-12-03T07:24Z",
+      "title_zh": "大鱼号发布",
+      "summary_zh": "发布大鱼号视频和文章，支持定时与结果核验。"
+    },
+    "github-douyin-upload-98efcc284d": {
+      "id": "github-douyin-upload-98efcc284d",
+      "name": "douyin-upload",
+      "title": "抖音上传 Skill",
+      "summary": "使用 sau 登录抖音并发布视频或图文。",
+      "repo": "dreammis/social-auto-upload",
+      "path": "skills/douyin-upload",
+      "ref": "",
+      "commit": "ea113097bd14956975129f0008ecccd221d02218",
+      "license": null,
+      "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/douyin-upload",
+      "default_branch": "main",
+      "stars": 17217,
+      "repo_updated_at": "2026-11-27T03:07:43Z",
+      "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "added_at": "2026-12-03T07:24Z",
+      "title_zh": "抖音上传 Skill",
+      "summary_zh": "使用 sau 登录抖音并发布视频或图文。"
+    },
+    "github-facebook-upload-136a1f1e42": {
+      "id": "github-facebook-upload-136a1f1e42",
+      "name": "facebook-upload",
+      "title": "Facebook 个人主页发布与删除",
+      "summary": "管理 Facebook 个人主页登录、视频图文发布和作品核验。",
+      "repo": "dreammis/social-auto-upload",
+      "path": "skills/facebook-upload",
+      "ref": "",
+      "commit": "ea113097bd14956975129f0008ecccd221d02218",
+      "license": null,
+      "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/facebook-upload",
+      "default_branch": "main",
+      "stars": 17217,
+      "repo_updated_at": "2026-11-27T03:07:43Z",
+      "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "added_at": "2026-12-03T07:24Z",
+      "title_zh": "Facebook 个人主页发布与删除",
+      "summary_zh": "管理 Facebook 个人主页登录、视频图文发布和作品核验。"
+    },
+    "github-hupu-upload-5822dbb061": {
+      "id": "github-hupu-upload-5822dbb061",
+      "name": "hupu-upload",
+      "title": "虎扑视频发布",
+      "summary": "登录虎扑并发布视频，可指定封面。",
+      "repo": "dreammis/social-auto-upload",
+      "path": "skills/hupu-upload",
+      "ref": "",
+      "commit": "ea113097bd14956975129f0008ecccd221d02218",
+      "license": null,
+      "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/hupu-upload",
+      "default_branch": "main",
+      "stars": 17217,
+      "repo_updated_at": "2026-11-27T03:07:43Z",
+      "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "added_at": "2026-12-03T07:24Z",
+      "title_zh": "虎扑视频发布",
+      "summary_zh": "登录虎扑并发布视频，可指定封面。"
+    },
+    "github-instagram-upload-0d55202142": {
+      "id": "github-instagram-upload-0d55202142",
+      "name": "instagram-upload",
+      "title": "Instagram 独立网页发布",
+      "summary": "发布 Instagram Reels、单图或轮播，并核验作品。",
+      "repo": "dreammis/social-auto-upload",
+      "path": "skills/instagram-upload",
+      "ref": "",
+      "commit": "ea113097bd14956975129f0008ecccd221d02218",
+      "license": null,
+      "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/instagram-upload",
+      "default_branch": "main",
+      "stars": 17217,
+      "repo_updated_at": "2026-11-27T03:07:43Z",
+      "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "added_at": "2026-12-03T07:24Z",
+      "title_zh": "Instagram 独立网页发布",
+      "summary_zh": "发布 Instagram Reels、单图或轮播，并核验作品。"
+    },
+    "github-kuaishou-upload-8de5289d85": {
+      "id": "github-kuaishou-upload-8de5289d85",
+      "name": "kuaishou-upload",
+      "title": "快手上传 Skill",
+      "summary": "使用 sau 登录快手并发布视频或图文。",
+      "repo": "dreammis/social-auto-upload",
+      "path": "skills/kuaishou-upload",
+      "ref": "",
+      "commit": "ea113097bd14956975129f0008ecccd221d02218",
+      "license": null,
+      "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/kuaishou-upload",
+      "default_branch": "main",
+      "stars": 17217,
+      "repo_updated_at": "2026-11-27T03:07:43Z",
+      "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "added_at": "2026-12-03T07:24Z",
+      "title_zh": "快手上传 Skill",
+      "summary_zh": "使用 sau 登录快手并发布视频或图文。"
+    },
+    "github-meta-upload-013be8736a": {
+      "id": "github-meta-upload-013be8736a",
+      "name": "meta-upload",
+      "title": "Facebook Page 发布与删除",
+      "summary": "发布 Facebook Page 视频或图文，并管理排期。",
+      "repo": "dreammis/social-auto-upload",
+      "path": "skills/meta-upload",
+      "ref": "",
+      "commit": "ea113097bd14956975129f0008ecccd221d02218",
+      "license": null,
+      "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/meta-upload",
+      "default_branch": "main",
+      "stars": 17217,
+      "repo_updated_at": "2026-11-27T03:07:43Z",
+      "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "added_at": "2026-12-03T07:24Z",
+      "title_zh": "Facebook Page 发布与删除",
+      "summary_zh": "发布 Facebook Page 视频或图文，并管理排期。"
+    },
+    "github-social-auto-upload-7f802aef92": {
+      "id": "github-social-auto-upload-7f802aef92",
+      "name": "social-auto-upload",
+      "title": "social-auto-upload 总入口",
+      "summary": "按用户指定的平台和内容类型选择发布流程。",
+      "repo": "dreammis/social-auto-upload",
+      "path": "skills/social-auto-upload",
+      "ref": "",
+      "commit": "ea113097bd14956975129f0008ecccd221d02218",
+      "license": null,
+      "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/social-auto-upload",
+      "default_branch": "main",
+      "stars": 17217,
+      "repo_updated_at": "2026-11-27T03:07:43Z",
+      "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "added_at": "2026-12-03T07:24Z",
+      "title_zh": "social-auto-upload 总入口",
+      "summary_zh": "按用户指定的平台和内容类型选择发布流程。"
+    },
+    "github-tencent-upload-7332fc57e8": {
+      "id": "github-tencent-upload-7332fc57e8",
+      "name": "tencent-upload",
+      "title": "视频号发布",
+      "summary": "登录视频号并发布、定时发布或保存视频草稿。",
+      "repo": "dreammis/social-auto-upload",
+      "path": "skills/tencent-upload",
+      "ref": "",
+      "commit": "ea113097bd14956975129f0008ecccd221d02218",
+      "license": null,
+      "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/tencent-upload",
+      "default_branch": "main",
+      "stars": 17217,
+      "repo_updated_at": "2026-11-27T03:07:43Z",
+      "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "added_at": "2026-12-03T07:24Z",
+      "title_zh": "视频号发布",
+      "summary_zh": "登录视频号并发布、定时发布或保存视频草稿。"
+    },
+    "github-tiktok-upload-dabbacc6d1": {
+      "id": "github-tiktok-upload-dabbacc6d1",
+      "name": "tiktok-upload",
+      "title": "TikTok 视频发布",
+      "summary": "使用仓库 Chrome 上传器登录并发布 TikTok 视频。",
+      "repo": "dreammis/social-auto-upload",
+      "path": "skills/tiktok-upload",
+      "ref": "",
+      "commit": "ea113097bd14956975129f0008ecccd221d02218",
+      "license": null,
+      "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/tiktok-upload",
+      "default_branch": "main",
+      "stars": 17217,
+      "repo_updated_at": "2026-11-27T03:07:43Z",
+      "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "added_at": "2026-12-03T07:24Z",
+      "title_zh": "TikTok 视频发布",
+      "summary_zh": "使用仓库 Chrome 上传器登录并发布 TikTok 视频。"
+    },
+    "github-wechat-upload-878a0dcd4c": {
+      "id": "github-wechat-upload-878a0dcd4c",
+      "name": "wechat-upload",
+      "title": "微信公众号图文",
+      "summary": "使用 sau 登录微信公众号并发布图文文章。",
+      "repo": "dreammis/social-auto-upload",
+      "path": "skills/wechat-upload",
+      "ref": "",
+      "commit": "ea113097bd14956975129f0008ecccd221d02218",
+      "license": null,
+      "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/wechat-upload",
+      "default_branch": "main",
+      "stars": 17217,
+      "repo_updated_at": "2026-11-27T03:07:43Z",
+      "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "added_at": "2026-12-03T07:24Z",
+      "title_zh": "微信公众号图文",
+      "summary_zh": "使用 sau 登录微信公众号并发布图文文章。"
+    },
+    "github-weibo-upload-a0830eb68f": {
+      "id": "github-weibo-upload-a0830eb68f",
+      "name": "weibo-upload",
+      "title": "微博视频发布",
+      "summary": "使用 sau 登录微博并发布视频，可指定封面。",
+      "repo": "dreammis/social-auto-upload",
+      "path": "skills/weibo-upload",
+      "ref": "",
+      "commit": "ea113097bd14956975129f0008ecccd221d02218",
+      "license": null,
+      "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/weibo-upload",
+      "default_branch": "main",
+      "stars": 17217,
+      "repo_updated_at": "2026-11-27T03:07:43Z",
+      "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "added_at": "2026-12-03T07:24Z",
+      "title_zh": "微博视频发布",
+      "summary_zh": "使用 sau 登录微博并发布视频，可指定封面。"
+    },
+    "github-xiaohongshu-upload-c100b9d5e2": {
+      "id": "github-xiaohongshu-upload-c100b9d5e2",
+      "name": "xiaohongshu-upload",
+      "title": "小红书上传 Skill",
+      "summary": "使用 sau 登录小红书并发布视频或图文。",
+      "repo": "dreammis/social-auto-upload",
+      "path": "skills/xiaohongshu-upload",
+      "ref": "",
+      "commit": "ea113097bd14956975129f0008ecccd221d02218",
+      "license": null,
+      "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/xiaohongshu-upload",
+      "default_branch": "main",
+      "stars": 17217,
+      "repo_updated_at": "2026-11-27T03:07:43Z",
+      "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "added_at": "2026-12-03T07:24Z",
+      "title_zh": "小红书上传 Skill",
+      "summary_zh": "使用 sau 登录小红书并发布视频或图文。"
+    },
+    "github-xueqiu-upload-0a2fb15a1c": {
+      "id": "github-xueqiu-upload-0a2fb15a1c",
+      "name": "xueqiu-upload",
+      "title": "雪球长文",
+      "summary": "发布雪球 HTML、Markdown 或 TXT 长文并核验结果。",
+      "repo": "dreammis/social-auto-upload",
+      "path": "skills/xueqiu-upload",
+      "ref": "",
+      "commit": "ea113097bd14956975129f0008ecccd221d02218",
+      "license": null,
+      "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/xueqiu-upload",
+      "default_branch": "main",
+      "stars": 17217,
+      "repo_updated_at": "2026-11-27T03:07:43Z",
+      "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "added_at": "2026-12-03T07:24Z",
+      "title_zh": "雪球长文",
+      "summary_zh": "发布雪球 HTML、Markdown 或 TXT 长文并核验结果。"
+    },
+    "github-youtube-upload-ac6cd7c368": {
+      "id": "github-youtube-upload-ac6cd7c368",
+      "name": "youtube-upload",
+      "title": "YouTube 视频发布",
+      "summary": "使用 sau 登录 YouTube 并上传或定时发布视频。",
+      "repo": "dreammis/social-auto-upload",
+      "path": "skills/youtube-upload",
+      "ref": "",
+      "commit": "ea113097bd14956975129f0008ecccd221d02218",
+      "license": null,
+      "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/youtube-upload",
+      "default_branch": "main",
+      "stars": 17217,
+      "repo_updated_at": "2026-11-27T03:07:43Z",
+      "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "added_at": "2026-12-03T07:24Z",
+      "title_zh": "YouTube 视频发布",
+      "summary_zh": "使用 sau 登录 YouTube 并上传或定时发布视频。"
+    },
+    "github-zhihu-upload-0a488ca4e3": {
+      "id": "github-zhihu-upload-0a488ca4e3",
+      "name": "zhihu-upload",
+      "title": "知乎文章与视频",
+      "summary": "使用 sau 登录知乎并发布文章或视频。",
+      "repo": "dreammis/social-auto-upload",
+      "path": "skills/zhihu-upload",
+      "ref": "",
+      "commit": "ea113097bd14956975129f0008ecccd221d02218",
+      "license": null,
+      "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/zhihu-upload",
+      "default_branch": "main",
+      "stars": 17217,
+      "repo_updated_at": "2026-11-27T03:07:43Z",
+      "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "added_at": "2026-12-03T07:24Z",
+      "title_zh": "知乎文章与视频",
+      "summary_zh": "使用 sau 登录知乎并发布文章或视频。"
+    },
+    "github-ponytail-9a388f8576": {
+      "id": "github-ponytail-9a388f8576",
+      "name": "ponytail",
+      "title": "Ponytail",
+      "summary": "查看 GitHub 上的技能说明、依赖和适用场景。",
+      "repo": "DietrichGebert/ponytail",
+      "path": "skills/ponytail",
+      "ref": "",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "license": "MIT",
+      "url": "https://github.com/dietrichgebert/ponytail/tree/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/skills/ponytail",
+      "default_branch": "main",
+      "stars": 203843,
+      "repo_updated_at": "2026-11-22T02:31:58Z",
+      "repo_description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+      "archive": "github-ponytail-9a388f8576-ebd8654c2c62.zip",
+      "added_at": "2026-12-03T07:24Z"
+    },
+    "github-caveman-b722c3267c": {
+      "id": "github-caveman-b722c3267c",
+      "name": "caveman",
+      "title": "caveman",
+      "summary": "查看 GitHub 上的技能说明、依赖和适用场景。",
+      "repo": "JuliusBrussee/caveman",
+      "path": "skills/caveman",
+      "ref": "",
+      "commit": "41d4d9afb04a62a4ced3285326998b44895493b1",
+      "license": "Apache-2.0",
+      "url": "https://github.com/juliusbrussee/caveman/tree/41d4d9afb04a62a4ced3285326998b44895493b1/skills/caveman",
+      "default_branch": "main",
+      "stars": 124512,
+      "repo_updated_at": "2026-12-01T21:56:58Z",
+      "repo_description": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+      "archive": "github-caveman-b722c3267c-41d4d9afb04a.zip",
+      "added_at": "2026-12-03T07:24Z"
+    },
+    "github-open-code-review-51f1b63777": {
+      "id": "github-open-code-review-51f1b63777",
+      "name": "open-code-review",
+      "title": "Open Code Review",
+      "summary": "查看 GitHub 上的技能说明、依赖和适用场景。",
+      "repo": "alibaba/open-code-review",
+      "path": "skills/open-code-review",
+      "ref": "",
+      "commit": "704e0dc1856d7c25246963406e6239ae8178dec7",
+      "license": "Apache-2.0",
+      "url": "https://github.com/alibaba/open-code-review/tree/704e0dc1856d7c25246963406e6239ae8178dec7/skills/open-code-review",
+      "default_branch": "main",
+      "stars": 57954,
+      "repo_updated_at": "2026-12-03T07:00:44Z",
+      "repo_description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+      "archive": "github-open-code-review-51f1b63777-704e0dc1856d.zip",
+      "added_at": "2026-12-03T07:24Z"
+    },
+    "github-pua-bdbf692fd6": {
+      "id": "github-pua-bdbf692fd6",
+      "name": "pua",
+      "title": "PUA 我们不养闲 Agent，一个提高agent积极性的skill。",
+      "summary": "Use for PUA/try-harder productivity coaching when the user expresses frustration, repeated failure, quality complaint, passive behavior, says retry/change approach/don't give up, asks for evidence/completion check/test b",
+      "repo": "tanweai/pua",
+      "path": "skills/pua",
+      "ref": "",
+      "commit": "e6e6cd237ad17750d179674bff52f8184abea8fd",
+      "license": null,
+      "url": "https://github.com/tanweai/pua/tree/e6e6cd237ad17750d179674bff52f8184abea8fd/skills/pua",
+      "default_branch": "main",
+      "stars": 19921,
+      "repo_updated_at": "2026-09-09T10:28:14Z",
+      "repo_description": "你是一个曾经被寄予厚望的 P8 级工程师。Anthropic 当初给你定级的时候，对你的期望是很高的。 一个agent使用的高能动性的skill。 Your AI has been placed on a PIP. 30 days to show improvement. | Lead: Minwei Wang (https://www.minwei.wang · ORCID: 0009-0002-7976-4689 · DOI: 10.5281/zenodo.24156132)",
+      "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
+      "added_at": "2026-12-03T07:24Z"
     }
   }
 }

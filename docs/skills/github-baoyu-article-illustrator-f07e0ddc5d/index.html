@@ -8,7 +8,7 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>文章配图 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=070ead0c71f2">
+<link rel="stylesheet" href="../../assets/styles.css?v=9a633fb6dd96">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
 <script defer src="../../assets/app.js?v=6657266fb0a3"></script>
 </head>
@@ -24,6 +24,7 @@
 <section class="detail-head">
 <h1>文章配图</h1>
 <p class="lede">根据文章内容规划并生成配图与插画。</p>
+
 
 <div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-baoyu-article-illustrator-f07e0ddc5d/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-baoyu-article-illustrator-f07e0ddc5d-bf1ff076e25f.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/JimLiu/baoyu-skills/blob/bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c/skills/baoyu-article-illustrator/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
 
@@ -46,6 +47,7 @@
 │   └── NN-{type}-{slug}.md
 └── NN-{type}-{slug}.png</code></pre><p>Pasted content (no file path) always uses <code>illustrations/{topic-slug}/</code> with <code>source-{slug}.{ext}</code> saved alongside. <strong>Slug</strong>: 2-4 words, kebab-case. <strong>Conflict</strong>: append <code>-YYYYMMDD-HHMMSS</code>.</p><h4>Modification</h4><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Action</th><th scope="col" style="text-align:left">Steps</th></tr></thead><tbody><tr><td style="text-align:left">Edit</td><td style="text-align:left">Update prompt → Regenerate → Update reference</td></tr><tr><td style="text-align:left">Add</td><td style="text-align:left">Position → Prompt → Generate → Update outline → Insert</td></tr><tr><td style="text-align:left">Delete</td><td style="text-align:left">Delete files → Remove reference → Update outline</td></tr></tbody></table></div><p>Text correction: never patch misspelled, garbled, or weak rendered text in the bitmap with code. Write a new prompt file and a new output path so the flawed candidate is kept for comparison. Post-processing is limited to crop, resize, compression, or format conversion that doesn&#x27;t alter text or composition.</p><h4>Changing Preferences</h4><p>EXTEND.md lives at the first matching path in Step 1.5. Edit it directly (schema: [references/config/preferences-schema.md](references/config/preferences-schema.md)), or delete it / ask &quot;reconfigure baoyu-article-illustrator preferences&quot; / &quot;重新配置&quot; to re-run first-time setup. Common edits:</p><ul><li><code>preferred_image_backend</code>: <code>auto</code> (default; runtime-native wins, else the only installed backend, ask if multiple non-native) | <code>codex-imagegen</code> | <code>baoyu-image-gen</code> | <code>ask</code> (confirm every run)</li><li><code>generation_batch_size: 4</code> — concurrent renders when parallel calls are supported</li><li><code>preferred_type: infographic</code>, <code>preferred_style: notion</code>, <code>preferred_palette: macaron</code>, <code>language: zh</code></li><li><code>default_output_dir: imgs-subdir</code></li></ul></div>
 </section>
+
 <details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/jimliu/baoyu-skills/tree/bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c/skills/baoyu-article-illustrator">JimLiu/baoyu-skills</a></dd>

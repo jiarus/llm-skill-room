@@ -8,7 +8,7 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>使用 Cognee CLI · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=070ead0c71f2">
+<link rel="stylesheet" href="../../assets/styles.css?v=9a633fb6dd96">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
 <script defer src="../../assets/app.js?v=6657266fb0a3"></script>
 </head>
@@ -24,11 +24,12 @@
 <section class="detail-head">
 <h1>使用 Cognee CLI</h1>
 <p class="lede">用于终端管理 Cognee，包括记忆、回忆、忘记和改进命令</p>
+<div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>Cognee is the open-source AI memory platform for agents. Give your AI agents persistent long-term memory with small models for free</p><a href="https://github.com/topoteretes/cognee" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
 
 <div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-cognee-cli-6371c4a7ae/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/topoteretes/cognee/blob/main/.agents/skills/cognee-cli/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
 
 </section>
-<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="topoteretes/cognee" data-star-count="33815" data-chart-mode="detail">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="topoteretes/cognee" data-star-count="33816" data-chart-mode="detail">
 <header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>3.4万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="topoteretes/cognee GitHub 星标增长曲线">
 <defs><linearGradient id="star-area-6f577e72" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
 <path class="pick-chart-track" d="M78 238H742"/>
@@ -64,6 +65,7 @@ cognee-cli stamp &lt;head|base|slug&gt;     # set the stored revision WITHOUT ru
                                       # anything; prompts unless --force;
                                       # --dataset &lt;uuid&gt; (repeatable) limits it</code></pre><p>The positional revision is always a <strong>data-chain slug</strong>; the relational target goes through <code>--alembic</code>. <code>downgrade</code> leaves the relational schema alone unless you pass <code>--alembic</code>. <code>upgrade</code> runs even when <code>ENABLE_AUTO_MIGRATIONS=false</code>. <code>--alembic-path</code> (or <code>COGNEE_ALEMBIC_PATH</code>) points at a custom Alembic scripts directory.</p><h4>Gotchas</h4><ul><li>The CLI initializes cognee lazily; the first command in a fresh environment<br>is slow (DB + model setup), later ones are fast.</li><li><code>remember</code> (and <code>add</code>) without <code>--dataset-name</code> targets the default dataset<br><code>main_dataset</code>; <code>recall</code>/<code>search</code> operate across your accessible datasets<br>unless a dataset is given.</li><li><code>forget</code> refuses to run bare — pass <code>--dataset</code>, <code>--dataset-id</code>, <code>--data-id</code><br>(with a dataset), or <code>--everything</code>/<code>--all</code>.</li><li>Session commands (<code>recall -s</code>, <code>sessions get</code>, <code>improve -s</code>) require<br><code>CACHING=true</code> (the default) — with it off, session reads return nothing and<br>SDK session writes raise. To cut read latency and token cost while keeping<br>session memory, <code>cognee-cli config set AUTO_FEEDBACK false</code> — by default<br>cognee makes one structured-output LLM call per answered query to self-tune<br>its memory.</li><li><code>config set</code>/<code>config unset</code> write to the <code>.env</code> file in whatever directory<br>you run the command from (creating it if missing). <code>config reset</code> (reset<br><em>all</em> keys) is still not implemented.</li><li><strong>Which <code>.env</code> actually wins is not always the cwd one.</strong> At import, cognee<br>calls <code>dotenv.load_dotenv(override=True)</code>, which resolves relative to the<br><em>cognee package location</em>, not your working directory. In a source/editable<br>checkout (<code>uv pip install -e .</code>) a <code>.env</code> at the repo root therefore shadows<br>the <code>.env</code> in the directory you ran from — and because <code>override=True</code>, it<br>also beats variables you <code>export</code>ed. Symptom: <code>config set</code> appears to do<br>nothing, or the CLI connects to a backend you thought you had overridden.<br>To test against different settings, move the repo <code>.env</code> aside, or set<br>values programmatically after import (<code>cognee.config.set_*</code>). (Under<br><code>python -c</code> the cwd <code>.env</code> does win, because dotenv falls back to the cwd<br>when <code>__main__</code> has no <code>__file__</code> — which is why the same command can<br>behave differently as a script vs. <code>-c</code>.)</li></ul></div>
 </section>
+
 <details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/topoteretes/cognee/tree/main/.agents/skills/cognee-cli">topoteretes/cognee</a></dd>

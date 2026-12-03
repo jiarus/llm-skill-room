@@ -8,7 +8,7 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>AI 图片创作 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=070ead0c71f2">
+<link rel="stylesheet" href="../../assets/styles.css?v=9a633fb6dd96">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
 <script defer src="../../assets/app.js?v=6657266fb0a3"></script>
 </head>
@@ -24,11 +24,12 @@
 <section class="detail-head">
 <h1>AI 图片创作</h1>
 <p class="lede">用文字生成或编辑图片，探索不同的视觉表达。</p>
+<div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>Open-source personal AI assistant &amp; Agent Harness. Plans tasks, runs tools and skills, self-evolves with memory and knowledge. Multi-agent, multi-model, multi-channel. Lightweight, extensible, one-line install.</p><a href="https://github.com/zhayujie/CowAgent/tree/3b2818132d6bfeb9e02b2faee20dba763f383810" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
 
 <div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-image-generation-67e564caea/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-image-generation-67e564caea-3b2818132d6b.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/zhayujie/CowAgent/blob/3b2818132d6bfeb9e02b2faee20dba763f383810/skills/image-generation/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
 
 </section>
-<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="zhayujie/CowAgent" data-star-count="48190" data-chart-mode="detail">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="zhayujie/CowAgent" data-star-count="48191" data-chart-mode="detail">
 <header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>4.8万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="zhayujie/CowAgent GitHub 星标增长曲线">
 <defs><linearGradient id="star-area-8df9118e" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
 <path class="pick-chart-track" d="M78 238H742"/>
@@ -44,6 +45,7 @@
   &quot;error&quot;: &quot;error message&quot;
 }</code></pre><h5>Setup</h5><p>The script needs <strong>at least one</strong> of these API keys (set via <code>env_config</code> or <code>config.json</code>):</p><p><code>OPENAI_API_KEY</code> / <code>GEMINI_API_KEY</code> / <code>ARK_API_KEY</code> / <code>DASHSCOPE_API_KEY</code> / <code>MINIMAX_API_KEY</code> / <code>COWAGENT_API_KEY</code> / <code>LINKAI_API_KEY</code></p><p>Each also has an optional <code>*_API_BASE</code> for custom endpoints. The script automatically picks the first configured backend and falls back to the next if it fails — no need to specify a model.</p><h5>Error Handling</h5><p>If the script returns an error after trying all configured backends, <strong>do NOT retry with the same parameters</strong> — the failure is almost always a configuration issue (wrong API key, unsupported API base). Tell the user to fix it via <code>env_config</code>, then retry.</p><h5>Notes</h5><ul><li>HTTP timeout is 300s — high-resolution generation can take over 200s.</li><li>Omit <code>quality</code> / <code>size</code> to use the defaults (<code>gpt-image-2.6-*</code> uses <code>high</code> quality, other models pick automatically).</li><li>Input images for editing are auto-compressed to ≤ 4MB / longest edge ≤ 4096px.</li></ul></div>
 </section>
+
 <details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/zhayujie/cowagent/tree/3b2818132d6bfeb9e02b2faee20dba763f383810/skills/image-generation">zhayujie/CowAgent</a></dd>
