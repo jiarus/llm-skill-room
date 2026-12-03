@@ -15,6 +15,11 @@ DEFAULT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 MAX_SOURCE_CHARS = 4200
 MAX_DETAIL_CHUNK_CHARS = 2800
 DEFAULT_RUN_LIMIT = 25
+
+
+class DailyQuotaExceeded(RuntimeError):
+    """Cloudflare has exhausted its daily free Workers AI allocation."""
+
 PRIORITY_DETAIL_KEYS = {"obra/superpowers::skills/brainstorming", "emilkowalski/skills::skills/animate-expo"}
 
 
@@ -274,6 +279,15 @@ def translate(item, api_token, account_id, mode="summary", detail_chunk=""):
                 print(f"Translation skipped for {item['repo']}: model response had no usable {label}")
             return parsed
         except HTTPError as error:
+            if error.code == 429:
+                try:
+                    errors = json.loads(error.read()).get("errors") or []
+                    error_code = errors[0].get("code") if errors else None
+                except (ValueError, AttributeError):
+                    error_code = None
+                if error_code == 3036:
+                    raise DailyQuotaExceeded from error
+                print(f"Cloudflare returned HTTP 429 (error code {error_code or 'unknown'})")
             if error.code not in {429, 500, 502, 503, 504} or attempt == 2:
                 print(f"Translation skipped for {item['repo']}: API returned HTTP {error.code}")
                 return None
@@ -389,7 +403,11 @@ def main():
     if api_token and account_id:
         for mode, key, index, item, chunk in tasks[:run_limit]:
             attempted += 1
-            result = translate(item, api_token, account_id, mode=mode, detail_chunk=chunk)
+            try:
+                result = translate(item, api_token, account_id, mode=mode, detail_chunk=chunk)
+            except DailyQuotaExceeded:
+                print("Cloudflare daily free allocation exhausted; remaining translations will retry in the next scheduled run.")
+                break
             if result:
                 entry = entries[key]
                 if mode == "details":
