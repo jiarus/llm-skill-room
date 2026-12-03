@@ -382,7 +382,9 @@ def project_readme_section(skill):
         label = "中文简介"
         heading = "了解这个项目"
         intro = chinese_summary(repo, skill.get("repo_intro_zh"), skill.get("summary_zh"), skill.get("summary"), skill.get("repo_description"))
-        body = f'<p>{escape(intro)}</p>' if intro else '<p>查看作者的项目说明，了解技能用途和使用方法。</p>'
+        if not any("\u3400" <= char <= "\u9fff" for char in intro):
+            intro = "作者暂未提供中文项目简介，可查看原文了解用途和使用方法。"
+        body = f'<p>{escape(intro)}</p>'
     return f'''<section class="panel skill-docs project-readme" aria-labelledby="project-readme-title">
 <header><div><p class="eyebrow">{label}</p><h2 id="project-readme-title">{heading}</h2></div>{source_link}</header>
 <div class="skill-doc-body">{body}</div>

@@ -393,9 +393,8 @@ def main():
         entries[key] = entry
 
     detail_tasks.sort(key=lambda task: (task[0], task[1], task[2]))
-    tasks = [("details", key, index, item, chunk) for _, key, index, item, chunk in detail_tasks if key in PRIORITY_DETAIL_KEYS]
-    tasks.extend(("summary", key, None, item, "") for key, item in summary_tasks)
-    tasks.extend(("details", key, index, item, chunk) for _, key, index, item, chunk in detail_tasks if key not in PRIORITY_DETAIL_KEYS)
+    # Detail pages now use the author’s Chinese README; only translate catalog summaries.
+    tasks = [("summary", key, None, item, "") for key, item in summary_tasks]
 
     translated_summaries = 0
     translated_details = 0
