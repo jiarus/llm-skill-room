@@ -719,7 +719,7 @@ def detail(skill):
 </div>"""
 
 
-def imported_detail(skill):
+def imported_detail(skill, siblings=()):
     title = escape(localized_title(skill.get("repo"), skill.get("title_zh") or skill["title"]))
     summary = escape(chinese_summary(skill.get("repo"), skill.get("summary_zh"), skill.get("summary")))
     url = escape(skill["url"], quote=True)
@@ -732,18 +732,38 @@ def imported_detail(skill):
     source_filter = f'../../catalog/?repo={quote(skill["repo"].lower(), safe="")}'
     reason = f'<p>{escape(skill["link_reason"])}</p>' if skill.get("link_reason") else ""
     chart = star_chart(skill["repo"], skill.get("stars"), "detail")
+    project_about = ""
+    if skill.get("repo_description"):
+        project_url = f"https://github.com/{skill['repo']}/tree/{skill['commit']}" if skill.get("commit") else f"https://github.com/{skill['repo']}"
+        project_about = (
+            '<div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p>'
+            f'<p>{escape(skill["repo_description"])}</p>'
+            f'<a href="{escape(project_url, quote=True)}" target="_blank" rel="noopener">查看完整项目 ↗</a></div>'
+        )
+    others = sorted((item for item in siblings if item["id"] != skill["id"]), key=lambda item: item["name"].casefold())
+    related = ""
+    if others:
+        links = "".join(
+            f'<li><a href="../{escape(item["id"], quote=True)}/">'
+            f'{escape(localized_title(item.get("repo"), item.get("title_zh") or item["title"]))}</a></li>'
+            for item in others
+        )
+        related = (f'<details class="panel related-skills"><summary>同仓库的其他技能 <span>{len(others)} 个</span></summary>'
+                   f'<ul>{links}</ul></details>')
     return f"""
 <div class="wrap narrow content-page">
 <a class="back" href="{source_filter}">浏览同仓库技能</a>
 <section class="detail-head">
 <h1>{title}</h1>
 <p class="lede">{summary}</p>
+{project_about}
 {reason}
 <div class="detail-actions">{skill_copy_button(skill)}{download}{share_links}</div>
 
 </section>
 <section class="panel detail-trend">{chart}</section>
 {skill_details_section(skill)}
+{related}
 <details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="{url}">{escape(skill["repo"])}</a></dd>
@@ -836,6 +856,7 @@ def catalog_skills(trend, imported_state, featured_ids=()):
                 skill[field] = source[field]
         skill["stars"] = source.get("stars")
         skill["repo_updated_at"] = source.get("repo_updated_at") or skill.get("repo_updated_at", "")
+        skill["repo_description"] = source.get("repo_description") or skill.get("repo_description", "")
         skills.append(skill)
         included_ids.add(skill["id"])
 
@@ -882,8 +903,12 @@ def main():
     write("index.html", page(BRAND, "./", homepage(skills, trend, imported_state, featured_ids), "home"))
     write("catalog/index.html", page(f"技能库 · {BRAND}", "../", catalog(skills), "catalog"))
     matches = []
+    by_repo = {}
     for skill in skills:
-        content = imported_detail(skill) if skill.get("imported") else detail(skill)
+        if skill.get("repo"):
+            by_repo.setdefault(skill["repo"].casefold(), []).append(skill)
+    for skill in skills:
+        content = imported_detail(skill, by_repo.get(skill.get("repo", "").casefold(), [])) if skill.get("imported") else detail(skill)
         page_title = localized_title(skill.get("repo"), skill.get("title_zh") or skill.get("title") or skill.get("name", "AI Skill"))
         page_summary = chinese_summary(skill.get("repo"), skill.get("summary_zh"), skill.get("summary", ""))
         write(f"skills/{skill['id']}/index.html", page(f"{page_title} · {BRAND}", "../../", content, description=page_summary))

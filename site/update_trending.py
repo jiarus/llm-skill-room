@@ -110,6 +110,9 @@ def candidate(repo):
 
     selected = PREFERRED.get(name)
     if selected not in paths:
+        main_skill = f"skills/{repo['name']}/SKILL.md".casefold()
+        selected = next((path for path in paths if path.casefold() == main_skill), None)
+    if selected not in paths:
         selected = min(paths, key=lambda path: (path != "SKILL.md", not path.startswith("skills/"), path.count("/"), path.casefold()))
     folder = selected.rsplit("/", 1)[0] if "/" in selected else ""
     skill_name = folder.rsplit("/", 1)[-1] if folder else repo["name"]
@@ -137,7 +140,8 @@ def candidate(repo):
     declared_name = fields.get("name", "")
     if SKILL_NAME.fullmatch(declared_name):
         skill_name = declared_name
-    description = fields.get("description", "") or repo.get("description") or ""
+    summary = fields.get("summary", "").strip()
+    description = (summary if summary and summary[0] not in ">|" else fields.get("description", "")) or repo.get("description") or ""
     detail_lines = lines
     if detail_lines and detail_lines[0].strip() == "---":
         end_frontmatter = next((index for index, line in enumerate(detail_lines[1:], 1) if line.strip() == "---"), None)
@@ -154,6 +158,7 @@ def candidate(repo):
         "name": skill_name[:64],
         "title": (heading or skill_name.replace("-", " ").title())[:100],
         "description": " ".join(description.split())[:220],
+        "repo_description": " ".join((repo.get("description") or "").split())[:300],
         "details": details,
         "url": f"https://github.com/{name}/{destination}/{quote(branch, safe='')}/{quote(source)}",
         "path": folder,

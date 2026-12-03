@@ -170,7 +170,9 @@ def metadata(content, fallback):
                 key, value = line.split(":", 1)
                 fields[key] = value.strip().strip("\"'")
     title = next((line[2:].strip() for line in lines if line.startswith("# ") and line[2:].strip()), fallback)
-    summary = " ".join(fields.get("description", "").split())
+    summary = " ".join(fields.get("summary", "").split())
+    if not summary or summary[0] in ">|":
+        summary = " ".join(fields.get("description", "").split())
     if not summary or summary[0] in ">|":
         summary = "查看 GitHub 上的技能说明、依赖和适用场景。"
     name = fields.get("name", "")
@@ -268,7 +270,8 @@ def import_source(url, previous, existing, curated, budget):
     if commit == previous.get("commit") and set(previous["ids"]) <= (existing.keys() | curated.keys()):
         stars = data["stargazers_count"]
         refreshed = {
-            skill_id: {**existing[skill_id], "stars": stars, "repo_updated_at": data.get("pushed_at", "")}
+            skill_id: {**existing[skill_id], "stars": stars, "repo_updated_at": data.get("pushed_at", ""),
+                       "repo_description": " ".join((data.get("description") or "").split())[:300]}
             for skill_id in previous["ids"] if skill_id in existing
         }
         return {**previous, "stars": stars}, refreshed, {}
@@ -312,6 +315,7 @@ def import_source(url, previous, existing, curated, budget):
                 "commit": commit, "license": license_name, "url": url_at_commit,
                 "default_branch": data["default_branch"], "stars": data["stargazers_count"],
                 "repo_updated_at": data.get("pushed_at", ""),
+                "repo_description": " ".join((data.get("description") or "").split())[:300],
             }
             if license_name:
                 package = mirror_bytes(archive, entries, folder, name, included, url_at_commit)
