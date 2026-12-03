@@ -517,7 +517,6 @@ def home_recommendations(skills, imported_state, featured_ids):
         })
         seen.add(skill["id"])
 
-    repo_info = {item.get("repo", "").casefold(): item for item in trend.get("candidates", [])}
     pinned_ids = {
         skill_id
         for source in imported_state.get("sources", {}).values()
@@ -865,6 +864,7 @@ def catalog_skills(trend, imported_state, featured_ids=()):
         skills.append(skill)
         included_ids.add(skill["id"])
 
+    repo_info = {item.get("repo", "").casefold(): item for item in trend.get("candidates", [])}
     pinned_ids = {
         skill_id
         for source in imported_state.get("sources", {}).values()
