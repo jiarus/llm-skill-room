@@ -181,9 +181,10 @@
       "ids": [
         "github-image-generation-67e564caea"
       ],
-      "checked": "2026-12-03T06:46Z",
+      "checked": "2026-12-03T07:02Z",
       "pinned": true,
-      "automatic": true
+      "automatic": true,
+      "stars": 48190
     },
     "https://github.com/librechat-ai/librechat/tree/main/.claude/skills/codebase-design": {
       "commit": "bb99552a252732dc4f50f37eff037982c0a7e0ba",
@@ -364,10 +365,10 @@
       "ids": [
         "github-baoyu-article-illustrator-f07e0ddc5d"
       ],
-      "checked": "2026-12-03T06:46Z",
+      "checked": "2026-12-03T07:02Z",
       "pinned": true,
       "automatic": true,
-      "stars": 28175
+      "stars": 28176
     },
     "https://github.com/titanwings/distilly/blob/dot-skill/SKILL.md": {
       "commit": "0afc45c29c360ba7bc8260f1bb0bf34e9155f4fa",
@@ -399,104 +400,101 @@
       "automatic": true
     },
     "https://github.com/google/elephant-goldfish-model/tree/main/skills/egm-bootstrap": {
-      "commit": "a05c9c7c53e92188ba2c10f8f63a59eab19a2572",
+      "commit": "41e31c5b748f8cfabd3a4c8030c2a5c6b8dbffaf",
       "ids": [
         "github-egm-bootstrap-e4aa84c2d6"
       ],
-      "checked": "2026-12-02T10:27Z",
+      "checked": "2026-12-03T07:02Z",
       "pinned": false,
-      "automatic": true,
-      "stars": 24486
+      "automatic": true
     },
     "https://github.com/kkkkhazix/khazix-skills/tree/main/aihot": {
       "commit": "76fc0f8e8245b40a809d8eed89b27f04cbcf81bb",
       "ids": [
         "github-aihot-7fc080c9a4"
       ],
-      "checked": "2026-12-02T10:27Z",
+      "checked": "2026-12-03T07:02Z",
       "pinned": false,
       "automatic": true,
-      "stars": 22753
+      "stars": 22778
     },
     "https://github.com/eclipse-theia/theia/tree/master/.agents/skills/update-default-models": {
       "commit": "cc6b386dc4eeab2348ce11da5b82007460eb5918",
       "ids": [
         "github-update-default-models-6cd960e334"
       ],
-      "checked": "2026-12-02T11:05Z",
+      "checked": "2026-12-03T07:02Z",
       "pinned": false,
       "automatic": true,
-      "stars": 21800
+      "stars": 21802
     },
     "https://github.com/teng-lin/notebooklm-py/blob/main/SKILL.md": {
-      "commit": "159414513d6ce2bfcc22401b3f7c3ab9e7d9ccc1",
+      "commit": "d6344c73fe2daa9922e5b30bd2d8efeaec29cf56",
       "ids": [
         "github-notebooklm-ac63544574"
       ],
-      "checked": "2026-12-02T11:05Z",
+      "checked": "2026-12-03T07:02Z",
       "pinned": false,
-      "automatic": true,
-      "stars": 20457
+      "automatic": true
     },
     "https://github.com/wanshuiyin/auto-claude-code-research-in-sleep/tree/main/skills/ablation-planner": {
       "commit": "ae2e4ae49d12ed8cce01f4927c43c7ade97271df",
       "ids": [
         "github-ablation-planner-9a500e647d"
       ],
-      "checked": "2026-12-02T11:05Z",
+      "checked": "2026-12-03T07:02Z",
       "pinned": false,
       "automatic": true,
-      "stars": 20294
+      "stars": 20350
     },
     "https://github.com/tanweai/pua/tree/main/skills/ding": {
       "commit": "e6e6cd237ad17750d179674bff52f8184abea8fd",
       "ids": [
         "github-ding-6a4e7fd590"
       ],
-      "checked": "2026-12-02T11:05Z",
+      "checked": "2026-12-03T07:02Z",
       "pinned": false,
       "automatic": true,
-      "stars": 19918
+      "stars": 19921
     },
     "https://github.com/microsoft/skillopt/tree/main/plugins/openclaw": {
-      "commit": "8e17c253209a834be2adf89119bea7ec571f36fe",
+      "commit": "1729976294d07511131d391063da5fce22353d60",
       "ids": [
         "github-skillopt-sleep-2c71080c3a"
       ],
-      "checked": "2026-12-02T11:05Z",
+      "checked": "2026-12-03T07:02Z",
       "pinned": false,
-      "automatic": true,
-      "stars": 19505
+      "automatic": true
     },
     "https://github.com/greensock/gsap-skills/tree/main/skills/gsap-core": {
       "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
       "ids": [
         "github-gsap-core-564abd3322"
       ],
-      "checked": "2026-12-02T11:05Z",
+      "checked": "2026-12-03T07:02Z",
       "pinned": false,
       "automatic": true,
-      "stars": 19412
+      "stars": 19466
     },
     "https://github.com/muratcankoylan/agent-skills-for-context-engineering/blob/main/SKILL.md": {
       "commit": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
       "ids": [
         "github-context-engineering-collection-c4f1e735c4"
       ],
-      "checked": "2026-12-02T11:05Z",
+      "checked": "2026-12-03T07:02Z",
       "pinned": false,
       "automatic": true,
-      "stars": 18472
+      "stars": 18479
     },
     "https://github.com/larksuite/cli/tree/main/skills/lark-approval": {
       "commit": "c5fbf1a52df77d5cb9cac2b1501770b2fb9af7d2",
       "ids": [
         "github-lark-approval-132c6f6fae"
       ],
-      "checked": "2026-12-02T11:05Z",
+      "checked": "2026-12-03T07:02Z",
       "pinned": false,
       "automatic": true,
-      "stars": 18272
+      "stars": 18281
     },
     "https://github.com/dreammis/social-auto-upload/tree/main/skills/alipay-upload": {
       "commit": "ea113097bd14956975129f0008ecccd221d02218",
@@ -593,10 +591,10 @@
       "ids": [
         "github-ai-behavior-trees-utility-ai-b2b4fb8590"
       ],
-      "checked": "2026-12-02T10:27Z",
+      "checked": "2026-12-03T07:02Z",
       "pinned": false,
       "automatic": true,
-      "stars": 12805
+      "stars": 12989
     },
     "https://github.com/nanocoai/nanoclaw/tree/main/.claude/skills/add-anydoc": {
       "commit": "2867883a4b4b09f72614a620318d213542c50c50",
@@ -622,7 +620,7 @@
       "ids": [
         "github-odyssey-skill-2193abb110"
       ],
-      "checked": "2026-12-03T06:46Z",
+      "checked": "2026-12-03T07:02Z",
       "pinned": true,
       "automatic": false,
       "stars": 45
@@ -632,17 +630,17 @@
       "ids": [
         "github-humanizer-zh-0869d4eb32"
       ],
-      "checked": "2026-12-03T06:46Z",
+      "checked": "2026-12-03T07:02Z",
       "pinned": true,
       "automatic": false,
-      "stars": 24264
+      "stars": 24266
     },
     "https://github.com/kangarooking/cangjie-skill": {
       "commit": "a28de55ba881b9928956a55048f743f7a9e3b23e",
       "ids": [
         "github-cangjie-skill-ec854c467e"
       ],
-      "checked": "2026-12-03T06:46Z",
+      "checked": "2026-12-03T07:02Z",
       "pinned": true,
       "automatic": false,
       "stars": 13520
@@ -652,10 +650,10 @@
       "ids": [
         "github-guizang-ppt-skill-b843ea430f"
       ],
-      "checked": "2026-12-03T06:46Z",
+      "checked": "2026-12-03T07:02Z",
       "pinned": true,
       "automatic": false,
-      "stars": 30798
+      "stars": 30799
     },
     "https://github.com/garrytan/gstack/blob/main/SKILL.md": {
       "commit": "10de133db5a483dbc6210b586a8cc7bdd4272437",
@@ -1127,10 +1125,12 @@
       "license": "MIT",
       "url": "https://github.com/zhayujie/cowagent/tree/3b2818132d6bfeb9e02b2faee20dba763f383810/skills/image-generation",
       "default_branch": "master",
-      "stars": 48189,
+      "stars": 48190,
       "archive": "github-image-generation-67e564caea-3b2818132d6b.zip",
       "title_zh": "图像生成",
-      "summary_zh": "使用AI模型生成或编辑图像，支持多种模型和参数"
+      "summary_zh": "使用AI模型生成或编辑图像，支持多种模型和参数",
+      "repo_updated_at": "2026-12-03T04:29:35Z",
+      "added_at": "2026-12-03T07:02Z"
     },
     "github-codebase-design-b41ee653a6": {
       "id": "github-codebase-design-b41ee653a6",
@@ -1359,10 +1359,12 @@
       "license": null,
       "url": "https://github.com/op7418/guizang-ppt-skill/tree/93d21bf4a73a851907a6eb00acbf30618236667a",
       "default_branch": "main",
-      "stars": 30798,
+      "stars": 30799,
       "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
       "title_zh": "网页PPT生成",
-      "summary_zh": "生成单文件HTML的横向翻页PPT，提供两种风格：电子杂志和瑞士国际主义"
+      "summary_zh": "生成单文件HTML的横向翻页PPT，提供两种风格：电子杂志和瑞士国际主义",
+      "repo_updated_at": "2026-10-30T12:45:28Z",
+      "added_at": "2026-12-03T07:02Z"
     },
     "github-anatomy-6e706ecb26": {
       "id": "github-anatomy-6e706ecb26",
@@ -1445,9 +1447,11 @@
       "url": "https://github.com/jimliu/baoyu-skills/tree/bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c/skills/baoyu-article-illustrator",
       "default_branch": "main",
       "archive": "github-baoyu-article-illustrator-f07e0ddc5d-bf1ff076e25f.zip",
-      "stars": 28175,
+      "stars": 28176,
       "title_zh": "文章插图生成",
-      "summary_zh": "分析文章结构，生成插图，适合需要为文章添加视觉辅助的用户"
+      "summary_zh": "分析文章结构，生成插图，适合需要为文章添加视觉辅助的用户",
+      "repo_updated_at": "2026-11-20T05:47:41Z",
+      "added_at": "2026-12-03T07:02Z"
     },
     "github-distilly-17afd3fa08": {
       "id": "github-distilly-17afd3fa08",
@@ -1504,12 +1508,14 @@
       "repo": "google/elephant-goldfish-model",
       "path": "skills/egm-bootstrap",
       "ref": "",
-      "commit": "a05c9c7c53e92188ba2c10f8f63a59eab19a2572",
+      "commit": "41e31c5b748f8cfabd3a4c8030c2a5c6b8dbffaf",
       "license": "Apache-2.0",
-      "url": "https://github.com/google/elephant-goldfish-model/tree/a05c9c7c53e92188ba2c10f8f63a59eab19a2572/skills/egm-bootstrap",
+      "url": "https://github.com/google/elephant-goldfish-model/tree/41e31c5b748f8cfabd3a4c8030c2a5c6b8dbffaf/skills/egm-bootstrap",
       "default_branch": "main",
-      "stars": 24486,
-      "archive": "github-egm-bootstrap-e4aa84c2d6-a05c9c7c53e9.zip",
+      "stars": 24630,
+      "repo_updated_at": "2026-12-03T04:40:17Z",
+      "archive": "github-egm-bootstrap-e4aa84c2d6-41e31c5b748f.zip",
+      "added_at": "2026-12-03T07:02Z",
       "title_zh": "自动创建和更新README文件",
       "summary_zh": "自动创建和更新项目目录下的README文件，支持多种编程语言和框架"
     },
@@ -1526,9 +1532,11 @@
       "url": "https://github.com/kkkkhazix/khazix-skills/tree/76fc0f8e8245b40a809d8eed89b27f04cbcf81bb/aihot",
       "default_branch": "main",
       "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
-      "stars": 22753,
+      "stars": 22778,
       "title_zh": "AI资讯查询",
-      "summary_zh": "实时查询AI新闻和动态"
+      "summary_zh": "实时查询AI新闻和动态",
+      "repo_updated_at": "2026-11-18T12:51:25Z",
+      "added_at": "2026-12-03T07:02Z"
     },
     "github-update-default-models-6cd960e334": {
       "id": "github-update-default-models-6cd960e334",
@@ -1543,9 +1551,11 @@
       "url": "https://github.com/eclipse-theia/theia/tree/cc6b386dc4eeab2348ce11da5b82007460eb5918/.agents/skills/update-default-models",
       "default_branch": "master",
       "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
-      "stars": 21800,
+      "stars": 21802,
       "title_zh": "更新默认模型",
-      "summary_zh": "更新Theia语言模型的默认模型和能力表"
+      "summary_zh": "更新Theia语言模型的默认模型和能力表",
+      "repo_updated_at": "2026-12-03T00:28:00Z",
+      "added_at": "2026-12-03T07:02Z"
     },
     "github-notebooklm-ac63544574": {
       "id": "github-notebooklm-ac63544574",
@@ -1555,12 +1565,14 @@
       "repo": "teng-lin/notebooklm-py",
       "path": "",
       "ref": "",
-      "commit": "159414513d6ce2bfcc22401b3f7c3ab9e7d9ccc1",
+      "commit": "d6344c73fe2daa9922e5b30bd2d8efeaec29cf56",
       "license": "MIT",
-      "url": "https://github.com/teng-lin/notebooklm-py/tree/159414513d6ce2bfcc22401b3f7c3ab9e7d9ccc1",
+      "url": "https://github.com/teng-lin/notebooklm-py/tree/d6344c73fe2daa9922e5b30bd2d8efeaec29cf56",
       "default_branch": "main",
-      "archive": "github-notebooklm-ac63544574-159414513d6c.zip",
-      "stars": 20457,
+      "stars": 20467,
+      "repo_updated_at": "2026-12-03T00:46:30Z",
+      "archive": "github-notebooklm-ac63544574-d6344c73fe2d.zip",
+      "added_at": "2026-12-03T07:02Z",
       "title_zh": "Gemini Notebook 自动化",
       "summary_zh": "通过命令行或Python API安装、认证、故障排除和操作Gemini Notebook，用于笔记本和源管理、对话和研究、生成文物等"
     },
@@ -1576,10 +1588,12 @@
       "license": "MIT",
       "url": "https://github.com/wanshuiyin/auto-claude-code-research-in-sleep/tree/ae2e4ae49d12ed8cce01f4927c43c7ade97271df/skills/ablation-planner",
       "default_branch": "main",
-      "stars": 20294,
+      "stars": 20350,
       "archive": "github-ablation-planner-9a500e647d-ae2e4ae49d12.zip",
       "title_zh": "消融研究规划",
-      "summary_zh": "系统设计消融研究以回答审稿人可能提出的问题"
+      "summary_zh": "系统设计消融研究以回答审稿人可能提出的问题",
+      "repo_updated_at": "2026-12-02T05:04:44Z",
+      "added_at": "2026-12-03T07:02Z"
     },
     "github-ding-6a4e7fd590": {
       "id": "github-ding-6a4e7fd590",
@@ -1594,9 +1608,11 @@
       "url": "https://github.com/tanweai/pua/tree/e6e6cd237ad17750d179674bff52f8184abea8fd/skills/ding",
       "default_branch": "main",
       "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
-      "stars": 19918,
+      "stars": 19921,
       "title_zh": "📌 钉内/钉外味 — 置身钉内/钉外提醒 Agent",
-      "summary_zh": "Use for Ding-style (钉内/钉外) workplace reminders rooted in the 7.5万字 essay 《置身钉内》 and VP response 《置身钉外》. Triggers include: 钉味, 钉内, 钉外, 无招, 老板体感, 周报, 口径, 每日一包, 薛定谔的用户, 病态敏捷, 已读恐怖主义, 望舒行动, 全景监狱, 温室数据, 发心, 捆柴, 手感, 做错事, 打工人提醒"
+      "summary_zh": "Use for Ding-style (钉内/钉外) workplace reminders rooted in the 7.5万字 essay 《置身钉内》 and VP response 《置身钉外》. Triggers include: 钉味, 钉内, 钉外, 无招, 老板体感, 周报, 口径, 每日一包, 薛定谔的用户, 病态敏捷, 已读恐怖主义, 望舒行动, 全景监狱, 温室数据, 发心, 捆柴, 手感, 做错事, 打工人提醒",
+      "repo_updated_at": "2026-09-09T10:28:14Z",
+      "added_at": "2026-12-03T07:02Z"
     },
     "github-skillopt-sleep-2c71080c3a": {
       "id": "github-skillopt-sleep-2c71080c3a",
@@ -1606,12 +1622,14 @@
       "repo": "microsoft/SkillOpt",
       "path": "plugins/openclaw",
       "ref": "",
-      "commit": "8e17c253209a834be2adf89119bea7ec571f36fe",
+      "commit": "1729976294d07511131d391063da5fce22353d60",
       "license": "MIT",
-      "url": "https://github.com/microsoft/skillopt/tree/8e17c253209a834be2adf89119bea7ec571f36fe/plugins/openclaw",
+      "url": "https://github.com/microsoft/skillopt/tree/1729976294d07511131d391063da5fce22353d60/plugins/openclaw",
       "default_branch": "main",
-      "stars": 19505,
-      "archive": "github-skillopt-sleep-2c71080c3a-8e17c253209a.zip",
+      "stars": 19535,
+      "repo_updated_at": "2026-12-02T18:58:58Z",
+      "archive": "github-skillopt-sleep-2c71080c3a-1729976294d0.zip",
+      "added_at": "2026-12-03T07:02Z",
       "title_zh": "SkillOpt-Sleep OpenClaw 参考适配",
       "summary_zh": "提供 SkillOpt-Sleep 与 OpenClaw 的参考适配，用于学习或移植 DeepSeek 包装器"
     },
@@ -1628,9 +1646,11 @@
       "url": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-core",
       "default_branch": "main",
       "archive": "github-gsap-core-564abd3322-aed9cfd32777.zip",
-      "stars": 19412,
+      "stars": 19466,
       "title_zh": "GSAP Core 动画库",
-      "summary_zh": "用于创建复杂动画和交互的 JavaScript 库"
+      "summary_zh": "用于创建复杂动画和交互的 JavaScript 库",
+      "repo_updated_at": "2026-07-29T17:36:08Z",
+      "added_at": "2026-12-03T07:02Z"
     },
     "github-context-engineering-collection-c4f1e735c4": {
       "id": "github-context-engineering-collection-c4f1e735c4",
@@ -1645,9 +1665,11 @@
       "url": "https://github.com/muratcankoylan/agent-skills-for-context-engineering/tree/9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
       "default_branch": "main",
       "link_reason": "这个技能包的文件结构或大小超出镜像范围。",
-      "stars": 18472,
+      "stars": 18479,
       "title_zh": "上下文工程技能",
-      "summary_zh": "用于构建和优化生产级AI代理系统的上下文工程技能集合"
+      "summary_zh": "用于构建和优化生产级AI代理系统的上下文工程技能集合",
+      "repo_updated_at": "2026-11-27T00:05:25Z",
+      "added_at": "2026-12-03T07:02Z"
     },
     "github-lark-approval-132c6f6fae": {
       "id": "github-lark-approval-132c6f6fae",
@@ -1662,7 +1684,9 @@
       "url": "https://github.com/larksuite/cli/tree/c5fbf1a52df77d5cb9cac2b1501770b2fb9af7d2/skills/lark-approval",
       "default_branch": "main",
       "archive": "github-lark-approval-132c6f6fae-c5fbf1a52df7.zip",
-      "stars": 18272
+      "stars": 18281,
+      "repo_updated_at": "2026-12-02T09:47:49Z",
+      "added_at": "2026-12-03T07:02Z"
     },
     "github-alipay-upload-19a3901fb0": {
       "id": "github-alipay-upload-19a3901fb0",
@@ -1779,7 +1803,9 @@
       "stars": 13520,
       "link_reason": "这个技能包的文件结构或大小超出镜像范围。",
       "title_zh": "cangjie-skill — 把一本书蒸馏成一组可执行 skills 的元 skill",
-      "summary_zh": "Distill a book, long-video transcript, podcast, course, or interview into a coherent set of executable skills. Use when the user asks to \"拆书\" / \"蒸馏一本书\" / \"把 XX 书做成 skill\" / \"把这个视频/播客/课程蒸馏成 skill\" / \"turn a book or video"
+      "summary_zh": "Distill a book, long-video transcript, podcast, course, or interview into a coherent set of executable skills. Use when the user asks to \"拆书\" / \"蒸馏一本书\" / \"把 XX 书做成 skill\" / \"把这个视频/播客/课程蒸馏成 skill\" / \"turn a book or video",
+      "repo_updated_at": "2026-10-02T03:17:52Z",
+      "added_at": "2026-12-03T07:02Z"
     },
     "github-afk-1c4a8ae569": {
       "id": "github-afk-1c4a8ae569",
@@ -1828,7 +1854,9 @@
       "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/ai-behavior-trees-utility-ai",
       "default_branch": "main",
       "archive": "github-ai-behavior-trees-utility-ai-b2b4fb8590-93d39af18706.zip",
-      "stars": 12805
+      "stars": 12989,
+      "repo_updated_at": "2026-11-30T08:07:53Z",
+      "added_at": "2026-12-03T07:02Z"
     },
     "github-add-anydoc-5bdf96f116": {
       "id": "github-add-anydoc-5bdf96f116",
@@ -1879,7 +1907,9 @@
       "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
       "stars": 45,
       "title_zh": "奥德赛 Skill",
-      "summary_zh": "提供人生决策参考和建议"
+      "summary_zh": "提供人生决策参考和建议",
+      "repo_updated_at": "2026-06-11T06:35:33Z",
+      "added_at": "2026-12-03T07:02Z"
     },
     "github-humanizer-zh-0869d4eb32": {
       "id": "github-humanizer-zh-0869d4eb32",
@@ -1894,7 +1924,9 @@
       "url": "https://github.com/op7418/humanizer-zh/tree/f4518a8eab97b8bfebc66a89d34320a89bef6930",
       "default_branch": "main",
       "archive": "github-humanizer-zh-0869d4eb32-f4518a8eab97.zip",
-      "stars": 24264
+      "stars": 24266,
+      "repo_updated_at": "2026-09-23T02:24:28Z",
+      "added_at": "2026-12-03T07:02Z"
     },
     "github-gstack-866116d917": {
       "id": "github-gstack-866116d917",
