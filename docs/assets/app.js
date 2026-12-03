@@ -611,7 +611,8 @@ try {
 }
 function drawRandomSkills() {
   if (!randomList || randomSkills.length === 0) return;
-  const shuffled = [...randomSkills];
+  const chineseSkills = randomSkills.filter((skill) => /[\u3400-\u9fff]/u.test(skill.summary));
+  const shuffled = [...(chineseSkills.length >= 3 ? chineseSkills : randomSkills)];
   for (let index = shuffled.length - 1; index > 0; index--) {
     const other = Math.floor(Math.random() * (index + 1));
     [shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]];
@@ -626,16 +627,18 @@ function drawRandomSkills() {
     category.textContent = skill.category;
     const summary = document.createElement("p");
     summary.textContent = skill.summary;
-    link.append(heading, category, summary);
+    link.append(category, heading, summary);
     item.append(link);
     return item;
   }));
+  const firstDraw = randomResults.hidden;
   randomResults.hidden = false;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  randomResults.scrollIntoView({behavior: reducedMotion ? "auto" : "smooth", block: "nearest"});
+  if (firstDraw) {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    randomResults.scrollIntoView({behavior: reducedMotion ? "auto" : "smooth", block: "nearest"});
+  }
 }
-document.querySelectorAll("[data-random-pick], [data-random-again]")
-  .forEach((button) => button.addEventListener("click", drawRandomSkills));
+document.querySelector("[data-random-pick]")?.addEventListener("click", drawRandomSkills);
 
 const starHistoryCharts = [...document.querySelectorAll("[data-star-history]")];
 const svgNamespace = "http://www.w3.org/2000/svg";

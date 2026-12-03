@@ -656,11 +656,10 @@ def catalog(skills):
 <button class="button button-primary" type="submit">搜索</button></div>
 </form>
 <section class="catalog-discovery" aria-label="随机发现技能">
-<div><p class="eyebrow">灵感发现</p><h2>不知道选哪个？</h2></div>
+<p class="eyebrow">灵感发现</p>
 <button class="random-button" type="button" data-random-pick>手气不错 <span aria-hidden="true">✳</span></button>
 </section>
-<section id="random-results" class="random-results catalog-random-results" aria-labelledby="random-heading" aria-live="polite" hidden>
-<header><h3 id="random-heading">这次抽到</h3><button type="button" data-random-again>再抽一次</button></header>
+<section id="random-results" class="random-results catalog-random-results" aria-label="随机推荐的技能" aria-live="polite" hidden>
 <ul data-random-list></ul>
 </section>
 <script id="random-skill-data" type="application/json">{random_skill_data(skills)}</script>
