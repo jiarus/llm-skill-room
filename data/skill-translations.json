@@ -1692,7 +1692,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "HTTP/2头部伪装",
+      "summary_zh": "伪装HTTP/2头部以匹配真实浏览器",
+      "summary_fingerprint": "0ecab7d59011d34efc770d0d3596d21de50f42620f05bed05d57c0427f2257f4"
     },
     "uphiago/recon-skills::recon/humanize-automation": {
       "fingerprint": "165ce538097381a70e8daee926325448c33d6c0ede10b9208b855873b230d54d",
@@ -1702,7 +1705,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "模拟人类行为的自动化",
+      "summary_zh": "使自动化交互更像人类行为，绕过行为检测",
+      "summary_fingerprint": "b59b326d720415ba4e81444601abb2b2f4a77cfc9709560e5af9edebfc74f710"
     },
     "uphiago/recon-skills::recon/iot-camera-recon": {
       "fingerprint": "828c9270a1191f60c9ae92f03d045afe0da6153ae709dd46bcb94435bde39163",
@@ -1712,7 +1718,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "IoT 摄像头侦查技能",
+      "summary_zh": "评估 IP 摄像头的 RTSP、ONVIF 和 Axis 配置漏洞",
+      "summary_fingerprint": "5ad3c55908a979678c5039f9d932114a590a083611aecc017bbe139b07abf996"
     },
     "uphiago/recon-skills::recon/js-secrets-extraction": {
       "fingerprint": "daab5437333cb3586a725f29a2b1d265c0e8d70bd012fd5ca4829c5e7615ae55",
@@ -1723,7 +1732,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "JS 包和源码映射分析",
+      "summary_zh": "分析 JS 包和源码映射以提取硬编码的秘密、API 密钥和内部端点",
+      "summary_fingerprint": "b9b20cbd062ff9b47f2602c52d938c3d1251c11f5559e47ba60d79e4a0dc412c"
     },
     "uphiago/recon-skills::recon/jwt-attack": {
       "fingerprint": "2a2e99b76e07b6210a6d02d6ce461ae83dc896337ac36d97a16abbfe0622856e",
@@ -1733,7 +1745,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "JWT攻击技能",
+      "summary_zh": "用于解码、伪造和暴力破解JWT令牌，适用于Bearer认证头部可见的场景",
+      "summary_fingerprint": "a80338e4f8bdfcead642f5c0f345605c879040e670be803b972c2e9f9a836a6b"
     },
     "uphiago/recon-skills::recon/origin-ip-discovery": {
       "fingerprint": "d88fa457f35867388efc9abbe666108760bd8be06406e64698e13f584ed2f207",
@@ -1742,7 +1757,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "发现原始IP",
+      "summary_zh": "通过favicon哈希、DNS历史和SSL证书发现CDN/WAF后面的原始IP",
+      "summary_fingerprint": "f0138461bfd75d45586a177829d7d5ce998b2c9c38c1e96f94e48d0a53adcbd3"
     },
     "uphiago/recon-skills::recon/phpinfo-to-rce": {
       "fingerprint": "f47b5d30d8ee164c7c5ce1514128da52ad34eaae8c50807f64ee8adf01ca5d8d",
@@ -1751,7 +1769,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "PHPInfo 到 RCE 链",
+      "summary_zh": "评估暴露的phpinfo页面以确定RCE可能性",
+      "summary_fingerprint": "e14d2a644565218b50d444ba59e24cfe1189e00486c477d737bed0e034f58f19"
     },
     "uphiago/recon-skills::recon/port-mass-scan": {
       "fingerprint": "f88a40bc5cd05c08bdd2ee085601f504e23261e83014a52bd4154138f2dcaf6d",
@@ -1760,7 +1781,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "端口扫描技能",
+      "summary_zh": "快速扫描单个主机或大型IP范围的端口，支持Masscan和RustScan",
+      "summary_fingerprint": "17da9f8953403267560bf7eb8b9f6684352c1290f95fa45e3102dac8655c3369"
     },
     "uphiago/recon-skills::recon/port-service-discovery": {
       "fingerprint": "0ce95689fc713bd6aa57df21a1d4a7570920ecdb6f739fccee3ced728c08cfcf",
@@ -1770,7 +1794,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "端口与服务发现技能",
+      "summary_zh": "使用Nmap扫描目标的MySQL、Redis、FTP、SSH等服务，发现开放端口和服务",
+      "summary_fingerprint": "a1e5dab4eb51128629f20d0f7115db8b7225a182e857bdfd64ba5a2c5dbb2d5d"
     },
     "uphiago/recon-skills::recon/s3-minio-content-type-xss": {
       "fingerprint": "8550b949eeda55fe5628952fd6572921c47e7b7e8e2d23e0cefdfe51bc555e3c",
@@ -1779,7 +1806,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "S3/MinIO存储XSS漏洞利用",
+      "summary_zh": "利用公有云存储桶的Content-Type覆盖，实现存储型XSS攻击",
+      "summary_fingerprint": "81587661dad633c622ea2ee593619b6c6aea29a30eccb1831a6b27dd9f0381ab"
     },
     "uphiago/recon-skills::recon/scada-hikvision-isapi": {
       "fingerprint": "2342368857298d1f988c2802fdb0af399ed3b1765ded86b9e2eb9501246a2086",
@@ -1789,7 +1819,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "海康威视ISAPI枚举",
+      "summary_zh": "枚举海康威视设备和HikCentral Professional部署中的ISAPI端点",
+      "summary_fingerprint": "1089e47136f61773fe3f85192983828c8f4e8c9c0ff37bf06d35f0cf11ceae47"
     },
     "uphiago/recon-skills::recon/source-leak-hunt": {
       "fingerprint": "8470c3ba618798b4e5e5e72f8f5f66499e4d0bf480ac8006c1e5b6ab5ad288b6",
@@ -1801,7 +1834,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "源码泄露扫描技能",
+      "summary_zh": "批量扫描活跃主机中的敏感文件，验证内容以避免误报",
+      "summary_fingerprint": "3297e24d8dc1421c3f6bcf3556d0832dd3da743866ee8091c71f976114b1cce7"
     },
     "uphiago/recon-skills::recon/staging-subdomain-hunt": {
       "fingerprint": "f668418112fce50877327cc03099ad5d8462cfe1d35d94952c96308cc009a7a0",
@@ -1811,7 +1847,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "发现弱安全的开发环境",
+      "summary_zh": "通过证书透明度、DNS暴力破解和Web探测，发现目标的开发、测试环境和子域名",
+      "summary_fingerprint": "3c72b20cc6dcac7117487f48b60581165a5078f4aa5505ce4f6bbc8612f68404"
     },
     "uphiago/recon-skills::recon/stealth-browser-launch": {
       "fingerprint": "265cefa212b25e664379bb0c7b17f025345846939ec45a15a73f4fddbfc06cad",
@@ -1821,7 +1860,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "隐身浏览器启动",
+      "summary_zh": "启动带有C++指纹修补的Chromium浏览器，用于绕过反爬虫检测",
+      "summary_fingerprint": "25a8f5d38ee67ce34de49e8400bbd0db4290ed30af1fc8cafcfccf6731fada94"
     },
     "uphiago/recon-skills::recon/subdomain-enumeration": {
       "fingerprint": "d5acc8da59199f4a50dc868e5741833a16a6e852b40abc98108161d7b58cb675",
@@ -1832,7 +1874,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "子域枚举技能",
+      "summary_zh": "通过证书透明度日志和被动源枚举子域，发现潜在目标",
+      "summary_fingerprint": "b07162e853f670a75ff9da2a03e272e304d025e4b585610eee0378c065c1ab5b"
     },
     "uphiago/recon-skills::recon/subdomain-takeover-hunt": {
       "fingerprint": "94463bcfe2c69a7d1c844df0deff5d938813b1f1a1b98d4e0a5280c995fd6977",
@@ -1841,7 +1886,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "子域名接管检测",
+      "summary_zh": "检测和验证子域名接管漏洞，防止钓鱼和cookie盗窃等攻击",
+      "summary_fingerprint": "ae074eeae5d01c0bbd83bb19faf3885f6dfadd7fa365e26ec3f1511147c6ac3a"
     },
     "uphiago/recon-skills::recon/tls-fingerprint-impersonation": {
       "fingerprint": "ef7b35fa17203b9cfb6d48678aa66aedaa71d97e6b33a9bb27f16186b69d1b22",

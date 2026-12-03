@@ -146,14 +146,13 @@
       "stars": 55982
     },
     "https://github.com/zhayujie/cowagent/tree/master/skills/image-generation": {
-      "commit": "932a47cf7935c2ace2901bab0662243d0adaab03",
+      "commit": "377a452c8ba2c29681d9abb9690ba99586c4b9f9",
       "ids": [
         "github-image-generation-67e564caea"
       ],
-      "checked": "2026-12-03T12:21Z",
+      "checked": "2026-12-03T12:39Z",
       "pinned": true,
-      "automatic": true,
-      "stars": 48198
+      "automatic": true
     },
     "https://github.com/librechat-ai/librechat/tree/main/.claude/skills/codebase-design": {
       "commit": "bb99552a252732dc4f50f37eff037982c0a7e0ba",
@@ -190,26 +189,26 @@
       "ids": [
         "github-find-skills-3f70a05bd3"
       ],
-      "checked": "2026-12-03T07:31Z",
+      "checked": "2026-12-03T12:39Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 42132
     },
     "https://github.com/virgiliojr94/book-to-skill/blob/master/SKILL.md": {
       "commit": "9f2753ced13dff27a2f3db7861667aab207c730d",
       "ids": [
         "github-book-to-skill-0f73b4294c"
       ],
-      "checked": "2026-12-03T07:31Z",
+      "checked": "2026-12-03T12:39Z",
       "pinned": false,
-      "automatic": true,
-      "stars": 39587
+      "automatic": true
     },
     "https://github.com/langfuse/langfuse/tree/main/.agents/skills/add-model-price": {
-      "commit": "9478048170712d70a49fac2c1f64698a40f77664",
+      "commit": "3a0fa0c6c7abd20424b30eaa2fa7d05973abc2c4",
       "ids": [
         "github-add-model-price-1c4428d013"
       ],
-      "checked": "2026-12-03T07:31Z",
+      "checked": "2026-12-03T12:39Z",
       "pinned": false,
       "automatic": true
     },
@@ -218,55 +217,56 @@
       "ids": [
         "github-abusing-dpapi-for-credential-access-9c5d29f4ee"
       ],
-      "checked": "2026-12-03T07:31Z",
+      "checked": "2026-12-03T12:39Z",
       "pinned": false,
       "automatic": true,
-      "stars": 37076
+      "stars": 37087
     },
     "https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns": {
       "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
       "ids": [
         "github-vercel-composition-patterns-732bc226fa"
       ],
-      "checked": "2026-12-03T07:50Z",
+      "checked": "2026-12-03T12:39Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 35395
     },
     "https://github.com/agricidaniel/claude-seo/tree/main/skills/seo-agentic": {
       "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
       "ids": [
         "github-seo-agentic-3c090dd093"
       ],
-      "checked": "2026-12-03T07:50Z",
+      "checked": "2026-12-03T12:39Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 34393
     },
     "https://github.com/zarazhangrui/frontend-slides/blob/main/SKILL.md": {
       "commit": "9906a34d640d2111f724544cbc50f7f130569ae1",
       "ids": [
         "github-frontend-slides-f3374f15cc"
       ],
-      "checked": "2026-12-03T07:50Z",
+      "checked": "2026-12-03T12:39Z",
       "pinned": false,
-      "automatic": true,
-      "stars": 33596
+      "automatic": true
     },
     "https://github.com/googleworkspace/cli/tree/main/skills/gws-admin-reports": {
       "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
       "ids": [
         "github-gws-admin-reports-15fbaacdd5"
       ],
-      "checked": "2026-12-03T07:50Z",
+      "checked": "2026-12-03T12:39Z",
       "pinned": false,
       "automatic": true,
-      "stars": 32617
+      "stars": 32621
     },
     "https://github.com/elementalsouls/claude-bughunter/tree/main/skills/apk-redteam-pipeline": {
-      "commit": "325f9027737c4bffe98e31ab791424fb4b0e47ac",
+      "commit": "669430057aa9c3c9715242bf611b8c9df4a05364",
       "ids": [
         "github-apk-redteam-pipeline-22cfe3d747"
       ],
-      "checked": "2026-12-03T07:50Z",
+      "checked": "2026-12-03T12:39Z",
       "pinned": false,
       "automatic": true
     },
@@ -334,10 +334,10 @@
       "ids": [
         "github-baoyu-article-illustrator-f07e0ddc5d"
       ],
-      "checked": "2026-12-03T12:21Z",
+      "checked": "2026-12-03T12:39Z",
       "pinned": true,
       "automatic": true,
-      "stars": 28180
+      "stars": 28181
     },
     "https://github.com/titanwings/distilly/blob/dot-skill/SKILL.md": {
       "commit": "0afc45c29c360ba7bc8260f1bb0bf34e9155f4fa",
@@ -509,20 +509,20 @@
       "ids": [
         "github-cangjie-skill-ec854c467e"
       ],
-      "checked": "2026-12-03T07:31Z",
+      "checked": "2026-12-03T12:39Z",
       "pinned": false,
       "automatic": true,
-      "stars": 13520
+      "stars": 13527
     },
     "https://github.com/jakubkrehel/skills/tree/main/skills/afk": {
       "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
       "ids": [
         "github-afk-1c4a8ae569"
       ],
-      "checked": "2026-12-03T07:31Z",
+      "checked": "2026-12-03T12:39Z",
       "pinned": false,
       "automatic": true,
-      "stars": 13355
+      "stars": 13386
     },
     "https://github.com/janestreet/agent_skills/tree/master/socratic-tutor": {
       "commit": "45a7e47ad18b692e0df94df5619bc38b482f3d51",
@@ -568,7 +568,7 @@
       "ids": [
         "github-odyssey-skill-2193abb110"
       ],
-      "checked": "2026-12-03T12:21Z",
+      "checked": "2026-12-03T12:39Z",
       "pinned": true,
       "automatic": false,
       "stars": 45
@@ -578,30 +578,30 @@
       "ids": [
         "github-humanizer-zh-0869d4eb32"
       ],
-      "checked": "2026-12-03T12:21Z",
+      "checked": "2026-12-03T12:39Z",
       "pinned": true,
       "automatic": false,
-      "stars": 24294
+      "stars": 24295
     },
     "https://github.com/kangarooking/cangjie-skill": {
       "commit": "a28de55ba881b9928956a55048f743f7a9e3b23e",
       "ids": [
         "github-cangjie-skill-ec854c467e"
       ],
-      "checked": "2026-12-03T12:21Z",
+      "checked": "2026-12-03T12:39Z",
       "pinned": true,
       "automatic": false,
-      "stars": 13526
+      "stars": 13527
     },
     "https://github.com/op7418/guizang-ppt-skill": {
       "commit": "93d21bf4a73a851907a6eb00acbf30618236667a",
       "ids": [
         "github-guizang-ppt-skill-b843ea430f"
       ],
-      "checked": "2026-12-03T12:21Z",
+      "checked": "2026-12-03T12:39Z",
       "pinned": true,
       "automatic": false,
-      "stars": 30812
+      "stars": 30815
     },
     "https://github.com/garrytan/gstack/blob/main/SKILL.md": {
       "commit": "10de133db5a483dbc6210b586a8cc7bdd4272437",
@@ -782,7 +782,7 @@
         "github-youtube-upload-ac6cd7c368",
         "github-zhihu-upload-0a488ca4e3"
       ],
-      "checked": "2026-12-03T12:21Z",
+      "checked": "2026-12-03T12:39Z",
       "pinned": true,
       "automatic": false,
       "stars": 17226
@@ -1159,18 +1159,20 @@
       "repo": "zhayujie/CowAgent",
       "path": "skills/image-generation",
       "ref": "",
-      "commit": "932a47cf7935c2ace2901bab0662243d0adaab03",
+      "commit": "377a452c8ba2c29681d9abb9690ba99586c4b9f9",
       "license": "MIT",
-      "url": "https://github.com/zhayujie/cowagent/tree/932a47cf7935c2ace2901bab0662243d0adaab03/skills/image-generation",
+      "url": "https://github.com/zhayujie/cowagent/tree/377a452c8ba2c29681d9abb9690ba99586c4b9f9/skills/image-generation",
       "default_branch": "master",
       "stars": 48198,
-      "repo_updated_at": "2026-12-03T11:15:46Z",
+      "repo_updated_at": "2026-12-03T12:31:00Z",
       "repo_description": "Open-source personal AI assistant & Agent Harness. Plans tasks, runs tools and skills, self-evolves with memory and knowledge. Multi-agent, multi-model, multi-channel. Lightweight, extensible, one-line install.",
       "repo_intro_zh": "",
       "repo_readme_zh": "",
       "repo_readme_local": "",
       "details": "Generate and edit images using AI models. The script automatically picks a backend based on which API keys are configured — **you don't need to specify a model unless the user explicitly names one**. Never guess or invent a `model`: when the user doesn't name one, omit `model` entirely so the configured default/provider is used.\n\nSupported models (passed via `model` only when the user asks for a specific one):\n\n- **OpenAI** — `gpt-image-2.5-flare` (recommended default: best quality/latency trade-off), `gpt-image-2.5-sunburst` (highest editing precision), `gpt-image-2.6-flare`, `gpt-image-2.6-sunburst`, `gpt-image-2`, `gpt-image-1`\n- **Gemini Nano Banana** — `nano-banana-2`, `nano-banana-pro`, `nano-banana`\n- **Seedream (Volcengine Ark)** — `seedream-5.0-lite`, `seedream-4.5`\n- **Qwen (DashScope)** — `qwen-image-2.0`, `qwen-image-2.0-pro`\n- **MiniMax** — `image-01`\n- **CowAgent** — `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst`, `gpt-image-2.6-flare`, `gpt-image-2.6-sunburst`, `gemini-nano-banana-2.1`, `gemini-3.1-flash-image`, `gemini-3-pro-image`, `seedream-5.0-pro`, `seedream-5.0-lite`\n\n## Usage\n\nRun `scripts/generate.py` with a JSON argument. Use the absolute `<base_dir>` path — **do NOT `cd` into the skill directory**, since it is a builtin skill and gets reset on restart (anything written there is lost).\n\n```bash\npython <base_dir>/scripts/generate.py '<json_args>'\n```\n\nImages are saved to the workspace (or the open project dir) under `images/`, so they persist and stay reachable to the client.\n\n**Set bash timeout to at least 600 seconds**, as image generation can take 30–200s per provider, and the script may try multiple providers sequentially. Call it synchronously (do not run it in the background) and wait for its output in the same turn.\n\n### Parameters\n\n| Parameter | Type | Required | Default | Description |\n|-----------|------|----------|---------|-------------|\n| `prompt` | string | yes | — | Image description |\n| `image_url` | string / list | no | null | Input image(s) for editing: local file path or URL. Multi-image fusion is supported (pass a list) |\n| `quality` | string | no | auto (`high` for `gpt-image-2.6-*`) | `low` / `medium` / `high` (only some backends honour this) |\n| `size` | string | no | auto | `512` / `1K` / `2K` / `3K` / `4K`, or pixel value (`1024x1024`) |\n| `aspect_ratio` | string | no | null | `1:1` / `3:2` / `2:3` / `16:9` / `9:16` / `21:9` (some backends also support extreme ratios like `1:4` / `8:1`) |\n\n**Higher `quality` and larger `size` cost more and run slower.** Omit `quality` unless the user explicitly asks for a level; the script then applies the model's default. Pass `low` / `medium` only when the user asks for a faster or cheaper result.\n\n### Example — generate\n\n```bash\npython <base_dir>/scripts/generate.py '{\"prompt\": \"A corgi astronaut floating in space\"}'\n```\n\nWith aspect ratio:\n\n```bash\npython <base_dir>/scripts/generate.py '{\"prompt\": \"Isometric miniature city of Shanghai at sunset\", \"size\": \"2K\", \"aspect_ratio\": \"16:9\"}'\n```\n\n### Important: Editing vs Generating\n\nWhen the user asks to **edit, modify, or improve an existing image**, pass the original image via `image_url`. Prefer **local file paths** directly — the script handles file reading internally. Without `image_url`, the script generates a brand-new image instead of editing.\n\n### Example — edit (image-to-image)\n\n```bash\npython <base_dir>/scripts/generate.py '{\"prompt\": \"Add a Santa hat to the dog\", \"image_url\": \"/path/to/dog.png\"}'\n```\n\nMulti-image fusion — pass a list:\n\n```bash\npython <base_dir>/scripts/generate.py '{\"prompt\": \"Combine these characters into a group photo\", \"image_url\": [\"/path/a.png\", \"/path/b.png\"]}'\n```\n\n### Output\n\nPrints JSON to stdout:\n\n```json\n{\n  \"model\": \"doubao-seedream-5-0-260128\",\n  \"images\": [\n    {\"url\": \"/path/to/output.png\"}\n  ]\n}\n```\n\nAfter success, display the image to the user. You can either embed it in markdown (`![description](/path/to/output.png)`) or use the `send` tool.\n\nOn error:\n\n```json\n{\n  \"error\": \"error message\"\n}\n```\n\n### Setup\n\nThe script needs **at least one** of these API keys (set via `env_config` or `config.json`):\n\n`OPENAI_API_KEY` / `GEMINI_API_KEY` / `ARK_API_KEY` / `DASHSCOPE_API_KEY` / `MINIMAX_API_KEY` / `COWAGENT_API_KEY` / `LINKAI_API_KEY`\n\nEach also has an optional `*_API_BASE` for custom endpoints. The script automatically picks the first configured backend and falls back to the next if it fails — no need to specify a model.\n\n### Error Handling\n\nIf the script returns an error after trying all configured backends, **do NOT retry with the same parameters** — the failure is almost always a configuration issue (wrong API key, unsupported API base). Tell the user to fix it via `env_config`, then retry.\n\n### Notes\n\n- HTTP timeout is 300s — high-resolution generation can take over 200s.\n- Omit `quality` / `size` to use the defaults (`gpt-image-2.6-*` uses `high` quality, other models pick automatically).\n- Input images for editing are auto-compressed to ≤ 4MB / longest edge ≤ 4096px.",
-      "archive": "github-image-generation-67e564caea-932a47cf7935.zip",
+      "bundle_schema": 2,
+      "skill_file_count": 2,
+      "archive": "github-image-generation-67e564caea-377a452c8ba2.zip",
       "added_at": "2026-12-03T07:02Z",
       "title_zh": "图像生成",
       "summary_zh": "使用AI模型生成或编辑图像，支持多种模型和参数"
@@ -1247,8 +1249,8 @@
       "license": "MIT",
       "url": "https://github.com/vercel-labs/skills/tree/48b26c69ffee94fe2208b77230204f5200d76a80/skills/find-skills",
       "default_branch": "main",
-      "stars": 42091,
-      "repo_updated_at": "2026-12-03T07:26:14Z",
+      "stars": 42132,
+      "repo_updated_at": "2026-12-03T10:24:41Z",
       "repo_description": "The open agent skills tool - npx skills",
       "archive": "github-find-skills-3f70a05bd3-48b26c69ffee.zip",
       "added_at": "2026-12-03T07:31Z",
@@ -1267,13 +1269,19 @@
       "license": "MIT",
       "url": "https://github.com/virgiliojr94/book-to-skill/tree/9f2753ced13dff27a2f3db7861667aab207c730d",
       "default_branch": "master",
-      "stars": 39587,
-      "archive": "github-book-to-skill-0f73b4294c-9f2753ced13d.zip",
-      "title_zh": "书籍转技能工具",
-      "summary_zh": "将书籍和文档转换为结构化的代理技能",
-      "repo_updated_at": "2026-12-02T20:32:20Z",
+      "stars": 39611,
+      "repo_updated_at": "2026-12-03T12:02:33Z",
       "repo_description": "Turn any technical book PDF into a Claude Code skill — ready to study, reference, and use while you work.",
-      "added_at": "2026-12-03T07:31Z"
+      "repo_intro_zh": "",
+      "repo_readme_zh": "",
+      "repo_readme_local": "",
+      "details": "<!--\nCross-agent notes (informational; ignored by host agents):\n  - Compatible skill roots: GitHub Copilot CLI (~/.copilot/skills, ~/.agents/skills,\n    .github/skills, .claude/skills, .agents/skills), Amp (.agents/skills,\n    ~/.config/agents/skills, ~/.config/amp/skills), Claude Code (~/.claude/skills),\n    Hermes Agent ($HERMES_HOME/skills, .hermes/skills, .agents/skills),\n    OpenClaw (${OPENCLAW_STATE_DIR:-~/.openclaw}/skills, .agents/skills, skills/;\n    ~/.agents/skills only with the default state).\n    OpenCode (~/.config/opencode/skills, ~/.claude/skills, .opencode/skills,\n    ~/.agents/skills, .agents/skills).\n  - `allowed-tools` is intentionally omitted to stay agent-neutral: Copilot CLI uses\n    `shell`/MCP-server names, Claude uses `Bash`/`Read`/`Write`/`Glob`/`Grep`, Amp\n    adds `shell_command`. The skill needs shell (to run extract.py) and file\n    read/write — each host will prompt for those on first use.\n  - Argument hint: <path-to-document-folder-or-glob>... [skill-name-slug] | search <query>\n-->\n\n# Book-to-Skill Converter\n\nTransform written knowledge into actionable agent skills by extracting structure — not producing summaries.\n\n## Philosophy\n\nBooks contain crystallized expertise: frameworks, principles, and techniques that took years to develop. This skill extracts that knowledge into a format GitHub Copilot CLI, Amp, Claude Code, Hermes Agent, OpenCode, OpenClaw, or another compatible agent can leverage repeatedly.\n**Extract structure, not summaries.** A skill isn't a book report. It's a toolkit of:\n- Named frameworks (mental models with clear application)\n- Actionable principles (rules that guide decisions)\n- Techniques (step-by-step methods)\n- Anti-patterns (what to avoid and why)\n- Voice calibration (how the author thinks and communicates)\n\n**Preserve the author's precision.** Frameworks often have specific names for reasons. \"The 5 Whys\" isn't interchangeable with \"ask why multiple times.\" Capture the exact formulation.\n\n**Layer depth appropriately.** Simple books → simple skills. Complex books with 10+ frameworks → skills with reference files and on-demand chapters.\n\n---\n\n## Modes of Operation\n\nLocal paths (Input Mode 1, default — no MCP required) and remote search (Input Mode 2, MCP-assisted). Route based on what the user asks:\n\n### 1. Full Conversion (Default)\n**Trigger:** User provides one or more document/directory/glob paths without special instructions\n**Action:** Run all steps below (Steps 0–9)\n**Output:** Complete skill with SKILL.md, chapters/, glossary, patterns, cheatsheet\n\n### 2. Analyze Only\n**Trigger:** User says \"analyze\", \"just extract\", or \"I want to review before generating\"\n**Action:** Run Steps 0–3, then produce a structured extraction report (frameworks, principles, techniques found). Stop — do NOT generate skill files.\n**Output:** Analysis report for user review\n\n### 3. Generate from Prior Analysis\n**Trigger:** User has existing analysis notes or previously ran analyze-only\n**Action:** Skip Steps 0–3, use the provided analysis as input, run Steps 4–9\n**Output:** Skill files from the provided analysis\n\n### 4. Update / Fold-in (Existing Skill)\n**Trigger:** User provides one or more new source paths and indicates they want to update an existing skill (either by pointing to the existing skill folder, providing a skill slug that already exists in `SKILLS_HOME`, or explicitly requesting an update).\n**Action:** Run Step 0 (out-of-scope check), Step 1 (validate inputs), Step 1.5 (identify book type), and Step 2 (extract new files). Then skip to Step 5 (identify/detect existing skill path) and run the **Update / Fold-in Workflow** to merge the new content into the existing skill files.\n**Output:** Updated existing skill with new/revised chapter summaries and merged indexes/glossaries.\n\n### 5. Search & Read (Input Mode 2 — MCP)\n**Trigger:** `/book-to-skill search <query>` (or user asks to search/find a book remotely when an MCP provider is available)\n**Action:** Check MCP availability in Step 0, then read `references/search-and-read.md` only when Mode 2 Search & Read is triggered and follow its incremental MCP workflow (MCP discovery, confirmation, incremental chapter synthesis, Steps 8–11).\n**Output:** Same skill layout (`SKILL.md`, `chapters/`, `glossary.md`, `patterns.md`, `cheatsheet.md`) without saving a full raw book file.\n\n---\n\n## Skill Locations\n\nThis converter can run from multiple skill systems. When looking for this converter's helper script or writing the generated book skill, prefer these locations in order:\n\n1. GitHub Copilot CLI personal skills: `~/.copilot/skills/`\n2. Cross-agent personal skills (Copilot, Amp, Codex; OpenClaw with its default state): `~/.agents/skills/`\n3. Claude Code personal skills: `~/.claude/skills/`\n4. Project-local Copilot skills: `.github/skills/`\n5. Project-local Claude skills: `.claude/skills/`\n6. Project-local Amp / Copilot / OpenClaw skills: `.agents/skills/`\n7. Amp global skills: `~/.config/agents/skills/`\n8. Amp legacy global skills: `~/.config/amp/skills/`\n9. Hermes Agent personal skills: `$HERMES_HOME/skills/` (defaults to `~/.hermes/skills/`)\n10. Hermes Agent project skills: `.hermes/skills/` or `.agents/skills/`\n11. OpenClaw personal skills: `${OPENCLAW_STATE_DIR:-~/.openclaw}/skills/` (active state; `~/.agents/skills/` is shared only with the default state)\n12. OpenClaw project skills: `.agents/skills/` or `skills/`\n11. OpenCode personal skills: `~/.config/opencode/skills/` or `~/.agents/skills/`\n12. OpenCode project skills: `.opencode/skills/` or `.agents/skills/`\n\nFor **generated** book skills, prefer the user-level cross-agent root `~/.agents/skills/` — one physical copy serves the cross-agent hosts and OpenClaw when it uses its default state. Copilot CLI and Amp discover it natively; Claude Code needs a symlink from `~/.claude/skills/<skill_name>` (created in Step 10, see Step 5 for the rules). Pick a host-private or project-local root only when the user explicitly asks for one. `BOOK_TO_SKILL_SCOPE=project` or `personal` can make that choice explicit for automation; do not ask a mandatory scope question merely because both scopes are available.\n\n---\n\n## Step 0 — Out-of-scope check\n\nIf no arguments (or `help`) are provided, present both paths cleanly (avoid internal \"Mode 1/Mode 2\" labels in user-facing replies) and ask what to convert:\n> \"Choose how to start:\n> 1. **Local book or folder** *(ready now — PDF, EPUB, DOCX, TXT, MD, HTML, RTF, MOBI/AZW)*: `/book-to-skill ~/books/pro-git.pdf`\n> 2. **Search & Read via MCP** *(status: `<connected: provider | not configured — run search to set up or query>`)*: `/book-to-skill search \"Pro Git\"`\n>\n> Reply with a file path, a search query, or `install mcp` to configure Search & Read.\"\n\nThroughout the workflow:\n- **Mode 2 (Search & Read) routing:** If `search` (with or without `<query>`), `install mcp`, or a remote book lookup with no local path is requested, check whether an MCP book provider (`libgen-mcp` or a configured provider exposing book search and read tools) is exposed in the host agent's toolset:\n  - **MCP unavailable (or `install mcp` requested):** STOP without printing a dry error; explain that Search & Read needs a book MCP server (`libgen-mcp` or similar), and offer two clear options: *(1)* **Set up `libgen-mcp` now** — ask for explicit confirmation, and once confirmed, read the `## Setup` section of `references/search-and-read.md` to install/register it safely for the active host (without overwriting existing MCP servers or proceeding without consent), OR *(2)* **Convert a local file right now** (Mode 1: `/book-to-skill ~/books/pro-git.pdf`).\n  - **MCP available, query missing:** Ask `\"What book, author, ISBN, or DOI should I search for? (e.g. Pro Git or Think Python)\"` — do not treat a bare `/book-to-skill search` as an error.\n  - **MCP available with query:** Read `references/search-and-read.md` only when Mode 2 Search & Read is triggered and follow it instead of local Steps 1–3.\n- **Resolve the destination root first.** Before any existing-skill lookup, determine where this run would write: the personal or project-local root for the user's host, per the Step 5 table and selection rules — a project-local request uses its project-local root, never the personal root. Below, \"the resolved root\" means that destination.\n- Identify the input paths and the optional skill slug.\n- If the last argument is not a file, folder, or glob that exists or matches any files, and it looks like a skill slug (e.g. lowercase hyphens, alphanumeric), treat it as `SKILL_NAME`.\n- Treat all other arguments as the list of `INPUT_PATHS`.\n- If any input path is an existing skill directory (contains `SKILL.md` and a `chapters/` sub-folder), or if `SKILL_NAME` matches an existing skill slug in the resolved root, flag this run as an **Update/Fold-in** operation (Mode 4).\n- **Re-run guard.** Before starting extraction for a Full Conversion, derive the prospective skill slug under Step 5's naming options — the author-concept form, the by-title form, and any `SKILL_NAME` given — and check the resolved root for an existing match. On a match, STOP and ask the user: \"`<skill-name>` already exists. Choose: (1) Update/Fold-in (Mode 4), (2) verify the existing skill is complete and stop, or (3) force full regeneration.\" Do not re-extract until the user chooses. On context recovery after an interrupted run (network cut-off, replayed or continued conversation), reuse the extraction work directory that run reported (`Workdir ->` in its output, or the path you set in `BOOK_SKILL_WORKDIR`) **only if it is still intact and still matches the current inputs and options** — the directory exists, its `metadata.json` is readable, the `sources` it lists match the files being converted now one-to-one on filename **and content fingerprint** (the extractor records a per-source `sha256` in `metadata.json`; recompute the fingerprint from each file as it exists now and require an exact match — `reuse_is_safe()` in `book_to_skill/utils.py` is the executable form of this check), and its recorded `extraction_mode` is the mode this run is using (Step 2's \"confirm the extraction is the document you asked for\" rule). If it is missing (temp cleanup), its `metadata.json` is gone, the sources no longer match (a different filename, or a changed content fingerprint), the recorded metadata has no `sha256` for a source (recorded before fingerprints existed, so freshness cannot be established), or the mode differs, say so and start a fresh extraction instead of resuming. When in doubt, ask the user before discarding or resuming.\n\n---\n\n## Step 1 — Validate input\n\nVerify that there is at least one supported file, directory, or glob pattern among the `INPUT_PATHS`.\nFor directories and globs, expand them to find matching supported files (`.pdf`, `.epub`, `.docx`, `.txt`, `.md`, `.markdown`, `.rst`, `.adoc`, `.html`, `.htm`, `.rtf`, `.mobi`, `.azw`, `.azw3`).\n\nIf no supported files are found, stop with a clear error message.\n\n---\n\n## Step 1.5 — Identify content type\n\nBefore extracting, ask the user:\n\n> \"What kind of content do these sources have? This helps me choose the best extraction method.\n>\n> 1. **Technical** — has code blocks, tables, formulas, diagrams (e.g. programming books, academic papers, architecture guides)\n> 2. **Text-heavy** — mostly prose, few or no tables/code (e.g. management, productivity, narrative non-fiction)\n> 3. **Not sure** — I'll use the fast method and warn you if quality seems limited\"\n\nStore the answer as `BOOK_TYPE`:\n- Option 1 → `BOOK_TYPE=technical`\n- Option 2 → `BOOK_TYPE=text`\n- Option 3 → `BOOK_TYPE=text`\n\n**If `BOOK_TYPE=technical`**, inform the user before proceeding:\n> \"📐 Technical mode selected — PDFs attempt Docling for layout-aware extraction. EPUBs and other formats use their existing text extractors; code, tables, and formulas may lose structure. Check each source's `extraction_method` and `fallback_reason` in metadata.json for the actual extraction path.\"\n\n**If `BOOK_TYPE=text`**, inform:\n> \"📄 Text mode selected — using the fastest suitable extractor for each file type. Plain text/Markdown/HTML are usually ready in seconds; PDFs use pdftotext when available.\"\n\n---\n\n## Step 2 — Extract text from the source documents\n\nRun the extraction script, passing the input paths:\n\n```bash\nSCRIPT_PATH=\"\"\nHERMES_HOME_RESOLVED=\"${HERMES_HOME:-$HOME/.hermes}\"\nOPENCLAW_STATE_DIR_RESOLVED=\"${OPENCLAW_STATE_DIR:-$HOME/.openclaw}\"\nPROJECT_ROOT=\"$(git rev-parse --show-toplevel 2>/dev/null || true)\"\nHERMES_PROJECT_TRUSTED=false\nif [ -n \"$PROJECT_ROOT\" ] && [ \"${HERMES_AGENT:-}\" = true ] && \\\n  command -v hermes >/dev/null 2>&1 && \\\n  command -v python3 >/dev/null 2>&1 && \\\n  hermes config get skills.trusted_project_dirs --json 2>/dev/null | PROJECT_ROOT=\"$PROJECT_ROOT\" python3 -c 'import json, os, pathlib, sys; root=pathlib.Path(os.environ[\"PROJECT_ROOT\"]).resolve(); sys.exit(not any(pathlib.Path(p).expanduser().resolve() == root for p in json.load(sys.stdin)))' 2>/dev/null\nthen\n  HERMES_PROJECT_TRUSTED=true\nfi\n\nCANDIDATES=(\n  \"$HOME/.copilot/skills/book-to-skill/scripts/extract.py\"\n  \"$HOME/.agents/skills/book-to-skill/scripts/extract.py\"\n  \"$HOME/.claude/skills/book-to-skill/scripts/extract.py\"\n  \"${OPENCLAW_STATE_DIR_RESOLVED}/skills/book-to-skill/scripts/extract.py\"\n  \"${OPENCLAW_STATE_DIR_RESOLVED}/skills\"/*/book-to-skill/scripts/extract.py\n  \"${OPENCLAW_STATE_DIR_RESOLVED}/skills\"/*/*/book-to-skill/scripts/extract.py\n  \"${OPENCLAW_STATE_DIR_RESOLVED}/skills\"/*/*/*/book-to-skill/scripts/extract.py\n  \"${OPENCLAW_STATE_DIR_RESOLVED}/skills\"/*/*/*/*/book-to-skill/scripts/extract.py\n  \"${OPENCLAW_STATE_DIR_RESOLVED}/skills\"/*/*/*/*/*/book-to-skill/scripts/extract.py\n  \"${OPENCLAW_STATE_DIR_RESOLVED}/skills\"/*/*/*/*/*/*/book-to-skill/scripts/extract.py\n  \"$HOME/.config/opencode/skills/book-to-skill/scripts/extract.py\"\n  \"$HERMES_HOME_RESOLVED/skills/book-to-skill/scripts/extract.py\"\n  \"$HERMES_HOME_RESOLVED\"/skills/*/book-to-skill/scripts/extract.py\n)\nif [ \"${HERMES_AGENT:-}\" != true ]; then\n  # Project-local roots are resolved against the git worktree, not the current\n  # directory: an agent can be invoked from anywhere inside the project (e.g.\n  # `src/nested`) and these roots still have to be found — that is how OpenCode\n  # and the other hosts discover project skills. The CWD-relative forms are kept\n  # so the probe also works outside a git repository.\n  if [ -n \"$PROJECT_ROOT\" ]; then\n    CANDIDATES+=(\n      \"$PROJECT_ROOT/.github/skills/book-to-skill/scripts/extract.py\"\n      \"$PROJECT_ROOT/.claude/skills/book-to-skill/scripts/extract.py\"\n      \"$PROJECT_ROOT/.agents/skills/book-to-skill/scripts/extract.py\"\n      \"$PROJECT_ROOT/.opencode/skills/book-to-skill/scripts/extract.py\"\n    )\n  fi\n  CANDIDATES+=(\n    \".github/skills/book-to-skill/scripts/extract.py\"\n    \".claude/skills/book-to-skill/scripts/extract.py\"\n    \".agents/skills/book-to-skill/scripts/extract.py\"\n    \"skills/book-to-skill/scripts/extract.py\"\n    \"skills\"/*/book-to-skill/scripts/extract.py\n    \"skills\"/*/*/book-to-skill/scripts/extract.py\n    \"skills\"/*/*/*/book-to-skill/scripts/extract.py\n    \"skills\"/*/*/*/*/book-to-skill/scripts/extract.py\n    \"skills\"/*/*/*/*/*/book-to-skill/scripts/extract.py\n    \"skills\"/*/*/*/*/*/*/book-to-skill/scripts/extract.py\n    \".opencode/skills/book-to-skill/scripts/extract.py\"\n  )\n  if [ -n \"$PROJECT_ROOT\" ]; then\n    CANDIDATES+=(\n      \"$PROJECT_ROOT/skills/book-to-skill/scripts/extract.py\"\n      \"$PROJECT_ROOT/skills\"/*/book-to-skill/scripts/extract.py\n      \"$PROJECT_ROOT/skills\"/*/*/book-to-skill/scripts/extract.py\n      \"$PROJECT_ROOT/skills\"/*/*/*/book-to-skill/scripts/extract.py\n      \"$PROJECT_ROOT/skills\"/*/*/*/*/book-to-skill/scripts/extract.py\n      \"$PROJECT_ROOT/skills\"/*/*/*/*/*/book-to-skill/scripts/extract.py\n      \"$PROJECT_ROOT/skills\"/*/*/*/*/*/*/book-to-skill/scripts/extract.py\n    )\n  fi\nfi\nCANDIDATES+=(\n  \"$HOME/.config/agents/skills/book-to-skill/scripts/extract.py\"\n  \"$HOME/.config/amp/skills/book-to-skill/scripts/extract.py\"\n)\nif [ \"$HERMES_PROJECT_TRUSTED\" = true ]; then\n  CANDIDATES=(\n    \"$PROJECT_ROOT/.hermes/skills/book-to-skill/scripts/extract.py\"\n    \"$PROJECT_ROOT/.hermes/skills\"/*/book-to-skill/scripts/extract.py\n    \"$PROJECT_ROOT/.agents/skills/book-to-skill/scripts/extract.py\"\n    \"$PROJECT_ROOT/.agents/skills\"/*/book-to-skill/scripts/extract.py\n    \"${CANDIDATES[@]}\"\n  )\nfi\nfor candidate in \"${CANDIDATES[@]}\"\ndo\n  if [ -f \"$candidate\" ]; then\n    SCRIPT_PATH=\"$candidate\"\n    break\n  fi\ndone\n\nif [ -z \"$SCRIPT_PATH\" ]; then\n  echo \"Could not find scripts/extract.py for book-to-skill\" >&2\n  exit 1\nfi\n\nPYTHON_BIN=\"${PYTHON_BIN:-python3}\"\nif ! command -v \"$PYTHON_BIN\" >/dev/null 2>&1; then\n  PYTHON_BIN=\"python\"\nfi\n\n\"$PYTHON_BIN\" \"$SCRIPT_PATH\" $INPUT_PATHS --mode <BOOK_TYPE> --install-missing ask\n```\n\nBefore extraction, the script checks optional Python packages needed for the detected format. If a better extractor is missing, it prompts the user with the available fallback. Non-interactive sessions default to fallback unless install mode is explicitly `yes`.\n\n**Tip — preflight the environment:** run `\"$PYTHON_BIN\" \"$SCRIPT_PATH\" --check` to print a per-format report of which extractors are installed and the exact command to install whatever is missing, without processing any file. Useful when a user reports a setup or quality problem.\n\nThis creates a **per-run** work directory — `<tempdir>/book_skill_work-<pid>/` by default, or exactly the path you set in `BOOK_SKILL_WORKDIR` — containing:\n- `full_text.txt` — combined extracted text of all sources with clear visually demarcated boundaries.\n- `metadata.json` — overall combined size, words, pages, token counts, dropped EPUB and PDF image counts, the resolved `workdir`, and a detailed list of individual processed `sources`.\n\nThe run prints all three paths on completion (`Workdir ->`, `Text ->`, `Meta ->`). **Take the paths from that output (or from `metadata.json`'s own `workdir` field) rather than assuming a fixed location** — the directory name differs per run so that concurrent extractions on one machine cannot overwrite each other's results.\n\nRead that run's `metadata.json` to inspect the results.\n\n**Always confirm the extraction is the document you asked for** before generating anything: check `filename` / `source_file` in `metadata.json`, or the `SOURCE:` header on the first line of `full_text.txt`. If you are waiting on a background run, wait on *its* specific workdir — polling a shared path can surface a different run's output.\n\n---\n\n## Step 2.5 — Pre-flight cost estimate\n\nRead this run's `metadata.json` (the `Meta ->` path from the extraction output) and present the user with an estimate **before doing any generation**:\n\n```\n📖 Sources detected: <total_sources> source(s)\n<list each source filename and format from the sources metadata list>\n<if images_dropped > 5: warn that N source images were not read>\n📄 Combined Pages/Sections: ~<N> | Words: ~<N> | Total tokens: ~<N>K\n\n💰 Estimated token cost (Full Conversion / Update):\n   Input  (reading + prompts): ~<N>K tokens\n   Output (skill files generated/updated):  ~<N>K tokens\n   Total:                           ~<N>K tokens\n\n   Cost: multiply the token counts above by your model's current\n   input/output per-1M-token rates (prices and model names change often —\n   do not hardcode them; quote today's rate and label it as an estimate).\n\n   ⏱  Estimated time: ~<N> minutes\n\n📁 Files to be generated/updated:\n   SKILL.md + chapter files + glossary + patterns + cheatsheet\n\n➡  Proceed with Full Conversion / Update? (or type \"analyze only\" to preview first)\n```\n\n**How to estimate:**\n- Input tokens ≈ `estimated_tokens` from metadata × 1.3 (prompts overhead per chapter pass)\n- Output tokens ≈ chapters × per-chapter budget + 4,000 (SKILL.md) + 4,500 (glossary + patterns + cheatsheet)\n  - Per-chapter budget midpoint by `BOOK_TYPE` (DEPTH is decided later in Step 4 and can raise it): `text` ≈ 1,000, `technical` ≈ 1,800. If the user has already indicated reference-only vs deep study, use the matching row of the Step 7 matrix.\n- Cost: report the token counts and multiply by the user's current per-1M-token input/output rates. Do NOT hardcode dollar figures — model names and prices change; if you show one, label it an estimate and date it.\n\nWait for the user to confirm before proceeding. If they say \"analyze only\", switch to Mode 2.\n\n---\n\n## Step 2.6 — REPL-style access for large books (> 50k tokens)\n\nInspired by the Recursive Language Model (RLM) paradigm: treat `full_text.txt` as a queryable corpus, not a single read. Loading the whole file into context burns budget you will need later for generation.\n\nFor books over ~50k tokens, prefer programmatic probes over `Read(full_text.txt)` without bounds:\n\n```bash\n# Size check before any Read\nwc -w \"$FULL_TEXT_PATH\"\n\n# Find chapter offsets without loading the whole file\ngrep -n -E \"^\\s*(Chapter|CHAPTER)\\s+[0-9]+\" \"$FULL_TEXT_PATH\" | head -40\n\n# Pull only the chapter you need (lines start..end inclusive)\nsed -n '<start>,<end>p' \"$FULL_TEXT_PATH\"\n\n# Verify a framework is actually mentioned before claiming it in SKILL.md\ngrep -c -i \"westrum\\|dora\" \"$FULL_TEXT_PATH\"\n\n# Targeted Read with offset/limit avoids dumping the full file\n# Read(file_path=full_text.txt, offset=<line>, limit=<lines>)\n```\n\nUse this approach for Step 3 (structure analysis), Step 7 (per-chapter summaries), and Step 8 (glossary / patterns extraction). On books under 50k tokens, a single `Read` is fine.\n\nWhy this matters: a 200-page book is ~75k tokens. Re-reading it once per chapter (28 passes) costs ~2M input tokens; using grep + sed to pull only relevant slices keeps generation cost proportional to the output, not the source.\n\n---\n\n## Step 3 — Analyze book structure\n\nRead the first 8,000 characters of the extracted `full_text.txt` to identify:\n- Book **title** and **author(s)**\n- **Chapter structure** (look for \"Chapter N\", \"PART I\", numbered headings, table of contents)\n- **Core themes** and subject domain\n- Approximate number of chapters\n\nThen read the Table of Contents section if present to map all chapters.\n\n**If mode is \"Analyze Only\":** produce the extraction report now and stop. Structure:\n```\n## Extraction Report — <Title>\n\n### Author's Core Frameworks\n- **<Framework Name>**: <what it is and when to apply>\n\n### Key Principles\n- <Principle>: <actionable rule>\n\n### Techniques & Methods\n- <Technique>: <step-by-step or how-to>\n\n### Anti-patterns\n- <What to avoid>: <why>\n\n### Suggested Skill Name\n`{author-lastname}-{core-concept}` — e.g. `cialdini-influence`\n\n### Chapters Detected\n| # | Title | Main Frameworks |\n```\n\n---\n\n## Step 4 — Ask purpose (Full Conversion only)\n\nBefore generating, ask the user:\n\n> \"What should this skill help you do? (Pick one or more)\n> 1. Apply the author's frameworks while working\n> 2. Think with the author's mental models\n> 3. Reference specific chapters and concepts\n> 4. All of the above\"\n\nUse the answer to weight what gets highlighted in the SKILL.md Core section.\n\n**Derive `DEPTH` from the answer (no extra prompt):**\n- Answer is **only** option 3 (reference) → `DEPTH=reference` — lean, fast-lookup chapters.\n- Answer includes option 1, 2, or 4 → `DEPTH=study` — deeper chapters with more worked detail, examples, and reasoning.\n\n`DEPTH` and `BOOK_TYPE` together set the per-chapter token budget in Step 7. Do **not** ask a separate \"study vs reference\" question — it is inferred here. (In Modes 2/3, where Step 4 is skipped, default `DEPTH=study`.)\n\n---\n\n## Step 5 — Determine skill name\n\nIf `SKILL_NAME` was provided, use it as the skill slug.\nOtherwise, propose two options and let the user choose:\n- **By author-concept**: `{author-lastname}-{core-concept}` (e.g. `cialdini-influence`, `meadows-systems`)\n- **By title**: lowercase hyphens from book title (e.g. `designing-data-intensive-apps`)\n\nDefault to author-concept format if the book has a strong methodological identity.\n\nChoose the destination skill root (`SKILLS_HOME`). First resolve **scope** from an explicit user request or `BOOK_TO_SKILL_SCOPE`, then probe **host**. A request for project-local/project output selects the project-local row; a request for personal/global output selects the personal row. If neither scope is requested, preserve the established personal default (`~/.agents/skills` for non-Hermes hosts). Do not ask a mandatory scope question solely because project-local roots exist. The selected root may still require host approval before writing.\n\n| Host agent | Personal skill root | Project-local root |\n|---|---|---|\n| **GitHub Copilot CLI** | `~/.agents/skills` (discovered natively) | `.github/skills` → `.claude/skills` → `.agents/skills` |\n| **Amp** | `~/.agents/skills` (discovered natively) | `.agents/skills` |\n| **OpenAI Codex** | `~/.agents/skills` (discovered natively; follows symlinks) | `.agents/skills` |\n| **Hermes Agent** | `$HERMES_HOME/skills/<category>` (defaults to `~/.hermes/skills/<category>`) | `.hermes/skills/<category>` → `.agents/skills` |\n| **Claude Code** | `~/.agents/skills` + symlink from `~/.claude/skills/<skill_name>` | `.claude/skills` |\n| **OpenClaw** | `${OPENCLAW_STATE_DIR:-~/.openclaw}/skills` (active state; `~/.agents/skills` only with default state) | `.agents/skills` → `skills/` |\n\nHermes Agent is the one host that keeps its own personal root: it partitions personal skills by category and does not scan the cross-agent root. Use the active profile's `HERMES_HOME` and choose a category that matches the generated skill's subject. Do not construct profile paths manually. If the user selects a project-local Hermes root, run `hermes skills trust <project-root>` after generation and verify discovery with `hermes skills list`; project skills remain unavailable until the project is trusted.\n\nFor OpenClaw, use the active state directory's `skills/` root: `${OPENCLAW_STATE_DIR:-~/.openclaw}/skills/`. The shared `~/.agents/skills` compatibility root is discoverable only when `OPENCLAW_STATE_DIR` is unset or the default `~/.openclaw`; with a non-default state, do not claim that OpenClaw will see a shared-root install. Verify discovery with `openclaw skills list` after generation.\n| **OpenCode** | `~/.agents/skills` (discovered natively; `~/.config/opencode/skills` and `~/.claude/skills` are read too) | `.opencode/skills` → `.agents/skills` → `.claude/skills` |\n\nHermes Agent is the one host that keeps its own personal root: it partitions personal skills by category and does not scan the cross-agent root. Use the active profile's `HERMES_HOME` and choose a category that matches the generated skill's subject. Do not construct profile paths manually. If the user selects a project-local Hermes root, run `hermes skills trust <project-root>` after generation and verify discovery with `hermes skills list`; project skills remain unavailable until the project is trusted.\n\nOpenCode scans the cross-agent `~/.agents/skills` root natively, so the generated-skill default above already serves it — no symlink and no trust step. It also reads its own managed `~/.config/opencode/skills` root and the Claude compatibility root `~/.claude/skills`; use the OpenCode-managed root only when the user asks for it. Project skills are discovered by walking up from the working directory to the git worktree, so start a new session after generation if the skill does not appear. (`~/.cache/opencode/skills` is the remote-skill download cache from `skills.urls`, not an authoring root — never write a generated skill there.)\n\nSelection rules:\n1. Personal install: set `SKILLS_HOME` to `~/.agents/skills` (create the directory if missing). One exception, so the default does not invent a convention in someone else's house: if `~/.agents/skills` does not exist **and** the host's private root already contains skills, use the private root instead and say why in the report.\n2. **Claude Code does not scan `~/.agents/skills`** — after generation completes, Step 10 links the skill in with `ln -sfn \"$HOME/.agents/skills/<skill_name>\" \"$HOME/.claude/skills/<skill_name>\"`.\n3. **Hermes Agent personal installs use the Hermes row above**, not the cross-agent root, and take no symlink.\n4. If the user explicitly asks for a host-private root (`~/.copilot/skills`, `~/.claude/skills`, `~/.config/agents/skills`, `~/.config/amp/skills`), honor it and skip the symlink.\n5. If the user explicitly asked for project-local output, use the project-local row for their host.\n6. If the choice requires knowing the host (project-local output, the Hermes personal root, the OpenClaw state root, or the Claude Code symlink) and you cannot identify it, ask: \"Which agent are you running in — OpenCode, OpenClaw, Hermes Agent, GitHub Copilot CLI, Amp, Codex, or Claude Code?\"\n7. For OpenClaw personal output, use `${OPENCLAW_STATE_DIR:-$HOME/.openclaw}/skills`. The shared `~/.agents/skills` root is a valid OpenClaw destination only when `OPENCLAW_STATE_DIR` is unset or equals the default `$HOME/.openclaw`; otherwise use the active state root or a project/extra directory.\n8. If the user explicitly asks for an OpenClaw-managed personal root, use the active state root and verify discovery with `openclaw skills list`.\n\nSet `SKILLS_HOME` to the selected root and check if `$SKILLS_HOME/<skill_name>/` already exists. On Claude Code, also check whether `~/.claude/skills/<skill_name>` exists as a **real directory** (not a symlink) — a previous install may live there; if so, offer to migrate it (move the directory into `~/.agents/skills/` and replace the original path with the symlink) before continuing.\nIf the skill already exists, prompt the user to choose:\n1. **Update / Fold-in** (Mode 4) — integrate new files/content into the existing skill components.\n2. **Overwrite** — delete and regenerate the skill from scratch.\n3. **Rename** — append `-2` or use a different custom slug.\n\nIf the user selects **Update / Fold-in**, proceed immediately to the **Update / Fold-in Workflow** section in [GENERATION.md](GENERATION.md) (skipping Steps 3, 4, 6, 7, 8, 9) — load that file now, since Mode 4 does not pass through Step 2.5.\n\n---\n\n## Step 6 — Create skill directory structure\n\n```bash\nmkdir -p \"$SKILLS_HOME/<skill_name>/chapters\"\n```\n\n---\n\n## Steps 7+ — Generation, publish, and Update/Fold-in\n\nChapter generation, supporting files, the master SKILL.md template, the\nsecurity scan, cleanup/report, optional GitHub publish, the Update/Fold-in\nWorkflow, and Quality Rules all live in **[GENERATION.md](GENERATION.md)**\n— not needed until you're actually about to generate.\n\nLoad `GENERATION.md` at whichever of these happens first:\n- Step 2.5's cost estimate is confirmed (\"proceed\"), or\n- Mode 4 (Update/Fold-in) is active and you've reached Step 5's\n  \"proceed immediately to the Update/Fold-in Workflow\" branch — Mode 4\n  skips Step 2.5, so don't wait for that gate in this case (see Step 5\n  above).\n- Mode 3 (Generate from Prior Analysis) is active and you've reached Step 6 —\n  Mode 3 skips Steps 0–3 and Step 2.5, so load it before Step 7.\n\nIf the run aborts before either point (bad input, user declines, analyze-only\nmode), `GENERATION.md` is never loaded.",
+      "bundle_schema": 2,
+      "skill_file_count": 35,
+      "archive": "github-book-to-skill-0f73b4294c-9f2753ced13d.zip",
+      "added_at": "2026-12-03T07:31Z",
+      "title_zh": "书籍转技能工具",
+      "summary_zh": "将书籍和文档转换为结构化的代理技能"
     },
     "github-add-model-price-1c4428d013": {
       "id": "github-add-model-price-1c4428d013",
@@ -1283,14 +1291,20 @@
       "repo": "langfuse/langfuse",
       "path": ".agents/skills/add-model-price",
       "ref": "",
-      "commit": "9478048170712d70a49fac2c1f64698a40f77664",
+      "commit": "3a0fa0c6c7abd20424b30eaa2fa7d05973abc2c4",
       "license": "MIT",
-      "url": "https://github.com/langfuse/langfuse/tree/9478048170712d70a49fac2c1f64698a40f77664/.agents/skills/add-model-price",
+      "url": "https://github.com/langfuse/langfuse/tree/3a0fa0c6c7abd20424b30eaa2fa7d05973abc2c4/.agents/skills/add-model-price",
       "default_branch": "main",
-      "stars": 38149,
-      "repo_updated_at": "2026-12-03T07:22:58Z",
+      "stars": 38167,
+      "repo_updated_at": "2026-12-03T12:41:05Z",
       "repo_description": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.",
-      "archive": "github-add-model-price-1c4428d013-947804817071.zip",
+      "repo_intro_zh": "Langfuse 是一个 开源 AI 工程平台，专注于 AI 代理评估与可观测性。它是一个开放平台，覆盖你公司发起的每一次 AI 调用和团队构建的每一个代理：跟踪用量和成本，追踪并评估 代理，并利用生产数据打造更好的 AI。你可以使用 Langfuse Cloud，也可以在几分钟内 自托管；Langfuse 已在大规模场景中经过 实战考验。",
+      "repo_readme_zh": "README.cn.md",
+      "repo_readme_local": "data/project-readmes/e85578e0cda0163ec900.md",
+      "details": "Use this skill for model pricing changes in `worker/` and shared LLM type\nupdates in `packages/shared/`.\n\n## When to Apply\n\n- Editing `worker/src/constants/default-model-prices.json`\n- Editing `packages/shared/src/server/llm/types.ts`\n- Adding a new priced model\n- Updating provider prices, cache pricing, or tier conditions\n- Expanding regex coverage for Bedrock, Vertex, Azure, or provider-prefixed\n  model names\n- Auditing default model prices for stale, missing, or unmatched provider\n  pricing\n- Auditing official provider docs for newly released major models that should\n  receive default pricing and, when appropriate, selectable-model coverage\n- Removing retired or shut-down models from the selectable model lists\n\n## How to Read This Skill\n\n- Use this `SKILL.md` as the high-level workflow and helper index.\n- Open only the specific reference file that matches the task.\n\n## Quick Start Checklist\n\n### Adding a New Model\n\n- Gather official pricing from the provider documentation.\n- Generate a lowercase UUID for the model entry.\n- Create a `matchPattern` that covers supported provider formats.\n- Add at least one default pricing tier.\n- Write every per-token price as `<USD per MTok>e-6` (`0.1e-6`, not `1e-7`).\n- Map every supported semantic usage bucket to the provider aliases Langfuse\n  may persist.\n- Insert the pricing entry into `worker/src/constants/default-model-prices.json`.\n- Update `packages/shared/src/server/llm/types.ts` if the model should be\n  selectable in playground or evaluation flows.\n- Validate the JSON after editing.\n\n### Retiring a Selectable Model\n\n- Confirm the shutdown or retirement on the provider's official lifecycle page.\n- Remove the model from the selectable arrays in\n  `packages/shared/src/server/llm/types.ts` so the model picker stops\n  offering it.\n- Keep its entry in `default-model-prices.json` for historical cost lookups.\n- Do not reorder the arrays; if the first (default) entry retires, the next\n  entry becomes the default.\n\n### Updating an Existing Model\n\n- Update the relevant prices, keys, tiers, or regexes.\n- Refresh `updatedAt` to today's ISO-8601 timestamp.\n- Validate the JSON after editing.\n\n## Reference Map\n\n| Topic                           | Read this when                                                                        | File                                                                                           |\n| ------------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |\n| Schema and tier rules           | You need the entry shape or pricing-tier invariants                                   | [references/schema-and-tiers.md](references/schema-and-tiers.md)                               |\n| Provider sources and price keys | You need official pricing URLs, per-token conversion, or provider-specific usage keys | [references/provider-sources-and-price-keys.md](references/provider-sources-and-price-keys.md) |\n| Provider usage-key matrix       | You are adding or changing OpenAI, Gemini, Anthropic, or Bedrock usage keys           | [references/provider-usage-key-matrix.md](references/provider-usage-key-matrix.md)             |\n| Match patterns                  | You are editing `matchPattern` regexes or provider coverage                           | [references/match-patterns.md](references/match-patterns.md)                                   |\n| Workflow and validation         | You are applying the end-to-end edit process or checking common mistakes              | [references/workflow-and-validation.md](references/workflow-and-validation.md)                 |\n| Automated audit mode            | You are running a scheduled/default-price audit and need CI-safe edit rules           | [references/automated-audit.md](references/automated-audit.md)                                 |\n| Audit memory                    | You need optional per-model context retained from a useful prior automated audit      | [references/model-audit-memory.md](references/model-audit-memory.md)                           |\n\n## Deterministic Helpers\n\n- Pricing file validator:\n  `node .agents/skills/add-model-price/scripts/validate-pricing-file.mjs`\n- Match-pattern tester:\n  `node .agents/skills/add-model-price/scripts/test-match-pattern.mjs --model <modelName> --accept <sample...> --reject <sample...>`\n- Direct regex tester:\n  `node .agents/skills/add-model-price/scripts/test-match-pattern.mjs --pattern '(?i)^(openai/)?(gpt-4o)$' --accept gpt-4o openai/gpt-4o --reject gpt-4o-mini`",
+      "bundle_schema": 2,
+      "skill_file_count": 11,
+      "archive": "github-add-model-price-1c4428d013-3a0fa0c6c7ab.zip",
       "added_at": "2026-12-03T07:31Z",
       "title_zh": "模型价格更新",
       "summary_zh": "用于更新模型价格和LLM类型的技能"
@@ -1308,7 +1322,7 @@
       "url": "https://github.com/mukul975/anthropic-cybersecurity-skills/tree/54a798831d2266a3ca61ce68a7acb80b81160d57/skills/abusing-dpapi-for-credential-access",
       "default_branch": "main",
       "archive": "github-abusing-dpapi-for-credential-access-9c5d29f4ee-54a798831d22.zip",
-      "stars": 37076,
+      "stars": 37087,
       "title_zh": "Windows DPAPI 密码提取",
       "summary_zh": "从Windows系统中提取和解密DPAPI保护的密码和凭据",
       "repo_updated_at": "2026-08-31T04:32:44Z",
@@ -1327,7 +1341,7 @@
       "license": null,
       "url": "https://github.com/vercel-labs/agent-skills/tree/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/composition-patterns",
       "default_branch": "main",
-      "stars": 35379,
+      "stars": 35395,
       "repo_updated_at": "2026-11-20T19:20:13Z",
       "repo_description": "Vercel's official collection of agent skills",
       "repo_intro_zh": "",
@@ -1348,7 +1362,7 @@
       "license": null,
       "url": "https://github.com/agricidaniel/claude-seo/tree/b209a0976b2bf5b1363c537c2505a53c2680316f/skills/seo-agentic",
       "default_branch": "main",
-      "stars": 34332,
+      "stars": 34393,
       "repo_updated_at": "2026-12-01T02:24:56Z",
       "repo_description": "Universal SEO skill for Claude Code. 29 sub-skills + 20 sub-agents covering technical SEO, E-E-A-T, schema, GEO/AEO, agent readiness (Lighthouse Agentic Browsing, WebMCP, llms.txt), backlinks, local SEO, e-commerce, international SEO, Google APIs, and PDF/HTML/Excel reporting. 11 optional extensions",
       "repo_intro_zh": "",
@@ -1369,13 +1383,19 @@
       "license": "MIT",
       "url": "https://github.com/zarazhangrui/frontend-slides/tree/9906a34d640d2111f724544cbc50f7f130569ae1",
       "default_branch": "main",
-      "archive": "github-frontend-slides-f3374f15cc-9906a34d640d.zip",
-      "stars": 33596,
-      "title_zh": "前端幻灯片创建工具",
-      "summary_zh": "创建动画丰富的HTML演示文稿，无需依赖其他库或工具",
+      "stars": 33624,
       "repo_updated_at": "2026-06-23T20:08:19Z",
       "repo_description": "Create beautiful slides on the web using a coding agent's frontend skills",
-      "added_at": "2026-12-03T07:50Z"
+      "repo_intro_zh": "",
+      "repo_readme_zh": "",
+      "repo_readme_local": "",
+      "details": "Create zero-dependency, animation-rich HTML presentations that run entirely in the browser.\n\n## Core Principles\n\n1. **Zero Dependencies** — Single HTML files with inline CSS/JS. No npm, no build tools.\n2. **Show, Don't Tell** — Generate visual previews, not abstract choices. People discover what they want by seeing it.\n3. **Distinctive Design** — No generic \"AI slop.\" Every presentation must feel custom-crafted.\n4. **Progressive Disclosure** — Read lightweight style indexes first. For bold templates, use small preview cards for style previews and load the full `design.md` only after the user picks that template.\n5. **Fixed 16:9 Stage (NON-NEGOTIABLE)** — Every deck uses a 1920×1080 slide canvas scaled as a whole to the viewport. Slides must stay 16:9 on every screen, including phones. Do not reflow slide content to fit the device.\n\n## Design Aesthetics\n\nYou tend to converge toward generic, \"on distribution\" outputs. In frontend design, this creates what users call the \"AI slop\" aesthetic. Avoid this: make creative, distinctive frontends that surprise and delight.\n\nFocus on:\n\n- Typography: Choose fonts that are beautiful, unique, and interesting. Avoid generic fonts like Arial and Inter; opt instead for distinctive choices that elevate the frontend's aesthetics.\n- Color & Theme: Commit to a cohesive aesthetic. Use CSS variables for consistency. Dominant colors with sharp accents outperform timid, evenly-distributed palettes. Draw from IDE themes and cultural aesthetics for inspiration.\n- Motion: Use animations for effects and micro-interactions. Prioritize CSS-only solutions for HTML. Use Motion library for React when available. Focus on high-impact moments: one well-orchestrated page load with staggered reveals (animation-delay) creates more delight than scattered micro-interactions.\n- Backgrounds: Create atmosphere and depth rather than defaulting to solid colors. Layer CSS gradients, use geometric patterns, or add contextual effects that match the overall aesthetic.\n\nAvoid generic AI-generated aesthetics:\n\n- Overused font families (Inter, Roboto, Arial, system fonts)\n- Cliched color schemes (particularly purple gradients on white backgrounds)\n- Predictable layouts and component patterns\n- Cookie-cutter design that lacks context-specific character\n\nInterpret creatively and make unexpected choices that feel genuinely designed for the context. Vary between light and dark themes, different fonts, different aesthetics. You still tend to converge on common choices (Space Grotesk, for example) across generations. Avoid this: it is critical that you think outside the box!\n\n## Fixed Stage Rules\n\nThese invariants apply to EVERY slide in EVERY presentation:\n\n- Every deck has a viewport wrapper that fills the browser window.\n- Every slide is authored inside a fixed 1920×1080 stage.\n- The stage scales uniformly to fit the viewport. It may letterbox/pillarbox; it must not re-layout content.\n- Do not use responsive breakpoints to rearrange slide content for phones.\n- Use fixed internal slide measurements at the 1920×1080 design size.\n- Slide visibility must be controlled by `.active` / `.visible` using `visibility`, `opacity`, and `pointer-events` from `viewport-base.css`. Do not use `display: none` / `display: block` for slide switching; later layout classes such as `.slide-content { display: flex; }` can override them and make every slide visible at once.\n- Use `clamp()` only for non-slide UI outside the stage, or for small fallback previews where a full stage is impractical.\n- Include `prefers-reduced-motion` support\n- Never negate CSS functions directly (`-clamp()`, `-min()`, `-max()` are silently ignored) — use `calc(-1 * clamp(...))` instead\n\n**When generating, read `viewport-base.css` and include its full contents in every presentation.**\n\n### Content Density Modes\n\nAsk the user whether this is primarily a reading deck or a speaking deck, then design around that answer:\n\n| Density mode | Best for | Design behavior |\n| ------------- | -------- | --------------- |\n| **Low density / speaker-led** | Public talks, keynote-style sharing, live explanation | One idea per slide, large type, strong visual hierarchy, generous negative space, 1-3 bullets max, more slides if needed |\n| **High density / reading-first** | Reports, handouts, async review, detailed internal docs | More self-contained slides, structured grids/tables/annotations, 4-8 bullets or 4-6 cards when readable, tighter but still intentional spacing |\n\nBaseline limits still apply: no scrolling, no overflow, no overlapping panels, and no text below comfortable reading size. If content exceeds the selected density mode, split it into more slides instead of shrinking until it becomes cramped.\n\n---\n\n## Phase 0: Detect Mode\n\nDetermine what the user wants:\n\n- **Mode A: New Presentation** — Create from scratch. Go to Phase 1.\n- **Mode B: PPT Conversion** — Convert a .pptx file. Go to Phase 4.\n- **Mode C: Enhancement** — Improve an existing HTML presentation. Read it, understand it, enhance. **Follow Mode C modification rules below.**\n\n### Mode C: Modification Rules\n\nWhen enhancing existing presentations, fixed-stage fitting is the biggest risk:\n\n1. **Before adding content:** Count existing elements, check against density limits\n2. **Adding images:** Fit them inside the 1920×1080 slide canvas. If slide already has max content, split into two slides\n3. **Adding text:** Max 4-6 bullets per slide. Exceeds limits? Split into continuation slides\n4. **After ANY modification, verify:** the slide stage remains 16:9, no text overflows its card, no panels overlap, and screenshots look correct at 1280×720 plus one phone viewport\n5. **Proactively reorganize:** If modifications will cause overflow, automatically split content and inform the user. Don't wait to be asked\n\n**When adding images to existing slides:** Move image to a new slide or reduce other content first. Never add images without checking if existing content already fills the 1920×1080 slide stage.\n\n---\n\n## Phase 1: Content Discovery (New Presentations)\n\n**Ask ALL questions together** so the user fills everything out at once. If the current environment provides a native structured-question UI, use it; otherwise ask in one concise message with clearly numbered choices:\n\n**Question 1 — Purpose** (header: \"Purpose\"):\nWhat is this presentation for? Options: Pitch deck / Teaching-Tutorial / Conference talk / Internal presentation\n\n**Question 2 — Length** (header: \"Length\"):\nApproximately how many slides? Options: Short 5-10 / Medium 10-20 / Long 20+\n\n**Question 3 — Content** (header: \"Content\"):\nDo you have content ready? Options: All content ready / Rough notes / Topic only\n\n**Question 4 — Density** (header: \"Density\"):\nHow dense should the deck feel? Options:\n\n- \"Low density / speaker-led\" — Big ideas, fewer words, more visual breathing room\n- \"High density / reading-first\" — More self-contained detail for async reading\n\n**Do not ask about inline editing during Phase 1.** Users should not have to choose editing behavior before seeing a draft. Inline editing is a post-draft affordance: include it by default unless the user explicitly asks for a locked/export-only file.\n\nRemember the user's density choice. It affects slide count, typography scale, amount of text per slide, layout density, and whether to favor cinematic presenter slides or self-contained reading slides.\n\nIf user has content, ask them to share it.\n\n### Step 1.2: Image Evaluation (if images provided)\n\nIf user selected \"No images\" → skip to Phase 2.\n\nIf user provides an image folder:\n\n1. **Scan** — List all image files (.png, .jpg, .svg, .webp, etc.)\n2. **Inspect each image** — Use the agent's available image-understanding capability. If image reading is unavailable, use filenames/metadata and ask the user to clarify only when needed\n3. **Evaluate** — For each: what it shows, USABLE or NOT USABLE (with reason), what concept it represents, dominant colors\n4. **Co-design the outline** — Curated images inform slide structure alongside text. This is NOT \"plan slides then add images\" — design around both from the start (e.g., 3 screenshots → 3 feature slides, 1 logo → title/closing slide)\n5. **Confirm the outline** using the same structured-question mechanism when available: \"Does this slide outline and image selection look right?\" Options: Looks good / Adjust images / Adjust outline\n\n**Logo in previews:** If a usable logo was identified, embed it (base64) into each style preview in Phase 2 — the user sees their brand styled three different ways.\n\n---\n\n## Phase 2: Style Discovery\n\n**This is the \"show, don't tell\" phase.** Most people can't articulate design preferences in words.\n\n### Step 2.0: Generate 3 Style Previews Directly\n\nBased on purpose, audience, mood, and content density, generate 3 distinct single-slide HTML previews showing typography, colors, animation, and overall aesthetic.\n\nDo not ask the user whether they want options or a preset picker. The default discovery experience is always visual comparison.\n\nIf the user already gave a vibe, use it. If they did not, infer the likely mood from the occasion, audience, content, and stakes. Keep the options diverse enough that the user can react visually instead of needing to articulate taste up front.\n\nIf the user explicitly names a preset or bold template, honor that as one option and generate the remaining preview slots around it.\n\nRead [STYLE_PRESETS.md](STYLE_PRESETS.md) for safe preset candidates. If [bold-template-pack/selection-index.json](bold-template-pack/selection-index.json) exists, read that compact index too, but do not read any `design.md` files yet.\n\n| Mood                | Suggested Presets                                  |\n| ------------------- | -------------------------------------------------- |\n| Impressed/Confident | Bold Signal, Electric Studio, Dark Botanical       |\n| Excited/Energized   | Creative Voltage, Neon Cyber, Split Pastel         |\n| Calm/Focused        | Notebook Tabs, Paper & Ink, Swiss Modern           |\n| Inspired/Moved      | Dark Botanical, Vintage Editorial, Pastel Geometry |\n\n**Preview mix rules:**\n\n- Generate 3 previews by default: 1 safe preset from `STYLE_PRESETS.md`, at least 1 bold template from `bold-template-pack/selection-index.json`, and 1 wildcard.\n- The wildcard may be either a second bold template or a self-generated custom design. Choose whichever creates the strongest, most useful contrast for the user's occasion, audience, mood, and content.\n- Do not force every expressive option to come from the template library. If the brief has a sharper, more specific design opportunity than the available templates, use the wildcard slot to design freely.\n- For conservative or high-stakes decks, make the safe preset especially restrained; choose a calm, higher-formality bold template; make the wildcard either another restrained template or a custom design that feels authoritative rather than decorative.\n- For expressive decks, keep the safe preset as a readable fallback; choose one strong bold template; make the wildcard adventurous, context-specific, and clearly different from both other previews.\n- If bold template matches feel weak, use the wildcard as a custom design or fall back to another safe preset instead of forcing a template.\n\n**Custom wildcard design rules:**\n\n- Follow the Design Aesthetics section above: no generic \"AI slop\", no default font/color/layout choices, no purple-gradient-on-white clichés, no cookie-cutter dashboard/card look.\n- Match the user's stated occasion, audience, mood/vibe, and content density. The custom design should feel authored for this deck, not merely \"stylish.\"\n- Make a deliberate visual thesis: distinctive typography, a committed palette, a recognizable layout system, and one strong atmospheric or graphic device.\n- Keep it feasible for a full deck. The preview must imply a design system that can expand into section, content, quote, comparison, and closing slides.\n- Use fixed 1920×1080 stage rules and pass the same preview authenticity checks as every other option.\n- Never render \"custom\", \"wildcard\", \"AI-generated\", or design-process labels on the slide itself.\n\n**Bold template selection rules:**\n\n- Match user purpose and mood against `mood`, `tone`, `best_for`, `avoid_for`, `formality`, `density`, and `scheme`.\n- Treat `best_for` examples as soft signals, not strict industry filters.\n- Keep the three previews genuinely different from each other.\n- After choosing bold template candidate(s), read only those candidate(s)' `preview.md` files from the `preview_md` paths in the selection index.\n- Use `preview.md` only for title-slide previews. Do not read full `design.md` files until the user picks the final template.\n- Do not read or copy `template.html` unless the selected final `design.md` is missing a critical implementation detail.\n\n**Preview authenticity rules (NON-NEGOTIABLE):**\n\n- Every style preview must look like a real first slide from the user's deck, not a diagnostic card.\n- Never render internal workflow text on a slide: no `preview`, `generated from`, `preview.md`, `template`, `preset`, `style option`, `Option A/B/C`, file names, paths, or source-doc labels.\n- Never render template names or slug names on the slide itself. Template/style names belong only in the message to the user.\n- Never render user requirement notes as slide content, such as \"sharp and provocative\", \"safe option\", \"bold option\", \"for internal sharing\", or \"audience: ...\", unless the user explicitly wants that exact phrase to appear in the deck.\n- If the slide needs chrome, use real deck chrome only: the deck title, section title, date, author, company, page number, or a genuine content phrase from the user's material.\n- Before opening previews, inspect the visible text and revise if any internal metadata appears.\n\nSave previews to `.frontend-slides/slide-previews/` (style-a.html, style-b.html, style-c.html). Each should be self-contained and compact, showing one animated title slide.\n\nOpen each preview automatically for the user.\n\n### Step 2.1: User Picks\n\nAsk (header: \"Style\"):\nWhich style preview do you prefer? Options: Style A: [Name] / Style B: [Name] / Style C: [Name] / Mix elements\n\nIf \"Mix elements\", ask for specifics.\n\n---\n\n## Phase 3: Generate Presentation\n\nGenerate the full presentation using content from Phase 1 (text, or text + curated images) and style from Phase 2.\n\nIf images were provided, the slide outline already incorporates them from Step 1.2. If not, CSS-generated visuals (gradients, shapes, patterns) provide visual interest — this is a fully supported first-class path.\n\nApply the user's density choice throughout the deck:\n\n- **Low density / speaker-led:** Use more slides with fewer ideas per slide. Favor large headings, short phrases, visual metaphors, section beats, quote/statement slides, and presenter-friendly pacing.\n- **High density / reading-first:** Make slides more self-contained. Use structured grids, comparison tables, annotated diagrams, captions, and concise explanatory copy. Keep hierarchy strong so it feels designed, not like a document pasted onto slides.\n\nIf the user's stated needs are mixed, choose the closer of the two modes instead of inventing a middle option: live audience persuasion defaults low-density; async circulation or detailed review defaults high-density.\n\nNever let high density become visual clutter. If a high-density slide starts to overflow, split it or redesign it into a clearer structure.\n\nIf the user selected a bold template from `bold-template-pack`, read that one template's full `design.md` before generating. Do not read the other bold templates. Treat `design.md` as the design recipe:\n\n- Preserve its fonts, palette, decorative vocabulary, spacing rhythm, and component grammar.\n- Generate the final deck as a fixed 1920×1080 stage scaled uniformly to the viewport, regardless of whether the source template originally used `deck-stage.js` or viewport-fluid CSS.\n- Treat viewport-fluid values in `design.md` as design proportions to translate into 1920×1080 stage coordinates. Do not keep them as live viewport reflow rules in the final deck.\n- Keep the output as a single self-contained Frontend Slides HTML file.\n- Do not copy demo slide content or mimic the source template too literally.\n- Use `template.html` only as a last-resort implementation reference for the selected template.\n- After generating, verify both content overflow and panel overlap in rendered browser screenshots. `scrollHeight` checks alone are not enough because grid panels can visually cover each other.\n\nIf the user selected a self-generated custom wildcard, treat that preview's CSS and layout as the design recipe:\n\n- Preserve its fonts, palette, decorative vocabulary, spacing rhythm, grid logic, and component grammar.\n- Expand the same visual system across the full deck. Do not switch to a preset or bold template after the user has chosen the custom direction.\n- Design any missing slide layouts from that system rather than importing patterns from another style.\n- Keep the output fixed-stage, single-file, and visually verified like every other deck.\n\n**Before generating, read these supporting files:**\n\n- [html-template.md](html-template.md) — HTML architecture and JS features\n- [viewport-base.css](viewport-base.css) — Mandatory CSS (include in full)\n- [animation-patterns.md](animation-patterns.md) — Animation reference for the chosen feeling\n\n**Key requirements:**\n\n- Single self-contained HTML file, all CSS/JS inline\n- Include the FULL contents of viewport-base.css in the `<style>` block\n- Use fonts from Fontshare or Google Fonts — never system fonts\n- Add detailed comments explaining each section\n- Every section needs a clear `/* === SECTION NAME === */` comment block\n\n---\n\n## Phase 4: PPT Conversion\n\nWhen converting PowerPoint files:\n\n1. **Extract content** — Run `python scripts/extract-pptx.py <input.pptx> <output_dir>` (install python-pptx if needed: `pip install python-pptx`)\n2. **Confirm with user** — Present extracted slide titles, content summaries, and image counts\n3. **Style selection** — Proceed to Phase 2 for style discovery\n4. **Generate HTML** — Convert to chosen style, preserving all text, images (from assets/), slide order, and speaker notes (as HTML comments)\n\n---\n\n## Phase 5: Delivery\n\n1. **Clean up** — Delete `.frontend-slides/slide-previews/` if it exists\n2. **Open** — Use `open [filename].html` to launch in browser\n3. **Summarize** — Tell the user:\n   - File location, style name, slide count\n   - Navigation: Arrow keys, Space, swipe/tap if enabled\n   - How to customize: `:root` CSS variables for colors, font link for typography, `.reveal` class for animations\n   - Inline text editing is available: Hover top-left corner or press E to enter edit mode, click any text to edit, Ctrl+S to save\n   - Offer the natural post-draft actions: ask for revisions, edit text directly in the browser, or export/share\n\n---\n\n## Phase 6: Share & Export (Optional)\n\nAfter delivery, **ask the user:** _\"Would you like to share this presentation? I can deploy it to a live URL (works on any device including phones) or export it as a PDF.\"_\n\nOptions:\n\n- **Deploy to URL** — Shareable link that works on any device\n- **Export to PDF** — Universal file for email, Slack, print\n- **Both**\n- **No thanks**\n\nIf the user declines, stop here. If they choose one or both, proceed below.\n\n### 6A: Deploy to a Live URL (Vercel)\n\nThis deploys the presentation to Vercel — a free hosting platform. The link works on any device (phones, tablets, laptops) and stays live until the user takes it down.\n\n**If the user has never deployed before, guide them step by step:**\n\n1. **Check if Vercel CLI is installed** — Run `npx vercel --version`. If not found, install Node.js first (`brew install node` on macOS, or download from https://nodejs.org).\n\n2. **Check if user is logged in** — Run `npx vercel whoami`.\n   - If NOT logged in, explain: _\"Vercel is a free hosting service. You need an account to deploy. Let me walk you through it:\"_\n     - Step 1: Ask user to go to https://vercel.com/signup in their browser\n     - Step 2: They can sign up with GitHub, Google, email — whatever is easiest\n     - Step 3: Once signed up, run `vercel login` and follow the prompts (it opens a browser window to authorize)\n     - Step 4: Confirm login with `vercel whoami`\n   - Wait for the user to confirm they're logged in before proceeding.\n\n3. **Deploy** — Run the deploy script:\n\n   ```bash\n   bash scripts/deploy.sh <path-to-presentation>\n   ```\n\n   The script accepts either a folder (with index.html) or a single HTML file.\n\n4. **Share the URL** — Tell the user:\n   - The live URL (from the script output)\n   - That it works on any device — they can text it, Slack it, email it\n   - To take it down later: visit https://vercel.com/dashboard and delete the project\n   - The Vercel free tier is generous — they won't be charged\n\n**⚠ Deployment gotchas:**\n\n- **Local images/videos must travel with the HTML.** The deploy script auto-detects files referenced via `src=\"...\"` in the HTML and bundles them. But if the presentation references files via CSS `background-image` or unusual paths, those may be missed. **Before deploying, verify:** open the deployed URL and check that all images load. If any are broken, the safest fix is to put the HTML and all its assets into a single folder and deploy the folder instead of a standalone HTML file.\n- **Prefer folder deployments when the presentation has many assets.** If the presentation lives in a folder with images alongside it (e.g., `my-deck/index.html` + `my-deck/logo.png`), deploy the folder directly: `bash scripts/deploy.sh ./my-deck/`. This is more reliable than deploying a single HTML file because the entire folder contents are uploaded as-is.\n- **Filenames with spaces work but can cause issues.** The script handles spaces in filenames, but Vercel URLs encode spaces as `%20`. If possible, avoid spaces in image filenames. If the user's images have spaces, the script handles it — but if images still break, renaming files to use hyphens instead of spaces is the fix.\n- **Redeploying updates the same URL.** Running the deploy script again on the same presentation overwrites the previous deployment. The URL stays the same — no need to share a new link.\n\n### 6B: Export to PDF\n\nThis captures each slide as a screenshot and combines them into a PDF. Perfect for email attachments, embedding in documents, or printing.\n\n**Note:** Animations and interactivity are not preserved — the PDF is a static snapshot. This is normal and expected; mention it to the user so they're not surprised.\n\n1. **Run the export script:**\n\n   ```bash\n   bash scripts/export-pdf.sh <path-to-html> [output.pdf]\n   ```\n\n   If no output path is given, the PDF is saved next to the HTML file.\n\n2. **What happens behind the scenes** (explain briefly to the user):\n   - A headless browser opens the presentation at 1920×1080 (standard widescreen)\n   - It screenshots each slide one by one\n   - All screenshots are combined into a single PDF\n   - The script needs Playwright (a browser automation tool) — it will install automatically if missing\n\n3. **If Playwright installation fails:**\n   - The most common issue is Chromium not downloading. Run: `npx playwright install chromium`\n   - If that fails too, it may be a network/firewall issue. Ask the user to try on a different network.\n\n4. **Deliver the PDF** — The script auto-opens it. Tell the user:\n   - The file location and size\n   - That it works everywhere — email, Slack, Notion, Google Docs, print\n   - Animations are replaced by their final visual state (still looks great, just static)\n\n**⚠ PDF export gotchas:**\n\n- **First run is slow.** The script installs Playwright and downloads a Chromium browser (~150MB) into a temp directory. This happens once per run. Warn the user it may take 30-60 seconds the first time — subsequent exports within the same session are faster.\n- **Slides must use `class=\"slide\"`.** The export script finds slides by querying `.slide` elements. If the presentation uses a different class name, the script will report \"0 slides found\" and fail. All presentations generated by this skill use `.slide`, so this only matters for externally-created HTML.\n- **Local images must be loadable via HTTP.** The script starts a local server and loads the HTML through it (so Google Fonts and relative image paths work). If images use absolute filesystem paths (e.g., `src=\"/Users/name/photo.png\"`) instead of relative paths (e.g., `src=\"photo.png\"`), they won't load. Generated presentations always use relative paths, but converted or user-provided decks might not — check and fix if needed.\n- **Local images appear in the PDF** as long as they are in the same directory as (or relative to) the HTML file. The export script serves the HTML's parent directory over HTTP, so relative paths like `src=\"photo.png\"` resolve correctly — including filenames with spaces. If images still don't appear, check: (1) the image files actually exist at the referenced path, (2) the paths are relative, not absolute filesystem paths like `/Users/name/photo.png`.\n- **Large presentations produce large PDFs.** Each slide is captured as a full 1920×1080 PNG screenshot. An 18-slide deck can produce a ~20MB PDF. If the PDF exceeds 10MB, ask the user: _\"The PDF is [size]. Would you like me to compress it? It'll look slightly less sharp but the file will be much smaller.\"_ If yes, re-run the export with the `--compact` flag:\n  ```bash\n  bash scripts/export-pdf.sh <path-to-html> [output.pdf] --compact\n  ```\n  This renders at 1280×720 instead of 1920×1080, typically cutting file size by 50-70% with minimal visual difference.\n\n---\n\n## Supporting Files\n\n| File                                               | Purpose                                                              | When to Read              |\n| -------------------------------------------------- | -------------------------------------------------------------------- | ------------------------- |\n| [STYLE_PRESETS.md](STYLE_PRESETS.md)               | 12 curated visual presets with colors, fonts, and signature elements | Phase 2 (style selection) |\n| [bold-template-pack/selection-index.json](bold-template-pack/selection-index.json) | Compact bold template metadata for candidate selection | Phase 2 (style selection) |\n| [bold-template-pack/templates/*/preview.md](bold-template-pack/templates/) | Lightweight style cards for shortlisted bold title previews | Phase 2 after shortlisting |\n| [bold-template-pack/templates/*/design.md](bold-template-pack/templates/) | Detailed design-system docs for the selected bold template only | Phase 3 after user selection |\n| [viewport-base.css](viewport-base.css)             | Mandatory fixed-stage CSS — copy into every presentation             | Phase 3 (generation)      |\n| [html-template.md](html-template.md)               | HTML structure, JS features, code quality standards                  | Phase 3 (generation)      |\n| [animation-patterns.md](animation-patterns.md)     | CSS/JS animation snippets and effect-to-feeling guide                | Phase 3 (generation)      |\n| [scripts/extract-pptx.py](scripts/extract-pptx.py) | Python script for PPT content extraction                             | Phase 4 (conversion)      |\n| [scripts/deploy.sh](scripts/deploy.sh)             | Deploy slides to Vercel for instant sharing                          | Phase 6 (sharing)         |\n| [scripts/export-pdf.sh](scripts/export-pdf.sh)     | Export slides to PDF                                                 | Phase 6 (sharing)         |",
+      "bundle_schema": 2,
+      "skill_file_count": 163,
+      "archive": "github-frontend-slides-f3374f15cc-9906a34d640d.zip",
+      "added_at": "2026-12-03T07:50Z",
+      "title_zh": "前端幻灯片创建工具",
+      "summary_zh": "创建动画丰富的HTML演示文稿，无需依赖其他库或工具"
     },
     "github-gws-admin-reports-15fbaacdd5": {
       "id": "github-gws-admin-reports-15fbaacdd5",
@@ -1390,7 +1410,7 @@
       "url": "https://github.com/googleworkspace/cli/tree/8e945eed02a8230af122ec6247cc218d28c1f1ce/skills/gws-admin-reports",
       "default_branch": "main",
       "archive": "github-gws-admin-reports-15fbaacdd5-8e945eed02a8.zip",
-      "stars": 32617,
+      "stars": 32621,
       "repo_updated_at": "2026-11-24T22:05:55Z",
       "repo_description": "Community CLI for Google Workspace APIs.",
       "added_at": "2026-12-03T07:50Z"
@@ -1403,17 +1423,20 @@
       "repo": "elementalsouls/Claude-BugHunter",
       "path": "skills/apk-redteam-pipeline",
       "ref": "",
-      "commit": "325f9027737c4bffe98e31ab791424fb4b0e47ac",
+      "commit": "669430057aa9c3c9715242bf611b8c9df4a05364",
       "license": "MIT",
-      "url": "https://github.com/elementalsouls/claude-bughunter/tree/325f9027737c4bffe98e31ab791424fb4b0e47ac/skills/apk-redteam-pipeline",
+      "url": "https://github.com/elementalsouls/claude-bughunter/tree/669430057aa9c3c9715242bf611b8c9df4a05364/skills/apk-redteam-pipeline",
       "default_branch": "main",
-      "stars": 33566,
-      "repo_updated_at": "2026-12-03T04:35:27Z",
+      "stars": 33874,
+      "repo_updated_at": "2026-12-03T08:56:13Z",
       "repo_description": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
       "repo_intro_zh": "",
       "repo_readme_zh": "",
+      "repo_readme_local": "",
       "details": "## When to use this skill\n\nTrigger when:\n- Recon surfaces 1+ mobile apps under the target's developer name (Play Store dev page)\n- A web app hosts `*.apk` files directly (e.g. `Recruitz.apk` found on a subdomain during one engagement)\n- APK package IDs leaked via stealer logs (e.g. `com.<brand>.app`, `com.<brand>.<sub-brand>` patterns in stealer dump format)\n- Customer-facing app, dealer/partner portal, or employee mobile companion app is in scope\n- Bug bounty program lists Android in scope\n\nDO NOT use for:\n- iOS-only targets (different pipeline — IPA reverse, MobSF, frida-ios-dump)\n- React Native / Flutter web apps already covered by JS bundle analysis\n- Server-side only assessments\n\n---\n\n## Stage 0 — Inventory all org-owned apps\n\n### Play Store developer-page scrape\n```bash\n# Find developer page from the target's brand name\ncurl -sk -A \"Mozilla/5.0\" \"https://play.google.com/store/apps/developer?id=<Brand+Name>\" -o /tmp/dev.html\n\n# Extract package IDs\ngrep -oE 'id=[a-zA-Z0-9._]+' /tmp/dev.html | sort -u\n```\n\nExample output (anonymized — 7 packages typical for a multi-brand conglomerate):\n```\ncom.events.<brand>build\ncom.<corp>.<sub-brand-1>\ncom.<corp>.<sub-brand-2>\ncom.<corp>.<flagship>\ncom.<corp>.<product-line-1>\ncom.<corp>.<product-line-2>\ncom.<corp>.<sub-brand-3>\n```\n\n### Cross-reference with stealer logs\nStealer-log format includes package names like `*@com.<corp>.<app>` — extract these from `creds_userpass.txt` if you have a leaked dump.\n\n### Brand permutation guesses (multi-brand conglomerate patterns)\n```\ncom.<brand>.app\ncom.<brand>.mobile  \ncom.<brand>.android\ncom.<brand>connect.app\nin.<brand>.dealer\nin.co.<brand>.app\n```\n\n---\n\n## Stage 1 — APK acquisition\n\n### Primary: APKPure direct (no auth required)\n```bash\n# Follow 302 redirects to actual download\ncurl -sk -L --max-time 60 \\\n  \"https://d.apkpure.net/b/APK/<package_id>?version=latest\" \\\n  -o \"<package_id>.apk\"\n\n# Or via the legacy d-XX.winudf.com mirror chain (we saw this work)\n```\n\n### Secondary: APKMirror search\n```bash\ncurl -sk -A \"Mozilla/5.0\" \"https://www.apkmirror.com/?post_type=app_release&searchtype=apk&s=<brand>\" \\\n  | grep -oE 'href=\"[^\"]+\\.apk[^\"]*\"' | sort -u\n```\n\n### Tertiary: APKPure web search\n```bash\ncurl -sk \"https://apkpure.com/search?q=<brand>\" | grep -oE 'data-dt-app=\"[^\"]+\"'\n```\n\n### XAPK vs APK\n- `.xapk` = a zip containing multiple split APKs (base + config.armeabi-v7a + config.en + etc.)\n- Unzip outer first, then unzip the inner `base.apk` or `<package>.apk`\n- Some apkpure downloads return truncated XAPK with missing EOCD signature — symptom of CDN rate-limiting; rotate IP and retry, OR use `7z x` which is more lenient than `unzip`\n\n```bash\n# Standard unzip (works for clean APK)\nunzip -o <package>.apk -d extracted_<package>/\n\n# For truncated/repaired XAPK\n7z x -y <package>.apk -o\"extracted_<package>\"\n\n# For nested XAPK\nfor inner in extracted_<package>/*.apk; do\n  mkdir -p \"extracted_<package>/$(basename \"$inner\" .apk)\"\n  unzip -o \"$inner\" -d \"extracted_<package>/$(basename \"$inner\" .apk)\"\ndone\n```\n\n---\n\n## Stage 2 — DEX decompilation (jadx)\n\n```bash\n# Install\nbrew install jadx          # macOS\n# or\nwget https://github.com/skylot/jadx/releases/latest/download/jadx-1.5.x.zip\n\n# Decompile\njadx -d decompiled_<package>/ <package>.apk\n\n# For XAPK that contains multiple APKs\nfor inner in extracted_<package>/*.apk; do\n  jadx -d decompiled_<package>_$(basename \"$inner\" .apk)/ \"$inner\"\ndone\n```\n\nFor a fast \"strings only\" pass without full decompilation:\n```bash\nfind extracted_<package> -name \"classes*.dex\" -exec strings -8 {} \\; > strings_<package>.txt\n```\n\n---\n\n## Stage 3 — Secret grep (the 60-pattern catalog)\n\n```bash\n# URL grep — owned-domain references\ngrep -oE 'https?://[a-zA-Z0-9.-]+\\.(target1|target2|target3)\\.(com|io|net|in)[a-zA-Z0-9./_?=&%-]*' strings_<package>.txt | sort -u\n\n# Internal IP / port URLs\ngrep -oE 'https?://(10\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.|192\\.168\\.|127\\.)[0-9.]+(:[0-9]+)?[a-zA-Z0-9./_?=&-]*' strings_<package>.txt\n\n# Cloud credentials\ngrep -oE 'AKIA[A-Z0-9]{16}'                            # AWS Access Key\ngrep -oE 'aws_secret_access_key[\\s:=]+[A-Za-z0-9/+=]{40}' # AWS Secret\ngrep -oE 'AIza[A-Za-z0-9_-]{35}'                       # Google API key\ngrep -oE 'ya29\\.[A-Za-z0-9_-]+'                        # Google OAuth refresh token\ngrep -oE 'gh[ps]_[A-Za-z0-9]{36}'                      # GitHub PAT\ngrep -oE 'glpat-[A-Za-z0-9_-]{20}'                     # GitLab PAT\ngrep -oE 'xox[pbar]-[A-Za-z0-9-]+'                     # Slack token\ngrep -oE 'sk-[A-Za-z0-9]{48}'                          # OpenAI API key\ngrep -oE 'sk-ant-[A-Za-z0-9_-]{90,}'                   # Anthropic API key\ngrep -oE 'AC[a-f0-9]{32}'                              # Twilio Account SID\ngrep -oE 'sk_live_[A-Za-z0-9]{24}'                     # Stripe live key\ngrep -oE 'pk_live_[A-Za-z0-9]{24}'                     # Stripe publishable\ngrep -oE 'mailgun-[A-Za-z0-9-]{40}'                    # Mailgun\ngrep -oE 'SG\\.[A-Za-z0-9_-]{22}\\.[A-Za-z0-9_-]{43}'    # SendGrid\n\n# JWT (any algorithm)\ngrep -oE 'eyJ[A-Za-z0-9_-]+\\.eyJ[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]*' strings_<package>.txt\n\n# Firebase\ngrep -oE '\"(api_key|project_id|database_url|storage_bucket|client_id|mobilesdk_app_id|google_app_id|gcm_defaultSenderId)\"\\s*:\\s*\"[^\"]+\"' \\\n  extracted_<package>/res/values/strings.xml \\\n  extracted_<package>/google-services.json \\\n  decompiled_<package>/resources/AndroidManifest.xml 2>/dev/null\n\n# OAuth client secrets\ngrep -oE 'client_secret[\"\\s:=]+[A-Za-z0-9_-]{24,}' strings_<package>.txt\n\n# Hardcoded passwords (heuristic — many false positives, manual review)\ngrep -oE '\"password\"\\s*:\\s*\"[^\"]+\"|password\\s*=\\s*\"[^\"]+\"' decompiled_<package>/sources/**/*.java 2>/dev/null\n```\n\n### Real-world example finding (anonymized — from an authorized engagement)\n```\n# Customer-facing APK shipped a hardcoded URL of this shape:\nhttps://api.<client>.example/<path-token>/<resource-token>?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.<payload>.<sig>\n\n# Decoded JWT payload: {\"sid\":<int>,\"iat\":<unix-ts>,\"exp\":<unix-ts>}\n# Expired ~8 years earlier — but path tokens + 30 /v1/* endpoints still useful intel\n```\n\n---\n\n## Stage 4 — Pinned certificate extraction\n\n```bash\n# Find .cer / .der / .pem files in assets/\nfind extracted_<package>/assets -iname \"*.cer\" -o -iname \"*.der\" -o -iname \"*.pem\" -o -iname \"*.crt\" 2>/dev/null\n\n# Or in network_security_config.xml\nfind extracted_<package> -name \"network_security_config.xml\" -exec cat {} \\;\n\n# For each cert, extract subject + SAN (might reveal new internal API hosts)\nfor cert in $(find extracted_<package>/assets -iname \"*.cer\"); do\n  echo \"=== $cert ===\"\n  openssl x509 -in \"$cert\" -noout -subject -issuer -dates 2>/dev/null\n  openssl x509 -in \"$cert\" -noout -text 2>/dev/null | grep -E 'Subject:|DNS:|Issuer:|Validity'\ndone\n```\n\n### Real-world example\nA customer-facing APK from an authorized engagement contained `assets/api_<service>_<domain>_com.cer` — revealed the existence of an `api.<service>.<domain>.example` asset that had NOT surfaced in passive recon.\n\n---\n\n## Stage 5 — Exported component enumeration\n\nAndroidManifest.xml lists components. Exported ones (especially with `android:exported=\"true\"` or implicit-export via intent-filter) can be triggered by other apps — potential intent-injection attack surface.\n\n```bash\n# Decode binary AndroidManifest if needed\napktool d <package>.apk -o decoded_<package>/    # apktool decodes binary manifest\n\n# Or read directly from jadx output\ncat decompiled_<package>/resources/AndroidManifest.xml | grep -E '<(activity|service|receiver|provider)' | head -50\n\n# Filter exported\ngrep -E 'android:exported=\"true\"' decompiled_<package>/resources/AndroidManifest.xml\n```\n\nFor each exported component, check:\n- Does it accept extras that flow into a WebView (intent → WebView → XSS / file://)\n- Does it accept URI extras (potential SSRF via deep link)\n- Does it pass extras to other Activities (intent redirection)\n\n---\n\n## Stage 6 — Firebase / cloud-service config inspection\n\n```bash\n# google-services.json — full Firebase config\nfind extracted_<package> -name \"google-services.json\" -exec cat {} \\; | python3 -m json.tool\n\n# Look for:\n#   project_id   → can guess Firestore / RTDB URL: https://<project_id>.firebaseio.com/.json\n#   storage_bucket → can guess GCS bucket: gs://<bucket>\n#   web_api_key  → can use to enumerate Firebase tenant config\n\n# Test if Firestore is publicly readable\ncurl -s \"https://firestore.googleapis.com/v1/projects/<project_id>/databases/(default)/documents/users\"\n\n# Test if Realtime DB is publicly readable\ncurl -s \"https://<project_id>.firebaseio.com/.json\"\n\n# Test if Storage Bucket is publicly listable\ncurl -s \"https://firebasestorage.googleapis.com/v0/b/<bucket>/o\"\n```\n\n---\n\n## Stage 7 — Runtime instrumentation (Frida)\n\nFor when static analysis isn't enough — you want to dump tokens at runtime, bypass cert pinning, or trace API calls.\n\n### Setup\n```bash\npip install --break-system-packages frida-tools objection\nadb devices  # ensure device/emulator connected\n# Push frida-server to device (root required, or use rooted emulator like Genymotion / x86_64 AVD)\n```\n\n### Cert-pinning bypass (universal)\n```javascript\n// frida-script-pinning-bypass.js\nJava.perform(function() {\n    // OkHttp\n    try {\n        var CertificatePinner = Java.use('okhttp3.CertificatePinner');\n        CertificatePinner.check.overload('java.lang.String', 'java.util.List').implementation = function() {\n            console.log('[+] OkHttp pinning bypassed for: ' + arguments[0]);\n            return;\n        };\n    } catch (e) {}\n    // HttpsURLConnection\n    try {\n        var TrustManagerImpl = Java.use('com.android.org.conscrypt.TrustManagerImpl');\n        TrustManagerImpl.verifyChain.implementation = function(chain) {\n            console.log('[+] TrustManagerImpl verifyChain bypassed');\n            return chain;\n        };\n    } catch (e) {}\n});\n```\n```bash\nfrida -U -l frida-script-pinning-bypass.js -f <package_id> --no-pause\n```\n\n### Hook HTTP requests\n```javascript\nJava.perform(function() {\n    var OkHttpClient = Java.use('okhttp3.OkHttpClient');\n    var Request = Java.use('okhttp3.Request');\n    var Call = Java.use('okhttp3.Call');\n    \n    OkHttpClient.newCall.implementation = function(req) {\n        var url = req.url().toString();\n        var headers = req.headers().toString();\n        console.log('[REQ] ' + url);\n        console.log('[HDRS] ' + headers);\n        return this.newCall(req);\n    };\n});\n```\n\n### Quick token extraction via objection\n```bash\nobjection --gadget com.target.app explore\n# Inside:\nandroid hooking watch class_method <class>.<method> --dump-args --dump-return\n```\n\n---\n\n## Stage 8 — Network traffic capture (via mitmproxy)\n\nFor deeper API discovery once pinning is bypassed.\n\n```bash\n# Run mitmproxy on host\nmitmproxy --listen-port 8080\n\n# Configure Android device proxy to host:8080\n# Install mitmproxy CA cert on device:\n#   - Pull from http://mitm.it on the device, or\n#   - Push to /system/etc/security/cacerts/ on rooted device\n\n# Use the Frida pinning bypass script while traffic flows through mitmproxy\n# All API calls visible in mitmproxy UI\n```\n\n---\n\n## Decision tree — what to do with what you find\n\n| Finding | Next move |\n|---|---|\n| Active JWT (not expired) | Test against the API host — does it grant access? Try sid manipulation |\n| Expired JWT | Inspect path tokens / API endpoint structure — useful intel for post-VPN |\n| AWS access key | Use `awscli` to test: `aws sts get-caller-identity` — many leaked keys still have permissions |\n| Firebase project_id + web_api_key | Test public Firestore/RTDB/Storage read |\n| Google API key (AIza*) | Test against `https://www.googleapis.com/customsearch/v1` etc. — see what API the key activates |\n| Hardcoded HTTP URLs (http://) | Possible MITM via downgrade if cert pinning is missing |\n| Pinned cert for internal host | New asset discovery — that host is real |\n| Exported Activity with WebView | Test intent-injection → URL-loading abuse |\n| Stack-trace artifacts (Stack Overflow URLs) | Identify the developer's questions → infer architecture |\n| Hardcoded credentials | Spray immediately (respect any caps from related skills) |\n\n---\n\n## Anti-patterns\n\n- **Don't grep only for \"password\"** — most secrets have specific high-signal patterns (AKIA, AIza, eyJ, etc.). Generic word grep produces too much noise.\n- **Don't skip XAPK split APKs** — config.armeabi splits and config.<lang> splits sometimes contain different code paths.\n- **Don't trust expired JWTs as \"dead intel\"** — the path structure, endpoint list, and signing algorithm are still useful. The 8-year-expired-JWT example above shows this.\n- **Don't reverse only the latest version** — older APK versions (via APKMirror version history) sometimes have secrets removed in newer versions but still active server-side.\n- **Don't ignore Firebase even if app looks \"simple\"** — Firebase rules misconfigurations (public read on Firestore) are extremely common.\n- **Don't run Frida on a production device** — use rooted emulator or test device only.\n\n---\n\n## Tooling install (one-time)\n\n```bash\nbrew install jadx p7zip\npip install --break-system-packages frida-tools objection\n# Genymotion or AVD for rooted Android emulator\n```\n\nFor APK download convenience, can add a `download-apk` shell function:\n```bash\ndownload-apk() {\n  local pkg=\"$1\"\n  curl -sk -L --max-time 60 \"https://d.apkpure.net/b/APK/$pkg?version=latest\" -o \"$pkg.apk\"\n  echo \"Downloaded $(wc -c < \"$pkg.apk\") bytes\"\n  file \"$pkg.apk\"\n}\n```\n\n---\n\n## Bridge to neighboring skills\n\n- `offensive-osint` — Play Store / APKMirror enum is part of broader OSINT\n- `hunt-cloud-misconfig` — Firebase public-read is exactly this skill's specialty post-discovery\n- `hunt-api-misconfig` — JWT manipulation once you have the algorithm + sample token\n- `evidence-hygiene` — extracted secrets need redaction before report inclusion\n- `redteam-mindset` — APK reverse on day-1 of an engagement, not as an afterthought\n\n---\n\n## Real-world finding template (anonymized — authorized engagement)\n\n**Finding: Hardcoded JWT + 30+ Internal API Endpoints in a customer-facing APK**\n\n- Subject: Hardcoded artifacts in legacy mobile build reveal internal API surface\n- Observations: Decompilation of `com.<client>.<app>` revealed embedded JWT (expired ~8 years earlier) and 30+ `/v1/*` endpoint paths against `api2.<client>.example` (internal-only externally)\n- Description: APK ships with developer build artifacts. Path tokens are security-by-obscurity; API endpoint inventory is reconnaissance-grade.\n- Impact: Post-VPN-foothold (via cred compromise), attacker has full API surface map without binary reverse. HS256 secret recovery (via SSRF/LFI) would yield arbitrary token forging.\n- Recommendation: rotate HS256 secret, migrate to RS256, remove hardcoded URLs from builds, audit all org APKs.\n- Evidence: extracted strings, decoded JWT, endpoint inventory\n\n---\n\n## Related Skills & Chains\n\n- **`cloud-iam-deep`** — APK secret extraction frequently yields live AWS/GCP/Azure credentials. Chain primitive: jadx string-grep produces AWS Access Key ID + Secret → `cloud-iam-deep` `aws sts get-caller-identity` → role/policy enumeration → IAM privilege-escalation path (one of 24 documented AWS escalation patterns) → cloud-plane takeover. Same flow applies to GCP service-account JSON and Azure shared-access-signature tokens extracted from APK resources.\n- **`hunt-api-misconfig`** — APK endpoint inventory hands you the API surface for free; mass-assignment, JWT, and CORS bugs are typical. Chain primitive: APK reveals `/v1/users/me` and `/v1/admin/users` → `hunt-api-misconfig` mass-assignment probes (`{is_admin:true}`) against `/v1/users/me` → admin role escalation → access to `/v1/admin/users`.\n- **`hunt-rce`** — Hardcoded JWT signing secrets (HS256) extracted from APK enable arbitrary token forging. Chain primitive: APK strings yield HS256 secret → forge admin token → access admin API → if API has eval/template/sink → `hunt-rce` to server. Also: exported components with intent-injection sinks can reach `Runtime.exec` if app is local-installed.\n- **`offensive-osint`** — APK is one node in the broader org recon graph; pair with breach corpora and cert transparency. Chain primitive: APK reveals internal API hostname `api2.example.com` → `offensive-osint` certificate-transparency lookup → discover sibling subdomains → expanded attack surface.\n- **`redteam-report-template`** — APK findings need clear \"what the binary leaks\" framing because client engineers often dismiss mobile-static findings as \"obfuscation problem.\" Chain primitive: validated finding (token/URL/secret extracted) → `triage-validation` 7-Question Gate (specifically: \"does this credential still authenticate today?\") → `redteam-report-template` packaging with explicit binary version + extraction reproduction steps.",
-      "archive": "github-apk-redteam-pipeline-22cfe3d747-325f9027737c.zip",
+      "bundle_schema": 2,
+      "skill_file_count": 1,
+      "archive": "github-apk-redteam-pipeline-22cfe3d747-669430057aa9.zip",
       "added_at": "2026-12-03T07:50Z",
       "title_zh": "Android 应用安全审计",
       "summary_zh": "自动化获取和分析 Android 应用包，提取敏感信息"
@@ -1450,7 +1473,7 @@
       "license": null,
       "url": "https://github.com/op7418/guizang-ppt-skill/tree/93d21bf4a73a851907a6eb00acbf30618236667a",
       "default_branch": "main",
-      "stars": 30812,
+      "stars": 30815,
       "repo_updated_at": "2026-10-30T12:45:28Z",
       "repo_description": "AI-agent Skill for generating polished HTML slide decks: editorial magazine and Swiss layouts, image prompts, social covers, and a WebGL/low-power presentation runtime.",
       "repo_intro_zh": "一个适配 Claude Code / Codex 等 Agent 环境的网页 PPT 技能,用于生成单文件 HTML 横向翻页 PPT、PPT 配图和多平台封面,并内置完整的排练与演讲者模式。",
@@ -1560,7 +1583,7 @@
       "url": "https://github.com/jimliu/baoyu-skills/tree/bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c/skills/baoyu-article-illustrator",
       "default_branch": "main",
       "archive": "github-baoyu-article-illustrator-f07e0ddc5d-bf1ff076e25f.zip",
-      "stars": 28180,
+      "stars": 28181,
       "title_zh": "文章插图生成",
       "summary_zh": "分析文章结构，生成插图，适合需要为文章添加视觉辅助的用户",
       "repo_updated_at": "2026-11-20T05:47:41Z",
@@ -1935,7 +1958,7 @@
       "license": "MIT",
       "url": "https://github.com/kangarooking/cangjie-skill/tree/a28de55ba881b9928956a55048f743f7a9e3b23e",
       "default_branch": "main",
-      "stars": 13526,
+      "stars": 13527,
       "repo_updated_at": "2026-10-02T03:17:52Z",
       "repo_description": "把书、长视频、播客等高价值内容蒸馏成可执行的 Agent Skills（Distill high-value content from books, long-form videos, podcasts, and more into executable Agent Skills）",
       "repo_intro_zh": "官网提供 Skill Packs 可视化浏览、从零开始的使用教程、Skill 详情与生态共建提交入口。GitHub 仓库仍是 cangjie-skill 代码、方法论和模板的唯一来源，官网负责展示、导航与使用指引。",
@@ -1962,7 +1985,7 @@
       "url": "https://github.com/jakubkrehel/skills/tree/672ae44ace6aaed65b86cbb1e2fd6fbea0e79578/skills/afk",
       "default_branch": "main",
       "archive": "github-afk-1c4a8ae569-672ae44ace6a.zip",
-      "stars": 13355,
+      "stars": 13386,
       "title_zh": "自动项目改进",
       "summary_zh": "自动探索和改进项目，生成新想法并构建在本地分支，留下报告",
       "repo_updated_at": "2026-11-19T04:11:32Z",
@@ -2079,7 +2102,7 @@
       "license": "MIT",
       "url": "https://github.com/op7418/humanizer-zh/tree/f4518a8eab97b8bfebc66a89d34320a89bef6930",
       "default_branch": "main",
-      "stars": 24294,
+      "stars": 24295,
       "repo_updated_at": "2026-09-23T02:24:28Z",
       "repo_description": "Humanizer 的汉化版本，Claude Code Skills，旨在消除文本中 AI 生成的痕迹。",
       "repo_intro_zh": "编辑已有文章、评论和文档中的空话、重复及模板化表达，保留事实、确定程度和作者声音。输入是一段文字或一个文件，默认输出最终改写稿；没有问题的句子可以不改。",
@@ -2585,7 +2608,9 @@
       "archive": "github-http2-header-impersonation-edbfddfbb2-fd7e2e8105e8.zip",
       "repo_updated_at": "2026-11-07T03:45:14Z",
       "repo_description": "Recon & pentest skill pack. CORS, XSS, SQLi, SSRF, RCE, WordPress, MCP, cloud, subdomain takeover, and more. Field-tested. MIT. Full write-up at hiago.sh",
-      "added_at": "2026-12-03T08:16Z"
+      "added_at": "2026-12-03T08:16Z",
+      "title_zh": "HTTP/2头部伪装",
+      "summary_zh": "伪装HTTP/2头部以匹配真实浏览器"
     },
     "github-humanize-automation-d3a8232578": {
       "id": "github-humanize-automation-d3a8232578",
@@ -2603,7 +2628,9 @@
       "archive": "github-humanize-automation-d3a8232578-fd7e2e8105e8.zip",
       "repo_updated_at": "2026-11-07T03:45:14Z",
       "repo_description": "Recon & pentest skill pack. CORS, XSS, SQLi, SSRF, RCE, WordPress, MCP, cloud, subdomain takeover, and more. Field-tested. MIT. Full write-up at hiago.sh",
-      "added_at": "2026-12-03T08:16Z"
+      "added_at": "2026-12-03T08:16Z",
+      "title_zh": "模拟人类行为的自动化",
+      "summary_zh": "使自动化交互更像人类行为，绕过行为检测"
     },
     "github-iot-camera-recon-6729c553bf": {
       "id": "github-iot-camera-recon-6729c553bf",
@@ -2621,7 +2648,9 @@
       "archive": "github-iot-camera-recon-6729c553bf-fd7e2e8105e8.zip",
       "repo_updated_at": "2026-11-07T03:45:14Z",
       "repo_description": "Recon & pentest skill pack. CORS, XSS, SQLi, SSRF, RCE, WordPress, MCP, cloud, subdomain takeover, and more. Field-tested. MIT. Full write-up at hiago.sh",
-      "added_at": "2026-12-03T08:16Z"
+      "added_at": "2026-12-03T08:16Z",
+      "title_zh": "IoT 摄像头侦查技能",
+      "summary_zh": "评估 IP 摄像头的 RTSP、ONVIF 和 Axis 配置漏洞"
     },
     "github-js-secrets-extraction-1fbf5a5d94": {
       "id": "github-js-secrets-extraction-1fbf5a5d94",
@@ -2639,7 +2668,9 @@
       "archive": "github-js-secrets-extraction-1fbf5a5d94-fd7e2e8105e8.zip",
       "repo_updated_at": "2026-11-07T03:45:14Z",
       "repo_description": "Recon & pentest skill pack. CORS, XSS, SQLi, SSRF, RCE, WordPress, MCP, cloud, subdomain takeover, and more. Field-tested. MIT. Full write-up at hiago.sh",
-      "added_at": "2026-12-03T08:16Z"
+      "added_at": "2026-12-03T08:16Z",
+      "title_zh": "JS 包和源码映射分析",
+      "summary_zh": "分析 JS 包和源码映射以提取硬编码的秘密、API 密钥和内部端点"
     },
     "github-jwt-attack-d6300b8d55": {
       "id": "github-jwt-attack-d6300b8d55",
@@ -2657,7 +2688,9 @@
       "archive": "github-jwt-attack-d6300b8d55-fd7e2e8105e8.zip",
       "repo_updated_at": "2026-11-07T03:45:14Z",
       "repo_description": "Recon & pentest skill pack. CORS, XSS, SQLi, SSRF, RCE, WordPress, MCP, cloud, subdomain takeover, and more. Field-tested. MIT. Full write-up at hiago.sh",
-      "added_at": "2026-12-03T08:16Z"
+      "added_at": "2026-12-03T08:16Z",
+      "title_zh": "JWT攻击技能",
+      "summary_zh": "用于解码、伪造和暴力破解JWT令牌，适用于Bearer认证头部可见的场景"
     },
     "github-origin-ip-discovery-e9e311703e": {
       "id": "github-origin-ip-discovery-e9e311703e",
@@ -2675,7 +2708,9 @@
       "archive": "github-origin-ip-discovery-e9e311703e-fd7e2e8105e8.zip",
       "repo_updated_at": "2026-11-07T03:45:14Z",
       "repo_description": "Recon & pentest skill pack. CORS, XSS, SQLi, SSRF, RCE, WordPress, MCP, cloud, subdomain takeover, and more. Field-tested. MIT. Full write-up at hiago.sh",
-      "added_at": "2026-12-03T08:16Z"
+      "added_at": "2026-12-03T08:16Z",
+      "title_zh": "发现原始IP",
+      "summary_zh": "通过favicon哈希、DNS历史和SSL证书发现CDN/WAF后面的原始IP"
     },
     "github-phpinfo-to-rce-60645ce566": {
       "id": "github-phpinfo-to-rce-60645ce566",
@@ -2693,7 +2728,9 @@
       "archive": "github-phpinfo-to-rce-60645ce566-fd7e2e8105e8.zip",
       "repo_updated_at": "2026-11-07T03:45:14Z",
       "repo_description": "Recon & pentest skill pack. CORS, XSS, SQLi, SSRF, RCE, WordPress, MCP, cloud, subdomain takeover, and more. Field-tested. MIT. Full write-up at hiago.sh",
-      "added_at": "2026-12-03T08:16Z"
+      "added_at": "2026-12-03T08:16Z",
+      "title_zh": "PHPInfo 到 RCE 链",
+      "summary_zh": "评估暴露的phpinfo页面以确定RCE可能性"
     },
     "github-port-mass-scan-319bab8c67": {
       "id": "github-port-mass-scan-319bab8c67",
@@ -2711,7 +2748,9 @@
       "archive": "github-port-mass-scan-319bab8c67-fd7e2e8105e8.zip",
       "repo_updated_at": "2026-11-07T03:45:14Z",
       "repo_description": "Recon & pentest skill pack. CORS, XSS, SQLi, SSRF, RCE, WordPress, MCP, cloud, subdomain takeover, and more. Field-tested. MIT. Full write-up at hiago.sh",
-      "added_at": "2026-12-03T08:16Z"
+      "added_at": "2026-12-03T08:16Z",
+      "title_zh": "端口扫描技能",
+      "summary_zh": "快速扫描单个主机或大型IP范围的端口，支持Masscan和RustScan"
     },
     "github-port-service-discovery-fd927a01d7": {
       "id": "github-port-service-discovery-fd927a01d7",
@@ -2729,7 +2768,9 @@
       "archive": "github-port-service-discovery-fd927a01d7-fd7e2e8105e8.zip",
       "repo_updated_at": "2026-11-07T03:45:14Z",
       "repo_description": "Recon & pentest skill pack. CORS, XSS, SQLi, SSRF, RCE, WordPress, MCP, cloud, subdomain takeover, and more. Field-tested. MIT. Full write-up at hiago.sh",
-      "added_at": "2026-12-03T08:16Z"
+      "added_at": "2026-12-03T08:16Z",
+      "title_zh": "端口与服务发现技能",
+      "summary_zh": "使用Nmap扫描目标的MySQL、Redis、FTP、SSH等服务，发现开放端口和服务"
     },
     "github-s3-minio-content-type-xss-3c37ff51cd": {
       "id": "github-s3-minio-content-type-xss-3c37ff51cd",
@@ -2747,7 +2788,9 @@
       "archive": "github-s3-minio-content-type-xss-3c37ff51cd-fd7e2e8105e8.zip",
       "repo_updated_at": "2026-11-07T03:45:14Z",
       "repo_description": "Recon & pentest skill pack. CORS, XSS, SQLi, SSRF, RCE, WordPress, MCP, cloud, subdomain takeover, and more. Field-tested. MIT. Full write-up at hiago.sh",
-      "added_at": "2026-12-03T08:16Z"
+      "added_at": "2026-12-03T08:16Z",
+      "title_zh": "S3/MinIO存储XSS漏洞利用",
+      "summary_zh": "利用公有云存储桶的Content-Type覆盖，实现存储型XSS攻击"
     },
     "github-scada-hikvision-isapi-527e124a53": {
       "id": "github-scada-hikvision-isapi-527e124a53",
@@ -2765,7 +2808,9 @@
       "archive": "github-scada-hikvision-isapi-527e124a53-fd7e2e8105e8.zip",
       "repo_updated_at": "2026-11-07T03:45:14Z",
       "repo_description": "Recon & pentest skill pack. CORS, XSS, SQLi, SSRF, RCE, WordPress, MCP, cloud, subdomain takeover, and more. Field-tested. MIT. Full write-up at hiago.sh",
-      "added_at": "2026-12-03T08:16Z"
+      "added_at": "2026-12-03T08:16Z",
+      "title_zh": "海康威视ISAPI枚举",
+      "summary_zh": "枚举海康威视设备和HikCentral Professional部署中的ISAPI端点"
     },
     "github-source-leak-hunt-1cba8b1d02": {
       "id": "github-source-leak-hunt-1cba8b1d02",
@@ -2783,7 +2828,9 @@
       "archive": "github-source-leak-hunt-1cba8b1d02-fd7e2e8105e8.zip",
       "repo_updated_at": "2026-11-07T03:45:14Z",
       "repo_description": "Recon & pentest skill pack. CORS, XSS, SQLi, SSRF, RCE, WordPress, MCP, cloud, subdomain takeover, and more. Field-tested. MIT. Full write-up at hiago.sh",
-      "added_at": "2026-12-03T08:16Z"
+      "added_at": "2026-12-03T08:16Z",
+      "title_zh": "源码泄露扫描技能",
+      "summary_zh": "批量扫描活跃主机中的敏感文件，验证内容以避免误报"
     },
     "github-staging-subdomain-hunt-4f1e58c073": {
       "id": "github-staging-subdomain-hunt-4f1e58c073",
@@ -2801,7 +2848,9 @@
       "archive": "github-staging-subdomain-hunt-4f1e58c073-fd7e2e8105e8.zip",
       "repo_updated_at": "2026-11-07T03:45:14Z",
       "repo_description": "Recon & pentest skill pack. CORS, XSS, SQLi, SSRF, RCE, WordPress, MCP, cloud, subdomain takeover, and more. Field-tested. MIT. Full write-up at hiago.sh",
-      "added_at": "2026-12-03T08:16Z"
+      "added_at": "2026-12-03T08:16Z",
+      "title_zh": "发现弱安全的开发环境",
+      "summary_zh": "通过证书透明度、DNS暴力破解和Web探测，发现目标的开发、测试环境和子域名"
     },
     "github-stealth-browser-launch-c847d634df": {
       "id": "github-stealth-browser-launch-c847d634df",
@@ -2819,7 +2868,9 @@
       "archive": "github-stealth-browser-launch-c847d634df-fd7e2e8105e8.zip",
       "repo_updated_at": "2026-11-07T03:45:14Z",
       "repo_description": "Recon & pentest skill pack. CORS, XSS, SQLi, SSRF, RCE, WordPress, MCP, cloud, subdomain takeover, and more. Field-tested. MIT. Full write-up at hiago.sh",
-      "added_at": "2026-12-03T08:16Z"
+      "added_at": "2026-12-03T08:16Z",
+      "title_zh": "隐身浏览器启动",
+      "summary_zh": "启动带有C++指纹修补的Chromium浏览器，用于绕过反爬虫检测"
     },
     "github-subdomain-enumeration-1ef16ca320": {
       "id": "github-subdomain-enumeration-1ef16ca320",
@@ -2837,7 +2888,9 @@
       "archive": "github-subdomain-enumeration-1ef16ca320-fd7e2e8105e8.zip",
       "repo_updated_at": "2026-11-07T03:45:14Z",
       "repo_description": "Recon & pentest skill pack. CORS, XSS, SQLi, SSRF, RCE, WordPress, MCP, cloud, subdomain takeover, and more. Field-tested. MIT. Full write-up at hiago.sh",
-      "added_at": "2026-12-03T08:16Z"
+      "added_at": "2026-12-03T08:16Z",
+      "title_zh": "子域枚举技能",
+      "summary_zh": "通过证书透明度日志和被动源枚举子域，发现潜在目标"
     },
     "github-subdomain-takeover-hunt-3629130ff9": {
       "id": "github-subdomain-takeover-hunt-3629130ff9",
@@ -2855,7 +2908,9 @@
       "archive": "github-subdomain-takeover-hunt-3629130ff9-fd7e2e8105e8.zip",
       "repo_updated_at": "2026-11-07T03:45:14Z",
       "repo_description": "Recon & pentest skill pack. CORS, XSS, SQLi, SSRF, RCE, WordPress, MCP, cloud, subdomain takeover, and more. Field-tested. MIT. Full write-up at hiago.sh",
-      "added_at": "2026-12-03T08:16Z"
+      "added_at": "2026-12-03T08:16Z",
+      "title_zh": "子域名接管检测",
+      "summary_zh": "检测和验证子域名接管漏洞，防止钓鱼和cookie盗窃等攻击"
     },
     "github-tls-fingerprint-impersonation-8a37d68d8d": {
       "id": "github-tls-fingerprint-impersonation-8a37d68d8d",
