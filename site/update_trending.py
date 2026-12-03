@@ -13,6 +13,8 @@ from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
+from readme_metadata import choose_readme, chinese_intro
+
 ROOT = Path(__file__).resolve().parents[1]
 QUERIES = (
     ("topic:agent-skills stars:>=10 archived:false fork:false", "stars"),
@@ -150,6 +152,18 @@ def candidate(repo):
     while detail_lines and (not detail_lines[0].strip() or detail_lines[0].strip() == f"# {heading}"):
         detail_lines = detail_lines[1:]
     details = "\n".join(detail_lines).strip()
+    readme_path = choose_readme(
+        entry["path"] for entry in tree["tree"]
+        if entry.get("type") == "blob" and entry.get("size", 0) <= 150000
+    )
+    readme_intro = ""
+    if readme_path:
+        try:
+            readme = github(f"/repos/{name}/contents/{quote(readme_path, safe='/')}", ref=branch)
+            if readme.get("encoding") == "base64":
+                readme_intro = chinese_intro(b64decode(readme.get("content", "")).decode("utf-8-sig", errors="replace"))
+        except (HTTPError, URLError, TimeoutError, KeyError, ValueError) as error:
+            print(f"Could not inspect project README for {name}: {error}")
     license_info = repo.get("license") or {}
     destination = "tree" if folder else "blob"
     source = folder or selected
@@ -159,6 +173,8 @@ def candidate(repo):
         "title": (heading or skill_name.replace("-", " ").title())[:100],
         "description": " ".join(description.split())[:220],
         "repo_description": " ".join((repo.get("description") or "").split())[:300],
+        "repo_intro_zh": readme_intro,
+        "repo_readme_zh": readme_path if readme_intro else "",
         "details": details,
         "url": f"https://github.com/{name}/{destination}/{quote(branch, safe='')}/{quote(source)}",
         "path": folder,

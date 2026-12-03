@@ -60,6 +60,8 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           SKILL_TRANSLATION_MAX_PER_RUN: 25
         run: python3 site/translate_skills.py
+      - name: Audit source coverage
+        run: python3 site/audit_catalog.py
       - name: Build static pages
         env:
           GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}

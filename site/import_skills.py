@@ -15,6 +15,7 @@ from urllib.request import Request, urlopen
 from zipfile import BadZipFile, ZIP_DEFLATED, ZipFile, ZipInfo
 
 from update_trending import github, read, save
+from readme_metadata import choose_readme, chinese_intro
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVES = ROOT / "docs" / "downloads"
@@ -181,6 +182,19 @@ def metadata(content, fallback):
     return name, title[:100], summary[:220], fields.get("license", "")
 
 
+def skill_body(content):
+    lines = content.splitlines()
+    if lines and lines[0].strip() == "---":
+        end = next((index for index, line in enumerate(lines[1:], 1) if line.strip() == "---"), None)
+        if end is not None:
+            lines = lines[end + 1:]
+    while lines and not lines[0].strip():
+        lines.pop(0)
+    if lines and lines[0].startswith("# "):
+        lines.pop(0)
+    return "\n".join(lines).strip()
+
+
 def local_names(entries, folder, filenames):
     prefix = f"{folder}/" if folder else ""
     return [path for path in entries if path.startswith(prefix) and "/" not in path[len(prefix):]
@@ -267,7 +281,10 @@ def import_source(url, previous, existing, curated, budget):
     ref, scope, commit = target_ref(repo, data["default_branch"], suffix)
     if not commit:
         raise SourceError("该仓库还没有可读取的版本。")
-    if commit == previous.get("commit") and set(previous["ids"]) <= (existing.keys() | curated.keys()):
+    if (commit == previous.get("commit")
+            and set(previous["ids"]) <= (existing.keys() | curated.keys())
+            and all(existing[skill_id].get("details") or existing[skill_id].get("archive")
+                    for skill_id in previous["ids"] if skill_id in existing)):
         stars = data["stargazers_count"]
         refreshed = {
             skill_id: {**existing[skill_id], "stars": stars, "repo_updated_at": data.get("pushed_at", ""),
@@ -280,6 +297,10 @@ def import_source(url, previous, existing, curated, budget):
     matched = []
     with ZipFile(io.BytesIO(upstream_archive(repo, commit))) as archive:
         entries = archive_entries(archive)
+        readme_path = choose_readme(
+            path for path, entry in entries.items() if entry.file_size <= 150000
+        )
+        readme_intro = chinese_intro(archive.read(entries[readme_path]).decode("utf-8-sig", errors="replace")) if readme_path else ""
         paths = manifests(entries, scope)
         if not paths:
             raise SourceError("该位置没有找到 SKILL.md。请检查链接是否指向技能目录。")
@@ -306,6 +327,7 @@ def import_source(url, previous, existing, curated, budget):
             slug = f"github-{name}-{digest}"
             license_name, included = source_policy(archive, entries, folder)
             if (license_name and declared_license and declared_license.casefold() != license_name.casefold()
+                    and not (license_name == "MIT" and declared_license.upper() == "MIT-0")
                     and not re.fullmatch(r"(?:complete terms in|see) (?:license|copying)(?:\.(?:txt|md))?\.?", declared_license, re.I)):
                 license_name = None
             url_at_commit = source_url(repo, commit, folder)
@@ -316,6 +338,9 @@ def import_source(url, previous, existing, curated, budget):
                 "default_branch": data["default_branch"], "stars": data["stargazers_count"],
                 "repo_updated_at": data.get("pushed_at", ""),
                 "repo_description": " ".join((data.get("description") or "").split())[:300],
+                "repo_intro_zh": readme_intro,
+                "repo_readme_zh": readme_path if readme_intro else "",
+                "details": skill_body(content),
             }
             if license_name:
                 package = mirror_bytes(archive, entries, folder, name, included, url_at_commit)

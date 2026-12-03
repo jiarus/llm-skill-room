@@ -161,11 +161,11 @@ def github_star_icon():
     return '<svg class="github-star" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2 10.1 5.5l4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7-3.4-3.3 4.7-.7L8 1.2Z"/></svg>'
 
 
-def ai_copy_button(skill_url, label="复制给 AI", class_name="copy-link"):
+def ai_copy_button(skill_url, label="安装", class_name="copy-link", success="已复制安装说明和本站技能地址，粘贴给 AI 即可。"):
     return (
         f'<button class="{escape(class_name, quote=True)}" type="button" '
         f'data-copy-skill-url="{escape(skill_url, quote=True)}" '
-        'data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">'
+        f'data-copy-success="{escape(success, quote=True)}">'
         f'{escape(label)}</button>'
     )
 
@@ -173,12 +173,12 @@ def ai_copy_button(skill_url, label="复制给 AI", class_name="copy-link"):
 def skill_share_links(skill_id, github_url=None):
     if not github_url:
         return ""
-    return ai_copy_button(github_url, "复制 GitHub 原文指令")
+    return ai_copy_button(github_url, "复制 GitHub 地址", success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。")
 
 
 def skill_copy_button(skill):
     site_url = f"{PUBLIC_SITE_URL}skills/{skill['id']}/"
-    return ai_copy_button(site_url, "复制给 AI", "button button-primary")
+    return ai_copy_button(site_url, "安装", "button button-primary")
 
 
 def analytics_markup():
@@ -230,6 +230,7 @@ def page(title, root, content, active="", description="中文精选 AI 技能。
 <nav class="site-nav" aria-label="主导航">{nav}</nav>
 </div></header>
 <main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>{content}</main>
+<div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
 <footer class="footer"><div class="wrap footer-inner">
 <span>{BRAND}</span>
 <div class="footer-links">{visit_counter}<a href="{root}trending/">热门榜</a><a href="{REPOSITORY}">源码</a></div>
@@ -284,12 +285,8 @@ def card(skill):
     label = escape(USE_CATEGORY_LABELS.get(category_key, "其他"))
     keywords = " ".join([skill["title"], skill["summary"], skill.get("title_zh", ""), skill.get("summary_zh", ""), skill["author"], slug, *skill["keywords"]])
     repo = escape(skill.get("repo", "").lower(), quote=True)
-    if skill.get("archive"):
-        download = f'<a class="download-link" href="../downloads/{skill["archive"]}" download aria-label="下载 {title}">下载</a>'
-    else:
-        download = f'<a class="download-link" href="../skills/{slug}/">查看来源</a>'
     site_url = f"{PUBLIC_SITE_URL}skills/{slug}/"
-    send_button = ai_copy_button(site_url, "发给 AI", "card-copy-ai")
+    install_button = ai_copy_button(site_url, "安装", "card-install")
     return f"""<article class="skill-card" data-category="{category}" data-repo="{repo}" data-added-at="{escape(skill.get('added_at', ''), quote=True)}" data-updated-at="{escape(skill.get('repo_updated_at', ''), quote=True)}" data-search="{escape(keywords, quote=True)}">
 <div class="card-top">
 <span class="card-category">{label}</span>
@@ -298,7 +295,7 @@ def card(skill):
 <p>{escape(chinese_summary(skill.get('repo'), skill.get('summary_zh'), skill.get('summary')))}</p>
 <div class="card-foot">
 <span>{escape(skill['author'])}</span>
-<div class="card-actions">{send_button}{download}</div>
+<div class="card-actions">{install_button}</div>
 </div></article>"""
 
 
@@ -373,7 +370,7 @@ def skill_details_section(skill):
     details = render_skill_details(markdown or archive_skill_details(skill.get("archive")))
     source_url = skill_doc_url(skill)
     source_link = f'<a href="{escape(source_url, quote=True)}" target="_blank" rel="noopener">查看作者原文 ↗</a>' if source_url else ""
-    label = "中文整理" if translated_markdown else "原作者说明"
+    label = "技能译文 · SKILL.md" if translated_markdown else "技能原文 · SKILL.md"
     return f'''<section class="panel skill-docs" aria-labelledby="skill-docs-title">
 <header><div><p class="eyebrow">{label}</p><h2 id="skill-docs-title">技能详细说明</h2></div>{source_link}</header>
 <div class="skill-doc-body">{details}</div>
@@ -464,12 +461,9 @@ def weekly_picks(trending_data, skills, kind="all"):
         metric_text = f'近 7 天 +{compact_count(source.get("growth", 0))} Star'
         metric = f'<span class="star-metric">{metric_text}{github_star_icon()}</span>'
         destination = f'skills/{skill["id"]}/' if skill else escape(source.get("url", "#"), quote=True)
-        if skill and skill.get("archive"):
-            action = f'<a class="pick-action" download href="downloads/{skill["archive"]}">下载技能包</a>'
-        else:
-            action = f'<a class="pick-action" href="{destination}">查看技能</a>'
+        action = f'<a class="pick-action" href="{destination}">查看详情</a>'
         copy_url = f"{PUBLIC_SITE_URL}skills/{skill['id']}/" if skill else (skill_doc_url(source) or source.get("url", ""))
-        copy_action = ai_copy_button(copy_url, "发给 AI", "pick-action pick-copy-ai")
+        copy_action = ai_copy_button(copy_url, "安装", "pick-action pick-copy-ai")
         chart = star_chart(source["repo"], stars)
         rows.append(
             f'''<li class="pick-row">
@@ -523,6 +517,7 @@ def home_recommendations(skills, imported_state, featured_ids):
         })
         seen.add(skill["id"])
 
+    repo_info = {item.get("repo", "").casefold(): item for item in trend.get("candidates", [])}
     pinned_ids = {
         skill_id
         for source in imported_state.get("sources", {}).values()
@@ -732,12 +727,20 @@ def imported_detail(skill, siblings=()):
     reason = f'<p>{escape(skill["link_reason"])}</p>' if skill.get("link_reason") else ""
     chart = star_chart(skill["repo"], skill.get("stars"), "detail")
     project_about = ""
-    if skill.get("repo_description"):
+    if skill.get("repo_intro_zh") or skill.get("repo_description"):
         project_url = f"https://github.com/{skill['repo']}/tree/{skill['commit']}" if skill.get("commit") else f"https://github.com/{skill['repo']}"
+        readme_path = skill.get("repo_readme_zh")
+        if skill.get("repo_intro_zh") and readme_path:
+            readme_url = f"https://github.com/{skill['repo']}/blob/{skill.get('commit') or skill.get('default_branch', 'main')}/{quote(readme_path)}"
+            heading = f'作者的中文项目说明 · {escape(readme_path)}'
+            project_link = f'<a href="{escape(readme_url, quote=True)}" target="_blank" rel="noopener">阅读完整中文说明 ↗</a>'
+        else:
+            heading = "所在项目 · GitHub About"
+            project_link = f'<a href="{escape(project_url, quote=True)}" target="_blank" rel="noopener">查看完整项目 ↗</a>'
         project_about = (
-            '<div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p>'
-            f'<p>{escape(skill["repo_description"])}</p>'
-            f'<a href="{escape(project_url, quote=True)}" target="_blank" rel="noopener">查看完整项目 ↗</a></div>'
+            f'<div class="project-about"><p class="eyebrow">{heading}</p>'
+            f'<p>{escape(skill.get("repo_intro_zh") or skill.get("repo_description", ""))}</p>'
+            f'{project_link}</div>'
         )
     others = sorted((item for item in siblings if item["id"] != skill["id"]), key=lambda item: item["name"].casefold())
     related = ""
@@ -767,6 +770,7 @@ def imported_detail(skill, siblings=()):
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="{url}">{escape(skill["repo"])}</a></dd>
 <dt>技能名称</dt><dd><code>{escape(skill["name"])}</code></dd>
+{f'<dt>GitHub About</dt><dd>{escape(skill["repo_description"])}</dd>' if skill.get("repo_intro_zh") and skill.get("repo_description") else ""}
 {f'<dt>源版本</dt><dd><code>{escape(skill["commit"][:12])}</code></dd>' if skill.get("commit") else ""}
 <dt>许可</dt><dd>{escape(skill.get("license") or "见作者原仓库")}</dd></dl>
 {verification}
@@ -781,7 +785,7 @@ def trend_row(item, rank=None):
     rank_html = f'<span class="rank">{rank:02}</span>' if rank else '<span class="skill-icon blue" aria-hidden="true">⌘</span>'
     desc = escape(chinese_summary(item["repo"], item.get("summary_zh"), item.get("description")))
     stars = f"{compact_count(item.get('stars'))} 收藏 {github_star_icon()}"
-    send_button = ai_copy_button(skill_doc_url(item) or item["url"], "发给 AI", "trend-copy-ai")
+    send_button = ai_copy_button(skill_doc_url(item) or item["url"], "安装", "trend-copy-ai", "已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。")
     return f"""<li class="trend-item">{rank_html}<div class="trend-body">
 <a href="{source_url}">{title}</a><span>{repo}</span><p>{desc}</p>{send_button}</div>
 <div class="trend-stars">{change}<small>{stars}</small></div></li>"""
@@ -856,6 +860,8 @@ def catalog_skills(trend, imported_state, featured_ids=()):
         skill["stars"] = source.get("stars")
         skill["repo_updated_at"] = source.get("repo_updated_at") or skill.get("repo_updated_at", "")
         skill["repo_description"] = source.get("repo_description") or skill.get("repo_description", "")
+        skill["repo_intro_zh"] = source.get("repo_intro_zh") or skill.get("repo_intro_zh", "")
+        skill["repo_readme_zh"] = source.get("repo_readme_zh") or skill.get("repo_readme_zh", "")
         skills.append(skill)
         included_ids.add(skill["id"])
 
@@ -871,6 +877,9 @@ def catalog_skills(trend, imported_state, featured_ids=()):
             continue
         skill = dict(item, category="GitHub 同步", color="teal", icon="code",
                      author=item["repo"], keywords=[item["repo"], item["name"], "GitHub", "Agent Skills"], imported=True)
+        source = repo_info.get(item["repo"].casefold(), {})
+        for field in ("repo_description", "repo_intro_zh", "repo_readme_zh"):
+            skill[field] = source.get(field) or skill.get(field, "")
         skills.append(skill)
         included_ids.add(skill["id"])
     return skills

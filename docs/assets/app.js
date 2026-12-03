@@ -505,6 +505,16 @@ for (const button of document.querySelectorAll("[data-copy]")) {
   });
 }
 
+let copyToastTimer;
+function showCopyToast(message) {
+  const toast = document.querySelector("#copy-toast");
+  if (!toast) return;
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(copyToastTimer);
+  copyToastTimer = setTimeout(() => { toast.hidden = true; }, 3600);
+}
+
 function skillInstallPrompt(url) {
   return `请读取这个技能，并在当前平台安装或启用；如果无法安装，请直接按技能说明在本对话中使用。接下来我会提供具体任务。\n${url}`;
 }
@@ -539,10 +549,14 @@ document.addEventListener("click", async (event) => {
   }
   if (copied) {
     button.textContent = "已复制";
-    if (status) status.textContent = button.dataset.copySuccess || "指令已复制，粘贴给豆包或任意 AI 即可。";
+    const message = button.dataset.copySuccess || "指令已复制，粘贴给豆包或任意 AI 即可。";
+    if (status) status.textContent = message;
+    showCopyToast(message);
   } else {
     button.textContent = original;
-    if (status) status.textContent = "复制失败，请检查浏览器剪贴板权限后重试。";
+    const message = "复制失败，请检查浏览器剪贴板权限后重试。";
+    if (status) status.textContent = message;
+    showCopyToast(message);
   }
   window.setTimeout(() => { button.textContent = original; }, 1600);
 });
@@ -611,8 +625,7 @@ try {
 }
 function drawRandomSkills() {
   if (!randomList || randomSkills.length === 0) return;
-  const chineseSkills = randomSkills.filter((skill) => /[\u3400-\u9fff]/u.test(skill.summary));
-  const shuffled = [...(chineseSkills.length >= 3 ? chineseSkills : randomSkills)];
+  const shuffled = [...randomSkills];
   for (let index = shuffled.length - 1; index > 0; index--) {
     const other = Math.floor(Math.random() * (index + 1));
     [shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]];
@@ -627,18 +640,16 @@ function drawRandomSkills() {
     category.textContent = skill.category;
     const summary = document.createElement("p");
     summary.textContent = skill.summary;
-    link.append(category, heading, summary);
+    link.append(heading, category, summary);
     item.append(link);
     return item;
   }));
-  const firstDraw = randomResults.hidden;
   randomResults.hidden = false;
-  if (firstDraw) {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    randomResults.scrollIntoView({behavior: reducedMotion ? "auto" : "smooth", block: "nearest"});
-  }
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  randomResults.scrollIntoView({behavior: reducedMotion ? "auto" : "smooth", block: "nearest"});
 }
-document.querySelector("[data-random-pick]")?.addEventListener("click", drawRandomSkills);
+document.querySelectorAll("[data-random-pick], [data-random-again]")
+  .forEach((button) => button.addEventListener("click", drawRandomSkills));
 
 const starHistoryCharts = [...document.querySelectorAll("[data-star-history]")];
 const svgNamespace = "http://www.w3.org/2000/svg";
