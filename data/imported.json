@@ -133,26 +133,27 @@
       "ids": [
         "github-animate-expo-479834838a"
       ],
-      "checked": "2026-12-03T02:27Z",
+      "checked": "2026-12-03T07:31Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 62284
     },
     "https://github.com/obsidianmd/obsidian-skills/tree/main/plugins/obsidian/skills/defuddle": {
       "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
       "ids": [
         "github-defuddle-931480b504"
       ],
-      "checked": "2026-12-03T02:27Z",
+      "checked": "2026-12-03T07:31Z",
       "pinned": false,
       "automatic": true,
-      "stars": 55880
+      "stars": 55924
     },
     "https://github.com/zhayujie/cowagent/tree/master/skills/image-generation": {
       "commit": "3b2818132d6bfeb9e02b2faee20dba763f383810",
       "ids": [
         "github-image-generation-67e564caea"
       ],
-      "checked": "2026-12-03T07:24Z",
+      "checked": "2026-12-03T07:31Z",
       "pinned": true,
       "automatic": true,
       "stars": 48191
@@ -162,36 +163,37 @@
       "ids": [
         "github-codebase-design-b41ee653a6"
       ],
-      "checked": "2026-12-03T02:27Z",
+      "checked": "2026-12-03T07:31Z",
       "pinned": false,
       "automatic": true,
-      "stars": 47771
+      "stars": 47776
     },
     "https://github.com/wshobson/agents/tree/main/plugins/accessibility-compliance/skills/screen-reader-testing": {
       "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
       "ids": [
         "github-screen-reader-testing-9b94c10b6f"
       ],
-      "checked": "2026-12-03T02:35Z",
+      "checked": "2026-12-03T07:31Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 43173
     },
     "https://github.com/donchitos/claude-code-game-studios/tree/main/.claude/skills/adopt": {
       "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
       "ids": [
         "github-adopt-dfa7c2a3b1"
       ],
-      "checked": "2026-12-03T02:35Z",
+      "checked": "2026-12-03T07:31Z",
       "pinned": false,
       "automatic": true,
-      "stars": 41810
+      "stars": 41836
     },
     "https://github.com/vercel-labs/skills/tree/main/skills/find-skills": {
-      "commit": "5c1615eadbde088d8498ae3c36525d27746be006",
+      "commit": "48b26c69ffee94fe2208b77230204f5200d76a80",
       "ids": [
         "github-find-skills-3f70a05bd3"
       ],
-      "checked": "2026-12-03T02:35Z",
+      "checked": "2026-12-03T07:31Z",
       "pinned": false,
       "automatic": true
     },
@@ -200,16 +202,17 @@
       "ids": [
         "github-book-to-skill-0f73b4294c"
       ],
-      "checked": "2026-12-03T02:35Z",
+      "checked": "2026-12-03T07:31Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 39587
     },
     "https://github.com/langfuse/langfuse/tree/main/.agents/skills/add-model-price": {
-      "commit": "fe6d595217968e2150d5488d7cc481a76a2fffe6",
+      "commit": "9478048170712d70a49fac2c1f64698a40f77664",
       "ids": [
         "github-add-model-price-1c4428d013"
       ],
-      "checked": "2026-12-03T02:35Z",
+      "checked": "2026-12-03T07:31Z",
       "pinned": false,
       "automatic": true
     },
@@ -218,10 +221,10 @@
       "ids": [
         "github-abusing-dpapi-for-credential-access-9c5d29f4ee"
       ],
-      "checked": "2026-12-03T02:35Z",
+      "checked": "2026-12-03T07:31Z",
       "pinned": false,
       "automatic": true,
-      "stars": 37068
+      "stars": 37076
     },
     "https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns": {
       "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
@@ -336,7 +339,7 @@
       "ids": [
         "github-baoyu-article-illustrator-f07e0ddc5d"
       ],
-      "checked": "2026-12-03T07:24Z",
+      "checked": "2026-12-03T07:31Z",
       "pinned": true,
       "automatic": true,
       "stars": 28176
@@ -512,20 +515,20 @@
       "ids": [
         "github-cangjie-skill-ec854c467e"
       ],
-      "checked": "2026-12-03T02:27Z",
+      "checked": "2026-12-03T07:31Z",
       "pinned": false,
       "automatic": true,
-      "stars": 13514
+      "stars": 13520
     },
     "https://github.com/jakubkrehel/skills/tree/main/skills/afk": {
       "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
       "ids": [
         "github-afk-1c4a8ae569"
       ],
-      "checked": "2026-12-03T02:27Z",
+      "checked": "2026-12-03T07:31Z",
       "pinned": false,
       "automatic": true,
-      "stars": 13307
+      "stars": 13355
     },
     "https://github.com/janestreet/agent_skills/tree/master/socratic-tutor": {
       "commit": "45a7e47ad18b692e0df94df5619bc38b482f3d51",
@@ -571,7 +574,7 @@
       "ids": [
         "github-odyssey-skill-2193abb110"
       ],
-      "checked": "2026-12-03T07:24Z",
+      "checked": "2026-12-03T07:31Z",
       "pinned": true,
       "automatic": false,
       "stars": 45
@@ -581,17 +584,17 @@
       "ids": [
         "github-humanizer-zh-0869d4eb32"
       ],
-      "checked": "2026-12-03T07:24Z",
+      "checked": "2026-12-03T07:31Z",
       "pinned": true,
       "automatic": false,
-      "stars": 24270
+      "stars": 24272
     },
     "https://github.com/kangarooking/cangjie-skill": {
       "commit": "a28de55ba881b9928956a55048f743f7a9e3b23e",
       "ids": [
         "github-cangjie-skill-ec854c467e"
       ],
-      "checked": "2026-12-03T07:24Z",
+      "checked": "2026-12-03T07:31Z",
       "pinned": true,
       "automatic": false,
       "stars": 13520
@@ -601,7 +604,7 @@
       "ids": [
         "github-guizang-ppt-skill-b843ea430f"
       ],
-      "checked": "2026-12-03T07:24Z",
+      "checked": "2026-12-03T07:31Z",
       "pinned": true,
       "automatic": false,
       "stars": 30802
@@ -783,9 +786,10 @@
         "github-youtube-upload-ac6cd7c368",
         "github-zhihu-upload-0a488ca4e3"
       ],
-      "checked": "2026-12-03T07:24Z",
+      "checked": "2026-12-03T07:31Z",
       "pinned": true,
-      "automatic": false
+      "automatic": false,
+      "stars": 17217
     },
     "https://github.com/dietrichgebert/ponytail/tree/main/skills/ponytail": {
       "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
@@ -1092,10 +1096,13 @@
       "license": "MIT",
       "url": "https://github.com/emilkowalski/skills/tree/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills/animate-expo",
       "default_branch": "main",
-      "stars": 62217,
+      "stars": 62284,
       "archive": "github-animate-expo-479834838a-f2a50de0df80.zip",
       "title_zh": "Expo动画构建",
-      "summary_zh": "构建适用于Expo和React Native的动画，根据实际需求决定动画的必要性和实现方式"
+      "summary_zh": "构建适用于Expo和React Native的动画，根据实际需求决定动画的必要性和实现方式",
+      "repo_updated_at": "2026-12-02T15:34:18Z",
+      "repo_description": "Skills for Designers and Engineers.",
+      "added_at": "2026-12-03T07:31Z"
     },
     "github-defuddle-931480b504": {
       "id": "github-defuddle-931480b504",
@@ -1110,7 +1117,10 @@
       "url": "https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/defuddle",
       "default_branch": "main",
       "archive": "github-defuddle-931480b504-9c9560a870fd.zip",
-      "stars": 55880
+      "stars": 55924,
+      "repo_updated_at": "2026-11-26T17:50:16Z",
+      "repo_description": "Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas.",
+      "added_at": "2026-12-03T07:31Z"
     },
     "github-image-generation-67e564caea": {
       "id": "github-image-generation-67e564caea",
@@ -1145,9 +1155,12 @@
       "url": "https://github.com/librechat-ai/librechat/tree/bb99552a252732dc4f50f37eff037982c0a7e0ba/.claude/skills/codebase-design",
       "default_branch": "main",
       "archive": "github-codebase-design-b41ee653a6-bb99552a2527.zip",
-      "stars": 47771,
+      "stars": 47776,
       "title_zh": "代码库设计",
-      "summary_zh": "设计深度模块，优化代码接口和测试"
+      "summary_zh": "设计深度模块，优化代码接口和测试",
+      "repo_updated_at": "2026-12-03T07:29:10Z",
+      "repo_description": "The open-source, self-hosted AI platform. Unified access to OpenAI, Claude, Gemini, DeepSeek, local models & more. Features Agents, Subagents, MCP, Skills, Artifacts, Code Interpreter, Web Search, Memory, Projects, Scheduled Chats, Agent Channels, multimodal chat, Voice & Image Generation, and secur",
+      "added_at": "2026-12-03T07:31Z"
     },
     "github-screen-reader-testing-9b94c10b6f": {
       "id": "github-screen-reader-testing-9b94c10b6f",
@@ -1161,10 +1174,13 @@
       "license": "MIT",
       "url": "https://github.com/wshobson/agents/tree/e66c24f24d475dff3d34cc3042038b4003ced44e/plugins/accessibility-compliance/skills/screen-reader-testing",
       "default_branch": "main",
-      "stars": 43165,
+      "stars": 43173,
       "archive": "github-screen-reader-testing-9b94c10b6f-e66c24f24d47.zip",
       "title_zh": "屏幕阅读器测试",
-      "summary_zh": "测试网页应用与屏幕阅读器的兼容性，确保无障碍支持"
+      "summary_zh": "测试网页应用与屏幕阅读器的兼容性，确保无障碍支持",
+      "repo_updated_at": "2026-12-02T15:11:02Z",
+      "repo_description": "Plugins, agents, skills, and commands for Claude Code, Codex CLI, Cursor, OpenCode, Antigravity CLI, GitHub Copilot, and Pi, written once in Markdown and adapted to each tool by generators with validation and evals.",
+      "added_at": "2026-12-03T07:31Z"
     },
     "github-adopt-dfa7c2a3b1": {
       "id": "github-adopt-dfa7c2a3b1",
@@ -1179,9 +1195,12 @@
       "url": "https://github.com/donchitos/claude-code-game-studios/tree/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/skills/adopt",
       "default_branch": "main",
       "archive": "github-adopt-dfa7c2a3b1-abc0de79d6ce.zip",
-      "stars": 41810,
+      "stars": 41836,
       "title_zh": "项目模板采纳",
-      "summary_zh": "审计项目是否符合模板要求并生成迁移计划"
+      "summary_zh": "审计项目是否符合模板要求并生成迁移计划",
+      "repo_updated_at": "2026-11-09T23:33:14Z",
+      "repo_description": "Turn Claude Code into a full game dev studio — 49 AI agents, 75 workflow skills, and a complete coordination system mirroring real studio hierarchy.",
+      "added_at": "2026-12-03T07:31Z"
     },
     "github-find-skills-3f70a05bd3": {
       "id": "github-find-skills-3f70a05bd3",
@@ -1191,12 +1210,15 @@
       "repo": "vercel-labs/skills",
       "path": "skills/find-skills",
       "ref": "",
-      "commit": "5c1615eadbde088d8498ae3c36525d27746be006",
+      "commit": "48b26c69ffee94fe2208b77230204f5200d76a80",
       "license": "MIT",
-      "url": "https://github.com/vercel-labs/skills/tree/5c1615eadbde088d8498ae3c36525d27746be006/skills/find-skills",
+      "url": "https://github.com/vercel-labs/skills/tree/48b26c69ffee94fe2208b77230204f5200d76a80/skills/find-skills",
       "default_branch": "main",
-      "stars": 42036,
-      "archive": "github-find-skills-3f70a05bd3-5c1615eadbde.zip",
+      "stars": 42091,
+      "repo_updated_at": "2026-12-03T07:26:14Z",
+      "repo_description": "The open agent skills tool - npx skills",
+      "archive": "github-find-skills-3f70a05bd3-48b26c69ffee.zip",
+      "added_at": "2026-12-03T07:31Z",
       "title_zh": "发现技能",
       "summary_zh": "帮助用户发现和安装智能代理技能，扩展代理能力"
     },
@@ -1212,10 +1234,13 @@
       "license": "MIT",
       "url": "https://github.com/virgiliojr94/book-to-skill/tree/9f2753ced13dff27a2f3db7861667aab207c730d",
       "default_branch": "master",
-      "stars": 39564,
+      "stars": 39587,
       "archive": "github-book-to-skill-0f73b4294c-9f2753ced13d.zip",
       "title_zh": "书籍转技能工具",
-      "summary_zh": "将书籍和文档转换为结构化的代理技能"
+      "summary_zh": "将书籍和文档转换为结构化的代理技能",
+      "repo_updated_at": "2026-12-02T20:32:20Z",
+      "repo_description": "Turn any technical book PDF into a Claude Code skill — ready to study, reference, and use while you work.",
+      "added_at": "2026-12-03T07:31Z"
     },
     "github-add-model-price-1c4428d013": {
       "id": "github-add-model-price-1c4428d013",
@@ -1225,12 +1250,15 @@
       "repo": "langfuse/langfuse",
       "path": ".agents/skills/add-model-price",
       "ref": "",
-      "commit": "fe6d595217968e2150d5488d7cc481a76a2fffe6",
+      "commit": "9478048170712d70a49fac2c1f64698a40f77664",
       "license": "MIT",
-      "url": "https://github.com/langfuse/langfuse/tree/fe6d595217968e2150d5488d7cc481a76a2fffe6/.agents/skills/add-model-price",
+      "url": "https://github.com/langfuse/langfuse/tree/9478048170712d70a49fac2c1f64698a40f77664/.agents/skills/add-model-price",
       "default_branch": "main",
-      "stars": 38133,
-      "archive": "github-add-model-price-1c4428d013-fe6d59521796.zip",
+      "stars": 38149,
+      "repo_updated_at": "2026-12-03T07:22:58Z",
+      "repo_description": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.",
+      "archive": "github-add-model-price-1c4428d013-947804817071.zip",
+      "added_at": "2026-12-03T07:31Z",
       "title_zh": "模型价格更新",
       "summary_zh": "用于更新模型价格和LLM类型的技能"
     },
@@ -1247,9 +1275,12 @@
       "url": "https://github.com/mukul975/anthropic-cybersecurity-skills/tree/54a798831d2266a3ca61ce68a7acb80b81160d57/skills/abusing-dpapi-for-credential-access",
       "default_branch": "main",
       "archive": "github-abusing-dpapi-for-credential-access-9c5d29f4ee-54a798831d22.zip",
-      "stars": 37068,
+      "stars": 37076,
       "title_zh": "Windows DPAPI 密码提取",
-      "summary_zh": "从Windows系统中提取和解密DPAPI保护的密码和凭据"
+      "summary_zh": "从Windows系统中提取和解密DPAPI保护的密码和凭据",
+      "repo_updated_at": "2026-08-31T04:32:44Z",
+      "repo_description": "817 structured cybersecurity skills for AI agents · Mapped to 6 frameworks: MITRE ATT&CK, NIST CSF 2.0, MITRE ATLAS, D3FEND, NIST AI RMF & MITRE F3 (Fight Fraud) · agentskills.io standard · Works with Claude Code, GitHub Copilot, Codex CLI, Cursor, Gemini CLI & 20+ platforms · 29 security domains · ",
+      "added_at": "2026-12-03T07:31Z"
     },
     "github-vercel-composition-patterns-732bc226fa": {
       "id": "github-vercel-composition-patterns-732bc226fa",
@@ -1799,9 +1830,12 @@
       "url": "https://github.com/jakubkrehel/skills/tree/672ae44ace6aaed65b86cbb1e2fd6fbea0e79578/skills/afk",
       "default_branch": "main",
       "archive": "github-afk-1c4a8ae569-672ae44ace6a.zip",
-      "stars": 13307,
+      "stars": 13355,
       "title_zh": "自动项目改进",
-      "summary_zh": "自动探索和改进项目，生成新想法并构建在本地分支，留下报告"
+      "summary_zh": "自动探索和改进项目，生成新想法并构建在本地分支，留下报告",
+      "repo_updated_at": "2026-11-19T04:11:32Z",
+      "repo_description": "A collection of agent skills that help you build great interfaces.",
+      "added_at": "2026-12-03T07:31Z"
     },
     "github-socratic-tutor-4f6632214f": {
       "id": "github-socratic-tutor-4f6632214f",
@@ -1907,7 +1941,7 @@
       "url": "https://github.com/op7418/humanizer-zh/tree/f4518a8eab97b8bfebc66a89d34320a89bef6930",
       "default_branch": "main",
       "archive": "github-humanizer-zh-0869d4eb32-f4518a8eab97.zip",
-      "stars": 24270,
+      "stars": 24272,
       "repo_updated_at": "2026-09-23T02:24:28Z",
       "added_at": "2026-12-03T07:02Z",
       "repo_description": "Humanizer 的汉化版本，Claude Code Skills，旨在消除文本中 AI 生成的痕迹。"
