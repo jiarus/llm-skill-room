@@ -15,7 +15,7 @@ from urllib.request import Request, urlopen
 from zipfile import BadZipFile, ZIP_DEFLATED, ZipFile, ZipInfo
 
 from update_trending import github, read, save
-from readme_metadata import choose_readme, chinese_intro
+from readme_metadata import choose_readme, chinese_intro, save_chinese_readme
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVES = ROOT / "docs" / "downloads"
@@ -284,6 +284,10 @@ def import_source(url, previous, existing, curated, budget):
     if (commit == previous.get("commit")
             and set(previous["ids"]) <= (existing.keys() | curated.keys())
             and all(existing[skill_id].get("details") or existing[skill_id].get("archive")
+                    for skill_id in previous["ids"] if skill_id in existing)
+            and all(not existing[skill_id].get("repo_readme_zh")
+                    or (existing[skill_id].get("repo_readme_local")
+                        and (ROOT / existing[skill_id]["repo_readme_local"]).is_file())
                     for skill_id in previous["ids"] if skill_id in existing)):
         stars = data["stargazers_count"]
         refreshed = {
@@ -300,7 +304,9 @@ def import_source(url, previous, existing, curated, budget):
         readme_path = choose_readme(
             path for path, entry in entries.items() if entry.file_size <= 150000
         )
-        readme_intro = chinese_intro(archive.read(entries[readme_path]).decode("utf-8-sig", errors="replace")) if readme_path else ""
+        readme_text = archive.read(entries[readme_path]).decode("utf-8-sig", errors="replace") if readme_path else ""
+        readme_intro = chinese_intro(readme_text)
+        readme_local = save_chinese_readme(ROOT, repo, readme_text) if readme_intro else ""
         paths = manifests(entries, scope)
         if not paths:
             raise SourceError("该位置没有找到 SKILL.md。请检查链接是否指向技能目录。")
@@ -340,6 +346,7 @@ def import_source(url, previous, existing, curated, budget):
                 "repo_description": " ".join((data.get("description") or "").split())[:300],
                 "repo_intro_zh": readme_intro,
                 "repo_readme_zh": readme_path if readme_intro else "",
+                "repo_readme_local": readme_local,
                 "details": skill_body(content),
             }
             if license_name:
@@ -526,3 +533,4 @@ if __name__ == "__main__":
         report(args.results)
     else:
         sync(args.results, os.getenv("SKILL_IMPORT_URL", "").strip())
+

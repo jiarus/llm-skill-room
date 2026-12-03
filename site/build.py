@@ -11,6 +11,7 @@ from urllib.parse import quote
 from zipfile import BadZipFile, ZipFile
 
 from markdown_render import render_skill_details
+from readme_metadata import readable_readme
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs"
@@ -356,24 +357,35 @@ def skill_doc_url(skill):
     return f"https://github.com/{repo}/blob/{quote(ref, safe='')}/{quote(source_path, safe='/')}"
 
 
-def skill_details_section(skill):
-    translated_markdown = str(skill.get("details_zh", "")).strip()
-    markdown = translated_markdown or skill.get("details", "")
-    details_path = skill.get("details_path")
-    if not translated_markdown and details_path:
+def project_readme_section(skill):
+    """Show the author's Chinese project README, or a concise Chinese introduction."""
+    repo = skill.get("repo", "")
+    readme_path = skill.get("repo_readme_zh", "")
+    local_path = skill.get("repo_readme_local", "")
+    revision = skill.get("commit") or skill.get("default_branch") or skill.get("ref") or "main"
+    project_url = f"https://github.com/{repo}"
+    source_url = f"{project_url}/blob/{quote(revision, safe='')}/{quote(readme_path, safe='/')}" if readme_path else project_url
+    source_link = f'<a href="{escape(source_url, quote=True)}" target="_blank" rel="noopener noreferrer">查看作者原文 ↗</a>'
+    markdown = ""
+    if local_path and readme_path:
         try:
-            source_file = (ROOT / details_path).resolve()
+            source_file = (ROOT / local_path).resolve()
             source_file.relative_to(ROOT.resolve())
-            markdown = source_file.read_text(encoding="utf-8")
+            markdown = readable_readme(source_file.read_text(encoding="utf-8"), repo, revision, readme_path)
         except (OSError, ValueError):
             pass
-    details = render_skill_details(markdown or archive_skill_details(skill.get("archive")))
-    source_url = skill_doc_url(skill)
-    source_link = f'<a href="{escape(source_url, quote=True)}" target="_blank" rel="noopener">查看作者原文 ↗</a>' if source_url else ""
-    label = "技能译文 · SKILL.md" if translated_markdown else "技能原文 · SKILL.md"
-    return f'''<section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">{label}</p><h2 id="skill-docs-title">技能详细说明</h2></div>{source_link}</header>
-<div class="skill-doc-body">{details}</div>
+    if markdown:
+        label = "作者提供 · 中文 README"
+        heading = "项目介绍"
+        body = render_skill_details(markdown)
+    else:
+        label = "中文简介"
+        heading = "了解这个项目"
+        intro = chinese_summary(repo, skill.get("repo_intro_zh"), skill.get("summary_zh"), skill.get("summary"), skill.get("repo_description"))
+        body = f'<p>{escape(intro)}</p>' if intro else '<p>查看作者的项目说明，了解技能用途和使用方法。</p>'
+    return f'''<section class="panel skill-docs project-readme" aria-labelledby="project-readme-title">
+<header><div><p class="eyebrow">{label}</p><h2 id="project-readme-title">{heading}</h2></div>{source_link}</header>
+<div class="skill-doc-body">{body}</div>
 </section>'''
 
 
@@ -699,7 +711,7 @@ def detail(skill):
 {skill_share_links(skill['id'], github_url)}</div>
 </section>
 {f'<section class="panel detail-trend">{chart}</section>' if chart else ''}
-{skill_details_section(skill) if skill.get('details') or skill.get('details_path') or skill.get('archive') else ''}
+{project_readme_section(skill) if skill.get('repo') else ''}
 <section class="panel"><h2>使用示例</h2>
 <div class="example"><div><h3>输入</h3><p>{escape(skill['input'])}</p></div>
 <div><h3>示例输出</h3><p>{escape(skill['output'])}</p></div></div>
@@ -725,22 +737,6 @@ def imported_detail(skill, siblings=()):
     source_filter = f'../../catalog/?repo={quote(skill["repo"].lower(), safe="")}'
     reason = f'<p>{escape(skill["link_reason"])}</p>' if skill.get("link_reason") else ""
     chart = star_chart(skill["repo"], skill.get("stars"), "detail")
-    project_about = ""
-    if skill.get("repo_intro_zh") or skill.get("repo_description"):
-        project_url = f"https://github.com/{skill['repo']}/tree/{skill['commit']}" if skill.get("commit") else f"https://github.com/{skill['repo']}"
-        readme_path = skill.get("repo_readme_zh")
-        if skill.get("repo_intro_zh") and readme_path:
-            readme_url = f"https://github.com/{skill['repo']}/blob/{skill.get('commit') or skill.get('default_branch', 'main')}/{quote(readme_path)}"
-            heading = f'作者的中文项目说明 · {escape(readme_path)}'
-            project_link = f'<a href="{escape(readme_url, quote=True)}" target="_blank" rel="noopener">阅读完整中文说明 ↗</a>'
-        else:
-            heading = "所在项目 · GitHub About"
-            project_link = f'<a href="{escape(project_url, quote=True)}" target="_blank" rel="noopener">查看完整项目 ↗</a>'
-        project_about = (
-            f'<div class="project-about"><p class="eyebrow">{heading}</p>'
-            f'<p>{escape(skill.get("repo_intro_zh") or skill.get("repo_description", ""))}</p>'
-            f'{project_link}</div>'
-        )
     others = sorted((item for item in siblings if item["id"] != skill["id"]), key=lambda item: item["name"].casefold())
     related = ""
     if others:
@@ -757,13 +753,12 @@ def imported_detail(skill, siblings=()):
 <section class="detail-head">
 <h1>{title}</h1>
 <p class="lede">{summary}</p>
-{project_about}
 {reason}
 <div class="detail-actions">{skill_copy_button(skill)}{download}{share_links}</div>
 
 </section>
 <section class="panel detail-trend">{chart}</section>
-{skill_details_section(skill)}
+{project_readme_section(skill)}
 {related}
 <details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
@@ -861,6 +856,7 @@ def catalog_skills(trend, imported_state, featured_ids=()):
         skill["repo_description"] = source.get("repo_description") or skill.get("repo_description", "")
         skill["repo_intro_zh"] = source.get("repo_intro_zh") or skill.get("repo_intro_zh", "")
         skill["repo_readme_zh"] = source.get("repo_readme_zh") or skill.get("repo_readme_zh", "")
+        skill["repo_readme_local"] = source.get("repo_readme_local") or skill.get("repo_readme_local", "")
         skills.append(skill)
         included_ids.add(skill["id"])
 
@@ -878,7 +874,7 @@ def catalog_skills(trend, imported_state, featured_ids=()):
         skill = dict(item, category="GitHub 同步", color="teal", icon="code",
                      author=item["repo"], keywords=[item["repo"], item["name"], "GitHub", "Agent Skills"], imported=True)
         source = repo_info.get(item["repo"].casefold(), {})
-        for field in ("repo_description", "repo_intro_zh", "repo_readme_zh"):
+        for field in ("repo_description", "repo_intro_zh", "repo_readme_zh", "repo_readme_local"):
             skill[field] = source.get(field) or skill.get(field, "")
         skills.append(skill)
         included_ids.add(skill["id"])
@@ -934,3 +930,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

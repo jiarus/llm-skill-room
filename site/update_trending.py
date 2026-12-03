@@ -13,7 +13,7 @@ from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
-from readme_metadata import choose_readme, chinese_intro
+from readme_metadata import choose_readme, chinese_intro, save_chinese_readme
 
 ROOT = Path(__file__).resolve().parents[1]
 QUERIES = (
@@ -157,11 +157,15 @@ def candidate(repo):
         if entry.get("type") == "blob" and entry.get("size", 0) <= 150000
     )
     readme_intro = ""
+    readme_local = ""
     if readme_path:
         try:
             readme = github(f"/repos/{name}/contents/{quote(readme_path, safe='/')}", ref=branch)
             if readme.get("encoding") == "base64":
-                readme_intro = chinese_intro(b64decode(readme.get("content", "")).decode("utf-8-sig", errors="replace"))
+                readme_text = b64decode(readme.get("content", "")).decode("utf-8-sig", errors="replace")
+                readme_intro = chinese_intro(readme_text)
+                if readme_intro:
+                    readme_local = save_chinese_readme(ROOT, name, readme_text)
         except (HTTPError, URLError, TimeoutError, KeyError, ValueError) as error:
             print(f"Could not inspect project README for {name}: {error}")
     license_info = repo.get("license") or {}
@@ -175,6 +179,7 @@ def candidate(repo):
         "repo_description": " ".join((repo.get("description") or "").split())[:300],
         "repo_intro_zh": readme_intro,
         "repo_readme_zh": readme_path if readme_intro else "",
+        "repo_readme_local": readme_local,
         "details": details,
         "url": f"https://github.com/{name}/{destination}/{quote(branch, safe='')}/{quote(source)}",
         "path": folder,
@@ -289,3 +294,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
