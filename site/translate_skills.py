@@ -285,7 +285,7 @@ def translate(item, api_token, account_id, mode="summary", detail_chunk=""):
                     error_code = errors[0].get("code") if errors else None
                 except (ValueError, AttributeError):
                     error_code = None
-                if error_code == 3036:
+                if error_code in {3036, 4006}:
                     raise DailyQuotaExceeded from error
                 print(f"Cloudflare returned HTTP 429 (error code {error_code or 'unknown'})")
             if error.code not in {429, 500, 502, 503, 504} or attempt == 2:
