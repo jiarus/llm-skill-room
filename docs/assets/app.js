@@ -259,18 +259,15 @@ function skillFolderUrl(repository, branch, folder) {
   return `https://github.com/${repository}/tree/${branchPath}${folderPath}`;
 }
 
-function skillDocumentUrl(repository, branch, skillPath) {
-  const branchPath = encodeURIComponent(branch || "main").split("%2F").join("/");
-  const filePath = skillPath.split("/").map(encodeURIComponent).join("/");
-  return `https://github.com/${repository}/blob/${branchPath}/${filePath}`;
-}
-
-function copySkillButton(url) {
+function copySkillButton(url, repository, branch, folder) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "button button-outline";
   button.textContent = "发给 AI";
   button.dataset.copySkillUrl = url;
+  button.dataset.sourceArchiveUrl = `https://codeload.github.com/${repository}/zip/${encodeURIComponent(branch)}`;
+  button.dataset.skillFolderUrl = url;
+  if (folder) button.dataset.skillPath = folder;
   button.dataset.copySuccess = "已复制安装说明和技能地址，可粘贴给豆包或任意 AI。";
   return button;
 }
@@ -366,7 +363,7 @@ function searchRepositoryCard(repository, skills) {
     view.className = "button button-outline";
     view.target = "_blank";
     view.rel = "noopener noreferrer";
-    const copy = copySkillButton(skillDocumentUrl(repository.full_name, repository.default_branch, skill.path));
+    const copy = copySkillButton(sourceUrl, repository.full_name, repository.default_branch, folder);
     actions.append(add, view, copy);
     item.append(heading, description, actions);
     list.append(item);
@@ -517,21 +514,16 @@ function showCopyToast(message) {
 
 function skillInstallPrompt(button) {
   const page = button.dataset.copySkillUrl || "";
-  const archive = button.dataset.packageUrl || "";
   const sourceArchive = button.dataset.sourceArchiveUrl || "";
   const folder = button.dataset.skillFolderUrl || "";
   const path = button.dataset.skillPath || "";
   const locations = [
     `技能页面或来源：${page}`,
-    archive && `本站技能包：${archive}`,
-    sourceArchive && `作者仓库完整 ZIP：${sourceArchive}`,
+    sourceArchive && `GitHub 原仓库 ZIP：${sourceArchive}`,
     path && `ZIP 内的技能目录：${path}`,
     folder && `作者的技能目录：${folder}`,
   ].filter(Boolean).join("\n");
-  const sourceNote = archive
-    ? "可用本站技能包；若引用了包外文件，再从作者仓库完整 ZIP 补齐。"
-    : "从作者仓库完整 ZIP 提取指定技能目录及其依赖。";
-  return `请安装并使用完整技能，保留 SKILL.md、脚本、参考资料、模板和素材的相对路径，不要只读取 SKILL.md。${sourceNote}若当前平台无法安装，请告诉我如何上传完整 ZIP。\n${locations}`;
+  return `请安装并使用完整技能，保留 SKILL.md、脚本、参考资料、模板和素材的相对路径，不要只读取 SKILL.md。请从原仓库 ZIP 提取指定技能目录及其依赖；若当前平台无法安装，请告诉我如何上传完整 ZIP。\n${locations}`;
 }
 
 document.addEventListener("click", async (event) => {

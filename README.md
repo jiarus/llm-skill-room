@@ -1,6 +1,6 @@
 # 大模型技能合集
 
-面向中文用户的 AI 技能合集，持续追踪 GitHub 热门技能，提供中文说明、技能包下载、豆包安装指南和自动收录。
+面向中文用户的 AI 技能合集，持续追踪 GitHub 热门技能，提供中文说明、原仓库下载地址、豆包使用指南和自动收录。
 
 ## 本地预览
 
@@ -11,7 +11,7 @@ python3 site/build.py
 python3 -m http.server 8000 --directory docs
 ```
 
-打开 http://localhost:8000。发布目录为 `docs/`，资源和下载使用相对路径，兼容 GitHub Pages 项目子路径。
+打开 http://localhost:8000。发布目录为 `docs/`，站内静态资源使用相对路径，兼容 GitHub Pages 项目子路径。
 
 ## GitHub Pages
 
@@ -19,15 +19,11 @@ python3 -m http.server 8000 --directory docs
 
 工作流每天北京时间约 09:23 启动，也支持手动启动。它使用仓库自带的 `GITHUB_TOKEN` 读取公开 GitHub 仓库，抓取通过 `SKILL.md` 识别的候选仓库，写入榜单和星标快照，构建并发布页面。任务的执行时间受 GitHub 调度影响。采集失败时继续用上次保存的数据构建和发布页面。
 
-## 榜单和下载数据
+## 榜单和下载方式
 
 - **技能库**默认展示按 GitHub Star 排序、仓库中确实包含 `SKILL.md` 的前 100 个技能，也可选择“最新收录”或“最近更新”。收录日期从启用记录后开始保留；此前的旧记录保持原顺序。“最近更新”使用 GitHub 仓库最近推送时间，并不保证每次都是技能文件变化。
 - **周榜**按来源仓库在当前与 7 天前快照之间的净增 Star 排序。首页展示前五项。首周数据积累期间，先展示近期发现的技能并注明口径。
-- **自动发现**只索引包含 `SKILL.md` 的公开仓库。每日尝试同步前 100 个技能。符合 MIT 或 Apache-2.0 许可且在容量范围内的技能会镜像为本站下载包，其他技能保留上游链接。
-
-## 原文与中文项目说明
-
-技能详情中的“技能原文”来自该技能自己的 `SKILL.md`，仓库的 `README.cn.md` 等中文版 README 属于项目介绍，两者不会混作同一篇文档。同步时优先识别作者提供的中文版 README，在技能详情显示原作者的中文项目简介，并链接到对应版本的完整文件。没有中文版时显示 GitHub About。所有已收录技能都会保留自己的 `SKILL.md` 正文；每次发布将覆盖情况写入 `data/source-audit.json`，方便核查缺失项。
+- **自动发现**只索引包含 `SKILL.md` 的公开仓库。周榜每个仓库优先选总入口作为代表技能；默认同步代表技能。需要完整收录多技能仓库时可将仓库根链接加入固定来源（如 `dreammis/social-auto-upload`）。本站不保存技能 ZIP；详情页和安装消息给出固定版本的 GitHub 原仓库 ZIP、技能目录和来源链接。
 
 ## 使用链接自动收录
 
@@ -45,7 +41,7 @@ python3 -m http.server 8000 --directory docs
 
 项目支持 GoatCounter 的免费托管统计。创建 GoatCounter 站点并打开 **Allow adding visitor counts on your website** 后，在 GitHub 仓库的 **Settings → Secrets and variables → Actions → Variables** 添加 `GOATCOUNTER_CODE`，值填写账号子域名（例如 `my-site`，不含 `.goatcounter.com`）。下次自动发布时会启用全站访问计数；没有配置时不加载统计脚本。统计服务暂时不可用时，网页内容仍可正常访问。
 
-自动镜像限可识别的 MIT 和 Apache-2.0 技能，保留上游许可和固定版本。其他技能保留可搜索的来源链接。同步只读取上游 ZIP，技能文件在构建期间不执行。
+同步时会临时读取上游 ZIP 来识别技能目录和项目介绍，不把 ZIP 写入仓库或发布站点，也不执行其中的技能文件。下载直接使用 GitHub 的 `codeload.github.com` 文件域名；国内访问速度因网络而异，不保证加速。
 
 豆包工作电脑版可通过「技能·连接器·伙伴」上传技能包。其它工具须支持 Agent Skills 格式；安装位置按对应工具说明配置。
 ## 自动翻译
@@ -61,3 +57,4 @@ python3 -m http.server 8000 --directory docs
 3. 后续每日自动更新会使用模型 `@cf/qwen/qwen3.8-27b`。
 
 Workers AI 免费计划每日有 10,000 Neurons 额度，按 UTC 00:00 重置；免费额度耗尽后，免费计划的请求会失败，翻译跳过且页面仍正常发布。升级到付费计划后，超出免费额度的用量会按模型价格计费。创建 API Token 时不设置过期时间，可避免固定 90 天后失效；请仅保存到 GitHub Secret，不要提交到仓库。
+

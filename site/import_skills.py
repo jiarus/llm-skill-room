@@ -1,4 +1,4 @@
-"""Mirror public GitHub Agent Skills and keep their provenance."""
+"""Index public GitHub Agent Skills without storing asset archives."""
 import argparse
 import hashlib
 import io
@@ -12,22 +12,17 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, unquote, urlsplit
 from urllib.request import Request, urlopen
-from zipfile import BadZipFile, ZIP_DEFLATED, ZipFile, ZipInfo
+from zipfile import BadZipFile, ZipFile
 
 from update_trending import github, read, save
 from readme_metadata import choose_readme, chinese_intro, save_chinese_readme
 
 ROOT = Path(__file__).resolve().parents[1]
-ARCHIVES = ROOT / "docs" / "downloads"
 CATALOG_URL = "https://jiarus.github.io/llm-skill-room/"
 ISSUE_TITLES = {"自动收录技能", "技能收录建议"}
 REPO_PART = re.compile(r"[a-zA-Z0-9_.-]{1,100}")
 SKILL_NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
-LICENSE_FILES = {"license", "license.txt", "license.md", "copying", "copying.txt", "copying.md"}
-NOTICE_FILES = {"notice", "notice.txt", "notice.md"}
 ARCHIVE_LIMIT = 32 * 1024 * 1024
-SKILL_LIMIT = 4 * 1024 * 1024
-SYNC_LIMIT = 96 * 1024 * 1024
 MAX_SKILLS = 400
 AUTO_SYNC_LIMIT = 100
 
@@ -195,39 +190,6 @@ def skill_body(content):
     return "\n".join(lines).strip()
 
 
-def local_names(entries, folder, filenames):
-    prefix = f"{folder}/" if folder else ""
-    return [path for path in entries if path.startswith(prefix) and "/" not in path[len(prefix):]
-            and path[len(prefix):].lower() in filenames]
-
-
-def source_policy(archive, entries, folder):
-    ancestors = [folder]
-    while ancestors[-1]:
-        ancestors.append(ancestors[-1].rpartition("/")[0])
-    for ancestor in ancestors:
-        files = local_names(entries, ancestor, LICENSE_FILES)
-        if not files:
-            continue
-        names = set()
-        for file in files:
-            if entries[file].file_size > 65000:
-                return None, []
-            license_text = archive.read(entries[file]).decode("utf-8", errors="replace").lower()
-            if ("permission is hereby granted, free of charge" in license_text
-                    and "the software is provided" in license_text and "copyright" in license_text):
-                names.add("MIT")
-            elif ("apache license" in license_text and "version 2.0" in license_text
-                  and "limitation of liability" in license_text):
-                names.add("Apache-2.0")
-            else:
-                return None, []
-        if len(names) == 1:
-            notices = local_names(entries, ancestor, NOTICE_FILES)
-            return names.pop(), sorted(files + notices)
-    return None, []
-
-
 def source_url(repo, commit, folder):
     path = f"/{quote(folder)}" if folder else ""
     return f"https://github.com/{repo}/tree/{commit}{path}"
@@ -235,53 +197,12 @@ def source_url(repo, commit, folder):
 
 def archive_files(entries, folder):
     if not folder:
-        # Root skills may reference any repository folder, not only conventional
-        # scripts/references/assets names. Mirror the whole repository or fall
-        # back to the author's archive when the mirror limit is exceeded.
         return list(entries)
     prefix = f"{folder}/"
     return [name for name in entries if name.startswith(prefix)]
 
 
-def mirror_bytes(archive, entries, folder, name, included, source):
-    files = set(archive_files(entries, folder))
-    files.update(included)
-    size = sum(entries[file].file_size for file in files)
-    if size > SKILL_LIMIT or len(files) > 400:
-        return None
-    output = io.BytesIO()
-    seen = set()
-    with ZipFile(output, "w") as zipped:
-        for original in sorted(files):
-            if original in included and folder and not original.startswith(f"{folder}/"):
-                path = original.rsplit("/", 1)[-1]
-            else:
-                path = original[len(folder) + 1:] if folder else original
-            if path.casefold() in seen:
-                return None
-            seen.add(path.casefold())
-            entry = ZipInfo(f"{name}/{path}")
-            entry.external_attr = 0o100644 << 16
-            zipped.writestr(entry, archive.read(entries[original]), compress_type=ZIP_DEFLATED)
-        provenance = "UPSTREAM.txt" if "upstream.txt" not in seen else "SKILL-ROOM-SOURCE.txt"
-        if provenance.casefold() not in seen:
-            zipped.writestr(
-                f"{name}/{provenance}", f"Source: {source}\nFiles redistributed from the pinned GitHub commit.\n"
-            )
-    return output.getvalue()
-
-
-def has_unmirrorable_entries(archive, folder):
-    prefix = f"{folder}/" if folder else ""
-    for entry in archive.infolist():
-        _, sep, path = entry.filename.partition("/")
-        if (sep and not entry.is_dir() and path.startswith(prefix)
-                and (not safe_entry(path) or stat.S_IFMT(entry.external_attr >> 16) not in {0, stat.S_IFREG})):
-            return True
-    return False
-
-
-def import_source(url, previous, existing, curated, budget):
+def import_source(url, previous, existing, curated):
     url, repo, suffix = parse_source(url)
     data = repository(repo)
     ref, scope, commit = target_ref(repo, data["default_branch"], suffix)
@@ -289,9 +210,7 @@ def import_source(url, previous, existing, curated, budget):
         raise SourceError("该仓库还没有可读取的版本。")
     if (commit == previous.get("commit")
             and set(previous["ids"]) <= (existing.keys() | curated.keys())
-            and all(existing[skill_id].get("details") or existing[skill_id].get("archive")
-                    for skill_id in previous["ids"] if skill_id in existing)
-            and all(existing[skill_id].get("path") or existing[skill_id].get("bundle_schema") == 2
+            and all(existing[skill_id].get("details")
                     for skill_id in previous["ids"] if skill_id in existing)
             and all(not existing[skill_id].get("repo_readme_zh")
                     or (existing[skill_id].get("repo_readme_local")
@@ -303,9 +222,9 @@ def import_source(url, previous, existing, curated, budget):
                        "repo_description": " ".join((data.get("description") or "").split())[:300]}
             for skill_id in previous["ids"] if skill_id in existing
         }
-        return {**previous, "stars": stars}, refreshed, {}
+        return {**previous, "stars": stars}, refreshed
     selected_ref = "" if ref == data["default_branch"] else ref
-    items, packages = {}, {}
+    items = {}
     matched = []
     with ZipFile(io.BytesIO(upstream_archive(repo, commit))) as archive:
         entries = archive_entries(archive)
@@ -339,11 +258,7 @@ def import_source(url, previous, existing, curated, budget):
                 continue
             digest = hashlib.sha256(f"{repo}/{selected_ref}/{folder}".encode()).hexdigest()[:10]
             slug = f"github-{name}-{digest}"
-            license_name, included = source_policy(archive, entries, folder)
-            if (license_name and declared_license and declared_license.casefold() != license_name.casefold()
-                    and not (license_name == "MIT" and declared_license.upper() == "MIT-0")
-                    and not re.fullmatch(r"(?:complete terms in|see) (?:license|copying)(?:\.(?:txt|md))?\.?", declared_license, re.I)):
-                license_name = None
+            license_name = (data.get("license") or {}).get("spdx_id") or declared_license or ""
             url_at_commit = source_url(repo, commit, folder)
             item = {
                 "id": slug, "name": name, "title": title, "summary": summary,
@@ -356,29 +271,13 @@ def import_source(url, previous, existing, curated, budget):
                 "repo_readme_zh": readme_path if readme_intro else "",
                 "repo_readme_local": readme_local,
                 "details": skill_body(content),
-                "bundle_schema": 2,
                 "skill_file_count": len(archive_files(entries, folder)),
             }
-            if license_name:
-                # Skipping unsafe names or flattening symlinks would break the skill.
-                package = None if has_unmirrorable_entries(archive, folder) else mirror_bytes(
-                    archive, entries, folder, name, included, url_at_commit
-                )
-                if package:
-                    filename = f"{slug}-{commit[:12]}.zip"
-                    packages[filename] = package
-                    item["archive"] = filename
-                else:
-                    item["link_reason"] = "文件较多或包含特殊链接，请下载作者仓库的完整 ZIP。"
-            else:
-                item["link_reason"] = "下载作者仓库的完整 ZIP，保留技能目录中的全部文件。"
             items[slug] = item
             matched.append(slug)
     if not matched:
         raise SourceError("未发现可读取的 SKILL.md。")
-    if sum(len(package) for package in packages.values()) > budget:
-        raise SourceError("这次同步的文件总量超出容量，请提交具体技能目录。")
-    return {"commit": commit, "ids": matched}, items, packages
+    return {"commit": commit, "ids": matched}, items
 
 
 def incoming_issues(repo):
@@ -426,14 +325,11 @@ def trending_sources(state, curated, requests):
     return selected
 
 
-def safe_write(path, content):
-    tmp = path.with_suffix(".tmp")
-    tmp.write_bytes(content)
-    tmp.replace(path)
-
-
 def sync(report_path, submitted):
     state = read("data/imported.json")
+    for skill in state.get("skills", {}).values():
+        for key in ("archive", "checksum", "size", "link_reason", "bundle_schema"):
+            skill.pop(key, None)
     curated = {skill["id"]: skill for skill in read("site/catalog.json") if "repo" in skill}
     sources = set(read("site/sync-sources.json"))
     if submitted:
@@ -471,16 +367,13 @@ def sync(report_path, submitted):
             continue
     automatic_urls = set(automatic)
     attempts = dict.fromkeys([*requests, *sorted(sources), *automatic, *refresh])
-    budget = SYNC_LIMIT
     reports = []
     checked = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     for url in attempts:
         try:
             canonical, repo, _ = parse_source(url)
             previous = state["sources"].get(canonical, {})
-            result, items, packages = import_source(
-                canonical, previous, state["skills"], curated, budget
-            )
+            result, items = import_source(canonical, previous, state["skills"], curated)
         except SourceError as error:
             if url in sources:
                 print(f"Requested source could not be synchronized: {error}")
@@ -489,10 +382,6 @@ def sync(report_path, submitted):
         except (HTTPError, URLError, TimeoutError, BadZipFile) as error:
             print(f"Upstream read failed: {type(error).__name__}; will retry on the next run.")
             continue
-        ARCHIVES.mkdir(parents=True, exist_ok=True)
-        for filename, content in packages.items():
-            safe_write(ARCHIVES / filename, content)
-            budget -= len(content)
         for skill_id, item in items.items():
             old = state["skills"].get(skill_id, {})
             item["added_at"] = old.get("added_at") or checked
@@ -508,7 +397,7 @@ def sync(report_path, submitted):
             ids = result["ids"]
             link = f"{CATALOG_URL}skills/{ids[0]}/" if len(ids) == 1 else f"{CATALOG_URL}catalog/?repo={quote(repo, safe='')}"
             reports.append((number, f"已收录 {len(ids)} 个技能。网页发布后可查看：[打开技能小屋]({link})。"))
-        print(f"Synchronized {repo}: {len(result['ids'])} skills ({len(packages)} new packages)")
+        print(f"Synchronized {repo}: {len(result['ids'])} skills")
     current = {skill_id for source in state["sources"].values() for skill_id in source["ids"]}
     state["skills"] = {key: value for key, value in state["skills"].items() if key in current}
     save("data/imported.json", state)

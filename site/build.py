@@ -1,4 +1,4 @@
-"""Build the static site and its versioned skill archives."""
+"""Build the static skill directory without storing downloadable archives."""
 import hashlib
 import json
 import os
@@ -8,7 +8,6 @@ from functools import cache
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
-from zipfile import BadZipFile, ZipFile
 
 from markdown_render import render_skill_details
 from readme_metadata import readable_readme
@@ -171,11 +170,7 @@ def github_star_icon():
 def upstream_zip_url(skill):
     repo = skill.get("repo", "")
     ref = skill.get("commit") or skill.get("ref") or skill.get("default_branch")
-    return f"https://github.com/{repo}/archive/{quote(ref, safe='')}.zip" if repo and ref else ""
-
-
-def usable_mirror(skill):
-    return bool(skill.get("archive") and (skill.get("path") or skill.get("bundle_schema") == 2))
+    return f"https://codeload.github.com/{repo}/zip/{quote(ref, safe='')}" if repo and ref else ""
 
 
 def skill_folder_url(skill):
@@ -188,11 +183,11 @@ def skill_folder_url(skill):
     return f"https://github.com/{repo}/tree/{quote(ref, safe='')}{suffix}"
 
 
-def ai_copy_button(skill_url, label="安装", class_name="copy-link", success="已复制完整技能的安装说明，粘贴给 AI 即可。", package="", folder="", path="", source_archive=""):
+def ai_copy_button(skill_url, label="安装", class_name="copy-link", success="已复制完整技能的安装说明，粘贴给 AI 即可。", folder="", path="", source_archive=""):
     assets = "".join(
         f' data-{key}="{escape(value, quote=True)}"'
-        for key, value in (("package-url", package), ("skill-folder-url", folder),
-                           ("skill-path", path), ("source-archive-url", source_archive)) if value
+        for key, value in (("skill-folder-url", folder), ("skill-path", path),
+                           ("source-archive-url", source_archive)) if value
     )
     return (
         f'<button class="{escape(class_name, quote=True)}" type="button" '
@@ -214,7 +209,6 @@ def skill_share_links(skill):
 def skill_copy_button(skill, class_name="button button-primary"):
     site_url = f"{PUBLIC_SITE_URL}skills/{skill['id']}/"
     return ai_copy_button(site_url, "安装", class_name,
-                          package=f"{PUBLIC_SITE_URL}downloads/{quote(skill['archive'])}" if usable_mirror(skill) else "",
                           folder=skill_folder_url(skill), path=skill.get("path", ""),
                           source_archive=upstream_zip_url(skill))
 
@@ -353,34 +347,6 @@ def star_chart(repo, stars=None, mode="compact"):
 <defs><linearGradient id="star-area-{chart_key}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
 <path class="pick-chart-track" d="M{left} {baseline}H{right}"/>
 </svg></div>'''
-
-
-@cache
-def archive_skill_details(archive_name):
-    if not archive_name:
-        return ""
-    archive_path = OUT / "downloads" / archive_name
-    if not archive_path.is_file():
-        return ""
-    try:
-        with ZipFile(archive_path) as archive:
-            manifest = min(
-                (name for name in archive.namelist() if name.rsplit("/", 1)[-1].casefold() == "skill.md"),
-                key=lambda name: (name.count("/"), name.casefold()),
-            )
-            markdown = archive.read(manifest).decode("utf-8-sig", errors="replace")
-    except (BadZipFile, ValueError):
-        return ""
-    lines = markdown.splitlines()
-    if lines and lines[0].strip() == "---":
-        end_frontmatter = next((index for index, line in enumerate(lines[1:], 1) if line.strip() == "---"), None)
-        if end_frontmatter is not None:
-            lines = lines[end_frontmatter + 1:]
-    while lines and not lines[0].strip():
-        lines = lines[1:]
-    if lines and lines[0].startswith("# "):
-        lines = lines[1:]
-    return "\n".join(lines).strip()
 
 
 def skill_doc_url(skill):
@@ -681,7 +647,7 @@ def homepage(skills, trending_data, imported_state, featured_ids):
 </section>
 <nav class="home-continue" aria-label="继续浏览">
 <a href="catalog/"><span>按用途找技能</span><small>浏览写作、办公、做图等技能</small></a>
-<a href="catalog/?import=1"><span>我有一个技能链接</span><small>已收录可下载，未收录可申请同步</small></a>
+<a href="catalog/?import=1"><span>我有一个技能链接</span><small>已收录可查看来源，未收录可申请同步</small></a>
 </nav>
 </div>"""
 
@@ -735,10 +701,8 @@ def detail(skill):
     title = escape(localized_title(skill.get("repo"), skill.get("title_zh") or skill["title"]))
     summary = escape(chinese_summary(skill.get("repo"), skill.get("summary_zh"), skill.get("summary")))
     source = ""
-    github_url = None
     if "repo" in skill:
         url = f"https://github.com/{skill['repo']}/tree/{skill['commit']}/{skill['path']}"
-        github_url = skill_doc_url(skill) or url
         source = (
             f'<dt>许可证</dt><dd>{escape(skill["license"])}</dd>'
             f'<dt>源版本</dt><dd><code>{skill["commit"][:12]}</code></dd>'
@@ -756,7 +720,7 @@ def detail(skill):
 <h1>{title}</h1>
 <p class="lede">{summary}</p>
 <div class="detail-actions">{skill_copy_button(skill)}
-<a class="button button-outline" download href="{root}downloads/{skill['archive']}">下载技能包</a>
+{f'<a class="button button-outline" href="{escape(upstream_zip_url(skill), quote=True)}" target="_blank" rel="noopener noreferrer">下载原仓库 ZIP</a>' if upstream_zip_url(skill) else ''}
 {skill_share_links(skill)}</div>
 </section>
 {f'<section class="panel detail-trend">{chart}</section>' if chart else ''}
@@ -768,7 +732,6 @@ def detail(skill):
 </section>
 <details class="panel source-panel"><summary>使用条件与来源</summary><p>{escape(skill['requirements'])}</p>
 <dl class="metadata"><dt>作者</dt><dd>{escape(skill['author'])}</dd>{source}</dl>
-<details><summary>文件校验值</summary><code class="checksum">SHA-256 {skill['checksum']}</code></details>
 </details>
 </div>"""
 
@@ -777,16 +740,10 @@ def imported_detail(skill, siblings=()):
     title = escape(localized_title(skill.get("repo"), skill.get("title_zh") or skill["title"]))
     summary = escape(chinese_summary(skill.get("repo"), skill.get("summary_zh"), skill.get("summary")))
     url = escape(skill["url"], quote=True)
-    download = ""
-    verification = ""
-    if usable_mirror(skill):
-        download = f'<a class="button button-outline" download href="../../downloads/{skill["archive"]}">下载技能包</a>'
-        verification = f'<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 {skill["checksum"]}</code></details>'
-    elif upstream_zip_url(skill):
-        download = f'<a class="button button-outline" href="{escape(upstream_zip_url(skill), quote=True)}" target="_blank" rel="noopener noreferrer">下载完整仓库 ZIP</a>'
+    download = f'<a class="button button-outline" href="{escape(upstream_zip_url(skill), quote=True)}" target="_blank" rel="noopener noreferrer">下载原仓库 ZIP</a>' if upstream_zip_url(skill) else ""
     share_links = skill_share_links(skill)
     source_filter = f'../../catalog/?repo={quote(skill["repo"].lower(), safe="")}'
-    reason = '<p>请保留技能目录中的全部脚本、资料和素材。</p>' if not usable_mirror(skill) else ""
+    reason = '<p>请保留技能目录中的全部脚本、资料和素材。</p>'
     chart = star_chart(skill["repo"], skill.get("stars"), "detail")
     others = sorted((item for item in siblings if item["id"] != skill["id"]), key=lambda item: item["name"].casefold())
     related = ""
@@ -819,7 +776,6 @@ def imported_detail(skill, siblings=()):
 {f'<dt>GitHub About</dt><dd>{escape(skill["repo_description"])}</dd>' if skill.get("repo_intro_zh") and skill.get("repo_description") else ""}
 {f'<dt>源版本</dt><dd><code>{escape(skill["commit"][:12])}</code></dd>' if skill.get("commit") else ""}
 <dt>许可</dt><dd>{escape(skill.get("license") or "见作者原仓库")}</dd></dl>
-{verification}
 </details></div>"""
 
 
@@ -940,15 +896,12 @@ def main():
     featured_ids = load("data/featured.json").get("ids", [])
     skills = catalog_skills(trend, imported_state, featured_ids)
     for skill in skills:
-        if skill.get("archive"):
-            content = (OUT / "downloads" / skill["archive"]).read_bytes()
-            skill["checksum"] = hashlib.sha256(content).hexdigest()
-            skill["size"] = f"{len(content) / 1024:.1f} KB"
-    current_archives = {skill["archive"] for skill in skills if skill.get("archive")}
+        skill.pop("archive", None)
+        skill.pop("checksum", None)
+        skill.pop("size", None)
     current_ids = {skill["id"] for skill in skills}
     for file in (OUT / "downloads").glob("*.zip"):
-        if file.name not in current_archives:
-            file.unlink()
+        file.unlink()
     for file in (OUT / "skills").glob("*/index.html"):
         if file.parent.name not in current_ids:
             file.unlink()
