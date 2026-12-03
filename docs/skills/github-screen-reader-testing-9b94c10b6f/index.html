@@ -24,7 +24,6 @@
 <section class="detail-head">
 <h1>屏幕阅读器测试</h1>
 <p class="lede">测试网页应用与屏幕阅读器的兼容性，确保无障碍支持</p>
-<div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>Plugins, agents, skills, and commands for Claude Code, Codex CLI, Cursor, OpenCode, Antigravity CLI, GitHub Copilot, and Pi, written once in Markdown and adapted to each tool by generators with validation and evals.</p><a href="https://github.com/wshobson/agents/tree/e66c24f24d475dff3d34cc3042038b4003ced44e" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
 
 <div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-screen-reader-testing-9b94c10b6f/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><a class="button button-outline" download href="../../downloads/github-screen-reader-testing-9b94c10b6f-e66c24f24d47.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/wshobson/agents/blob/e66c24f24d475dff3d34cc3042038b4003ced44e/plugins/accessibility-compliance/skills/screen-reader-testing/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
@@ -34,151 +33,9 @@
 <defs><linearGradient id="star-area-aafe8311" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
-<section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/wshobson/agents/blob/e66c24f24d475dff3d34cc3042038b4003ced44e/plugins/accessibility-compliance/skills/screen-reader-testing/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
-<div class="skill-doc-body"><p>Practical guide to testing web applications with screen readers for comprehensive accessibility validation.</p><h4>When to Use This Skill</h4><ul><li>Validating screen reader compatibility</li><li>Testing ARIA implementations</li><li>Debugging assistive technology issues</li><li>Verifying form accessibility</li><li>Testing dynamic content announcements</li><li>Ensuring navigation accessibility</li></ul><h4>Core Concepts</h4><h5>1. Major Screen Readers</h5><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Screen Reader</th><th scope="col" style="text-align:left">Platform</th><th scope="col" style="text-align:left">Browser</th><th scope="col" style="text-align:left">Usage</th></tr></thead><tbody><tr><td style="text-align:left"><strong>VoiceOver</strong></td><td style="text-align:left">macOS/iOS</td><td style="text-align:left">Safari</td><td style="text-align:left">~15%</td></tr><tr><td style="text-align:left"><strong>NVDA</strong></td><td style="text-align:left">Windows</td><td style="text-align:left">Firefox/Chrome</td><td style="text-align:left">~31%</td></tr><tr><td style="text-align:left"><strong>JAWS</strong></td><td style="text-align:left">Windows</td><td style="text-align:left">Chrome/IE</td><td style="text-align:left">~40%</td></tr><tr><td style="text-align:left"><strong>TalkBack</strong></td><td style="text-align:left">Android</td><td style="text-align:left">Chrome</td><td style="text-align:left">~10%</td></tr><tr><td style="text-align:left"><strong>Narrator</strong></td><td style="text-align:left">Windows</td><td style="text-align:left">Edge</td><td style="text-align:left">~4%</td></tr></tbody></table></div><h5>2. Testing Priority</h5><pre><code>Minimum Coverage:
-1. NVDA + Firefox (Windows)
-2. VoiceOver + Safari (macOS)
-3. VoiceOver + Safari (iOS)
-
-Comprehensive Coverage:
-+ JAWS + Chrome (Windows)
-+ TalkBack + Chrome (Android)
-+ Narrator + Edge (Windows)</code></pre><h5>3. Screen Reader Modes</h5><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Mode</th><th scope="col" style="text-align:left">Purpose</th><th scope="col" style="text-align:left">When Used</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Browse/Virtual</strong></td><td style="text-align:left">Read content</td><td style="text-align:left">Default reading</td></tr><tr><td style="text-align:left"><strong>Focus/Forms</strong></td><td style="text-align:left">Interact with controls</td><td style="text-align:left">Filling forms</td></tr><tr><td style="text-align:left"><strong>Application</strong></td><td style="text-align:left">Custom widgets</td><td style="text-align:left">ARIA applications</td></tr></tbody></table></div><p>Before testing on macOS, read [VoiceOver setup, commands, and checklists](references/voiceover.md).</p><p>For the required iOS Safari coverage, read [VoiceOver touch setup and gestures](references/voiceover-ios.md).</p><p>Before testing with NVDA, read [NVDA setup, modes, commands, and test scripts](references/nvda.md).</p><p>Before testing with JAWS or TalkBack, read [platform setup and commands](references/jaws-talkback.md).</p><h4>Common Test Scenarios</h4><h5>1. Modal Dialog</h5><pre><code class="language-html">&lt;!-- Accessible modal structure --&gt;
-&lt;div
-  role=&quot;dialog&quot;
-  aria-modal=&quot;true&quot;
-  aria-labelledby=&quot;dialog-title&quot;
-  aria-describedby=&quot;dialog-desc&quot;
-&gt;
-  &lt;h2 id=&quot;dialog-title&quot;&gt;Confirm Delete&lt;/h2&gt;
-  &lt;p id=&quot;dialog-desc&quot;&gt;This action cannot be undone.&lt;/p&gt;
-  &lt;button&gt;Cancel&lt;/button&gt;
-  &lt;button&gt;Delete&lt;/button&gt;
-&lt;/div&gt;</code></pre><pre><code class="language-javascript">// Focus management
-function openModal(modal) {
-  // Store last focused element
-  lastFocus = document.activeElement;
-
-  // Move focus to modal
-  modal.querySelector(&quot;h2&quot;).focus();
-
-  // Trap focus
-  modal.addEventListener(&quot;keydown&quot;, trapFocus);
-}
-
-function closeModal(modal) {
-  // Return focus
-  lastFocus.focus();
-}
-
-function trapFocus(e) {
-  if (e.key === &quot;Tab&quot;) {
-    const focusable = modal.querySelectorAll(
-      &#x27;button, [href], input, select, textarea, [tabindex]:not([tabindex=&quot;-1&quot;])&#x27;,
-    );
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-
-    if (e.shiftKey &amp;&amp; document.activeElement === first) {
-      last.focus();
-      e.preventDefault();
-    } else if (!e.shiftKey &amp;&amp; document.activeElement === last) {
-      first.focus();
-      e.preventDefault();
-    }
-  }
-
-  if (e.key === &quot;Escape&quot;) {
-    closeModal(modal);
-  }
-}</code></pre><h5>2. Live Regions</h5><pre><code class="language-html">&lt;!-- Status messages (polite) --&gt;
-&lt;div role=&quot;status&quot; aria-live=&quot;polite&quot; aria-atomic=&quot;true&quot;&gt;
-  &lt;!-- Content updates will be announced after current speech --&gt;
-&lt;/div&gt;
-
-&lt;!-- Alerts (assertive) --&gt;
-&lt;div role=&quot;alert&quot; aria-live=&quot;assertive&quot;&gt;
-  &lt;!-- Content updates interrupt current speech --&gt;
-&lt;/div&gt;
-
-&lt;!-- Progress updates --&gt;
-&lt;div
-  role=&quot;progressbar&quot;
-  aria-valuenow=&quot;75&quot;
-  aria-valuemin=&quot;0&quot;
-  aria-valuemax=&quot;100&quot;
-  aria-label=&quot;Upload progress&quot;
-&gt;&lt;/div&gt;
-
-&lt;!-- Log (additions only) --&gt;
-&lt;div role=&quot;log&quot; aria-live=&quot;polite&quot; aria-relevant=&quot;additions&quot;&gt;
-  &lt;!-- New messages announced, removals not --&gt;
-&lt;/div&gt;</code></pre><h5>3. Tab Interface</h5><pre><code class="language-html">&lt;div role=&quot;tablist&quot; aria-label=&quot;Product information&quot;&gt;
-  &lt;button role=&quot;tab&quot; id=&quot;tab-1&quot; aria-selected=&quot;true&quot; aria-controls=&quot;panel-1&quot;&gt;
-    Description
-  &lt;/button&gt;
-  &lt;button
-    role=&quot;tab&quot;
-    id=&quot;tab-2&quot;
-    aria-selected=&quot;false&quot;
-    aria-controls=&quot;panel-2&quot;
-    tabindex=&quot;-1&quot;
-  &gt;
-    Reviews
-  &lt;/button&gt;
-&lt;/div&gt;
-
-&lt;div role=&quot;tabpanel&quot; id=&quot;panel-1&quot; aria-labelledby=&quot;tab-1&quot;&gt;
-  Product description content...
-&lt;/div&gt;
-
-&lt;div role=&quot;tabpanel&quot; id=&quot;panel-2&quot; aria-labelledby=&quot;tab-2&quot; hidden&gt;
-  Reviews content...
-&lt;/div&gt;</code></pre><pre><code class="language-javascript">// Tab keyboard navigation
-tablist.addEventListener(&quot;keydown&quot;, (e) =&gt; {
-  const tabs = [...tablist.querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;)];
-  const index = tabs.indexOf(document.activeElement);
-
-  let newIndex;
-  switch (e.key) {
-    case &quot;ArrowRight&quot;:
-      newIndex = (index + 1) % tabs.length;
-      break;
-    case &quot;ArrowLeft&quot;:
-      newIndex = (index - 1 + tabs.length) % tabs.length;
-      break;
-    case &quot;Home&quot;:
-      newIndex = 0;
-      break;
-    case &quot;End&quot;:
-      newIndex = tabs.length - 1;
-      break;
-    default:
-      return;
-  }
-
-  tabs[newIndex].focus();
-  activateTab(tabs[newIndex]);
-  e.preventDefault();
-});</code></pre><h4>Debugging Tips</h4><pre><code class="language-javascript">// Log what screen reader sees
-function logAccessibleName(element) {
-  const computed = window.getComputedStyle(element);
-  console.log({
-    role: element.getAttribute(&quot;role&quot;) || element.tagName,
-    name:
-      element.getAttribute(&quot;aria-label&quot;) ||
-      element.getAttribute(&quot;aria-labelledby&quot;) ||
-      element.textContent,
-    state: {
-      expanded: element.getAttribute(&quot;aria-expanded&quot;),
-      selected: element.getAttribute(&quot;aria-selected&quot;),
-      checked: element.getAttribute(&quot;aria-checked&quot;),
-      disabled: element.disabled,
-    },
-    visible: computed.display !== &quot;none&quot; &amp;&amp; computed.visibility !== &quot;hidden&quot;,
-  });
-}</code></pre><h4>Best Practices</h4><h5>Do&#x27;s</h5><ul><li><strong>Test with actual screen readers</strong> - Not just simulators</li><li><strong>Use semantic HTML first</strong> - ARIA is supplemental</li><li><strong>Test in browse and focus modes</strong> - Different experiences</li><li><strong>Verify focus management</strong> - Especially for SPAs</li><li><strong>Test keyboard only first</strong> - Foundation for SR testing</li></ul><h5>Don&#x27;ts</h5><ul><li><strong>Don&#x27;t assume one SR is enough</strong> - Test multiple</li><li><strong>Don&#x27;t ignore mobile</strong> - Growing user base</li><li><strong>Don&#x27;t test only happy path</strong> - Test error states</li><li><strong>Don&#x27;t skip dynamic content</strong> - Most common issues</li><li><strong>Don&#x27;t rely on visual testing</strong> - Different experience</li></ul></div>
+<section class="panel skill-docs project-readme" aria-labelledby="project-readme-title">
+<header><div><p class="eyebrow">中文简介</p><h2 id="project-readme-title">了解这个项目</h2></div><a href="https://github.com/wshobson/agents" target="_blank" rel="noopener noreferrer">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>测试网页应用与屏幕阅读器的兼容性，确保无障碍支持</p></div>
 </section>
 
 <details class="panel source-panel" id="skill-source">

@@ -25,7 +25,6 @@
 <h1>JS Bundle &amp; Source Map Analysis -- Secret Extraction</h1>
 <p class="lede">Analyze JS bundles and source maps for hardcoded secrets, API keys, JWTs, and internal endpoints</p>
 
-
 <div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-js-secrets-extraction-1fbf5a5d94/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><a class="button button-outline" download href="../../downloads/github-js-secrets-extraction-1fbf5a5d94-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/js-secrets-extraction/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
@@ -34,147 +33,9 @@
 <defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
-<section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/js-secrets-extraction/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
-<div class="skill-doc-body"><h4>When to Use</h4><ul><li><strong>ALWAYS</strong> after initial web enumeration</li><li>When you find modern SPA (React, Angular, Vue)</li><li>When target uses Firebase, Supabase, Auth0</li><li>Higher yield than directory scanning on many targets</li></ul><h4>Prerequisites</h4><ul><li>Explicit authorization, target boundaries, and rate limits for the target.</li><li>Tooling: <code>curl</code>, <code>python3</code>, <code>waybackurls</code>.</li><li>A writable evidence directory: <code>export OUTPUT_DIR=&quot;${OUTPUT_DIR:-./output}&quot; &amp;&amp; mkdir -p &quot;$OUTPUT_DIR&quot;</code>.</li><li>For any state-changing step (writes, uploads, credential attempts), obtain explicit confirmation immediately before the command.</li></ul><h4>How to Run</h4><pre><code class="language-bash">curl --max-time 30 --connect-timeout 10 -s &quot;https://target.com&quot; &gt; index.html
-grep -Eo &#x27;src=&quot;[^&quot;]*\.js&quot;&#x27; index.html | cut -d&#x27;&quot;&#x27; -f2 | while read js; do
-  curl --max-time 30 --connect-timeout 10 -s &quot;https://target.com$js&quot; &gt; &quot;$(basename $js)&quot;
-done
-
-# Search for secrets in bundles
-grep -rEn &quot;(apiKey|api_key|API_KEY|token|secret|password|clientId|client_id|auth0|firebase|supabase)[\&quot;&#x27;\&quot;]?[[:space:]]*[:=][[:space:]]*[\&quot;&#x27;\&#x27;][^\&quot;&#x27;\&#x27;]{8,}&quot; *.js</code></pre><h4>Procedure</h4><p>The phases below are the procedure. Keep each probe bounded (<code>--max-time</code>), record evidence beneath <code>OUTPUT_DIR</code>, and stop at the stop-conditions listed in Pitfalls.</p><h4>Why Analyze JS Bundles</h4><p>Modern JavaScript bundles (Webpack, Vite, esbuild) often contain:</p><ul><li>Hardcoded API keys and tokens</li><li>Internal API URLs</li><li>Firebase, Auth0, Supabase configurations</li><li>Environment variables (VITE<em>*, REACT</em>APP<em>*, NEXT</em>PUBLIC_*)</li><li>Internal routes</li></ul><h4>Bundle Download and Analysis</h4><pre><code class="language-bash">curl --max-time 30 --connect-timeout 10 -s &quot;https://target.com&quot; &gt; index.html
-grep -Eo &#x27;src=&quot;[^&quot;]*\.js&quot;&#x27; index.html | cut -d&#x27;&quot;&#x27; -f2 | while read js; do
-  curl --max-time 30 --connect-timeout 10 -s &quot;https://target.com$js&quot; &gt; &quot;$(basename $js)&quot;
-done
-
-# Search for secrets in bundles
-grep -rEn &quot;(apiKey|api_key|API_KEY|token|secret|password|clientId|client_id|auth0|firebase|supabase)[\&quot;&#x27;\&quot;]?[[:space:]]*[:=][[:space:]]*[\&quot;&#x27;\&#x27;][^\&quot;&#x27;\&#x27;]{8,}&quot; *.js</code></pre><h4>Source Map Reconstruction</h4><pre><code class="language-bash">curl --max-time 30 --connect-timeout 10 -sI &quot;https://target.com/assets/index-abc123.js.map&quot;
-curl --max-time 30 --connect-timeout 10 -sI &quot;https://target.com/static/js/main.12345.js.map&quot;
-
-# If HTTP 200, use for reconstruction:
-# https://unminify.com
-# https://source-map-visualization.netlify.app</code></pre><p><strong>Real-world case</strong>: Enterprise Angular SPA admin, 2 JS bundles (250KB each) exposed:</p><ul><li>Internal API URL (apiv3.empresa.com.br)</li><li>Firebase API key (AIzaSy...2GXA)</li><li>Encryption keys (AD5oDjsJaTJOzLe1Llj9mz)</li><li>Cloudinary upload endpoint</li></ul><h4>Port-Specific URL Analysis</h4><p>Modern deployments often serve the main SPA on port 443 and admin/API on separate ports (8080, 8081, 8084). <strong>Always check JS bundles on ALL discovered ports:</strong></p><pre><code class="language-bash"># Check source maps on every open port
-for port in 443 8080 8081 8084; do
-  curl --max-time 30 --connect-timeout 10 -sI &quot;https://target.com:$port/static/js/main.*.js.map&quot; 2&gt;/dev/null
-  curl --max-time 30 --connect-timeout 10 -sI &quot;https://target.com:$port/assets/index-*.js.map&quot; 2&gt;/dev/null
-done</code></pre><p>Source maps on administrative or alternate-port applications may expose a different route and configuration set from the public SPA. Analyze each authorized application independently.</p><h4>Admin Portal JS Analysis Pattern</h4><p>When you find an admin portal on a separate port, the JS bundle often contains different secrets than the main site:</p><pre><code class="language-python">base = &quot;https://target.com:8080&quot;  # Admin portal
-js = requests.get(f&quot;{base}/static/js/main.*.js&quot;).text
-
-# 1. Extract ALL API URLs
-api_urls = re.findall(r&#x27;https?://[^\&quot;\&#x27;[[:space:]]\\n,)&gt;\\]]+&#x27;, js)
-# 2. Find base API URL (the backend this admin talks to)
-# 3. Look for hardcoded credentials, API keys, auth patterns
-# 4. Extract route paths for the admin app
-routes = re.findall(r&#x27;[\&quot;\&#x27;](/[a-zA-Z0-9_/.-]*(?:admin|chat|bot|message|user|auth|login|token|config|setting|dashboard|hospital|pharmacy|drug|payment)[a-zA-Z0-9_/.-]*)[\&quot;\&#x27;]&#x27;, js, re.IGNORECASE)</code></pre><h4>Source Map Content Analysis (1,200+ Files)</h4><p>When source maps are available, analyze the <code>sourcesContent</code> array for hardcoded secrets:</p><pre><code class="language-python">import json, re
-data = json.loads(open(&quot;bundle.js.map&quot;).read())
-all_source = &quot; &quot;.join(data.get(&quot;sourcesContent&quot;, []))
-
-# Search for credentials in the original source
-patterns = {
-    &quot;password&quot;: r&#x27;[\&quot;\&#x27;]([^\&quot;\&#x27;]*(?:password|passwd|pwd)[^\&quot;\&#x27;]*)[\&quot;\&#x27;]\s*[:=]\s*[\&quot;\&#x27;]([^\&quot;\&#x27;]+)[\&quot;\&#x27;]&#x27;,
-    &quot;token&quot;: r&#x27;[\&quot;\&#x27;]([^\&quot;\&#x27;]*(?:token|jwt|api_key|apikey|secret)[^\&quot;\&#x27;]*)[\&quot;\&#x27;]\s*[:=]\s*[\&quot;\&#x27;]([^\&quot;\&#x27;]+)[\&quot;\&#x27;]&#x27;,
-}
-for name, pat in patterns.items():
-    matches = re.findall(pat, all_source, re.IGNORECASE)
-    if matches:
-        print(f&quot;[{name}] {matches[:5]}&quot;)</code></pre><ul><li>Cloudinary upload endpoint</li></ul><h4>Secret Regex Patterns Catalog</h4><pre><code class="language-python">import re
-
-patterns = {
-    &quot;Firebase API Key&quot;: r&#x27;apiKey:\s*[\&quot;\&#x27;]([^\&quot;\&#x27;]{30,})&#x27;,
-    &quot;AWS Key&quot;: r&#x27;(?:AKIA|ASIA)[A-Z0-9]{16}&#x27;,
-    &quot;Google API Key&quot;: r&#x27;AIza[0-9A-Za-z\\-_]{35}&#x27;,
-    &quot;JWT&quot;: r&#x27;eyJ[A-Za-z0-9_\\-]{20,}\.[A-Za-z0-9_\\-]{20,}\.[A-Za-z0-9_\\-]{10,}&#x27;,
-    &quot;Mercado Pago&quot;: r&#x27;APP_USR-[a-f0-9]{8,}&#x27;,
-    &quot;Stripe&quot;: r&#x27;(?:sk_live|pk_live)_[A-Za-z0-9]{24,}&#x27;,
-    &quot;Auth0 Domain&quot;: r&#x27;(?:domain|auth0_domain):\s*[\&quot;\&#x27;]([^\&quot;\&#x27;]+\.auth0\.com)&#x27;,
-    &quot;Auth0 Client ID&quot;: r&#x27;(?:client_id|clientId|AUTH0_CLIENT_ID):\s*[\&quot;\&#x27;]([^\&quot;\&#x27;]{20,})&#x27;,
-    &quot;Supabase URL&quot;: r&#x27;(?:supabaseUrl|SUPABASE_URL):\s*[\&quot;\&#x27;](https://[^\&quot;\&#x27;]+\.supabase\.co)&#x27;,
-    &quot;Supabase Key&quot;: r&#x27;(?:supabaseKey|anonKey|SUPABASE_ANON_KEY):\s*[\&quot;\&#x27;](eyJ[A-Za-z0-9_\\-]+\.[A-Za-z0-9_\\-]+\.[A-Za-z0-9_\\-]+)&#x27;,
-    &quot;Heroku&quot;: r&#x27;[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}&#x27;,
-    &quot;Generic Secret&quot;: r&#x27;(?:secret|password|token|key):\s*[\&quot;\&#x27;]([^\&quot;\&#x27;]{8,})&#x27;,
-}</code></pre><h4>Batch Bundle Download + Grep</h4><pre><code class="language-python">import requests, re, json
-
-base = &quot;https://target.com&quot;
-html = requests.get(base).text
-
-# Extract all JS URLs
-js_urls = re.findall(r&#x27;src=&quot;([^&quot;]*\.js)&quot;&#x27;, html)
-for js_url in js_urls:
-    if js_url.startswith(&quot;/&quot;):
-        js_url = base + js_url
-    content = requests.get(js_url).text
-    for name, pattern in patterns.items():
-        matches = re.findall(pattern, content)
-        for m in matches:
-            if isinstance(m, tuple):
-                m = m[0]
-            if len(m) &gt; 6:
-                print(f&quot;[{name}] {m[:80]}&quot;)</code></pre><h4>Pitfalls</h4><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Issue</th><th scope="col" style="text-align:left">Solution</th></tr></thead><tbody><tr><td style="text-align:left">Bundles too large</td><td style="text-align:left">Use grep -Eo with specific patterns</td></tr><tr><td style="text-align:left">Minified code (1 char names)</td><td style="text-align:left">Use source maps for reconstruction</td></tr><tr><td style="text-align:left">False positive matches</td><td style="text-align:left">Validate keys by testing API endpoint</td></tr><tr><td style="text-align:left">Rate limiting</td><td style="text-align:left">Add delays between bundle downloads</td></tr></tbody></table></div><hr><h4>Backend URL Discovery</h4><p>JS bundles frequently leak production backend URLs, enabling direct API attacks bypassing CDN/WAF:</p><pre><code class="language-bash"># Platform-specific backend URL patterns
-grep -Eo &#x27;https?://[a-zA-Z0-9.\-]+\.(fly\.dev|azurewebsites\.net|onrender\.com|vercel\.app|netlify\.app)[^&quot;&#x27;\&#x27;&#x27; ]{0,40}&#x27; /tmp/*.js
-grep -Eo &#x27;https?://[a-zA-Z0-9.\-]+\.(supabase\.co|r2\.dev|blob\.vercel-storage\.com)[^&quot;&#x27;\&#x27;&#x27; ]{0,40}&#x27; /tmp/*.js
-
-# Edge function URLs
-grep -Eo &#x27;functions/v1/[a-zA-Z0-9_\-]+&#x27; /tmp/*.js
-
-# Internal API paths
-grep -Eo &#x27;[&quot;\x60]/api/v1/[a-zA-Z0-9_\-/]+[&quot;\x60]&#x27; /tmp/*.js</code></pre><h5>Real Field Patterns</h5><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Pattern</th><th scope="col" style="text-align:left">Platform</th><th scope="col" style="text-align:left">Example</th><th scope="col" style="text-align:left">Secret?</th></tr></thead><tbody><tr><td style="text-align:left"><code>*.fly.dev</code></td><td style="text-align:left">Fly.io</td><td style="text-align:left"><code>ht-prod-backend.fly.dev</code></td><td style="text-align:left">✅ Backend URL</td></tr><tr><td style="text-align:left"><code>*.azurewebsites.net</code></td><td style="text-align:left">Azure</td><td style="text-align:left"><code>consigpro-api-prod-...</code></td><td style="text-align:left">✅ Backend URL</td></tr><tr><td style="text-align:left"><code>*.onrender.com</code></td><td style="text-align:left">Render</td><td style="text-align:left"><code>clickcity-api.onrender.com</code></td><td style="text-align:left">✅ Backend URL</td></tr><tr><td style="text-align:left"><code>*.supabase.co</code></td><td style="text-align:left">Supabase</td><td style="text-align:left"><code>jxhvjufqtabpeieyhkgk.supabase.co</code></td><td style="text-align:left">✅ Anon key is public; backend URL is intel</td></tr><tr><td style="text-align:left"><code>*.r2.dev</code></td><td style="text-align:left">Cloudflare R2</td><td style="text-align:left"><code>pub-xxx.r2.dev</code></td><td style="text-align:left">✅ Storage URL</td></tr><tr><td style="text-align:left"><code>functions/v1/*</code></td><td style="text-align:left">Supabase Edge</td><td style="text-align:left"><code>provision-openrouter-key</code></td><td style="text-align:left">✅ Endpoint name</td></tr><tr><td style="text-align:left"><code>dpl_*</code></td><td style="text-align:left">Vercel DPL</td><td style="text-align:left"><code>dpl_BCoyPsxxYLZ...</code></td><td style="text-align:left">❌ <strong>NOT a secret</strong> — public deploy ID</td></tr></tbody></table></div><h4>Verification</h4><pre><code class="language-bash"># Test Firebase API key
-curl --max-time 30 --connect-timeout 10 -s &quot;https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=AIza...&quot;
-# Test Supabase anon key
-curl --max-time 30 --connect-timeout 10 -s &quot;https://PROJECT.supabase.co/rest/v1/users?limit=1&quot; -H &quot;apikey: ANON_KEY&quot; -H &quot;Authorization: Bearer ANON_KEY&quot;</code></pre><h5>Phase 5 — Source Map Exploitation</h5><p>Recover full pre-compiled source code when <code>.js.map</code> files are left in production:</p><pre><code class="language-bash"># Find .map files via Wayback Machine
-curl --max-time 30 --connect-timeout 10 -s &quot;https://web.archive.org/cdx/search/cdx?url=*.target.com/*&amp;collapse=urlkey&amp;output=text&amp;fl=original&amp;filter=original:.*\.js\.map$&quot; \
-  | sort -u &gt; map_urls.txt
-
-# Download and extract source
-wget https://target.com/static/app.js.map
-node -e &quot;
-const map = require(&#x27;./app.js.map&#x27;);
-map.sources.forEach((src, i) =&gt; {
-  const fs = require(&#x27;fs&#x27;);
-  fs.writeFileSync(src.split(&#x27;/&#x27;).pop(), map.sourcesContent[i]);
-});
-print(&#x27;Extracted &#x27; + map.sources.length + &#x27; source files&#x27;);
-&quot;
-
-# Quick check: does a JS file have an available map?
-curl --max-time 30 --connect-timeout 10 -skI &quot;https://target.com/static/app.js.map&quot; | grep &quot;200\|Content-Type&quot;</code></pre><h5>Phase 6 — Deep JS Crawling</h5><p>Crawl JS files recursively for embedded URLs, APIs, and IPs:</p><pre><code class="language-bash"># lazyegg — crawls JS files for links, APIs, IPs
-python3 lazyegg.py https://target.com
-python3 lazyegg.py https://target.com/js/auth.js
-
-# Combine with waybackurls for deep coverage
-waybackurls target.com \
-  | grep &#x27;\.js$&#x27; \
-  | awk -F &#x27;?&#x27; &#x27;{print $1}&#x27; \
-  | sort -u \
-  | xargs -I{} bash -c &#x27;python3 lazyegg.py &quot;{}&quot; --js_urls --domains --ips&#x27; \
-  &gt; lazyegg_output.txt
-
-# subjs — extract JS URLs from any URL list
-cat all_urls.txt | subjs | tee js_files_full.txt</code></pre><h5>Phase 7 — Per-File AI-Assisted Code Review</h5><p>JS bundles are source code — even minified. A disciplined per-file (per-chunk) review finds what autonomous agents miss:</p><pre><code class="language-bash"># 1. Download all JS chunks
-curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com&quot; | grep -Eo &#x27;src=&quot;[^&quot;]+\.js[^&quot;]*&quot;&#x27; | \
-  cut -d&#x27;&quot;&#x27; -f2 | while read js; do
-    curl --max-time 30 --connect-timeout 10 -sk &quot;$js&quot; -o &quot;chunks/$(basename $js)&quot;
-  done
-
-# 2. Per-chunk pattern review for dangerous sinks
-for chunk in chunks/*.js; do
-  echo &quot;=== $chunk ===&quot;
-  # eval / new Function (arbitrary code execution)
-  grep -Pon &#x27;eval\s*\(|new\s+Function\s*\(&#x27; &quot;$chunk&quot;
-  # Hardcoded API keys/secrets
-  grep -Pon &#x27;(?:api[_-]?key|secret|token|password|bearer)\s*[:=]\s*[&quot;\x27][^&quot;\x27]{8,}&#x27; &quot;$chunk&quot;
-  # postMessage without origin check
-  grep -Pon &#x27;postMessage\s*\(&#x27; &quot;$chunk&quot;
-  # Prototype pollution patterns
-  grep -Eon &#x27;__proto__|constructor\.prototype&#x27; &quot;$chunk&quot;
-  # Debug/test code in production
-  grep -Eoin &#x27;debug|test|staging|localhost&#x27; &quot;$chunk&quot;
-  # Client-trusted flags
-  grep -Pon &#x27;(?:isAdmin|isVip|isPremium|isModerator|role)\s*[=:]\s*true&#x27; &quot;$chunk&quot;
-done &gt; ai_review_findings.txt
-
-# 3. Review findings — each is a CANDIDATE, not confirmed
-grep -c &quot;===&quot; ai_review_findings.txt  # files reviewed
-grep -c &quot;:&quot; ai_review_findings.txt     # candidate findings</code></pre><p>Key insight: autonomous agents told &quot;find bugs&quot; in a whole codebase burn budget and miss things. A guaranteed per-file pass with fixed output structure produces repeatable hits. Each finding still needs manual PoC verification.</p></div>
+<section class="panel skill-docs project-readme" aria-labelledby="project-readme-title">
+<header><div><p class="eyebrow">中文简介</p><h2 id="project-readme-title">了解这个项目</h2></div><a href="https://github.com/uphiago/recon-skills" target="_blank" rel="noopener noreferrer">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Analyze JS bundles and source maps for hardcoded secrets, API keys, JWTs, and internal endpoints</p></div>
 </section>
 <details class="panel related-skills"><summary>同仓库的其他技能 <span>136 个</span></summary><ul><li><a href="../github-401-403-bypass-techniques-341c93e7bc/">401/403 Bypass Techniques</a></li><li><a href="../github-api-noauth-hunt-2501905e9a/">API No-Authentication Validation</a></li><li><a href="../github-apk-redteam-pipeline-8eae8d8fc1/">Find developer page from the target&#x27;s brand name</a></li><li><a href="../github-asn-infrastructure-mapping-fa319ed626/">ASN Infrastructure Mapping</a></li><li><a href="../github-attack-patterns-reference-1845e4fcea/">Attack Patterns Reference</a></li><li><a href="../github-bb-methodology-11144a1da2/">Bug Bounty Methodology: Workflow + Mindset</a></li><li><a href="../github-bug-bounty-90812286fe/">Bug Bounty Master Workflow</a></li><li><a href="../github-bugcrowd-reporting-5b197e4191/">BUGCROWD REPORTING — Program-Specific Tactics</a></li><li><a href="../github-cloud-iam-deep-4ec8ad89e7/">Cloud IAM Deep -- Cloud Functions, Storage, IAM Exploitation</a></li><li><a href="../github-cms-detection-c6f463d07a/">CMS Detection</a></li><li><a href="../github-cors-chain-automation-26c9809006/">Multi-Endpoint CORS Triage</a></li><li><a href="../github-cors-credential-wordpress-720439a602/">CORS Credential WordPress Skill</a></li><li><a href="../github-cross-attack-chains-ed6757f3fc/">Cross-Attack Chains</a></li><li><a href="../github-cross-wave-delta-analysis-147f2a2d06/">Cross-Wave Delta Analysis Skill</a></li><li><a href="../github-deep-invade-b0742ce8ca/">Deep Invade Skill</a></li><li><a href="../github-docker-privesc-330f143bc1/">Docker Privilege Escalation Skill</a></li><li><a href="../github-email-security-2423e0c128/">Email Security -- DMARC, SPF, DKIM</a></li><li><a href="../github-enterprise-vpn-attack-f9374df6d2/">Look for: Set-Cookie: webvpn=; X-Frame-Options: SAMEORIGIN; CSP: ... block-all-mixed-content</a></li><li><a href="../github-error-log-mining-b0d421cb4a/">Error Log Mining Skill</a></li><li><a href="../github-evasion-stack-guide-7dc77fcb5d/">Evasion Stack Guide</a></li><li><a href="../github-evidence-hygiene-acfbad5726/">EVIDENCE HYGIENE — PoC Capture &amp; Redaction Discipline</a></li><li><a href="../github-exchange-owa-attack-cf2c5456e1/">Exchange/OWA Attack Skill</a></li><li><a href="../github-flask-werkzeug-attack-b6b2044045/">Flask/Werkzeug Debugger Exploitation</a></li><li><a href="../github-github-secret-hunting-6654b934d1/">GitHub Secret Hunting</a></li><li><a href="../github-gitlab-public-recon-1d087118c6/">GitLab Public Recon Skill</a></li><li><a href="../github-google-dorks-catalog-ad567acf5d/">Google Dorks Catalog -- Exposed Configs &amp; Secrets</a></li><li><a href="../github-hardcoded-credential-hunt-7d96e6177b/">Hardcoded Credential Hunt</a></li><li><a href="../github-http2-header-impersonation-edbfddfbb2/">HTTP/2 Header Impersonation</a></li><li><a href="../github-humanize-automation-d3a8232578/">Humanize Automation</a></li><li><a href="../github-hunt-api-misconfig-9521e1e20b/">Test: reflected origin + credentials</a></li><li><a href="../github-hunt-aspnet-aa43a319ef/">Inspect body for:</a></li><li><a href="../github-hunt-ato-5286a44d04/">6-digit numeric OTP-style reset code, no rate limit:</a></li><li><a href="../github-hunt-auth-bypass-500c229a36/">If 200 with method list → XMLRPC is enabled, test auth:</a></li><li><a href="../github-hunt-brute-force-52e7968ecf/">HUNT-BRUTE-FORCE — Rate Limiting / Brute Force / Enumeration</a></li><li><a href="../github-hunt-business-logic-01316c1e31/">Rotate X-Forwarded-For to bypass IP rate limiting</a></li><li><a href="../github-hunt-cache-poison-2acbde386f/">Send twice, compare Age header</a></li><li><a href="../github-hunt-cicd-f836dacdb6/">HUNT-CICD — CI/CD Pipeline Security</a></li><li><a href="../github-hunt-cloud-misconfig-773c05d89e/">HUNT-CLOUD-MISCONFIG — Cloud / Infrastructure Misconfigurations</a></li><li><a href="../github-hunt-cors-0887f40e79/">HUNT-CORS — Cross-Origin Resource Sharing Misconfiguration</a></li><li><a href="../github-hunt-csrf-33ce2683f1/">Capture a valid request, then replay without token</a></li><li><a href="../github-hunt-deserialization-56806956cb/">HUNT-DESERIALIZATION — Insecure Deserialization</a></li><li><a href="../github-hunt-dispatch-ea44ea7fdc/">hunt-dispatch</a></li><li><a href="../github-hunt-dom-f02cd4ff4e/">HUNT-DOM — DOM Clobbering / PostMessage / Service Worker / CSS Exfil</a></li><li><a href="../github-hunt-file-upload-1ecc12ce36/">Set once per engagement; every step below uses these.</a></li><li><a href="../github-hunt-firebase-1960506b34/">HUNT-FIREBASE — Firebase / Firestore / GCP Exploitation</a></li><li><a href="../github-hunt-frameworks-2d44221872/">Framework-Specific Hunting (Django, FastAPI, Laravel, Node.js)</a></li><li><a href="../github-hunt-graphql-37170505a0/">Step 1: Grant access via REST</a></li><li><a href="../github-hunt-grpc-cfcb5e5dfb/">HUNT-GRPC — gRPC Security</a></li><li><a href="../github-hunt-host-header-a07d8e4dc8/">HUNT-HOST-HEADER — Host Header Injection</a></li><li><a href="../github-hunt-http-smuggling-50e37fd4c5/">CL.0 probe — send a POST with smuggled prefix after the body</a></li><li><a href="../github-hunt-idor-668375917d/">Get User A&#x27;s resource ID while authenticated as A</a></li><li><a href="../github-hunt-information-disclosure-d05ecd282f/">Information Disclosure Hunting</a></li><li><a href="../github-hunt-k8s-19535d65bc/">HUNT-K8S — Kubernetes &amp; Docker Security</a></li><li><a href="../github-hunt-ldap-e49910c4b1/">HUNT-LDAP — LDAP Injection &amp; XPath Injection</a></li><li><a href="../github-hunt-lfi-63482adaaf/">HUNT-LFI — Local / Remote File Inclusion &amp; Path Traversal</a></li><li><a href="../github-hunt-llm-ai-45987d25b0/">Generate a poisoned document with hidden injection instructions</a></li><li><a href="../github-hunt-mass-assignment-cbf7de440e/">Mass Assignment Hunting</a></li><li><a href="../github-hunt-mcp-security-14e117b763/">MCP Security Hunting</a></li><li><a href="../github-hunt-metrics-exposure-3da2d32b34/">Common observability paths</a></li><li><a href="../github-hunt-mfa-bypass-d348119dd4/">Test with ffuf — all 1M 6-digit codes</a></li><li><a href="../github-hunt-misc-40547bf904/">Test CRLF in header values</a></li><li><a href="../github-hunt-nestjs-56a9305292/">NestJS Security Hunting</a></li><li><a href="../github-hunt-nextjs-c222c1ddb7/">HUNT-NEXTJS — Next.js / SSR Framework Vulnerabilities</a></li><li><a href="../github-hunt-nosqli-bbae77f34d/">HUNT-NOSQLI — NoSQL Injection</a></li><li><a href="../github-hunt-ntlm-info-42e3c1776d/">Most one-shot curl runs DON&#x27;T return Type-2 because the connection closes.</a></li><li><a href="../github-hunt-oauth-4944dd1ec1/">Step 1: Initiate OAuth flow, capture state value</a></li><li><a href="../github-hunt-open-redirect-c2cc8bc213/">HUNT-OPEN-REDIRECT — Open Redirect</a></li><li><a href="../github-hunt-prototype-pollution-62e38c7418/">Prototype Pollution Hunting</a></li><li><a href="../github-hunt-race-condition-7066e7ec32/">Fire 15 simultaneous vote/redeem requests</a></li><li><a href="../github-hunt-rce-d5738f7355/">Vulnerable: Apache/2.4.49 (CVE-2021-41773) or Apache/2.4.50 (CVE-2021-42013)</a></li><li><a href="../github-hunt-saml-12962ba6ba/">Fetch SP metadata first; 200 with &lt;EntityDescriptor&gt; confirms a SAML SP</a></li><li><a href="../github-hunt-schema-enumeration-24871120ff/">Fuzz with common table names — read the hints</a></li><li><a href="../github-hunt-session-f2427917f8/">HUNT-SESSION — Session Management</a></li><li><a href="../github-hunt-sharepoint-55dd17f0bb/">Step 1: anon GET ToolPane.aspx</a></li><li><a href="../github-hunt-source-leak-b86ee27ac3/">HUNT-SOURCE-LEAK — Source Code &amp; Build Artifact Leakage</a></li><li><a href="../github-hunt-springboot-898009ac45/">HUNT-SPRINGBOOT — Spring Boot Specific Vulnerabilities</a></li><li><a href="../github-hunt-sqli-b4f58de635/">Baseline</a></li><li><a href="../github-hunt-ssrf-feaad7c73b/">Using interactsh-client</a></li><li><a href="../github-hunt-ssti-7f5ca7787c/">Jinja2 — exfil via DNS</a></li><li><a href="../github-hunt-subdomain-261310d43a/">Extract CNAMEs and check if target resolves</a></li><li><a href="../github-hunt-supabase-5c6345c812/">HUNT-SUPABASE — Supabase Exploitation</a></li><li><a href="../github-hunt-tls-network-cbba628b2d/">HUNT-TLS-NETWORK — TLS/SSL &amp; DNS Security</a></li><li><a href="../github-hunt-websocket-7f5c89794e/">HUNT-WEBSOCKET — WebSocket Security</a></li><li><a href="../github-hunt-wordpress-f22b37397a/">WordPress Security Assessment</a></li><li><a href="../github-hunt-write-gap-85e6bb02ea/">Test common write methods on all discovered endpoints</a></li><li><a href="../github-hunt-xss-242bb373c7/">In JS bundles — search for dangerous rendering patterns</a></li><li><a href="../github-hunt-xxe-92ed35e648/">Original JSON request</a></li><li><a href="../github-iot-camera-recon-6729c553bf/">IoT Camera Recon Skill</a></li><li><a href="../github-jwt-attack-d6300b8d55/">JWT Attack Skill</a></li><li><a href="../github-llm-prompt-injection-12a2899522/">LLM Prompt Injection — Technique &amp; Defense Catalog</a></li><li><a href="../github-m365-entra-attack-a6e313c0d5/">Resolve tenant and federation mode before any credential attempt</a></li><li><a href="../github-meme-coin-audit-01509bb1b6/">MEME COIN &amp; TOKEN SECURITY AUDIT</a></li><li><a href="../github-mid-engagement-ir-detection-d6603c457f/">Bash watcher — runs every 5 min during engagement, alerts on shifts</a></li><li><a href="../github-offensive-osint-555e787663/">Offensive OSINT — External Red-Team Arsenal</a></li><li><a href="../github-okta-attack-d2b341d78a/">Tenant subdomains often match the brand</a></li><li><a href="../github-ops-proxyns-07ea045536/">OPS-PROXYNS — Kernel-Level Proxy / OPSEC Protection</a></li><li><a href="../github-origin-ip-discovery-e9e311703e/">Origin IP Discovery</a></li><li><a href="../github-osint-methodology-c210ca4510/">OSINT Methodology — External Red-Team Edition</a></li><li><a href="../github-password-spray-methodology-98b125bb86/">Password Spray Methodology</a></li><li><a href="../github-pentest-playbook-d0ed75ab0d/">Pentest Playbook Skill</a></li><li><a href="../github-phpinfo-to-rce-60645ce566/">PHPInfo → RCE Chain Skill</a></li><li><a href="../github-port-mass-scan-319bab8c67/">Port Mass Scan Skill</a></li><li><a href="../github-port-service-discovery-fd927a01d7/">Port &amp; Service Discovery Skill</a></li><li><a href="../github-recon-playbook-6ede491876/">External Web Recon Playbook</a></li><li><a href="../github-recon-sector-30b7a34a45/">RECON-SECTOR — Parameterized Sector Reconnaissance</a></li><li><a href="../github-recon-sector-expansion-649ebb3121/">RECON-SECTOR-EXPANSION — Batch Discovery Across Untapped Sectors</a></li><li><a href="../github-redteam-mindset-a1d1e69646/">Open the engagement journal before the first probe; every test gets one line</a></li><li><a href="../github-redteam-report-template-41047c9b26/">Prerequisite: pandoc installed (apt/dnf/brew install pandoc)</a></li><li><a href="../github-report-writing-3d82aff125/">REPORT WRITING</a></li><li><a href="../github-s3-minio-content-type-xss-3c37ff51cd/">S3/MinIO Content-Type Override to Stored XSS</a></li><li><a href="../github-scada-hikvision-isapi-527e124a53/">SCADA Hikvision ISAPI Enumeration</a></li><li><a href="../github-sector-recon-methodology-ea187edf83/">Sector Recon Methodology Skill</a></li><li><a href="../github-security-arsenal-6cf28eec9b/">SECURITY ARSENAL</a></li><li><a href="../github-source-leak-hunt-1cba8b1d02/">Source Leak Hunt Skill</a></li><li><a href="../github-staging-subdomain-hunt-4f1e58c073/">Staging &amp; Subdomain Hunt Skill</a></li><li><a href="../github-stealth-browser-launch-c847d634df/">Stealth Browser Launch</a></li><li><a href="../github-subdomain-enumeration-1ef16ca320/">Subdomain Enumeration Skill</a></li><li><a href="../github-subdomain-takeover-hunt-3629130ff9/">Subdomain Takeover Detection</a></li><li><a href="../github-supply-chain-attack-recon-c6d7e5e804/">Direct guesses</a></li><li><a href="../github-tls-fingerprint-impersonation-8a37d68d8d/">TLS Fingerprint Impersonation</a></li><li><a href="../github-triage-validation-262c45804f/">TRIAGE &amp; VALIDATION</a></li><li><a href="../github-unauth-api-flow-hijack-743759fbeb/">Unauthenticated API Flow Hijack</a></li><li><a href="../github-vhost-enumeration-0a9fda4883/">Virtual Host Enumeration</a></li><li><a href="../github-visual-recon-899f2f9e71/">Visual Recon</a></li><li><a href="../github-vmware-vcenter-attack-21bb3003db/">Build info endpoint (often public; revealing exact patch level)</a></li><li><a href="../github-web2-recon-3104378474/">WEB2 RECON PIPELINE</a></li><li><a href="../github-web3-audit-ce485b4475/">WEB3 SMART CONTRACT AUDIT</a></li><li><a href="../github-wordpress-cors-xmlrpc-rce-chain-f5ce29fab9/">WordPress CORS, XML-RPC, and Upload Chain</a></li><li><a href="../github-wordpress-full-compromise-cfb9522bab/">WordPress Compromise Path Analysis</a></li><li><a href="../github-wordpress-plugin-hunt-9a5b9439a0/">WordPress Plugin Hunt Skill</a></li><li><a href="../github-wp-mass-recon-00d9ada019/">WP Mass Recon Skill</a></li><li><a href="../github-wp-plugin-cve-hunt-9c73faf0b8/">WP-PLUGIN-CVE-HUNT — Systematic WordPress Plugin CVE Discovery &amp; Exploitation</a></li><li><a href="../github-wp-plugin-rest-auth-bypass-b28b5e0bc2/">WordPress Plugin REST API — Auth Bypass</a></li><li><a href="../github-wstg-web-pentest-e8acca7375/">WSTG Web Application Pentest</a></li><li><a href="../github-xmlrpc-exploitation-604e6a67d2/">XMLRPC Exploitation Skill</a></li><li><a href="../github-zimbra-attack-0e27580efa/">Zimbra Attack Skill</a></li></ul></details>
 <details class="panel source-panel" id="skill-source">

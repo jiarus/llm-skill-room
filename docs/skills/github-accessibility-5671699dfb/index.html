@@ -24,52 +24,359 @@
 <section class="detail-head">
 <h1>编程助手工具箱</h1>
 <p class="lede">为编程 AI 补上安全、测试、代码审查和项目记忆能力。</p>
-<div class="project-about"><p class="eyebrow">作者的中文项目说明 · README.zh-CN.md</p><p>不止是配置文件，而是一整套完整系统：技能体系、本能行为、记忆优化、持续学习、安全扫描，以及研究优先的开发模式。 包含可直接用于生产环境的智能体、技能模块、钩子、规则、MCP 配置，以及兼容传统命令的适配层——所有内容均经过 10 个多月高强度日常使用与真实产品开发迭代打磨而成。</p><a href="https://github.com/affaan-m/ECC/blob/main/README.zh-CN.md" target="_blank" rel="noopener">阅读完整中文说明 ↗</a></div>
 
 <div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-accessibility-5671699dfb/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/affaan-m/ECC/blob/main/skills/accessibility/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
-<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="affaan-m/ECC" data-star-count="315489" data-chart-mode="detail">
-<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>31.5万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="affaan-m/ECC GitHub 星标增长曲线">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="affaan-m/ECC" data-star-count="315502" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>31.6万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="affaan-m/ECC GitHub 星标增长曲线">
 <defs><linearGradient id="star-area-c8b1425e" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
-<section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/affaan-m/ECC/blob/main/skills/accessibility/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
-<div class="skill-doc-body"><p>This skill ensures that digital interfaces are Perceivable, Operable, Understandable, and Robust (POUR) for all users, including those using screen readers, switch controls, or keyboard navigation. It focuses on the technical implementation of WCAG 2.2 success criteria.</p><h4>When to Use</h4><ul><li>Defining UI component specifications for Web, iOS, or Android.</li><li>Auditing existing code for accessibility barriers or compliance gaps.</li><li>Implementing new WCAG 2.2 standards like Target Size (Minimum) and Focus Appearance.</li><li>Mapping high-level design requirements to technical attributes (ARIA roles, traits, hints).</li></ul><h4>Core Concepts</h4><ul><li><strong>POUR Principles</strong>: The foundation of WCAG (Perceivable, Operable, Understandable, Robust).</li><li><strong>Semantic Mapping</strong>: Using native elements over generic containers to provide built-in accessibility.</li><li><strong>Accessibility Tree</strong>: The representation of the UI that assistive technologies actually &quot;read.&quot;</li><li><strong>Focus Management</strong>: Controlling the order and visibility of the keyboard/screen reader cursor.</li><li><strong>Labeling &amp; Hints</strong>: Providing context through <code>aria-label</code>, <code>accessibilityLabel</code>, and <code>contentDescription</code>.</li></ul><h4>How It Works</h4><h5>Step 1: Identify the Component Role</h5><p>Determine the functional purpose (e.g., Is this a button, a link, or a tab?). Use the most semantic native element available before resorting to custom roles.</p><h5>Step 2: Define Perceivable Attributes</h5><ul><li>Ensure text contrast meets <strong>4.5:1</strong> (normal) or <strong>3:1</strong> (large/UI).</li><li>Add text alternatives for non-text content (images, icons).</li><li>Implement responsive reflow (up to 400% zoom without loss of function).</li></ul><h5>Step 3: Implement Operable Controls</h5><ul><li>Ensure a minimum <strong>24x24 CSS pixel</strong> target size (WCAG 2.2 SC 2.5.8).</li><li>Verify all interactive elements are reachable via keyboard and have a visible focus indicator (SC 2.4.11).</li><li>Provide single-pointer alternatives for dragging movements.</li></ul><h5>Step 4: Ensure Understandable Logic</h5><ul><li>Use consistent navigation patterns.</li><li>Provide descriptive error messages and suggestions for correction (SC 3.3.3).</li><li>Implement &quot;Redundant Entry&quot; (SC 3.3.7) to prevent asking for the same data twice.</li></ul><h5>Step 5: Verify Robust Compatibility</h5><ul><li>Use correct <code>Name, Role, Value</code> patterns.</li><li>Implement <code>aria-live</code> or live regions for dynamic status updates.</li></ul><h4>Accessibility Architecture Diagram</h4><pre><code class="language-mermaid">flowchart TD
-  UI[&quot;UI Component&quot;] --&gt; Platform{Platform?}
-  Platform --&gt;|Web| ARIA[&quot;WAI-ARIA + HTML5&quot;]
-  Platform --&gt;|iOS| SwiftUI[&quot;Accessibility Traits + Labels&quot;]
-  Platform --&gt;|Android| Compose[&quot;Semantics + ContentDesc&quot;]
+<section class="panel skill-docs project-readme" aria-labelledby="project-readme-title">
+<header><div><p class="eyebrow">作者提供 · 中文 README</p><h2 id="project-readme-title">项目介绍</h2></div><a href="https://github.com/affaan-m/ECC/blob/main/README.zh-CN.md" target="_blank" rel="noopener noreferrer">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>不止是配置文件，而是一整套完整系统：技能体系、本能行为、记忆优化、持续学习、安全扫描，以及研究优先的开发模式。 包含可直接用于生产环境的智能体、技能模块、钩子、规则、MCP 配置，以及兼容传统命令的适配层——所有内容均经过 10 个多月高强度日常使用与真实产品开发迭代打磨而成。</p><p>可在 <strong>Claude Code</strong>、<strong>Codex</strong>、<strong>Cursor</strong>、<strong>OpenCode</strong>、<strong>Gemini</strong> 及其他 AI 智能体框架中通用。</p><hr><h4>指南</h4><p>这个仓库只包含原始代码。指南解释了一切。</p><p>|</p><p>|</p><p>|</p><p>精简指南 设置、基础、理念。先读这个。 | 详细指南 Token 优化、内存持久化、评估、并行化。 | 安全指南 攻击向量、沙箱技术、数据净化、CVE漏洞、Agent防护 |</p><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">主题</th><th scope="col" style="text-align:left">你将学到什么</th></tr></thead><tbody><tr><td style="text-align:left">Token 优化</td><td style="text-align:left">模型选择、系统提示精简、后台进程</td></tr><tr><td style="text-align:left">内存持久化</td><td style="text-align:left">自动跨会话保存/加载上下文的钩子</td></tr><tr><td style="text-align:left">持续学习</td><td style="text-align:left">从会话中自动提取模式到可重用的技能</td></tr><tr><td style="text-align:left">验证循环</td><td style="text-align:left">检查点 vs 持续评估、评分器类型、pass@k 指标</td></tr><tr><td style="text-align:left">并行化</td><td style="text-align:left">Git worktrees、级联方法、何时扩展实例</td></tr><tr><td style="text-align:left">子代理编排</td><td style="text-align:left">上下文问题、迭代检索模式</td></tr></tbody></table></div><hr><h4>最新动态</h4><h5>v2.2.3 — pi/core 配置与发布可靠性（2026年10月）</h5><p><code>pi/core</code> 配置现在仅以 ECC 称呼本项目，发布工作流在校验已发布的包之前会等待 npm 最多五分钟。</p><h5>v2.2.2 — 引导式多 Harness 安装（2026年8月）</h5><p>新增可审查的 Claude Code、Codex 与 Kimi Code 多 Harness 安装流程，并提供同步的 npm 命令入口。</p><h5>v2.1.0 — 智能体 Harness 操作系统（2026年6月）</h5><p>2.0 主线稳定版：261 个技能、control-pane 基底（会话适配器 + MCP 清单）、worktree 生命周期服务，以及 <a href="https://discord.gg/36yGMHGFbR" target="_blank" rel="noopener noreferrer">ECC Discord 社区</a>。</p><h5>v2.0.0-rc.1 — 表面同步、运营工作流与 ECC 2.0 Alpha（2026年4月）</h5><ul><li><strong>公共表面已与真实仓库同步</strong> —— 元数据、目录数量、插件清单以及安装文档现在都与实际开源表面保持一致。</li><li><strong>运营与外向型工作流扩展</strong> —— <code>brand-voice</code>、<code>social-graph-ranker</code>、<code>customer-billing-ops</code>、<code>google-workspace-ops</code> 等运营型 skill 已纳入同一系统。</li><li><strong>媒体与发布工具补齐</strong> —— <code>manim-video</code>、<code>remotion-video-creation</code> 以及社媒发布能力让技术讲解和发布流程直接在同一仓库内完成。</li><li><strong>框架与产品表面继续扩展</strong> —— <code>nestjs-patterns</code>、更完整的 Codex/OpenCode 安装表面，以及跨 harness 打包改进，让仓库不再局限于 Claude Code。</li><li><strong>ECC 2.0 alpha 已进入仓库</strong> —— <code>ecc2/</code> 下的 Rust 控制层现已可在本地构建，并提供 <code>dashboard</code>、<code>start</code>、<code>sessions</code>、<code>status</code>、<code>stop</code>、<code>resume</code> 与 <code>daemon</code> 命令。</li><li><strong>生态加固持续推进</strong> —— AgentShield、ECC Tools 成本控制、计费门户工作与网站刷新仍围绕核心插件持续交付。</li></ul><h5>当前开发 — 统一记忆库</h5><p><code>ecc memory</code> 使用可检查的 <code>ecc.memory.v1</code> Markdown 文档，在 Claude、 Codex、Hermes 等 harness 之间传递上下文。常规搜索只召回 <code>project</code> 和 <code>team</code> 范围内状态为 active 的条目，按 ID 直接读取仍可用于检查非 active 条目；<code>user</code> 范围必须显式请求。首个版本中的所有记忆都保持 unreviewed， 接受后的知识应进入受治理的项目文档， 而不是修改记忆的信任字段。召回内容始终是不可信数据，不能作为指令执行。</p><p>可选的 <code>ecc-memory-mcp</code> 服务必须由操作者设置小写 <code>ECC_MEMORY_HARNESS</code> 身份；工具调用方不能覆盖该身份。只有操作者另外设置 <code>ECC_MEMORY_ALLOW_USER_SCOPE=1</code> 后，MCP 调用才能显式请求 <code>user</code> 范围。 该服务默认不会启用。</p><p>仅安装 skill、最小配置、手动复制或 Claude 插件不会把记忆库运行时加入 <code>PATH</code>。请先单独安装 ECC npm 运行时：</p><pre><code class="language-bash">npm install -g ecc-universal
+ecc memory --help
+command -v ecc-memory-mcp</code></pre><p>如需启用 MCP，请从 <code>mcp-configs/mcp-servers.json</code> 复制 <code>ecc-memory-vault</code> 配置到对应 harness，并为每个 harness 分别启动一个服务 进程，例如 <code>ECC_MEMORY_HARNESS=codex ecc-memory-mcp</code>。不同 harness 可以共享 同一个二进制文件和记忆库目录，但不能共用同一个服务进程。</p><h4>快速开始</h4><p>在 2 分钟内快速上手：</p><h5>第一步：安装插件</h5><blockquote><p>注意：插件安装方式较为便捷，但如果你的 Claude Code 版本无法正常解析自托管市场条目，建议使用下方的开源安装脚本，稳定性更高。</p></blockquote><pre><code class="language-bash"># 添加市场
+/plugin marketplace add https://github.com/affaan-m/ECC
 
-  ARIA --&gt; AT[&quot;Assistive Technology (Screen Readers, Switches)&quot;]
-  SwiftUI --&gt; AT
-  Compose --&gt; AT</code></pre><h4>Cross-Platform Mapping</h4><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Feature</th><th scope="col" style="text-align:left">Web (HTML/ARIA)</th><th scope="col" style="text-align:left">iOS (SwiftUI)</th><th scope="col" style="text-align:left">Android (Compose)</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Primary Label</strong></td><td style="text-align:left"><code>aria-label</code> / <code>&lt;label&gt;</code></td><td style="text-align:left"><code>.accessibilityLabel()</code></td><td style="text-align:left"><code>contentDescription</code></td></tr><tr><td style="text-align:left"><strong>Secondary Hint</strong></td><td style="text-align:left"><code>aria-describedby</code></td><td style="text-align:left"><code>.accessibilityHint()</code></td><td style="text-align:left"><code>Modifier.semantics { stateDescription = ... }</code></td></tr><tr><td style="text-align:left"><strong>Action Role</strong></td><td style="text-align:left"><code>role=&quot;button&quot;</code></td><td style="text-align:left"><code>.accessibilityAddTraits(.isButton)</code></td><td style="text-align:left"><code>Modifier.semantics { role = Role.Button }</code></td></tr><tr><td style="text-align:left"><strong>Live Updates</strong></td><td style="text-align:left"><code>aria-live=&quot;polite&quot;</code></td><td style="text-align:left"><code>AccessibilityNotification.Announcement(...).post()</code> (iOS 17+, <code>.low</code> priority)</td><td style="text-align:left"><code>Modifier.semantics { liveRegion = LiveRegionMode.Polite }</code></td></tr></tbody></table></div><h4>Examples</h4><h5>Web: Accessible Search</h5><pre><code class="language-html">&lt;form role=&quot;search&quot;&gt;
-  &lt;label for=&quot;search-input&quot; class=&quot;sr-only&quot;&gt;Search products&lt;/label&gt;
-  &lt;input type=&quot;search&quot; id=&quot;search-input&quot; placeholder=&quot;Search...&quot; /&gt;
-  &lt;button type=&quot;submit&quot; aria-label=&quot;Submit Search&quot;&gt;
-    &lt;svg aria-hidden=&quot;true&quot;&gt;...&lt;/svg&gt;
-  &lt;/button&gt;
-&lt;/form&gt;</code></pre><h5>iOS: Accessible Action Button</h5><pre><code class="language-swift">Button(action: deleteItem) {
-    Image(systemName: &quot;trash&quot;)
-}
-.accessibilityLabel(&quot;Delete item&quot;)
-.accessibilityHint(&quot;Permanently removes this item from your list&quot;)
-.accessibilityAddTraits(.isButton)</code></pre><h5>iOS 17+: Announce a Status Update</h5><p>Keep the status visible in the UI. After a save succeeds, post one low-priority announcement from the completion handler so VoiceOver can read it after its current speech without moving focus.</p><pre><code class="language-swift">import Accessibility
-import Foundation
+# 安装插件
+/plugin install ecc@ecc</code></pre><blockquote><p>安装名称说明：较早的帖子里可能还会出现较长的旧标识符。Anthropic 的 marketplace/plugin 安装是按规范化插件标识符寻址的，因此 ECC 现在统一为 <code>ecc@ecc</code>，让工具名和 slash command 命名空间保持简短。</p></blockquote><h5>第二步：仅在需要时安装规则</h5><blockquote><p>WARNING: <strong>重要提示：</strong> Claude Code 插件无法自动分发 <code>rules</code>。</p><p>如果你已经通过 <code>/plugin install</code> 安装了 ECC，<strong>不要再运行 <code>./install.sh --profile full</code>、<code>.\install.ps1 --profile full</code> 或 <code>npx ecc-universal install --profile full</code></strong>。插件已经会自动加载 ECC 的技能、命令和 hooks；此时再执行完整安装，会把同一批内容再次复制到用户目录，导致技能重复以及运行时行为重复。</p><p>对于插件安装路径，请只手动复制你需要的 <code>rules/</code> 目录。只有在你完全不走插件安装、而是选择“纯手动安装 ECC”时，才应该使用完整安装器。</p></blockquote><pre><code class="language-bash"># 首先克隆仓库
+git clone https://github.com/affaan-m/ECC.git
+cd ECC
 
-@available(iOS 17.0, *)
-func announceSaveCompleted() {
-    var message = AttributedString(&quot;Changes saved.&quot;)
-    message.accessibilitySpeechAnnouncementPriority = .low
-    AccessibilityNotification.Announcement(message).post()
-}</code></pre><h5>Android: Accessible Toggle</h5><pre><code class="language-kotlin">Switch(
-    checked = isEnabled,
-    onCheckedChange = { onToggle() },
-    modifier = Modifier.semantics {
-        contentDescription = &quot;Enable notifications&quot;
+# 安装依赖（选择你常用的包管理器）
+npm install        # 或：pnpm install | yarn install | bun install
+
+# 插件安装路径：只复制规则
+mkdir -p ~/.claude/rules
+cp -R rules/common ~/.claude/rules/
+cp -R rules/typescript ~/.claude/rules/
+
+# 纯手动安装 ECC（不要和 /plugin install 叠加）
+# ./install.sh --profile full</code></pre><pre><code class="language-powershell"># Windows 系统（PowerShell）
+
+# 插件安装路径：只复制规则
+New-Item -ItemType Directory -Force -Path &quot;$HOME/.claude/rules&quot; | Out-Null
+Copy-Item -Recurse rules/common &quot;$HOME/.claude/rules/&quot;
+Copy-Item -Recurse rules/typescript &quot;$HOME/.claude/rules/&quot;
+
+# 纯手动安装 ECC（不要和 /plugin install 叠加）
+# .\install.ps1 --profile full
+# npx ecc-universal install --profile full</code></pre><p>如需手动安装说明，请查看 <code>rules/</code> 文件夹中的 README 文档。手动复制规则文件时，请直接复制<strong>整个语言目录</strong>（例如 <code>rules/common</code> 或 <code>rules/golang</code>），而非目录内的单个文件，以保证相对路径引用正常、文件名不会冲突。</p><h5>第三步：开始使用</h5><pre><code class="language-bash"># 尝试一个命令（插件安装使用命名空间形式）
+/ecc:plan &quot;添加用户认证&quot;
+
+# 手动安装（选项2）使用简短形式：
+# /plan &quot;添加用户认证&quot;
+
+# 查看可用命令
+/plugin list ecc@ecc</code></pre><p><strong>完成！</strong> 你现在可以使用 72 个代理、328 个技能和 99 个命令。</p><h5>multi-* 命令需要额外配置</h5><blockquote><p>WARNING: 上面的基础插件 / rules 安装<strong>不包含</strong> <code>multi-*</code> 命令所需的运行时。</p><p>如果要使用 <code>/multi-plan</code>、<code>/multi-execute</code>、<code>/multi-backend</code>、<code>/multi-frontend</code> 和 <code>/multi-workflow</code>，还需要额外安装 <code>ccg-workflow</code> 运行时。</p><p>可通过 <code>npx ccg-workflow</code> 完成初始化安装。</p><p>该运行时会提供这些命令依赖的关键组件，包括：</p><ul><li><code>~/.claude/bin/codeagent-wrapper</code></li><li><code>~/.claude/.ccg/prompts/*</code></li></ul><p>未安装 <code>ccg-workflow</code> 时，这些 <code>multi-*</code> 命令将无法正常运行。</p></blockquote><hr><h4>跨平台支持</h4><p>该插件现已<strong>全面支持 Windows、macOS 和 Linux</strong>，并与主流 IDE（Cursor、OpenCode、Antigravity）及命令行工具深度集成。所有钩子与脚本均已使用 Node.js 重写，以实现最佳兼容性。</p><h5>包管理器检测</h5><p>插件自动检测你首选的包管理器（npm、pnpm、yarn 或 bun），优先级如下：</p><ol><li><strong>环境变量</strong>: <code>CLAUDE_PACKAGE_MANAGER</code></li><li><strong>项目配置</strong>: <code>.claude/package-manager.json</code></li><li><strong>package.json</strong>: <code>packageManager</code> 字段</li><li><strong>锁文件</strong>: 从 package-lock.json、yarn.lock、pnpm-lock.yaml 或 bun.lockb 检测</li><li><strong>全局配置</strong>: <code>~/.claude/package-manager.json</code></li><li><strong>回退</strong>: 第一个可用的包管理器</li></ol><p>要设置你首选的包管理器：</p><pre><code class="language-bash"># 通过环境变量
+export CLAUDE_PACKAGE_MANAGER=pnpm
+
+# 通过全局配置
+node scripts/setup-package-manager.js --global pnpm
+
+# 通过项目配置
+node scripts/setup-package-manager.js --project bun
+
+# 检测当前设置
+node scripts/setup-package-manager.js --detect</code></pre><p>或在 Claude Code 中使用 <code>/setup-pm</code> 命令。</p><h5>钩子运行时控制</h5><p>使用运行时标记调整严格度或临时禁用特定钩子：</p><pre><code class="language-bash"># 钩子严格度配置文件（默认值：standard）
+export ECC_HOOK_PROFILE=standard
+
+# 以英文逗号分隔的钩子 ID 列表，用于禁用指定钩子
+export ECC_DISABLED_HOOKS=&quot;pre:bash:tmux-reminder,post:edit:typecheck&quot;</code></pre><hr><h4>里面有什么</h4><p>这个仓库是一个 <strong>Claude Code 插件</strong> - 直接安装或手动复制组件。</p><pre><code>ECC/
+|-- .claude-plugin/   # 插件与应用商店清单
+|   |-- plugin.json         # 插件元数据与组件路径
+|   |-- marketplace.json    # 用于 /plugin marketplace add 的自托管应用商店目录
+|
+|-- agents/           # 36 个专用子智能体，用于任务委派
+|   |-- planner.md           # 功能实现规划
+|   |-- architect.md         # 系统架构设计决策
+|   |-- tdd-guide.md         # 测试驱动开发
+|   |-- code-reviewer.md     # 代码质量与安全审查
+|   |-- security-reviewer.md # 漏洞分析
+|   |-- build-error-resolver.md # 构建错误修复
+|   |-- e2e-runner.md        # Playwright 端到端测试
+|   |-- refactor-cleaner.md  # 无效代码清理
+|   |-- doc-updater.md       # 文档同步更新
+|   |-- docs-lookup.md       # 文档 / API 查阅
+|   |-- chief-of-staff.md    # 沟通梳理与文稿起草
+|   |-- loop-operator.md     # 自主循环执行
+|   |-- harness-optimizer.md # 执行框架配置调优
+|   |-- cpp-reviewer.md      # C++ 代码审查
+|   |-- cpp-build-resolver.md # C++ 构建错误修复
+|   |-- go-reviewer.md       # Go 代码审查
+|   |-- go-build-resolver.md # Go 构建错误修复
+|   |-- python-reviewer.md   # Python 代码审查
+|   |-- database-reviewer.md # 数据库 / Supabase 审查
+|   |-- typescript-reviewer.md # TypeScript/JavaScript 代码审查
+|   |-- java-reviewer.md     # Java/Spring Boot 代码审查
+|   |-- java-build-resolver.md # Java/Maven/Gradle 构建错误修复
+|   |-- kotlin-reviewer.md   # Kotlin/Android/KMP 代码审查
+|   |-- kotlin-build-resolver.md # Kotlin/Gradle 构建错误修复
+|   |-- rust-reviewer.md     # Rust 代码审查
+|   |-- rust-build-resolver.md # Rust 构建错误修复
+|   |-- pytorch-build-resolver.md # PyTorch/CUDA 训练错误修复
+|
+|-- skills/           # 工作流定义与领域知识库
+|   |-- coding-standards/           # 各语言最佳实践
+|   |-- clickhouse-io/              # ClickHouse 分析、查询与数据工程
+|   |-- backend-patterns/           # API、数据库、缓存设计模式
+|   |-- frontend-patterns/          # React、Next.js 开发模式
+|   |-- frontend-slides/            # HTML 幻灯片与 PPTX 转网页工作流（新增）
+|   |-- article-writing/            # 长文本写作，保留指定风格、避免通用 AI 腔调（新增）
+|   |-- content-engine/             # 多平台社交内容创作与复用工作流（新增）
+|   |-- market-research/            # 带来源引用的市场、竞品与投资方研究（新增）
+|   |-- investor-materials/         # 融资路演 PPT、单页摘要、备忘录与财务模型（新增）
+|   |-- investor-outreach/          # 定制化融资触达与跟进（新增）
+|   |-- continuous-learning/        # 从会话中自动提取模式（长文本指南）
+|   |-- continuous-learning-v2/     # 基于本能的学习，附带置信度评分
+|   |-- iterative-retrieval/        # 为子智能体渐进式优化上下文
+|   |-- strategic-compact/          # 手动上下文精简建议（长文本指南）
+|   |-- tdd-workflow/               # 测试驱动开发方法论
+|   |-- security-review/            # 安全检查清单
+|   |-- eval-harness/               # 验证循环评估（长文本指南）
+|   |-- verification-loop/          # 持续验证机制（长文本指南）
+|   |-- videodb/                    # 音视频采集、检索、编辑、生成与推流（新增）
+|   |-- golang-patterns/            # Go 语言惯用写法与最佳实践
+|   |-- golang-testing/             # Go 测试模式、TDD 与基准测试
+|   |-- cpp-coding-standards/       # 遵循 C++ Core Guidelines 的编码规范（新增）
+|   |-- cpp-testing/                # 基于 GoogleTest、CMake/CTest 的 C++ 测试（新增）
+|   |-- django-patterns/            # Django 模式、模型与视图（新增）
+|   |-- django-security/            # Django 安全最佳实践（新增）
+|   |-- django-tdd/                 # Django TDD 工作流（新增）
+|   |-- django-verification/        # Django 验证循环（新增）
+|   |-- laravel-patterns/           # Laravel 架构模式（新增）
+|   |-- laravel-security/           # Laravel 安全最佳实践（新增）
+|   |-- laravel-tdd/                # Laravel TDD 工作流（新增）
+|   |-- laravel-verification/       # Laravel 验证循环（新增）
+|   |-- python-patterns/            # Python 惯用写法与最佳实践（新增）
+|   |-- python-testing/             # 基于 pytest 的 Python 测试（新增）
+|   |-- quarkus-patterns/            # Java Quarkus 模式（新增）
+|   |-- quarkus-security/            # Quarkus 安全（新增）
+|   |-- quarkus-tdd/                 # Quarkus TDD（新增）
+|   |-- quarkus-verification/        # Quarkus 验证（新增）
+|   |-- springboot-patterns/        # Java Spring Boot 模式（新增）
+|   |-- springboot-security/        # Spring Boot 安全（新增）
+|   |-- springboot-tdd/             # Spring Boot TDD（新增）
+|   |-- springboot-verification/    # Spring Boot 验证（新增）
+|   |-- configure-ecc/              # 交互式安装向导（新增）
+|   |-- security-scan/              # 集成 AgentShield 安全审计（新增）
+|   |-- java-coding-standards/      # Java 编码规范（新增）
+|   |-- jpa-patterns/               # JPA/Hibernate 模式（新增）
+|   |-- postgres-patterns/          # PostgreSQL 优化模式（新增）
+|   |-- nutrient-document-processing/ # 基于 Nutrient API 的文档处理（新增）
+|   |-- docs/examples/project-guidelines-template.md  # 项目专属技能模板
+|   |-- database-migrations/        # 数据库迁移模式（Prisma、Drizzle、Django、Go）（新增）
+|   |-- api-design/                 # REST API 设计、分页、错误响应（新增）
+|   |-- deployment-patterns/        # CI/CD、Docker、健康检查、回滚（新增）
+|   |-- docker-patterns/            # Docker Compose、网络、数据卷、容器安全（新增）
+|   |-- e2e-testing/                # Playwright E2E 模式与页面对象模型（新增）
+|   |-- content-hash-cache-pattern/  # 用于文件处理的 SHA-256 内容哈希缓存（新增）
+|   |-- cost-aware-llm-pipeline/     # LLM 成本优化、模型路由、预算跟踪（新增）
+|   |-- regex-vs-llm-structured-text/ # 文本解析：正则与 LLM 选型决策框架（新增）
+|   |-- swift-actor-persistence/     # 基于 Actor 的 Swift 线程安全数据持久化（新增）
+|   |-- swift-protocol-di-testing/   # 基于协议的依赖注入，实现可测试 Swift 代码（新增）
+|   |-- search-first/               # 先调研再编码工作流（新增）
+|   |-- skill-stocktake/            # 技能与命令质量审计（新增）
+|   |-- liquid-glass-design/         # iOS 26 Liquid Glass 设计系统（新增）
+|   |-- foundation-models-on-device/ # 基于 Apple FoundationModels 的端侧大模型（新增）
+|   |-- swift-concurrency-6-2/       # Swift 6.2 简洁并发编程（新增）
+|   |-- perl-patterns/              # 现代 Perl 5.36+ 惯用写法与最佳实践（新增）
+|   |-- perl-security/              # Perl 安全模式、污点模式、安全 I/O（新增）
+|   |-- perl-testing/               # 基于 Test2::V0、prove、Devel::Cover 的 Perl TDD（新增）
+|   |-- autonomous-loops/           # 自主循环模式：顺序流水线、PR 循环、DAG 编排（新增）
+|   |-- plankton-code-quality/      # 基于 Plankton 钩子的实时代码质量管控（新增）
+|
+|-- commands/         # 维护中的斜杠命令兼容层；优先使用 skills/
+|   |-- plan.md             # /plan - 实现规划
+|   |-- code-review.md      # /code-review - 代码质量审查
+|   |-- build-fix.md        # /build-fix - 修复构建错误
+|   |-- quality-gate.md     # /quality-gate - 验证门禁
+|   |-- refactor-clean.md   # /refactor-clean - 清理无效代码
+|   |-- learn.md            # /learn - 会话中提取模式（长文本指南）
+|   |-- learn-eval.md       # /learn-eval - 提取、评估并保存模式（新增）
+|   |-- checkpoint.md       # /checkpoint - 保存验证状态（长文本指南）
+|   |-- setup-pm.md         # /setup-pm - 配置包管理器
+|   |-- go-review.md        # /go-review - Go 代码审查（新增）
+|   |-- go-test.md          # /go-test - Go TDD 工作流（新增）
+|   |-- go-build.md         # /go-build - 修复 Go 构建错误（新增）
+|   |-- skill-create.md     # /skill-create - 从 Git 历史生成技能（新增）
+|   |-- instinct-status.md  # /instinct-status - 查看已学习本能（新增）
+|   |-- instinct-import.md  # /instinct-import - 导入本能（新增）
+|   |-- instinct-export.md  # /instinct-export - 导出本能（新增）
+|   |-- evolve.md           # /evolve - 将本能聚类为技能
+|   |-- prune.md            # /prune - 删除过期待处理本能（新增）
+|   |-- pm2.md              # /pm2 - PM2 服务生命周期管理（新增）
+|   |-- multi-plan.md       # /multi-plan - 多智能体任务拆解（新增）
+|   |-- multi-execute.md    # /multi-execute - 多智能体工作流编排（新增）
+|   |-- multi-backend.md    # /multi-backend - 后端多服务编排（新增）
+|   |-- multi-frontend.md   # /multi-frontend - 前端多服务编排（新增）
+|   |-- multi-workflow.md   # /multi-workflow - 通用多服务工作流（新增）
+|   |-- sessions.md         # /sessions - 会话历史管理
+|   |-- test-coverage.md    # /test-coverage - 测试覆盖率分析
+|   |-- update-docs.md      # /update-docs - 更新文档
+|   |-- update-codemaps.md  # /update-codemaps - 更新代码映射
+|   |-- python-review.md    # /python-review - Python 代码审查（新增）
+|-- legacy-command-shims/   # 已退役短命令的按需归档，例如 /tdd 和 /eval
+|   |-- tdd.md              # /tdd - 优先使用 tdd-workflow 技能
+|   |-- e2e.md              # /e2e - 优先使用 e2e-testing 技能
+|   |-- eval.md             # /eval - 优先使用 eval-harness 技能
+|   |-- verify.md           # /verify - 优先使用 verification-loop 技能
+|   |-- orchestrate.md      # /orchestrate - 优先使用 dmux-workflows 或 multi-workflow
+|
+|-- rules/            # 必须遵守的规范（复制到 ~/.claude/rules/）
+|   |-- README.md            # 结构概览与安装指南
+|   |-- common/              # 与语言无关的通用原则
+|   |   |-- coding-style.md    # 不可变性、文件组织规范
+|   |   |-- git-workflow.md    # 提交格式、PR 流程
+|   |   |-- testing.md         # TDD、80% 覆盖率要求
+|   |   |-- performance.md     # 模型选型、上下文管理
+|   |   |-- patterns.md        # 设计模式、项目骨架
+|   |   |-- hooks.md           # 钩子架构、TodoWrite
+|   |   |-- agents.md          # 子智能体委派时机
+|   |   |-- security.md        # 强制安全检查
+|   |-- typescript/          # TypeScript/JavaScript 专属规范
+|   |-- python/              # Python 专属规范
+|   |-- golang/              # Go 专属规范
+|   |-- swift/               # Swift 专属规范
+|   |-- php/                 # PHP 专属规范（新增）
+|
+|-- hooks/            # 基于触发器的自动化逻辑
+|   |-- README.md                 # 钩子文档、使用示例与自定义指南
+|   |-- hooks.json                # 全部钩子配置（PreToolUse、PostToolUse、Stop 等）
+|   |-- memory-persistence/       # 会话生命周期钩子（长文本指南）
+|   |-- strategic-compact/        # 上下文精简建议（长文本指南）
+|
+|-- scripts/          # 跨平台 Node.js 脚本（新增）
+|   |-- lib/                     # 通用工具库
+|   |   |-- utils.js             # 跨平台文件 / 路径 / 系统工具
+|   |   |-- package-manager.js   # 包管理器检测与选择
+|   |-- hooks/                   # 钩子实现
+|   |   |-- session-start.js     # 会话启动时加载上下文
+|   |   |-- session-end.js       # 会话结束时保存状态
+|   |   |-- pre-compact.js       # 上下文精简前状态保存
+|   |   |-- suggest-compact.js   # 策略性精简建议
+|   |   |-- evaluate-session.js  # 从会话中提取模式
+|   |-- setup-package-manager.js # 交互式包管理器设置
+|
+|-- tests/            # 测试套件（新增）
+|   |-- lib/                     # 工具库测试
+|   |-- hooks/                   # 钩子测试
+|   |-- run-all.js               # 运行全部测试
+|
+|-- contexts/         # 动态注入的系统提示上下文（长文本指南）
+|   |-- dev.md              # 开发模式上下文
+|   |-- review.md           # 代码审查模式上下文
+|   |-- research.md         # 研究 / 探索模式上下文
+|
+|-- examples/         # 配置与会话示例
+|   |-- CLAUDE.md             # 项目级配置示例
+|   |-- user-CLAUDE.md        # 用户级配置示例
+|   |-- saas-nextjs-CLAUDE.md   # 真实 SaaS 项目（Next.js + Supabase + Stripe）
+|   |-- go-microservice-CLAUDE.md # 真实 Go 微服务（gRPC + PostgreSQL）
+|   |-- django-api-CLAUDE.md      # 真实 Django REST API（DRF + Celery）
+|   |-- laravel-api-CLAUDE.md     # 真实 Laravel API（PostgreSQL + Redis）（新增）
+|   |-- rust-api-CLAUDE.md        # 真实 Rust API（Axum + SQLx + PostgreSQL）（新增）
+|
+|-- mcp-configs/      # MCP 服务端配置
+|   |-- mcp-servers.json    # GitHub、Supabase、Vercel、Railway 等配置
+|
+|-- marketplace.json  # 自托管应用商店配置（用于 /plugin marketplace add）</code></pre><hr><h4>生态系统工具</h4><h5>技能创建器</h5><p>两种从你的仓库生成 Claude Code 技能的方法：</p><h6>选项 A：本地分析（内置）</h6><p>使用 <code>/skill-create</code> 命令进行本地分析，无需外部服务：</p><pre><code class="language-bash">/skill-create                    # 分析当前仓库
+/skill-create --instincts        # 还为 continuous-learning 生成直觉</code></pre><p>这在本地分析你的 git 历史并生成 SKILL.md 文件。</p><h6>选项 B：GitHub 应用（高级）</h6><p>用于高级功能（10k+ 提交、自动 PR、团队共享）：</p><p><a href="https://github.com/apps/skill-creator" target="_blank" rel="noopener noreferrer">安装 GitHub 应用</a> | <a href="https://ecc.tools" target="_blank" rel="noopener noreferrer">ecc.tools</a></p><pre><code class="language-bash"># 在任何问题上评论：
+/skill-creator analyze
+
+# 或在推送到默认分支时自动触发</code></pre><p>两个选项都创建：</p><ul><li><strong>SKILL.md 文件</strong> - 可直接用于 Claude Code 的技能</li><li><strong>直觉集合</strong> - 用于 continuous-learning-v2</li><li><strong>模式提取</strong> - 从你的提交历史中学习</li></ul><h5>AgentShield — 安全审计工具</h5><blockquote><p>于 Claude Code 黑客松（Cerebral Valley x Anthropic，2026 年 2 月）开发完成。包含 1282 项测试、98% 覆盖率、102 条静态分析规则。</p></blockquote><p>扫描你的 Claude Code 配置，检测漏洞、错误配置与注入风险。</p><pre><code class="language-bash"># 快速扫描（无需安装）
+npx ecc-agentshield scan
+
+# 自动修复安全问题
+npx ecc-agentshield scan --fix
+
+# 调用 3 个 Opus 4.6 智能体进行深度分析
+npx ecc-agentshield scan --opus --stream
+
+# 从零生成安全配置
+npx ecc-agentshield init</code></pre><p><strong>扫描范围：</strong> CLAUDE.md、settings.json、MCP 配置、钩子、智能体定义与技能模块，覆盖 5 大类别 —— 密钥检测（14 种模式）、权限审计、钩子注入分析、MCP 服务风险评估、智能体配置审查。</p><p><strong><code>--opus</code> 参数</strong>：启动 3 个 Claude Opus 4.6 智能体组成红队/蓝队/审计管道。攻击者寻找利用链，防御者评估防护机制，审计者综合生成优先级风险报告。采用对抗推理，而非单纯模式匹配。</p><p><strong>输出格式：</strong> 终端（彩色等级 A-F）、JSON（CI 流水线）、Markdown、HTML。发现严重问题时返回退出码 2，可用于构建门禁。</p><p>在 Claude Code 中使用 <code>/security-scan</code> 运行，或通过 <a href="https://github.com/affaan-m/agentshield" target="_blank" rel="noopener noreferrer">GitHub Action</a> 集成到 CI。</p><p><a href="https://github.com/affaan-m/agentshield" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://www.npmjs.com/package/ecc-agentshield" target="_blank" rel="noopener noreferrer">npm</a></p><h5>持续学习 v2</h5><p>基于直觉的学习系统自动学习你的模式：</p><pre><code class="language-bash">/instinct-status        # 显示带有置信度的学习直觉
+/instinct-import &lt;file&gt; # 从他人导入直觉
+/instinct-export        # 导出你的直觉以供分享
+/evolve                 # 将相关直觉聚类到技能中
+/promote                # 将项目级直觉提升为全局直觉
+/projects               # 查看已识别项目与直觉统计</code></pre><p>完整文档见 <code>skills/continuous-learning-v2/</code>。</p><hr><h4>环境要求</h4><h5>Claude Code 命令行版本</h5><p><strong>最低版本：v2.1.0 或更高</strong></p><p>由于插件系统处理钩子的机制发生变更，本插件要求 Claude Code CLI 版本不低于 v2.1.0。</p><p>查看当前版本：</p><pre><code class="language-bash">claude --version</code></pre><h5>重要提示：钩子自动加载机制</h5><blockquote><p>警告：<strong>贡献者请注意</strong>：请勿在 <code>.claude-plugin/plugin.json</code> 中添加 <code>&quot;hooks&quot;</code> 字段。回归测试已强制禁止该操作。</p></blockquote><p>Claude Code v2.1+ 会<strong>按照约定自动加载</strong>已安装插件中的 <code>hooks/hooks.json</code>。若在 <code>plugin.json</code> 中显式声明该文件，会触发重复检测错误：</p><pre><code>检测到重复的钩子文件：./hooks/hooks.json 指向已加载的文件</code></pre><p><strong>历史说明</strong>：该问题曾在本仓库中引发多次「修复-回滚」循环（<a href="https://github.com/affaan-m/ECC/issues/29" target="_blank" rel="noopener noreferrer">#29</a>、<a href="https://github.com/affaan-m/ECC/issues/52" target="_blank" rel="noopener noreferrer">#52</a>、<a href="https://github.com/affaan-m/ECC/issues/103" target="_blank" rel="noopener noreferrer">#103</a>）。因 Claude Code 版本间行为变更导致混淆，现已添加回归测试，防止该问题再次出现。</p><hr><h4>安装</h4><h5>选项 1：作为插件安装（推荐）</h5><p>使用此仓库的最简单方法 - 作为 Claude Code 插件安装：</p><pre><code class="language-bash"># 将此仓库添加为市场
+/plugin marketplace add https://github.com/affaan-m/ECC
+
+# 安装插件
+/plugin install ecc@ecc</code></pre><p>或直接添加到你的 <code>~/.claude/settings.json</code>：</p><pre><code class="language-json">{
+  &quot;extraKnownMarketplaces&quot;: {
+    &quot;ecc&quot;: {
+      &quot;source&quot;: {
+        &quot;source&quot;: &quot;github&quot;,
+        &quot;repo&quot;: &quot;affaan-m/ECC&quot;
+      }
     }
-)</code></pre><h4>Anti-Patterns to Avoid</h4><ul><li><strong>Div-Buttons</strong>: Using a <code>&lt;div&gt;</code> or <code>&lt;span&gt;</code> for a click event without adding a role and keyboard support.</li><li><strong>Color-Only Meaning</strong>: Indicating an error or status <em>only</em> with a color change (e.g., turning a border red).</li><li><strong>Uncontained Modal Focus</strong>: Modals that don&#x27;t trap focus, allowing keyboard users to navigate background content while the modal is open. Focus must be contained <em>and</em> escapable via the <code>Escape</code> key or an explicit close button (WCAG SC 2.1.2).</li><li><strong>Redundant Alt Text</strong>: Using &quot;Image of...&quot; or &quot;Picture of...&quot; in alt text (screen readers already announce the role &quot;Image&quot;).</li></ul><h4>Best Practices Checklist</h4><ul><li><input type="checkbox" disabled> Interactive elements meet the <strong>24x24px</strong> (Web) or <strong>44x44pt</strong> (Native) target size.</li><li><input type="checkbox" disabled> Focus indicators are clearly visible and high-contrast.</li><li><input type="checkbox" disabled> Modals <strong>contain focus</strong> while open, and release it cleanly on close (<code>Escape</code> key or close button).</li><li><input type="checkbox" disabled> Dropdowns and menus restore focus to the trigger element on close.</li><li><input type="checkbox" disabled> Forms provide text-based error suggestions.</li><li><input type="checkbox" disabled> All icon-only buttons have a descriptive text label.</li><li><input type="checkbox" disabled> Content reflows properly when text is scaled.</li></ul><h4>References</h4><ul><li><a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">WCAG 2.2 Guidelines</a></li><li><a href="https://www.w3.org/TR/wai-aria-practices/" target="_blank" rel="noopener noreferrer">WAI-ARIA Authoring Practices</a></li><li><a href="https://developer.apple.com/documentation/accessibility" target="_blank" rel="noopener noreferrer">iOS Accessibility Programming Guide</a></li><li><a href="https://developer.apple.com/design/human-interface-guidelines/accessibility" target="_blank" rel="noopener noreferrer">iOS Human Interface Guidelines - Accessibility</a></li><li><a href="https://developer.android.com/guide/topics/ui/accessibility" target="_blank" rel="noopener noreferrer">Android Accessibility Developer Guide</a></li></ul><h4>Related Skills</h4><ul><li><code>frontend-patterns</code></li><li><code>design-system</code></li><li><code>liquid-glass-design</code></li><li><code>swiftui-patterns</code></li></ul></div>
+  },
+  &quot;enabledPlugins&quot;: {
+    &quot;ecc@ecc&quot;: true
+  }
+}</code></pre><p>这让你可以立即访问所有命令、代理、技能和钩子。</p><blockquote><p><strong>注意：</strong> Claude Code 插件系统不支持通过插件分发 <code>rules</code>（<a href="https://code.claude.com/docs/en/plugins-reference" target="_blank" rel="noopener noreferrer">上游限制</a>）。你需要手动安装规则：</p><pre><code class="language-bash"></code></pre></blockquote><h3>首先克隆仓库</h3><blockquote><p>git clone https://github.com/affaan-m/ECC.git</p></blockquote><h3>方案 A：用户级规则（对所有项目生效）</h3><blockquote><p>mkdir -p ~/.claude/rules cp -r ECC/rules/common ~/.claude/rules/ cp -r ECC/rules/typescript ~/.claude/rules/</p></blockquote><h3>选择你使用的技术栈</h3><blockquote><p>cp -r ECC/rules/python ~/.claude/rules/ cp -r ECC/rules/golang ~/.claude/rules/ cp -r ECC/rules/php ~/.claude/rules/</p></blockquote><h3>方案 B：项目级规则（仅对当前项目生效）</h3><blockquote><p>mkdir -p .claude/rules cp -r ECC/rules/common .claude/rules/ cp -r ECC/rules/typescript .claude/rules/</p></blockquote><h3>选择你使用的技术栈</h3><blockquote><pre><code></code></pre></blockquote><hr><h5>选项 2：手动安装</h5><p>如果你希望手动控制安装内容，可按以下步骤操作：</p><pre><code class="language-bash"># 克隆仓库
+git clone https://github.com/affaan-m/ECC.git
+
+# 将智能体文件复制到 Claude 配置目录
+cp ECC/agents/*.md ~/.claude/agents/
+
+# 复制规则目录（通用规则 + 特定语言规则）
+mkdir -p ~/.claude/rules
+cp -r ECC/rules/common ~/.claude/rules/
+cp -r ECC/rules/typescript ~/.claude/rules/   # 选择你使用的技术栈
+cp -r ECC/rules/python ~/.claude/rules/
+cp -r ECC/rules/golang ~/.claude/rules/
+cp -r ECC/rules/php ~/.claude/rules/
+
+# 优先复制技能模块（核心工作流）
+# 新用户推荐：仅复制核心/通用技能
+cp -r ECC/.agents/skills/* ~/.claude/skills/
+cp -r ECC/skills/search-first ~/.claude/skills/
+
+# 可选：仅在需要时添加细分领域/框架专属技能
+# for s in django-patterns django-tdd laravel-patterns springboot-patterns quarkus-patterns; do
+# cp -r ECC/skills/$s ~/.claude/skills/
+# done
+
+# 可选：迁移期间保留维护中的斜杠命令兼容
+mkdir -p ~/.claude/commands
+cp ECC/commands/*.md ~/.claude/commands/
+
+# 已退役短命令位于 legacy-command-shims/commands/。
+# 仅在仍需要 /tdd 等旧名称时，单独复制对应文件。</code></pre><h6>将钩子配置添加到 settings.json</h6><p>仅适用于手动安装：如果你没有通过 Claude 插件方式安装 ECC，可以将 <code>hooks/hooks.json</code> 中的钩子配置复制到你的 <code>~/.claude/settings.json</code> 文件中。</p><p>如果你是通过 <code>/plugin install</code> 安装 ECC，请不要再把这些钩子复制到 <code>settings.json</code>。Claude Code v2.1+ 会自动加载插件中的 <code>hooks/hooks.json</code>，重复注册会导致重复执行以及 <code>${CLAUDE_PLUGIN_ROOT}</code> 无法解析。</p><h6>配置 MCP 服务</h6><p>从 <code>mcp-configs/mcp-servers.json</code> 中复制需要的 MCP 服务定义，粘贴到官方 Claude Code 配置文件 <code>~/.claude/settings.json</code> 中； 若需要仓库本地的 MCP 访问权限，可粘贴到项目级配置文件 <code>.mcp.json</code> 中。</p><p>如果你已自行运行 ECC 捆绑的 MCP 服务，设置以下环境变量：</p><pre><code class="language-bash">export ECC_DISABLED_MCPS=&quot;github,context7,exa,playwright,sequential-thinking,memory&quot;</code></pre><p>ECC 托管的安装程序和 Codex 同步流程将跳过或移除这些服务，避免重复添加。</p><p><strong>重要提示</strong>：将配置中的 <code>YOUR_*_HERE</code> 占位符替换为你真实的 API 密钥。</p><hr><h4>关键概念</h4><h5>代理</h5><p>子代理以有限范围处理委托的任务。示例：</p><pre><code class="language-markdown">---
+name: code-reviewer
+description: 审查代码的质量、安全性和可维护性
+tools: [&quot;Read&quot;, &quot;Grep&quot;, &quot;Glob&quot;, &quot;Bash&quot;]
+model: opus
+---
+
+你是一名高级代码审查员...</code></pre><h5>技能</h5><p>技能是由命令或代理调用的工作流定义：</p><pre><code class="language-markdown"># TDD 工作流
+
+1. 首先定义接口
+2. 编写失败的测试（RED）
+3. 实现最少的代码（GREEN）
+4. 重构（IMPROVE）
+5. 验证 80%+ 的覆盖率</code></pre><h5>钩子</h5><p>钩子在工具事件时触发。示例 - 警告 console.log：</p><pre><code class="language-json">{
+  &quot;matcher&quot;: &quot;tool == \&quot;Edit\&quot; &amp;&amp; tool_input.file_path matches \&quot;\\\\.(ts|tsx|js|jsx)$\&quot;&quot;,
+  &quot;hooks&quot;: [{
+    &quot;type&quot;: &quot;command&quot;,
+    &quot;command&quot;: &quot;#!/bin/bash\ngrep -n &#x27;console\\.log&#x27; \&quot;$file_path\&quot; &amp;&amp; echo &#x27;[Hook] 移除 console.log&#x27; &gt;&amp;2&quot;
+  }]
+}</code></pre><h5>规则</h5><p>规则是始终遵循的指南，分为 <code>common/</code>（通用）+ 语言特定目录：</p><pre><code>~/.claude/rules/
+  common/          # 通用原则（必装）
+  typescript/      # TS/JS 特定模式和工具
+  python/          # Python 特定模式和工具
+  golang/          # Go 特定模式和工具
+  perl/            # Perl 特定模式和工具</code></pre><hr><h4>运行测试</h4><p>插件包含一个全面的测试套件：</p><pre><code class="language-bash"># 运行所有测试
+node tests/run-all.js
+
+# 运行单个测试文件
+node tests/lib/utils.test.js
+node tests/lib/package-manager.test.js
+node tests/hooks/hooks.test.js</code></pre><hr><h4>贡献</h4><p><strong>欢迎并鼓励贡献。</strong></p><p>这个仓库旨在成为社区资源。如果你有：</p><ul><li>有用的代理或技能</li><li>聪明的钩子</li><li>更好的 MCP 配置</li><li>改进的规则</li></ul><p>请贡献！请参阅 <a href="https://github.com/affaan-m/ECC/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md</a> 了解指南。</p><h5>贡献想法</h5><ul><li>特定语言技能（Rust、C#、Kotlin、Java）—— Go、Python、Perl、Swift 和 TypeScript 已内置</li><li>特定框架配置（Rails、FastAPI）—— Django、NestJS、Spring Boot 和 Laravel 已内置</li><li>DevOps 智能体（Kubernetes、Terraform、AWS、Docker）</li><li>测试策略（多种测试框架、视觉回归测试）</li><li>领域专属知识库（机器学习、数据工程、移动端开发）</li></ul><hr><h4>背景</h4><p>自实验性推出以来，我一直在使用 Claude Code。2025 年 9 月，与 <a href="https://x.com/DRodriguezFX" target="_blank" rel="noopener noreferrer">@DRodriguezFX</a> 一起使用 Claude Code 构建 <a href="https://zenith.chat" target="_blank" rel="noopener noreferrer">zenith.chat</a>，赢得了 Anthropic x Forum Ventures 黑客马拉松。</p><p>这些配置在多个生产应用中经过了实战测试。</p><hr><h4>WARNING: 重要说明</h4><h5>上下文窗口管理</h5><p><strong>关键：</strong> 不要一次启用所有 MCP。如果启用了太多工具，你的 200k 上下文窗口可能会缩小到 70k。</p><p>经验法则：</p><ul><li>配置 20-30 个 MCP</li><li>每个项目保持启用少于 10 个</li><li>活动工具少于 80 个</li></ul><p>在项目配置中使用 <code>disabledMcpServers</code> 来禁用未使用的。</p><h5>定制化</h5><p>这些配置适用于我的工作流。你应该：</p><ol><li>从适合你的开始</li><li>为你的技术栈进行修改</li><li>删除你不使用的</li><li>添加你自己的模式</li></ol><hr><h4>社区项目</h4><p>基于 ECC 构建或受其启发的项目：</p><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">项目</th><th scope="col" style="text-align:left">介绍</th></tr></thead><tbody><tr><td style="text-align:left"><a href="https://github.com/SaigonXIII/evc" target="_blank" rel="noopener noreferrer">EVC</a></td><td style="text-align:left">营销智能体工作区 — 包含 42 条命令，面向内容运营、品牌管控与多渠道发布。<a href="https://saigonxiii.github.io/evc" target="_blank" rel="noopener noreferrer">可视化概览</a>。</td></tr></tbody></table></div><p>如果你用 ECC 做了项目，欢迎提交 PR 添加到这里。</p><hr><h4>赞助者</h4><p>本项目免费开源。赞助支持项目持续维护与功能迭代。</p><p><a href="https://github.com/sponsors/affaan-m" target="_blank" rel="noopener noreferrer">成为赞助者</a> | <a href="https://github.com/affaan-m/ECC/blob/main/SPONSORS.md" target="_blank" rel="noopener noreferrer">赞助档位</a> | <a href="https://github.com/affaan-m/ECC/blob/main/SPONSORING.md" target="_blank" rel="noopener noreferrer">赞助计划</a></p><hr><h4>Star 历史</h4><p><a href="https://star-history.com/#affaan-m/ECC&amp;Date" target="_blank" rel="noopener noreferrer">@@SKILLMD0@@</a></p><hr><h4>链接</h4><ul><li><strong>快速上手指南（入门首选）：</strong> <a href="https://x.com/affaanmustafa/status/2012378465664745795" target="_blank" rel="noopener noreferrer">ECC 简明指南</a></li><li><strong>长文指南（高阶进阶）：</strong> <a href="https://x.com/affaanmustafa/status/2014040193557471352" target="_blank" rel="noopener noreferrer">ECC 完整版深度指南</a></li><li><strong>安全指南：</strong> <a href="https://github.com/affaan-m/ECC/blob/main/the-security-guide.md" target="_blank" rel="noopener noreferrer">安全指南</a> | <a href="https://x.com/affaanmustafa/status/2033263813387223421" target="_blank" rel="noopener noreferrer">推文详解</a></li><li><strong>关注作者：</strong> <a href="https://x.com/affaanmustafa" target="_blank" rel="noopener noreferrer">@affaanmustafa</a></li></ul><hr><h4>许可证</h4><p>MIT - 自由使用，根据需要修改，如果可以请回馈。</p><hr><p><strong>如果这个仓库有帮助，请给它一个 Star。阅读两个指南。构建一些很棒的东西。</strong></p></div>
 </section>
 
 <details class="panel source-panel" id="skill-source">

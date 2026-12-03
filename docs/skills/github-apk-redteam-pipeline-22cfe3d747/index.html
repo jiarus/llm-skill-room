@@ -24,183 +24,18 @@
 <section class="detail-head">
 <h1>Android 应用安全审计</h1>
 <p class="lede">自动化获取和分析 Android 应用包，提取敏感信息</p>
-<div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.</p><a href="https://github.com/elementalsouls/Claude-BugHunter/tree/325f9027737c4bffe98e31ab791424fb4b0e47ac" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
 
 <div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-apk-redteam-pipeline-22cfe3d747/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><a class="button button-outline" download href="../../downloads/github-apk-redteam-pipeline-22cfe3d747-325f9027737c.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/elementalsouls/Claude-BugHunter/blob/325f9027737c4bffe98e31ab791424fb4b0e47ac/skills/apk-redteam-pipeline/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
-<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="elementalsouls/Claude-BugHunter" data-star-count="33563" data-chart-mode="detail">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="elementalsouls/Claude-BugHunter" data-star-count="33587" data-chart-mode="detail">
 <header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>3.4万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="elementalsouls/Claude-BugHunter GitHub 星标增长曲线">
 <defs><linearGradient id="star-area-8f8b4d67" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
-<section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/elementalsouls/Claude-BugHunter/blob/325f9027737c4bffe98e31ab791424fb4b0e47ac/skills/apk-redteam-pipeline/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
-<div class="skill-doc-body"><h4>When to use this skill</h4><p>Trigger when:</p><ul><li>Recon surfaces 1+ mobile apps under the target&#x27;s developer name (Play Store dev page)</li><li>A web app hosts <code>*.apk</code> files directly (e.g. <code>Recruitz.apk</code> found on a subdomain during one engagement)</li><li>APK package IDs leaked via stealer logs (e.g. <code>com.&lt;brand&gt;.app</code>, <code>com.&lt;brand&gt;.&lt;sub-brand&gt;</code> patterns in stealer dump format)</li><li>Customer-facing app, dealer/partner portal, or employee mobile companion app is in scope</li><li>Bug bounty program lists Android in scope</li></ul><p>DO NOT use for:</p><ul><li>iOS-only targets (different pipeline — IPA reverse, MobSF, frida-ios-dump)</li><li>React Native / Flutter web apps already covered by JS bundle analysis</li><li>Server-side only assessments</li></ul><hr><h4>Stage 0 — Inventory all org-owned apps</h4><h5>Play Store developer-page scrape</h5><pre><code class="language-bash"># Find developer page from the target&#x27;s brand name
-curl -sk -A &quot;Mozilla/5.0&quot; &quot;https://play.google.com/store/apps/developer?id=&lt;Brand+Name&gt;&quot; -o /tmp/dev.html
-
-# Extract package IDs
-grep -oE &#x27;id=[a-zA-Z0-9._]+&#x27; /tmp/dev.html | sort -u</code></pre><p>Example output (anonymized — 7 packages typical for a multi-brand conglomerate):</p><pre><code>com.events.&lt;brand&gt;build
-com.&lt;corp&gt;.&lt;sub-brand-1&gt;
-com.&lt;corp&gt;.&lt;sub-brand-2&gt;
-com.&lt;corp&gt;.&lt;flagship&gt;
-com.&lt;corp&gt;.&lt;product-line-1&gt;
-com.&lt;corp&gt;.&lt;product-line-2&gt;
-com.&lt;corp&gt;.&lt;sub-brand-3&gt;</code></pre><h5>Cross-reference with stealer logs</h5><p>Stealer-log format includes package names like <code>*@com.&lt;corp&gt;.&lt;app&gt;</code> — extract these from <code>creds_userpass.txt</code> if you have a leaked dump.</p><h5>Brand permutation guesses (multi-brand conglomerate patterns)</h5><pre><code>com.&lt;brand&gt;.app
-com.&lt;brand&gt;.mobile  
-com.&lt;brand&gt;.android
-com.&lt;brand&gt;connect.app
-in.&lt;brand&gt;.dealer
-in.co.&lt;brand&gt;.app</code></pre><hr><h4>Stage 1 — APK acquisition</h4><h5>Primary: APKPure direct (no auth required)</h5><pre><code class="language-bash"># Follow 302 redirects to actual download
-curl -sk -L --max-time 60 \
-  &quot;https://d.apkpure.net/b/APK/&lt;package_id&gt;?version=latest&quot; \
-  -o &quot;&lt;package_id&gt;.apk&quot;
-
-# Or via the legacy d-XX.winudf.com mirror chain (we saw this work)</code></pre><h5>Secondary: APKMirror search</h5><pre><code class="language-bash">curl -sk -A &quot;Mozilla/5.0&quot; &quot;https://www.apkmirror.com/?post_type=app_release&amp;searchtype=apk&amp;s=&lt;brand&gt;&quot; \
-  | grep -oE &#x27;href=&quot;[^&quot;]+\.apk[^&quot;]*&quot;&#x27; | sort -u</code></pre><h5>Tertiary: APKPure web search</h5><pre><code class="language-bash">curl -sk &quot;https://apkpure.com/search?q=&lt;brand&gt;&quot; | grep -oE &#x27;data-dt-app=&quot;[^&quot;]+&quot;&#x27;</code></pre><h5>XAPK vs APK</h5><ul><li><code>.xapk</code> = a zip containing multiple split APKs (base + config.armeabi-v7a + config.en + etc.)</li><li>Unzip outer first, then unzip the inner <code>base.apk</code> or <code>&lt;package&gt;.apk</code></li><li>Some apkpure downloads return truncated XAPK with missing EOCD signature — symptom of CDN rate-limiting; rotate IP and retry, OR use <code>7z x</code> which is more lenient than <code>unzip</code></li></ul><pre><code class="language-bash"># Standard unzip (works for clean APK)
-unzip -o &lt;package&gt;.apk -d extracted_&lt;package&gt;/
-
-# For truncated/repaired XAPK
-7z x -y &lt;package&gt;.apk -o&quot;extracted_&lt;package&gt;&quot;
-
-# For nested XAPK
-for inner in extracted_&lt;package&gt;/*.apk; do
-  mkdir -p &quot;extracted_&lt;package&gt;/$(basename &quot;$inner&quot; .apk)&quot;
-  unzip -o &quot;$inner&quot; -d &quot;extracted_&lt;package&gt;/$(basename &quot;$inner&quot; .apk)&quot;
-done</code></pre><hr><h4>Stage 2 — DEX decompilation (jadx)</h4><pre><code class="language-bash"># Install
-brew install jadx          # macOS
-# or
-wget https://github.com/skylot/jadx/releases/latest/download/jadx-1.5.x.zip
-
-# Decompile
-jadx -d decompiled_&lt;package&gt;/ &lt;package&gt;.apk
-
-# For XAPK that contains multiple APKs
-for inner in extracted_&lt;package&gt;/*.apk; do
-  jadx -d decompiled_&lt;package&gt;_$(basename &quot;$inner&quot; .apk)/ &quot;$inner&quot;
-done</code></pre><p>For a fast &quot;strings only&quot; pass without full decompilation:</p><pre><code class="language-bash">find extracted_&lt;package&gt; -name &quot;classes*.dex&quot; -exec strings -8 {} \; &gt; strings_&lt;package&gt;.txt</code></pre><hr><h4>Stage 3 — Secret grep (the 60-pattern catalog)</h4><pre><code class="language-bash"># URL grep — owned-domain references
-grep -oE &#x27;https?://[a-zA-Z0-9.-]+\.(target1|target2|target3)\.(com|io|net|in)[a-zA-Z0-9./_?=&amp;%-]*&#x27; strings_&lt;package&gt;.txt | sort -u
-
-# Internal IP / port URLs
-grep -oE &#x27;https?://(10\.|172\.(1[6-9]|2[0-9]|3[01])\.|192\.168\.|127\.)[0-9.]+(:[0-9]+)?[a-zA-Z0-9./_?=&amp;-]*&#x27; strings_&lt;package&gt;.txt
-
-# Cloud credentials
-grep -oE &#x27;AKIA[A-Z0-9]{16}&#x27;                            # AWS Access Key
-grep -oE &#x27;aws_secret_access_key[\s:=]+[A-Za-z0-9/+=]{40}&#x27; # AWS Secret
-grep -oE &#x27;AIza[A-Za-z0-9_-]{35}&#x27;                       # Google API key
-grep -oE &#x27;ya29\.[A-Za-z0-9_-]+&#x27;                        # Google OAuth refresh token
-grep -oE &#x27;gh[ps]_[A-Za-z0-9]{36}&#x27;                      # GitHub PAT
-grep -oE &#x27;glpat-[A-Za-z0-9_-]{20}&#x27;                     # GitLab PAT
-grep -oE &#x27;xox[pbar]-[A-Za-z0-9-]+&#x27;                     # Slack token
-grep -oE &#x27;sk-[A-Za-z0-9]{48}&#x27;                          # OpenAI API key
-grep -oE &#x27;sk-ant-[A-Za-z0-9_-]{90,}&#x27;                   # Anthropic API key
-grep -oE &#x27;AC[a-f0-9]{32}&#x27;                              # Twilio Account SID
-grep -oE &#x27;sk_live_[A-Za-z0-9]{24}&#x27;                     # Stripe live key
-grep -oE &#x27;pk_live_[A-Za-z0-9]{24}&#x27;                     # Stripe publishable
-grep -oE &#x27;mailgun-[A-Za-z0-9-]{40}&#x27;                    # Mailgun
-grep -oE &#x27;SG\.[A-Za-z0-9_-]{22}\.[A-Za-z0-9_-]{43}&#x27;    # SendGrid
-
-# JWT (any algorithm)
-grep -oE &#x27;eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*&#x27; strings_&lt;package&gt;.txt
-
-# Firebase
-grep -oE &#x27;&quot;(api_key|project_id|database_url|storage_bucket|client_id|mobilesdk_app_id|google_app_id|gcm_defaultSenderId)&quot;\s*:\s*&quot;[^&quot;]+&quot;&#x27; \
-  extracted_&lt;package&gt;/res/values/strings.xml \
-  extracted_&lt;package&gt;/google-services.json \
-  decompiled_&lt;package&gt;/resources/AndroidManifest.xml 2&gt;/dev/null
-
-# OAuth client secrets
-grep -oE &#x27;client_secret[&quot;\s:=]+[A-Za-z0-9_-]{24,}&#x27; strings_&lt;package&gt;.txt
-
-# Hardcoded passwords (heuristic — many false positives, manual review)
-grep -oE &#x27;&quot;password&quot;\s*:\s*&quot;[^&quot;]+&quot;|password\s*=\s*&quot;[^&quot;]+&quot;&#x27; decompiled_&lt;package&gt;/sources/**/*.java 2&gt;/dev/null</code></pre><h5>Real-world example finding (anonymized — from an authorized engagement)</h5><pre><code># Customer-facing APK shipped a hardcoded URL of this shape:
-https://api.&lt;client&gt;.example/&lt;path-token&gt;/&lt;resource-token&gt;?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.&lt;payload&gt;.&lt;sig&gt;
-
-# Decoded JWT payload: {&quot;sid&quot;:&lt;int&gt;,&quot;iat&quot;:&lt;unix-ts&gt;,&quot;exp&quot;:&lt;unix-ts&gt;}
-# Expired ~8 years earlier — but path tokens + 30 /v1/* endpoints still useful intel</code></pre><hr><h4>Stage 4 — Pinned certificate extraction</h4><pre><code class="language-bash"># Find .cer / .der / .pem files in assets/
-find extracted_&lt;package&gt;/assets -iname &quot;*.cer&quot; -o -iname &quot;*.der&quot; -o -iname &quot;*.pem&quot; -o -iname &quot;*.crt&quot; 2&gt;/dev/null
-
-# Or in network_security_config.xml
-find extracted_&lt;package&gt; -name &quot;network_security_config.xml&quot; -exec cat {} \;
-
-# For each cert, extract subject + SAN (might reveal new internal API hosts)
-for cert in $(find extracted_&lt;package&gt;/assets -iname &quot;*.cer&quot;); do
-  echo &quot;=== $cert ===&quot;
-  openssl x509 -in &quot;$cert&quot; -noout -subject -issuer -dates 2&gt;/dev/null
-  openssl x509 -in &quot;$cert&quot; -noout -text 2&gt;/dev/null | grep -E &#x27;Subject:|DNS:|Issuer:|Validity&#x27;
-done</code></pre><h5>Real-world example</h5><p>A customer-facing APK from an authorized engagement contained <code>assets/api_&lt;service&gt;_&lt;domain&gt;_com.cer</code> — revealed the existence of an <code>api.&lt;service&gt;.&lt;domain&gt;.example</code> asset that had NOT surfaced in passive recon.</p><hr><h4>Stage 5 — Exported component enumeration</h4><p>AndroidManifest.xml lists components. Exported ones (especially with <code>android:exported=&quot;true&quot;</code> or implicit-export via intent-filter) can be triggered by other apps — potential intent-injection attack surface.</p><pre><code class="language-bash"># Decode binary AndroidManifest if needed
-apktool d &lt;package&gt;.apk -o decoded_&lt;package&gt;/    # apktool decodes binary manifest
-
-# Or read directly from jadx output
-cat decompiled_&lt;package&gt;/resources/AndroidManifest.xml | grep -E &#x27;&lt;(activity|service|receiver|provider)&#x27; | head -50
-
-# Filter exported
-grep -E &#x27;android:exported=&quot;true&quot;&#x27; decompiled_&lt;package&gt;/resources/AndroidManifest.xml</code></pre><p>For each exported component, check:</p><ul><li>Does it accept extras that flow into a WebView (intent → WebView → XSS / file://)</li><li>Does it accept URI extras (potential SSRF via deep link)</li><li>Does it pass extras to other Activities (intent redirection)</li></ul><hr><h4>Stage 6 — Firebase / cloud-service config inspection</h4><pre><code class="language-bash"># google-services.json — full Firebase config
-find extracted_&lt;package&gt; -name &quot;google-services.json&quot; -exec cat {} \; | python3 -m json.tool
-
-# Look for:
-#   project_id   → can guess Firestore / RTDB URL: https://&lt;project_id&gt;.firebaseio.com/.json
-#   storage_bucket → can guess GCS bucket: gs://&lt;bucket&gt;
-#   web_api_key  → can use to enumerate Firebase tenant config
-
-# Test if Firestore is publicly readable
-curl -s &quot;https://firestore.googleapis.com/v1/projects/&lt;project_id&gt;/databases/(default)/documents/users&quot;
-
-# Test if Realtime DB is publicly readable
-curl -s &quot;https://&lt;project_id&gt;.firebaseio.com/.json&quot;
-
-# Test if Storage Bucket is publicly listable
-curl -s &quot;https://firebasestorage.googleapis.com/v0/b/&lt;bucket&gt;/o&quot;</code></pre><hr><h4>Stage 7 — Runtime instrumentation (Frida)</h4><p>For when static analysis isn&#x27;t enough — you want to dump tokens at runtime, bypass cert pinning, or trace API calls.</p><h5>Setup</h5><pre><code class="language-bash">pip install --break-system-packages frida-tools objection
-adb devices  # ensure device/emulator connected
-# Push frida-server to device (root required, or use rooted emulator like Genymotion / x86_64 AVD)</code></pre><h5>Cert-pinning bypass (universal)</h5><pre><code class="language-javascript">// frida-script-pinning-bypass.js
-Java.perform(function() {
-    // OkHttp
-    try {
-        var CertificatePinner = Java.use(&#x27;okhttp3.CertificatePinner&#x27;);
-        CertificatePinner.check.overload(&#x27;java.lang.String&#x27;, &#x27;java.util.List&#x27;).implementation = function() {
-            console.log(&#x27;[+] OkHttp pinning bypassed for: &#x27; + arguments[0]);
-            return;
-        };
-    } catch (e) {}
-    // HttpsURLConnection
-    try {
-        var TrustManagerImpl = Java.use(&#x27;com.android.org.conscrypt.TrustManagerImpl&#x27;);
-        TrustManagerImpl.verifyChain.implementation = function(chain) {
-            console.log(&#x27;[+] TrustManagerImpl verifyChain bypassed&#x27;);
-            return chain;
-        };
-    } catch (e) {}
-});</code></pre><pre><code class="language-bash">frida -U -l frida-script-pinning-bypass.js -f &lt;package_id&gt; --no-pause</code></pre><h5>Hook HTTP requests</h5><pre><code class="language-javascript">Java.perform(function() {
-    var OkHttpClient = Java.use(&#x27;okhttp3.OkHttpClient&#x27;);
-    var Request = Java.use(&#x27;okhttp3.Request&#x27;);
-    var Call = Java.use(&#x27;okhttp3.Call&#x27;);
-    
-    OkHttpClient.newCall.implementation = function(req) {
-        var url = req.url().toString();
-        var headers = req.headers().toString();
-        console.log(&#x27;[REQ] &#x27; + url);
-        console.log(&#x27;[HDRS] &#x27; + headers);
-        return this.newCall(req);
-    };
-});</code></pre><h5>Quick token extraction via objection</h5><pre><code class="language-bash">objection --gadget com.target.app explore
-# Inside:
-android hooking watch class_method &lt;class&gt;.&lt;method&gt; --dump-args --dump-return</code></pre><hr><h4>Stage 8 — Network traffic capture (via mitmproxy)</h4><p>For deeper API discovery once pinning is bypassed.</p><pre><code class="language-bash"># Run mitmproxy on host
-mitmproxy --listen-port 8080
-
-# Configure Android device proxy to host:8080
-# Install mitmproxy CA cert on device:
-#   - Pull from http://mitm.it on the device, or
-#   - Push to /system/etc/security/cacerts/ on rooted device
-
-# Use the Frida pinning bypass script while traffic flows through mitmproxy
-# All API calls visible in mitmproxy UI</code></pre><hr><h4>Decision tree — what to do with what you find</h4><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Finding</th><th scope="col" style="text-align:left">Next move</th></tr></thead><tbody><tr><td style="text-align:left">Active JWT (not expired)</td><td style="text-align:left">Test against the API host — does it grant access? Try sid manipulation</td></tr><tr><td style="text-align:left">Expired JWT</td><td style="text-align:left">Inspect path tokens / API endpoint structure — useful intel for post-VPN</td></tr><tr><td style="text-align:left">AWS access key</td><td style="text-align:left">Use <code>awscli</code> to test: <code>aws sts get-caller-identity</code> — many leaked keys still have permissions</td></tr><tr><td style="text-align:left">Firebase project<em>id + web</em>api_key</td><td style="text-align:left">Test public Firestore/RTDB/Storage read</td></tr><tr><td style="text-align:left">Google API key (AIza*)</td><td style="text-align:left">Test against <code>https://www.googleapis.com/customsearch/v1</code> etc. — see what API the key activates</td></tr><tr><td style="text-align:left">Hardcoded HTTP URLs (http://)</td><td style="text-align:left">Possible MITM via downgrade if cert pinning is missing</td></tr><tr><td style="text-align:left">Pinned cert for internal host</td><td style="text-align:left">New asset discovery — that host is real</td></tr><tr><td style="text-align:left">Exported Activity with WebView</td><td style="text-align:left">Test intent-injection → URL-loading abuse</td></tr><tr><td style="text-align:left">Stack-trace artifacts (Stack Overflow URLs)</td><td style="text-align:left">Identify the developer&#x27;s questions → infer architecture</td></tr><tr><td style="text-align:left">Hardcoded credentials</td><td style="text-align:left">Spray immediately (respect any caps from related skills)</td></tr></tbody></table></div><hr><h4>Anti-patterns</h4><ul><li><strong>Don&#x27;t grep only for &quot;password&quot;</strong> — most secrets have specific high-signal patterns (AKIA, AIza, eyJ, etc.). Generic word grep produces too much noise.</li><li><strong>Don&#x27;t skip XAPK split APKs</strong> — config.armeabi splits and config.&lt;lang&gt; splits sometimes contain different code paths.</li><li><strong>Don&#x27;t trust expired JWTs as &quot;dead intel&quot;</strong> — the path structure, endpoint list, and signing algorithm are still useful. The 8-year-expired-JWT example above shows this.</li><li><strong>Don&#x27;t reverse only the latest version</strong> — older APK versions (via APKMirror version history) sometimes have secrets removed in newer versions but still active server-side.</li><li><strong>Don&#x27;t ignore Firebase even if app looks &quot;simple&quot;</strong> — Firebase rules misconfigurations (public read on Firestore) are extremely common.</li><li><strong>Don&#x27;t run Frida on a production device</strong> — use rooted emulator or test device only.</li></ul><hr><h4>Tooling install (one-time)</h4><pre><code class="language-bash">brew install jadx p7zip
-pip install --break-system-packages frida-tools objection
-# Genymotion or AVD for rooted Android emulator</code></pre><p>For APK download convenience, can add a <code>download-apk</code> shell function:</p><pre><code class="language-bash">download-apk() {
-  local pkg=&quot;$1&quot;
-  curl -sk -L --max-time 60 &quot;https://d.apkpure.net/b/APK/$pkg?version=latest&quot; -o &quot;$pkg.apk&quot;
-  echo &quot;Downloaded $(wc -c &lt; &quot;$pkg.apk&quot;) bytes&quot;
-  file &quot;$pkg.apk&quot;
-}</code></pre><hr><h4>Bridge to neighboring skills</h4><ul><li><code>offensive-osint</code> — Play Store / APKMirror enum is part of broader OSINT</li><li><code>hunt-cloud-misconfig</code> — Firebase public-read is exactly this skill&#x27;s specialty post-discovery</li><li><code>hunt-api-misconfig</code> — JWT manipulation once you have the algorithm + sample token</li><li><code>evidence-hygiene</code> — extracted secrets need redaction before report inclusion</li><li><code>redteam-mindset</code> — APK reverse on day-1 of an engagement, not as an afterthought</li></ul><hr><h4>Real-world finding template (anonymized — authorized engagement)</h4><p><strong>Finding: Hardcoded JWT + 30+ Internal API Endpoints in a customer-facing APK</strong></p><ul><li>Subject: Hardcoded artifacts in legacy mobile build reveal internal API surface</li><li>Observations: Decompilation of <code>com.&lt;client&gt;.&lt;app&gt;</code> revealed embedded JWT (expired ~8 years earlier) and 30+ <code>/v1/*</code> endpoint paths against <code>api2.&lt;client&gt;.example</code> (internal-only externally)</li><li>Description: APK ships with developer build artifacts. Path tokens are security-by-obscurity; API endpoint inventory is reconnaissance-grade.</li><li>Impact: Post-VPN-foothold (via cred compromise), attacker has full API surface map without binary reverse. HS256 secret recovery (via SSRF/LFI) would yield arbitrary token forging.</li><li>Recommendation: rotate HS256 secret, migrate to RS256, remove hardcoded URLs from builds, audit all org APKs.</li><li>Evidence: extracted strings, decoded JWT, endpoint inventory</li></ul><hr><h4>Related Skills &amp; Chains</h4><ul><li><strong><code>cloud-iam-deep</code></strong> — APK secret extraction frequently yields live AWS/GCP/Azure credentials. Chain primitive: jadx string-grep produces AWS Access Key ID + Secret → <code>cloud-iam-deep</code> <code>aws sts get-caller-identity</code> → role/policy enumeration → IAM privilege-escalation path (one of 24 documented AWS escalation patterns) → cloud-plane takeover. Same flow applies to GCP service-account JSON and Azure shared-access-signature tokens extracted from APK resources.</li><li><strong><code>hunt-api-misconfig</code></strong> — APK endpoint inventory hands you the API surface for free; mass-assignment, JWT, and CORS bugs are typical. Chain primitive: APK reveals <code>/v1/users/me</code> and <code>/v1/admin/users</code> → <code>hunt-api-misconfig</code> mass-assignment probes (<code>{is_admin:true}</code>) against <code>/v1/users/me</code> → admin role escalation → access to <code>/v1/admin/users</code>.</li><li><strong><code>hunt-rce</code></strong> — Hardcoded JWT signing secrets (HS256) extracted from APK enable arbitrary token forging. Chain primitive: APK strings yield HS256 secret → forge admin token → access admin API → if API has eval/template/sink → <code>hunt-rce</code> to server. Also: exported components with intent-injection sinks can reach <code>Runtime.exec</code> if app is local-installed.</li><li><strong><code>offensive-osint</code></strong> — APK is one node in the broader org recon graph; pair with breach corpora and cert transparency. Chain primitive: APK reveals internal API hostname <code>api2.example.com</code> → <code>offensive-osint</code> certificate-transparency lookup → discover sibling subdomains → expanded attack surface.</li><li><strong><code>redteam-report-template</code></strong> — APK findings need clear &quot;what the binary leaks&quot; framing because client engineers often dismiss mobile-static findings as &quot;obfuscation problem.&quot; Chain primitive: validated finding (token/URL/secret extracted) → <code>triage-validation</code> 7-Question Gate (specifically: &quot;does this credential still authenticate today?&quot;) → <code>redteam-report-template</code> packaging with explicit binary version + extraction reproduction steps.</li></ul></div>
+<section class="panel skill-docs project-readme" aria-labelledby="project-readme-title">
+<header><div><p class="eyebrow">中文简介</p><h2 id="project-readme-title">了解这个项目</h2></div><a href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank" rel="noopener noreferrer">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>自动化获取和分析 Android 应用包，提取敏感信息</p></div>
 </section>
 
 <details class="panel source-panel" id="skill-source">

@@ -24,74 +24,18 @@
 <section class="detail-head">
 <h1>消融研究规划</h1>
 <p class="lede">系统设计消融研究以回答审稿人可能提出的问题</p>
-<div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>ARIS ⚔️ (Auto-Research-In-Sleep) — Lightweight Markdown-only skills for autonomous ML research: cross-model review loops, idea discovery, and experiment automation. No framework, no lock-in — works with Claude Code, Codex, OpenClaw, or any LLM agent.</p><a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/tree/ae2e4ae49d12ed8cce01f4927c43c7ade97271df" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
 
 <div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-ablation-planner-9a500e647d/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><a class="button button-outline" download href="../../downloads/github-ablation-planner-9a500e647d-ae2e4ae49d12.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/ae2e4ae49d12ed8cce01f4927c43c7ade97271df/skills/ablation-planner/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
-<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="wanshuiyin/Auto-claude-code-research-in-sleep" data-star-count="20352" data-chart-mode="detail">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="wanshuiyin/Auto-claude-code-research-in-sleep" data-star-count="20356" data-chart-mode="detail">
 <header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>2.0万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="wanshuiyin/Auto-claude-code-research-in-sleep GitHub 星标增长曲线">
 <defs><linearGradient id="star-area-1f4ebdd8" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
-<section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/ae2e4ae49d12ed8cce01f4927c43c7ade97271df/skills/ablation-planner/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
-<div class="skill-doc-body"><p>Systematically design ablation studies that answer the questions reviewers will ask. Codex leads the design (reviewer perspective), CC reviews feasibility and implements.</p><h4>Context: $ARGUMENTS</h4><h4>When to Use</h4><ul><li>Main results pass <code>/result-to-claim</code> with claim_supported = yes or partial</li><li>User explicitly requests ablation planning</li><li><code>/auto-review-loop</code> reviewer identifies missing ablations</li></ul><h4>Workflow</h4><h5>Step 1: Prepare Context</h5><p>CC reads available project files to build the full picture:</p><ul><li>Method description and components (from <code>idea-stage/docs/research_contract.md</code>, legacy <code>docs/research_contract.md</code>, or project CLAUDE.md)</li><li>Current experiment results (from EXPERIMENT<em>LOG.md, EXPERIMENT</em>TRACKER.md, or W&amp;B)</li><li>Confirmed and intended claims (from result-to-claim output or project notes)</li><li>Available compute resources (from CLAUDE.md server config, if present)</li></ul><h5>Step 2: Codex Designs Ablations</h5><pre><code>mcp__codex__codex:
-  model: gpt-6-astra
-  config: {&quot;model_reasoning_effort&quot;: &quot;xhigh&quot;}
-  prompt: |
-    You are a rigorous ML reviewer planning ablation studies.
-    Given this method and results, design ablations that:
-
-    1. Isolate the contribution of each novel component
-    2. Answer questions reviewers will definitely ask
-    3. Test sensitivity to key hyperparameters
-    4. Compare against natural alternative design choices
-
-    Method: [description from project files]
-    Components: [list of removable/replaceable components]
-    Current results: [key metrics from experiments]
-    Claims: [what we claim and current evidence]
-
-    For each ablation, specify:
-    - name: what to change (e.g., &quot;remove module X&quot;, &quot;replace Y with Z&quot;)
-    - what_it_tests: the specific question this answers
-    - expected_if_component_matters: what we predict if the component is important
-    - priority: 1 (must-run) to 5 (nice-to-have)
-
-    Also provide:
-    - coverage_assessment: what reviewer questions these ablations answer
-    - unnecessary_ablations: experiments that seem useful but won&#x27;t add insight
-    - suggested_order: run order optimized for maximum early information
-    - estimated_compute: total GPU-hours estimate</code></pre><h5>Step 3: Parse Ablation Plan</h5><p>Normalize Codex response into structured format:</p><pre><code class="language-markdown">## Ablation Plan
-
-### Component Ablations (highest priority)
-| # | Name | What It Tests | Expected If Matters | Priority |
-|---|------|---------------|---------------------|----------|
-| 1 | remove module X | contribution of X | performance drops on metric Y | 1 |
-| 2 | replace X with simpler Z | value of learned vs fixed | drops, especially on dataset A | 2 |
-
-### Hyperparameter Sensitivity
-| # | Parameter | Values to Test | What It Tests | Priority |
-|---|-----------|---------------|---------------|----------|
-| 3 | lambda | [0.01, 0.1, 1.0] | sensitivity to regularization | 3 |
-
-### Design Choice Comparisons
-| # | Name | What It Tests | Priority |
-|---|------|---------------|----------|
-| 4 | joint vs separate matching | whether joint adds value | 4 |
-
-### Coverage Assessment
-[What reviewer questions these ablations answer]
-
-### Unnecessary Ablations
-[Experiments that seem useful but won&#x27;t add insight — skip these]
-
-### Run Order
-[Optimized for maximum early information]
-
-### Estimated Compute
-[Total GPU-hours]</code></pre><h5>Step 4: CC Reviews Feasibility</h5><p>Before running anything, CC checks:</p><ul><li>Compute budget: can we afford all ablations with available GPUs?</li><li>Code changes: which ablations need code modifications vs config-only changes?</li><li>Dependencies: which ablations can run in parallel?</li><li>Cuts: if budget is tight, propose removing lower-priority ablations and ask Codex to confirm</li></ul><h5>Step 5: Implement and Run</h5><ol><li>Create configs/scripts for each ablation (config-only changes first)</li><li>Smoke test each ablation before full run</li><li>Run in suggested order, using descriptive names (e.g., <code>ablation-no-module-X</code>)</li><li>Track results in EXPERIMENT_LOG.md</li><li>After all ablations complete → update findings.md with insights</li></ol><h4>Rules</h4><ul><li><strong>Codex leads the design. CC does not pre-filter or bias the ablation list</strong> before Codex sees it. Codex thinks like a reviewer; CC thinks like an engineer.</li><li>Every ablation must have a clear <code>what_it_tests</code> and <code>expected_if_component_matters</code>. No &quot;just try it&quot; experiments.</li><li>Config-only ablations take priority over those needing code changes (faster, less error-prone).</li><li>If total compute exceeds budget, CC proposes cuts and asks Codex to re-prioritize — don&#x27;t silently drop ablations.</li><li>Component ablations (remove/replace) take priority over hyperparameter sweeps.</li><li>Do not generate ablations for components identical to the baseline (no-op ablations).</li><li>Record all ablation results in EXPERIMENT_LOG.md, including negative results (component removal had no effect = important finding).</li></ul></div>
+<section class="panel skill-docs project-readme" aria-labelledby="project-readme-title">
+<header><div><p class="eyebrow">中文简介</p><h2 id="project-readme-title">了解这个项目</h2></div><a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep" target="_blank" rel="noopener noreferrer">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>系统设计消融研究以回答审稿人可能提出的问题</p></div>
 </section>
 
 <details class="panel source-panel" id="skill-source">

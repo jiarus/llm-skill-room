@@ -24,35 +24,18 @@
 <section class="detail-head">
 <h1>KrillinAI 命令行工具</h1>
 <p class="lede">用于构建和操作KrillinAI的命令行接口，支持多种命令和输出解析</p>
-<div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>Formerly KrillinAI, VideoTranslation and Dubbing Tool for 120+ Languages. Open-source AI workspace for creators, powered by Codex. Video downloader, video translation, create videos, images, audios, and edits with Agents in one place. For your Social Media like YouTube, TikTok, Instagram, etc.</p><a href="https://github.com/krillinai/OpenCreator" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
 
 <div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-krillinai-cli-07b6f9a2e7/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/krillinai/OpenCreator/blob/master/skills/krillinai-cli/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
-<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="krillinai/OpenCreator" data-star-count="14658" data-chart-mode="detail">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="krillinai/OpenCreator" data-star-count="14659" data-chart-mode="detail">
 <header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1.5万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="krillinai/OpenCreator GitHub 星标增长曲线">
 <defs><linearGradient id="star-area-c7f1fe7b" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
-<section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/krillinai/OpenCreator/blob/master/skills/krillinai-cli/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
-<div class="skill-doc-body"><p>Use this as the top-level routing skill for KrillinAI command-line work.</p><h4>Build And Locate The Binary</h4><p>Build both KrillinAI binaries through the repository script:</p><pre><code class="language-bash">pnpm krillinai:build</code></pre><p>For the current machine, locate the CLI without assuming a platform or architecture:</p><pre><code class="language-bash">TARGET=&quot;$(node -p &quot;process.platform + &#x27;-&#x27; + process.arch&quot;)&quot;
-SUFFIX=&quot;$(node -p &quot;process.platform === &#x27;win32&#x27; ? &#x27;.exe&#x27; : &#x27;&#x27;&quot;)&quot;
-KRILLINAI_CLI=&quot;$PWD/.runtime/build/krillinai/$TARGET/bin/krillinai-cli$SUFFIX&quot;
-test -f &quot;$KRILLINAI_CLI&quot;</code></pre><p>The CLI loads <code>config/config.toml</code> relative to its process working directory. For real runs from a source checkout, use <code>runtime/krillinai</code> as the process working directory and create its ignored <code>config/config.toml</code> from <code>config/config-example.toml</code> without overwriting an existing file. A release archive should be run from its unpacked package root.</p><p>For build layout, configuration, JSON, manifest, output, and error details, read:</p><pre><code class="language-text">skills/krillinai-cli/references/cli-contract.md</code></pre><h4>Choose The Command</h4><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">User intent</th><th scope="col" style="text-align:left">Command / skill</th></tr></thead><tbody><tr><td style="text-align:left">Generate source, target, bilingual, and short vertical subtitles</td><td style="text-align:left"><code>subtitle</code>; use <code>krillinai-subtitle</code></td></tr><tr><td style="text-align:left">Generate target-language dubbing from subtitles</td><td style="text-align:left"><code>tts</code>; use <code>krillinai-tts</code></td></tr><tr><td style="text-align:left">Create landscape videos</td><td style="text-align:left"><code>render-horizontal</code>; use <code>krillinai-render-horizontal</code></td></tr><tr><td style="text-align:left">Create portrait/short-form videos</td><td style="text-align:left"><code>render-vertical</code>; use <code>krillinai-render-vertical</code></td></tr><tr><td style="text-align:left">Generate a cover from a complete image prompt</td><td style="text-align:left"><code>cover</code>; use <code>krillinai-cover</code></td></tr><tr><td style="text-align:left">Generate speech from plain text</td><td style="text-align:left"><code>speech</code></td></tr><tr><td style="text-align:left">List provider voice codes for Aliyun, OpenAI, or MiniMax</td><td style="text-align:left"><code>voices</code></td></tr><tr><td style="text-align:left">Validate a requested multi-stage output plan</td><td style="text-align:left"><code>pipeline --dry-run</code>; use <code>krillinai-pipeline</code></td></tr></tbody></table></div><p><code>pipeline</code> only validates plans in dry-run mode; non-dry-run execution returns <code>unsupported_command</code>. <code>status</code> is reserved and unsupported.</p><h4>Operating Rules For Agents</h4><ul><li>Use a dedicated <code>--workdir</code>; do not scatter outputs in the repo root.</li><li>Use <code>--dry-run</code> for command-shape validation before external calls.</li><li>Parse stdout as JSON lines. The terminal response is the object containing <code>ok</code>; OpenCreator mode may emit progress frames first.</li><li>Treat <code>krillinai_manifest.json</code> and actual output files as the source of truth after a real stage.</li><li>Reuse manifest outputs for later stages instead of guessing filenames.</li><li>If a command fails, classify by <code>error.kind</code>: <code>usage</code>, <code>retryable</code>, <code>dependency</code>, or <code>internal</code>.</li><li>Avoid rerunning expensive stages if the manifest already has valid upstream outputs.</li><li>Do not claim that <code>cover</code> consumed a reference image: the current CLI accepts a complete text prompt and size only.</li><li>Do not request an Edge TTS voice catalog: <code>voices</code> currently supports <code>aliyun</code>, <code>openai</code>, and <code>minimax</code>.</li></ul><h4>Minimal Workflow</h4><pre><code class="language-bash">REPO_ROOT=&quot;$PWD&quot;
-WORKDIR=&quot;$REPO_ROOT/tasks/demo&quot;
-mkdir -p &quot;$WORKDIR&quot;
-
-(cd &quot;$REPO_ROOT/runtime/krillinai&quot; &amp;&amp; &quot;$KRILLINAI_CLI&quot; subtitle \
-  &quot;https://www.youtube.com/watch?v=VIDEO_ID&quot; \
-  --origin-lang en \
-  --target-lang zh_cn \
-  --workdir &quot;$WORKDIR&quot; \
-  --caption-source any \
-  --prepare-video)
-
-(cd &quot;$REPO_ROOT/runtime/krillinai&quot; &amp;&amp; &quot;$KRILLINAI_CLI&quot; render-vertical \
-  --workdir &quot;$WORKDIR&quot;)</code></pre></div>
+<section class="panel skill-docs project-readme" aria-labelledby="project-readme-title">
+<header><div><p class="eyebrow">中文简介</p><h2 id="project-readme-title">了解这个项目</h2></div><a href="https://github.com/krillinai/OpenCreator" target="_blank" rel="noopener noreferrer">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>用于构建和操作KrillinAI的命令行接口，支持多种命令和输出解析</p></div>
 </section>
 
 <details class="panel source-panel" id="skill-source">
