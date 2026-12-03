@@ -1486,7 +1486,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "渗透测试流程技能",
+      "summary_zh": "提供7阶段渗透测试流程，从被动侦察到利用和报告",
+      "summary_fingerprint": "516a7c74aa1f0f99f32090257d8d4fbcd58ce2831b38a0c6f4508e8ce2325ce0"
     },
     "uphiago/recon-skills::meta/recon-playbook": {
       "fingerprint": "fe866cc76ed168cca95ef128b2d035f83c096ed4fdeebd27c6099af0af079b0b",
@@ -1495,7 +1498,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "外部Web侦察剧本",
+      "summary_zh": "用于外部Web和API安全评估，生成优先级映射和安全假设",
+      "summary_fingerprint": "6b7a675efa00feb825f4f368dcb8411f91e1be98dbc6932786831fdc59470d8e"
     },
     "uphiago/recon-skills::meta/sector-recon-methodology": {
       "fingerprint": "4bedfa797581615ea3ab6670226638cd3f39c867b622732a1d36abbbd2aa5028",
@@ -1507,7 +1513,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "行业领域侦察方法技能",
+      "summary_zh": "选择高漏洞率行业领域，编译目标列表，批量侦察",
+      "summary_fingerprint": "9cb66c171b747ed52e70e7a7d07ab8864f4e89d8113c111ecf568c19909e3c5b"
     },
     "uphiago/recon-skills::recon/401-403-bypass": {
       "fingerprint": "906857d9fd0b06d714ae273b8998e8e34cdf5a5b881478a90d2a1d982f3bc7f0",
@@ -1518,7 +1527,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "HTTP 401/403 跳过技巧",
+      "summary_zh": "用于绕过受保护的 HTTP 路由返回 401 或 403 状态码的技巧",
+      "summary_fingerprint": "cb7759c4808d65d0166fe498ff87aa2bbe9ff8af842d91566e533e43e0ef9b4e"
     },
     "uphiago/recon-skills::recon/api-noauth-hunt": {
       "fingerprint": "c834bb437cae8b685cc495c823ac7a0e99047d5c5f37ee932ccfdaa1cfa6d732",
@@ -1527,7 +1539,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "API 无鉴权验证",
+      "summary_zh": "识别可能无需鉴权即可访问的API操作",
+      "summary_fingerprint": "1ee7f10616f10acd7487814f1995103d1afb0227e2095e06947edaf0fe29192c"
     },
     "uphiago/recon-skills::recon/asn-infrastructure-mapping": {
       "fingerprint": "99853976bf74513e9107ee78d2f046d74c7162de66cc2444b4244886582147a0",
@@ -1536,7 +1551,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "ASN基础设施映射",
+      "summary_zh": "通过ASN、CIDR、TLD扩展和反向DNS映射组织的IP基础设施",
+      "summary_fingerprint": "b2141df4f1de85f81e114e6d4282bb65a2fc632c1d1a55795ec2c723b2d5d099"
     },
     "uphiago/recon-skills::recon/cms-detection": {
       "fingerprint": "98512210b1b98198ce1cba60e3405777024d88424e2c2462a03a5c9cb005324d",
@@ -1545,7 +1563,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "CMS检测",
+      "summary_zh": "识别网站的内容管理系统、框架和服务器技术栈",
+      "summary_fingerprint": "7c5fce2be87965a3f92a76b27af0a072bd511d66f6bffa4efcd3ddbc7991a530"
     },
     "uphiago/recon-skills::recon/cors-credential-wordpress": {
       "fingerprint": "c6c762f241ea714945046874d0fbc9a0e7ba7380c225e00508bfd28a7ddd7ded",
@@ -1554,7 +1575,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "WordPress CORS漏洞检测",
+      "summary_zh": "检测和利用WordPress REST API的CORS漏洞，可能导致数据泄露",
+      "summary_fingerprint": "9d7bd70b792fd1d417bc1a71858d1e24cc2a20e7e3dd079b83a66a45c353670d"
     },
     "uphiago/recon-skills::recon/deep-invade": {
       "fingerprint": "578efb87ee6fba4a468f6c3a680e6dacc21c5562e6765259b26e7b02033adf8c",
@@ -1567,7 +1591,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "深度入侵技能",
+      "summary_zh": "用于WordPress深度渗透测试，包括SSRF、插件CVE、JS挖矿、端口扫描等",
+      "summary_fingerprint": "e8bce65e3d7b51f07fa10003b0944542973c9858af9d31d278f16f26d672c212"
     },
     "uphiago/recon-skills::recon/email-security": {
       "fingerprint": "c888f76ffbf4c3b21e14927646330405ce33493017915af40693997002c26493",
@@ -1575,7 +1602,10 @@
       "details_zh_chunks": [
         "",
         ""
-      ]
+      ],
+      "title_zh": "电子邮件安全检查",
+      "summary_zh": "检查DMARC、SPF、DKIM配置，检测电子邮件欺骗风险",
+      "summary_fingerprint": "b1613275940e6a86cf8eb41a2efda4cf54dc445d40db31e2f0181fcb5f094bc3"
     },
     "uphiago/recon-skills::recon/error-log-mining": {
       "fingerprint": "7306df4f661b86d82c2e13e2f21530e5a8459248f1681d42b65bfab90867cb4f",
@@ -1586,7 +1616,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "错误日志挖掘技能",
+      "summary_zh": "发现和分析暴露的PHP错误日志文件，提取服务器路径、数据库错误、SQL片段等信息",
+      "summary_fingerprint": "19cb575075550b3af4cbc07efd47ad8572ba2596bb665a775ae6da3114d1bd3b"
     },
     "uphiago/recon-skills::recon/exchange-owa-attack": {
       "fingerprint": "242ba36a920a803b57831a4e92e8e81558020b01110f332623e8536a4b7f0528",
@@ -1596,7 +1629,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "Exchange/OWA 攻击技能",
+      "summary_zh": "用于检测和指纹 Exchange/OWA 服务器，包括版本、端点和 NTLM 身份验证",
+      "summary_fingerprint": "905eec0f495dd2396882246840d301fa8ecae5f3166bdf8b7f1ea36c673e03fb"
     },
     "uphiago/recon-skills::recon/flask-werkzeug-attack": {
       "fingerprint": "fe4899023ac78c777d9aecc7f838bc13daa3d58785aa36e52b2b8a503444ac5b",
@@ -1606,7 +1642,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "Flask/Werkzeug调试器漏洞利用",
+      "summary_zh": "利用Flask/Werkzeug调试器暴露的信息，获取服务器路径、SECRET和代码执行权限",
+      "summary_fingerprint": "c26f12541ac89a775399b124c52fdae54ba4290673a9877107077639908409c0"
     },
     "uphiago/recon-skills::recon/github-secret-hunting": {
       "fingerprint": "5c16222bcfc86d5d87af3d00734be1c11301a4c89d35cf68af6be3776bda4aed",
@@ -1615,7 +1654,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "GitHub 密钥搜索",
+      "summary_zh": "在 GitHub 公共仓库中搜索泄露的 API 密钥、令牌和凭据",
+      "summary_fingerprint": "e9e9c092813c56235dac84d4f6bb951d376bfd2452ba76a580246d5bf7583b8a"
     },
     "uphiago/recon-skills::recon/gitlab-public-recon": {
       "fingerprint": "eacc832308ca2e7929f2f2cadc2b8f86aa0637b8a262c53f09f905dead22904f",
@@ -1625,7 +1667,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "GitLab 公共重构技能",
+      "summary_zh": "枚举公共GitLab仓库以提取源代码、凭证和内部IP等信息",
+      "summary_fingerprint": "5cdb7d319a9f9155f1a72a07001a47a30f92de42e40af2997d0f14a24d462793"
     },
     "uphiago/recon-skills::recon/hardcoded-credential-hunt": {
       "fingerprint": "c5c68ee82bf3da33feafbb58109d2049ea288758eb0dee4f329063ecd47e9559",
@@ -1634,7 +1679,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "硬编码凭证检测",
+      "summary_zh": "检测HTML表单、JavaScript和API响应中的硬编码密码",
+      "summary_fingerprint": "8457185b6b0b5fe4c2e2ec50a4b0d42fffb9ff79b9ed162d990f35001088511c"
     },
     "uphiago/recon-skills::recon/http2-header-impersonation": {
       "fingerprint": "1b54265db945d82ce65bad96c36660bda34b6c27a3908fd0d7b4001b7c02c9c0",
