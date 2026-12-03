@@ -168,6 +168,10 @@ def upstream_zip_url(skill):
     return f"https://github.com/{repo}/archive/{quote(ref, safe='')}.zip" if repo and ref else ""
 
 
+def usable_mirror(skill):
+    return bool(skill.get("archive") and (skill.get("path") or skill.get("bundle_schema") == 2))
+
+
 def skill_folder_url(skill):
     repo = skill.get("repo", "")
     ref = skill.get("commit") or skill.get("ref") or skill.get("default_branch")
@@ -204,7 +208,7 @@ def skill_share_links(skill):
 def skill_copy_button(skill, class_name="button button-primary"):
     site_url = f"{PUBLIC_SITE_URL}skills/{skill['id']}/"
     return ai_copy_button(site_url, "安装", class_name,
-                          package=f"{PUBLIC_SITE_URL}downloads/{quote(skill['archive'])}" if skill.get("archive") else "",
+                          package=f"{PUBLIC_SITE_URL}downloads/{quote(skill['archive'])}" if usable_mirror(skill) else "",
                           folder=skill_folder_url(skill), path=skill.get("path", ""),
                           source_archive=upstream_zip_url(skill))
 
@@ -760,14 +764,14 @@ def imported_detail(skill, siblings=()):
     url = escape(skill["url"], quote=True)
     download = ""
     verification = ""
-    if skill.get("archive"):
+    if usable_mirror(skill):
         download = f'<a class="button button-outline" download href="../../downloads/{skill["archive"]}">下载技能包</a>'
         verification = f'<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 {skill["checksum"]}</code></details>'
     elif upstream_zip_url(skill):
         download = f'<a class="button button-outline" href="{escape(upstream_zip_url(skill), quote=True)}" target="_blank" rel="noopener noreferrer">下载完整仓库 ZIP</a>'
     share_links = skill_share_links(skill)
     source_filter = f'../../catalog/?repo={quote(skill["repo"].lower(), safe="")}'
-    reason = '<p>请保留技能目录中的全部脚本、资料和素材。</p>' if not skill.get("archive") else ""
+    reason = '<p>请保留技能目录中的全部脚本、资料和素材。</p>' if not usable_mirror(skill) else ""
     chart = star_chart(skill["repo"], skill.get("stars"), "detail")
     others = sorted((item for item in siblings if item["id"] != skill["id"]), key=lambda item: item["name"].casefold())
     related = ""
