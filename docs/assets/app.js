@@ -515,8 +515,23 @@ function showCopyToast(message) {
   copyToastTimer = setTimeout(() => { toast.hidden = true; }, 3600);
 }
 
-function skillInstallPrompt(url) {
-  return `请读取这个技能，并在当前平台安装或启用；如果无法安装，请直接按技能说明在本对话中使用。接下来我会提供具体任务。\n${url}`;
+function skillInstallPrompt(button) {
+  const page = button.dataset.copySkillUrl || "";
+  const archive = button.dataset.packageUrl || "";
+  const sourceArchive = button.dataset.sourceArchiveUrl || "";
+  const folder = button.dataset.skillFolderUrl || "";
+  const path = button.dataset.skillPath || "";
+  const locations = [
+    `技能页面或来源：${page}`,
+    archive && `本站技能包：${archive}`,
+    sourceArchive && `作者仓库完整 ZIP：${sourceArchive}`,
+    path && `ZIP 内的技能目录：${path}`,
+    folder && `作者的技能目录：${folder}`,
+  ].filter(Boolean).join("\n");
+  const sourceNote = archive
+    ? "可用本站技能包；若引用了包外文件，再从作者仓库完整 ZIP 补齐。"
+    : "从作者仓库完整 ZIP 提取指定技能目录及其依赖。";
+  return `请安装并使用完整技能，保留 SKILL.md、脚本、参考资料、模板和素材的相对路径，不要只读取 SKILL.md。${sourceNote}若当前平台无法安装，请告诉我如何上传完整 ZIP。\n${locations}`;
 }
 
 document.addEventListener("click", async (event) => {
@@ -527,7 +542,7 @@ document.addEventListener("click", async (event) => {
   const status = button.closest("dialog")?.querySelector("[data-copy-status]")
     || document.querySelector("#copy-status");
   const original = button.textContent;
-  const copyText = button.dataset.copyText || skillInstallPrompt(button.dataset.copySkillUrl || "");
+  const copyText = button.dataset.copyText || skillInstallPrompt(button);
   let copied = false;
   try {
     await navigator.clipboard.writeText(copyText);
@@ -822,3 +837,4 @@ if (starHistoryCharts.length) {
     starHistoryCharts.forEach(loadStarHistory);
   }
 }
+

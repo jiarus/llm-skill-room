@@ -235,14 +235,10 @@ def source_url(repo, commit, folder):
 
 def archive_files(entries, folder):
     if not folder:
-        allowed = {"scripts", "references", "assets", "examples", "templates"}
-        names = []
-        for name in entries:
-            first, sep, _ = name.partition("/")
-            if (sep and first in allowed or not sep and
-                    (first in {"SKILL.md", "README.md"} or first.lower() in LICENSE_FILES | NOTICE_FILES)):
-                names.append(name)
-        return names
+        # Root skills may reference any repository folder, not only conventional
+        # scripts/references/assets names. Mirror the whole repository or fall
+        # back to the author's archive when the mirror limit is exceeded.
+        return list(entries)
     prefix = f"{folder}/"
     return [name for name in entries if name.startswith(prefix)]
 
@@ -275,6 +271,16 @@ def mirror_bytes(archive, entries, folder, name, included, source):
     return output.getvalue()
 
 
+def has_unmirrorable_entries(archive, folder):
+    prefix = f"{folder}/" if folder else ""
+    for entry in archive.infolist():
+        _, sep, path = entry.filename.partition("/")
+        if (sep and not entry.is_dir() and path.startswith(prefix)
+                and (not safe_entry(path) or stat.S_IFMT(entry.external_attr >> 16) not in {0, stat.S_IFREG})):
+            return True
+    return False
+
+
 def import_source(url, previous, existing, curated, budget):
     url, repo, suffix = parse_source(url)
     data = repository(repo)
@@ -284,6 +290,8 @@ def import_source(url, previous, existing, curated, budget):
     if (commit == previous.get("commit")
             and set(previous["ids"]) <= (existing.keys() | curated.keys())
             and all(existing[skill_id].get("details") or existing[skill_id].get("archive")
+                    for skill_id in previous["ids"] if skill_id in existing)
+            and all(existing[skill_id].get("path") or existing[skill_id].get("bundle_schema") == 2
                     for skill_id in previous["ids"] if skill_id in existing)
             and all(not existing[skill_id].get("repo_readme_zh")
                     or (existing[skill_id].get("repo_readme_local")
@@ -348,17 +356,22 @@ def import_source(url, previous, existing, curated, budget):
                 "repo_readme_zh": readme_path if readme_intro else "",
                 "repo_readme_local": readme_local,
                 "details": skill_body(content),
+                "bundle_schema": 2,
+                "skill_file_count": len(archive_files(entries, folder)),
             }
             if license_name:
-                package = mirror_bytes(archive, entries, folder, name, included, url_at_commit)
+                # Skipping unsafe names or flattening symlinks would break the skill.
+                package = None if has_unmirrorable_entries(archive, folder) else mirror_bytes(
+                    archive, entries, folder, name, included, url_at_commit
+                )
                 if package:
                     filename = f"{slug}-{commit[:12]}.zip"
                     packages[filename] = package
                     item["archive"] = filename
                 else:
-                    item["link_reason"] = "这个技能包的文件结构或大小超出镜像范围。"
+                    item["link_reason"] = "文件较多或包含特殊链接，请下载作者仓库的完整 ZIP。"
             else:
-                item["link_reason"] = "这里提供源地址，许可条款以作者原仓库为准。"
+                item["link_reason"] = "下载作者仓库的完整 ZIP，保留技能目录中的全部文件。"
             items[slug] = item
             matched.append(slug)
     if not matched:
