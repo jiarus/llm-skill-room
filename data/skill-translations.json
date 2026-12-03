@@ -294,7 +294,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "最近30天研究工具",
+      "summary_zh": "帮助用户研究最近30天的各种话题和信息",
+      "summary_fingerprint": "d52eedb933a88d7f32796c2c7ad36fb3f18a7ed30fecd34862ca02a5ef89bcb2"
     },
     "cathrynlavery/diagram-design::skills/diagram-design": {
       "fingerprint": "c9197dc651983fa26a5456f9eeab7c4b21eef500956d877845150b7ceae052aa",
@@ -505,9 +508,10 @@
       "summary_fingerprint": "1fd97f6573329024ebae304974ab851af4286f560783fad33993eaede348d050"
     },
     "volcengine/openviking::agent-plugins/skills/openviking-memory": {
-      "fingerprint": "f700514b6bfed9e669193f0bcd0cf11025e2ec5b7d8b648cfa5f261dfcdec4c2",
-      "details_fingerprint": "6043a7f386b807411b67b5db2914e2ea75c96448f0ffeb0b2d55719a8374dc36",
+      "fingerprint": "ae33031a3372152f199bbf345c34437196c8ff94ed9774467929a5680cb998c0",
+      "details_fingerprint": "4a07f9da4abc1886d2d03e18993366ef0ed726d8f34cf79c7e80599395ad91b1",
       "details_zh_chunks": [
+        "",
         "",
         ""
       ]
@@ -1401,7 +1405,10 @@
       "details_zh_chunks": [
         "",
         ""
-      ]
+      ],
+      "title_zh": "跨攻击链",
+      "summary_zh": "用于两个或多个已验证的发现可能组合成更高影响的授权攻击路径",
+      "summary_fingerprint": "064ddb129efd99f2129fbac4c792603def7f46e592f9af2ddd459435ab3f3fd5"
     },
     "uphiago/recon-skills::chains/wordpress-full-compromise": {
       "fingerprint": "4d44c5da44a88466f3a02968c89cac32b568fab6f417c3760b6311cd77411650",
@@ -1409,7 +1416,10 @@
       "details_zh_chunks": [
         "",
         ""
-      ]
+      ],
+      "title_zh": "WordPress漏洞路径分析",
+      "summary_zh": "分析WordPress漏洞是否可组合成控制管理员或服务器的路径",
+      "summary_fingerprint": "ca973822d0370d037e0ab6749b868b514e5e4d57fb41ac1a720c22a25d74a1dd"
     },
     "uphiago/recon-skills::infra/docker-privesc": {
       "fingerprint": "797590edc6324da999b990654e3044030d27adb79b06ed931915d3959fb141d3",
@@ -1418,7 +1428,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "Docker 权限提升技能",
+      "summary_zh": "利用5种技术从Docker容器逃逸到主机根目录",
+      "summary_fingerprint": "b557d5e81ef160d3a234ee997f6fead3b2e7c11b6ae23f153a82d7620cf11bb9"
     },
     "uphiago/recon-skills::meta/attack-patterns-reference": {
       "fingerprint": "aec20978cdd8efb236a8dde4ffcc97a9bd8e41462e8926a66374478c133c2b52",
@@ -1426,7 +1439,10 @@
       "details_zh_chunks": [
         "",
         ""
-      ]
+      ],
+      "title_zh": "攻击模式参考",
+      "summary_zh": "用于分类已验证的Web或WordPress行为并选择相关验证技能",
+      "summary_fingerprint": "4b61d3314e8950bb277e2f34bfa5d530383e92d4f3c1c49a511f204e6fa7b9b7"
     },
     "uphiago/recon-skills::meta/cross-wave-delta-analysis": {
       "fingerprint": "943b475ba60663880f2456eb7da9fd11dfca6478823f2e846bd5034a96606e24",
@@ -1434,7 +1450,10 @@
       "details_zh_chunks": [
         "",
         ""
-      ]
+      ],
+      "title_zh": "交叉波delta分析技能",
+      "summary_zh": "比较重构波以发现新、回归、持续的漏洞",
+      "summary_fingerprint": "d0d01391809bbc6156e693dfae802cec70f86f68e4a790563fd6fd9a88bcad84"
     },
     "uphiago/recon-skills::meta/evasion-stack-guide": {
       "fingerprint": "c8ede2145383ecf6ae9963fce2ac8514ab80cacf6f1216362ddbe9e8dd6af7ff",
@@ -1442,7 +1461,10 @@
       "details_zh_chunks": [
         "",
         ""
-      ]
+      ],
+      "title_zh": "绕过检测指南",
+      "summary_zh": "帮助选择合适的浏览器、TLS、HTTP/2或行为模拟层来绕过被阻止的探测",
+      "summary_fingerprint": "f48201be0321aec922eaf0d46e2ad3588fd81b82ddc8bf9663e04e867addeb7a"
     },
     "uphiago/recon-skills::meta/google-dorks-catalog": {
       "fingerprint": "e609f1880c603186dca9b2c3eabeb643ffc41eafc1e1634bec80081b97ce2d92",
@@ -1450,7 +1472,10 @@
       "details_zh_chunks": [
         "",
         ""
-      ]
+      ],
+      "title_zh": "谷歌高精度搜索引擎语法目录",
+      "summary_zh": "用于发现暴露的配置、密钥和凭证的高精度谷歌搜索引擎语法",
+      "summary_fingerprint": "4a9a626ec0df8cf365f47034f3b99360d9da57099019cb8934d8783fe93e228c"
     },
     "uphiago/recon-skills::meta/pentest-playbook": {
       "fingerprint": "9d4cfa6ec7ddad002fe8c2b6d2ec42b2190495f525da32c6a3ab8c5e658c854a",
@@ -3211,7 +3236,10 @@
       "details_zh_chunks": [
         "",
         ""
-      ]
+      ],
+      "title_zh": "懒惰开发模式",
+      "summary_zh": "以最少新代码解决问题，遵循严格的开发原则",
+      "summary_fingerprint": "fe99d1e25924e7aa1159a938dd48408e5d856791c605b1abfb3d798374d9f469"
     },
     "juliusbrussee/caveman::skills/caveman": {
       "fingerprint": "cc9dff71c21f6ec8db1580d02e73f26fbed588adde0bc5c2033ef8cbba4464d1",
@@ -3219,7 +3247,10 @@
       "details_zh_chunks": [
         "",
         ""
-      ]
+      ],
+      "title_zh": "简洁回复模式",
+      "summary_zh": "以简洁的方式回复，去除不必要的词语和句子",
+      "summary_fingerprint": "5bf79e02775527802e44ee7e9a8efbafc9d8fc12a1760ee2d1347578c7a2899e"
     },
     "paperclipai/paperclip::skills/paperclip": {
       "fingerprint": "232ab5c4eab4d8a87342d54415faa071263fa5d2cbbb9f3e6a6a4687d220e27b",
@@ -3258,7 +3289,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "Paperclip 技能",
+      "summary_zh": "一种在短执行窗口中运行的技能，用于处理任务和问题",
+      "summary_fingerprint": "0bd711877e46dbecef026f1a5e7db25bd2bf4c82d8567ab4b9fbfb5163a9fb01"
     },
     "heygen-com/hyperframes::skills/hyperframes": {
       "fingerprint": "6983da3f07a5a2583ddbe5c04fd065be6b6f2412e06303c189c63bcee17023ef",
@@ -3268,7 +3302,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "HyperFrames视频制作工具",
+      "summary_zh": "用于创建、编辑、动画和渲染视频，支持多种格式和功能",
+      "summary_fingerprint": "5e0a95115aaac9e4d1a158669cb22a19f70b9e29f8d144b1aa905b3d839d1538"
     },
     "alibaba/open-code-review::skills/open-code-review": {
       "fingerprint": "b28e9c804f51d6a08bb9e12facb2d9d252a8b7209738e468dae018c63a112f77",
@@ -3280,7 +3317,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "代码审查",
+      "summary_zh": "自动化代码审查，支持GitHub PR模式和工作空间审查",
+      "summary_fingerprint": "285069068aaf76f4ef23bc0001c7ee9339aa120eba9e763e9d145ed7dd6ac6da"
     },
     "latent-spaces/brag::skills/brag": {
       "fingerprint": "aeb960d74a996a701700d212c1b0fa06efb18415185c0e0936ab5ae393c9dc3e",
@@ -3290,7 +3330,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "项目推广视频生成",
+      "summary_zh": "将项目网站转化为短小精悍的推广视频",
+      "summary_fingerprint": "8fbf74abf7aa67370e1010f6c960a120716796731553e8b8e120cf3d1febac85"
     },
     "tanweai/pua::skills/pua": {
       "fingerprint": "77ba5080be6458889d801081204f47ad27ee96f9fdfc58afb9ec5d955854e0b0",
@@ -3304,7 +3347,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "PUA Agent激励技能",
+      "summary_zh": "提高agent积极性，通过目标设定和压力机制促进高绩效文化",
+      "summary_fingerprint": "2edf37627541d694d5b0a522e501fcd84f30d1c1a557de74bd24c9c061e9e44f"
     },
     "nexu-io/openmotion::skills/openmotion": {
       "fingerprint": "90891a769fe21f9e620e266b3200749a599746ba037c18fadb49c060c1896b03",
@@ -3336,7 +3382,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "视频音频编辑",
+      "summary_zh": "使用FFmpeg编辑视频和音频，支持剪切、合并、加速、字幕、水印等功能",
+      "summary_fingerprint": "5e85410505fad5e66271b541fc3357d38067e24a1a0231a22c1b21a24c43b383"
     },
     "dreammis/social-auto-upload::skills/baijiahao-upload": {
       "title_zh": "百家号视频发布",

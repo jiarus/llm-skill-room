@@ -84,6 +84,10 @@
       "path": "README.md"
     },
     {
+      "repo": "op7418/humanizer-zh",
+      "path": "README.md"
+    },
+    {
       "repo": "tanweai/pua",
       "path": "README.zh-CN.md"
     },
@@ -100,5 +104,5 @@
       "path": "README.md"
     }
   ],
-  "full_chinese_readmes": 24
+  "full_chinese_readmes": 25
 }
