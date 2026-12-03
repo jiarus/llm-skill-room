@@ -10,7 +10,7 @@
 <title>使用方法 · 大模型技能合集</title>
 <link rel="stylesheet" href="../assets/styles.css?v=3ad5c45205a0">
 <link rel="icon" href="../assets/favicon.png" type="image/png">
-<script defer src="../assets/app.js?v=43251b476358"></script>
+<script defer src="../assets/app.js?v=0e2bb6d6bf48"></script>
 </head>
 <body data-page="guide">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -20,43 +20,21 @@
 </div></header>
 <main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p><div class="wrap narrow content-page guide-page">
 <header class="guide-masthead">
-<p class="edition-label">使用方法 <span>QUICK START</span></p>
-<h1>把技能交给常用的 AI。</h1>
-<p>在技能详情页点「复制给 AI」，把消息发给豆包或任意 AI 对话。安装说明和技能地址会一起复制。</p>
+<p class="edition-label">QUICK START / 豆包</p>
+<h1>给豆包一个新技能。</h1>
+<p>打开技能详情，点「安装」复制完整来源，发给豆包或其他 AI。</p>
 <div class="guide-actions">
-<a class="button button-primary" href="../catalog/">挑一个技能</a>
-<a class="guide-inline-link" href="../catalog/?import=1">收录一个新技能 ↗</a>
+<a class="button button-primary" href="https://www.doubao.com/">打开豆包</a>
+<a class="guide-inline-link" href="../catalog/">浏览技能库</a>
 </div>
 </header>
 <section class="guide-section">
-<div class="guide-section-heading"><p class="eyebrow">最简单的用法</p><h2>复制 · 粘贴 · 开始使用</h2></div>
+<div class="guide-section-heading"><p class="eyebrow">手机 / 电脑</p><h2>在聊天里直接使用</h2></div>
 <ol class="guide-steps">
-<li><h3>选一个技能</h3><p>按用途浏览，打开你想使用的技能详情。</p></li>
-<li><h3>点「复制给 AI」</h3><p>复制内容已包含安装说明和技能地址。</p></li>
-<li><h3>发到 AI 对话</h3><p>打开豆包、ChatGPT 或其他 AI，粘贴发送，再说你要完成什么。</p></li>
+<li><h3>复制安装消息</h3><p>在技能详情页点「安装」。消息里有原仓库 ZIP 和技能目录。</p></li>
+<li><h3>发给豆包</h3><p>在对话中粘贴并发送；若无法读取 GitHub，就先下载 ZIP，再上传给 AI。</p></li>
 </ol>
 </section>
-<section class="guide-section guide-generator" aria-labelledby="prompt-generator-heading">
-<div class="guide-section-heading"><p class="eyebrow">随手可用</p><h2 id="prompt-generator-heading">已有技能链接？</h2></div>
-<p class="guide-generator-intro">粘贴本站或 GitHub 的技能地址，生成可直接发给 AI 的消息。</p>
-<form id="skill-prompt-form">
-<label for="skill-prompt-input">技能地址</label>
-<div class="link-fields guide-generator-fields">
-<input id="skill-prompt-input" type="url" inputmode="url" autocomplete="url" placeholder="https://github.com/作者/技能仓库" required>
-<button class="button button-primary" type="submit">生成消息</button>
-</div>
-</form>
-<p id="skill-prompt-status" class="guide-generator-status" aria-live="polite"></p>
-<div id="skill-prompt-result" class="guide-prompt-result" hidden>
-<p>发给 AI 的消息</p>
-<pre data-prompt-preview></pre>
-<button class="button button-primary" type="button" data-copy-text="" data-prompt-copy>复制指令</button>
-</div>
-</section>
-<details class="guide-help">
-<summary>AI 打不开链接时怎么办？</summary>
-<p>在技能详情页下载技能包，上传到当前 AI 对话，再发送消息：「请读取并安装这个技能包，然后用它帮我完成接下来的任务。」</p>
-</details>
 </div>
 </main>
 <div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
