@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Launch stealth Chromium with C++ fingerprint patches for anti-bot bypass.">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>Stealth Browser Launch · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>Stealth Browser Launch</h1>
+<p class="lede">Launch stealth Chromium with C++ fingerprint patches for anti-bot bypass.</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-stealth-browser-launch-c847d634df/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-stealth-browser-launch-c847d634df-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/stealth-browser-launch/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/stealth-browser-launch/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Launch a patched Chromium binary with C++ source-level fingerprint modifications that bypass anti-bot detection. The binary spoofs canvas, WebGL, audio, GPU, screen, WebRTC, network timing, and automation signals at the binary level — not via JavaScript injection or config patches that break with Chrome updates. Passes Cloudflare Turnstile, reCAPTCHA v3 (0.9 score), FingerprintJS, BrowserScan, and 30+ detection sites.</p><h4>When to Use</h4><ul><li>Target blocks curl/httpx/nuclei with Cloudflare, Akamai, DataDome, or Kasada.</li><li>Need full browser JavaScript execution for form submission, login, or XSS testing.</li><li>Target returns 403 on all unauthenticated requests even with proper headers.</li><li>Need to access reCAPTCHA-protected endpoints without solving CAPTCHAs.</li><li>Running automated recon behind residential proxies — stealth browser prevents IP+UA correlation.</li></ul><h4>Prerequisites</h4><ul><li><code>terminal</code> with python3 and pip.</li><li><code>playwright</code> installed: <code>pip install playwright &amp;&amp; playwright install-deps chromium</code>.</li><li>Residential proxy (datacenter IPs are reputation-blocked regardless of browser fingerprint).</li><li>Optional: <code>cloakbrowser[geoip]</code> for automatic timezone/locale resolution from proxy exit IP.</li></ul><h4>How to Run</h4><pre><code class="language-bash">pip install cloakbrowser
+python3 -c &quot;
+from cloakbrowser import launch
+browser = launch()
+page = browser.new_page()
+page.goto(&#x27;https://target.com&#x27;)
+print(page.title())
+browser.close()
+&quot;</code></pre><h4>Quick Start</h4><pre><code class="language-bash">pip install cloakbrowser
+python3 -c &quot;
+from cloakbrowser import launch
+browser = launch()
+page = browser.new_page()
+page.goto(&#x27;https://target.com&#x27;)
+print(page.title())
+browser.close()
+&quot;</code></pre><h4>Procedure</h4><h5>Phase 1 — Basic Stealth Launch</h5><p>The binary auto-generates a random fingerprint seed per launch. No flags needed for basic stealth:</p><pre><code class="language-python">from cloakbrowser import launch
+
+browser = launch(
+    headless=True,
+    proxy=&quot;http://user:pass@residential-proxy:port&quot;,
+    geoip=True,    # auto-detect timezone/locale from proxy exit IP
+)
+page = browser.new_page()
+page.goto(&quot;https://target.com&quot;)
+# Standard Playwright API from here
+page.locator(&quot;input[name=&#x27;username&#x27;]&quot;).fill(&quot;test&quot;)
+page.locator(&quot;button[type=&#x27;submit&#x27;]&quot;).click()
+browser.close()</code></pre><h5>Phase 2 — Persistent Identity</h5><p>Use a fixed fingerprint seed when revisiting the same target to appear as a returning visitor:</p><pre><code class="language-python">browser = launch(
+    proxy=&quot;http://user:pass@residential-proxy:port&quot;,
+    geoip=True,
+    args=[&quot;--fingerprint=42069&quot;],  # fixed seed = same fingerprint every launch
+)</code></pre><h5>Phase 3 — Headed Mode for Maximum Stealth</h5><p>Some sites detect headless even with C++ patches. Run headed with a virtual display:</p><pre><code class="language-bash"># Start virtual display
+Xvfb :99 -screen 0 1920x1080x24 &amp;
+export DISPLAY=:99</code></pre><pre><code class="language-python">browser = launch(
+    headless=False,  # real rendering
+    proxy=&quot;http://residential-proxy:port&quot;,
+    geoip=True,
+    humanize=True,   # human-like mouse/keyboard/scroll
+)</code></pre><h5>Phase 4 — Fingerprint Customization</h5><p>Override specific fingerprint values to match a target environment:</p><pre><code class="language-python">browser = launch(stealth_args=False, args=[
+    &quot;--fingerprint=42069&quot;,
+    &quot;--fingerprint-platform=windows&quot;,
+    &quot;--fingerprint-gpu-vendor=NVIDIA Corporation&quot;,
+    &quot;--fingerprint-gpu-renderer=NVIDIA GeForce RTX 3060/PCIe/SSE2&quot;,
+    &quot;--fingerprint-hardware-concurrency=16&quot;,
+    &quot;--fingerprint-device-memory=16&quot;,
+    &quot;--fingerprint-screen-width=2560&quot;,
+    &quot;--fingerprint-screen-height=1440&quot;,
+    &quot;--fingerprint-timezone=America/Sao_Paulo&quot;,
+    &quot;--fingerprint-locale=pt-BR&quot;,
+    &quot;--fingerprint-webrtc-ip=auto&quot;,
+    &quot;--fingerprint-noise=false&quot;,  # disable noise for FingerprintJS ML bypass
+])</code></pre><h5>Phase 5 — Persistent Profile</h5><p>Maintain cookies and localStorage across sessions to bypass &quot;first-visit&quot; challenges:</p><pre><code class="language-python">from cloakbrowser import launch_persistent_context
+
+ctx = launch_persistent_context(
+    &quot;./target-profile&quot;,
+    headless=False,
+    proxy=&quot;http://residential-proxy:port&quot;,
+    geoip=True,
+)
+page = ctx.new_page()
+page.goto(&quot;https://target.com&quot;)
+# Session persists across restarts
+ctx.close()</code></pre><h5>Phase 6 — Multi-Identity via CDP Multiplexer</h5><p>Run multiple browser identities from a single container using cloakserve:</p><pre><code class="language-bash">docker run -d --name cloak -p 127.0.0.1:9222:9222 cloakhq/cloakbrowser cloakserve</code></pre><pre><code class="language-python">from playwright.sync_api import sync_playwright
+
+pw = sync_playwright().start()
+
+# Each unique fingerprint seed spawns separate Chrome process with independent identity
+b1 = pw.chromium.connect_over_cdp(&quot;http://localhost:9222?fingerprint=11111&quot;)
+b2 = pw.chromium.connect_over_cdp(&quot;http://localhost:9222?fingerprint=22222&quot;)
+
+# Full identity control via query params
+b3 = pw.chromium.connect_over_cdp(
+    &quot;http://localhost:9222?fingerprint=33333&quot;
+    &quot;&amp;timezone=America/New_York&amp;locale=en-US&amp;platform=windows&quot;
+    &quot;&amp;hardware-concurrency=4&amp;device-memory=8&quot;
+)
+
+# Each browser has independent cookies, localStorage, canvas noise</code></pre><h5>Phase 7 — Anti-Bot Font Setup</h5><p>For aggressive sites (Kasada, Akamai) that check canvas emoji rendering:</p><pre><code class="language-bash">apt install -y fonts-noto-color-emoji fonts-freefont-ttf fonts-unifont \
+    fonts-ipafont-gothic fonts-wqy-zenhei fonts-tlwg-loma-otf</code></pre><p>For CreepJS font enumeration evasion, install Windows fonts:</p><pre><code class="language-bash"># Copy from Windows machine: C:\Windows\Fonts\
+mkdir -p ~/.local/share/fonts/windows
+cp /path/to/windows/fonts/SegoeUI*.ttf ~/.local/share/fonts/windows/
+fc-cache -f
+
+# Then launch with:
+# browser = launch(args=[&quot;--fingerprint-fonts-dir=/home/user/.local/share/fonts/windows&quot;])</code></pre><h4>Fingerprint Flag Reference</h4><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Flag</th><th scope="col" style="text-align:left">Default</th><th scope="col" style="text-align:left">What it controls</th></tr></thead><tbody><tr><td style="text-align:left"><code>--fingerprint=SEED</code></td><td style="text-align:left">Random 5-digit</td><td style="text-align:left">Master seed for canvas/WebGL/audio/fonts</td></tr><tr><td style="text-align:left"><code>--fingerprint-platform</code></td><td style="text-align:left"><code>windows</code>/<code>macos</code></td><td style="text-align:left"><code>navigator.platform</code>, UA OS, GPU pool</td></tr><tr><td style="text-align:left"><code>--fingerprint-gpu-vendor</code></td><td style="text-align:left">Auto</td><td style="text-align:left">WebGL UNMASKED<em>VENDOR</em>WEBGL</td></tr><tr><td style="text-align:left"><code>--fingerprint-gpu-renderer</code></td><td style="text-align:left">Auto</td><td style="text-align:left">WebGL UNMASKED<em>RENDERER</em>WEBGL</td></tr><tr><td style="text-align:left"><code>--fingerprint-hardware-concurrency</code></td><td style="text-align:left">8</td><td style="text-align:left"><code>navigator.hardwareConcurrency</code></td></tr><tr><td style="text-align:left"><code>--fingerprint-device-memory</code></td><td style="text-align:left">8</td><td style="text-align:left"><code>navigator.deviceMemory</code></td></tr><tr><td style="text-align:left"><code>--fingerprint-screen-width</code></td><td style="text-align:left">1920/1440</td><td style="text-align:left">Screen width</td></tr><tr><td style="text-align:left"><code>--fingerprint-screen-height</code></td><td style="text-align:left">1080/900</td><td style="text-align:left">Screen height</td></tr><tr><td style="text-align:left"><code>--fingerprint-timezone</code></td><td style="text-align:left">—</td><td style="text-align:left">IANA timezone</td></tr><tr><td style="text-align:left"><code>--fingerprint-locale</code></td><td style="text-align:left">—</td><td style="text-align:left">BCP 47 locale</td></tr><tr><td style="text-align:left"><code>--fingerprint-webrtc-ip</code></td><td style="text-align:left">—</td><td style="text-align:left">WebRTC ICE IP (<code>auto</code> for proxy exit IP)</td></tr><tr><td style="text-align:left"><code>--fingerprint-noise=false</code></td><td style="text-align:left">true</td><td style="text-align:left">Disable canvas/WebGL/audio noise</td></tr><tr><td style="text-align:left"><code>--fingerprint-fonts-dir</code></td><td style="text-align:left">—</td><td style="text-align:left">Target platform fonts path</td></tr><tr><td style="text-align:left"><code>--fingerprint-windows-font-metrics</code></td><td style="text-align:left">—</td><td style="text-align:left">Align font metrics to Windows (v148+)</td></tr><tr><td style="text-align:left"><code>--fingerprint-storage-quota</code></td><td style="text-align:left">Auto</td><td style="text-align:left">Storage quota in MB</td></tr><tr><td style="text-align:left"><code>--fingerprint-taskbar-height</code></td><td style="text-align:left">48/95/0</td><td style="text-align:left">Taskbar height spoofing</td></tr></tbody></table></div><h4>Pitfalls</h4><ul><li><strong>Datacenter IPs get blocked regardless of browser fingerprint.</strong> Always use residential proxies.</li><li><strong><code>page.wait_for_timeout()</code> leaks CDP traffic that reCAPTCHA detects.</strong> Use <code>time.sleep()</code> instead.</li><li><strong>Puppeteer sends more CDP traffic than Playwright.</strong> Use Playwright for reCAPTCHA-heavy targets.</li><li><strong>Missing fonts cause canvas hash mismatches on Kasada/Akamai.</strong> Install the font packages listed in Phase 7.</li><li><strong><code>--fingerprint-noise=false</code> can cause ML-based detection on FingerprintJS.</strong> Only disable noise when specifically blocked by it.</li><li><strong>Headless mode can be detected even with C++ patches.</strong> Use headed mode (<code>headless=False</code>) for maximum stealth on aggressive sites.</li><li><strong>Binary auto-updates are cached ~24h.</strong> Pin with <code>browser_version=</code> if you need reproducibility.</li></ul><h4>Verification</h4><ol><li>Test against <code>https://browserscan.net</code> — all 4 bot checks should show NORMAL.</li><li>Test against <code>https://demo.fingerprint.com/playground</code> — should not show &quot;nodriver&quot; or &quot;bot&quot; detection.</li><li>Test against reCAPTCHA v3: <code>https://antcpt.com/eng/information/demo-form/recaptcha-3-test-score.html</code> — score should be ≥ 0.7.</li><li>Test against <code>https://deviceandbrowserinfo.com</code> — <code>isBot</code> should be false with 0 true flags.</li><li>Verify <code>navigator.webdriver</code> is <code>false</code> with <code>page.evaluate(&quot;navigator.webdriver&quot;)</code>.</li></ol><hr><h4>Related Skills</h4><ul><li><strong><code>humanize-automation</code></strong> — Human-like mouse/keyboard/scroll for behavioral bypass.</li><li><strong><code>tls-fingerprint-impersonation</code></strong> — TLS/JA4 fingerprint spoofing at the HTTP client level.</li><li><strong><code>http2-header-impersonation</code></strong> — Browser-specific HTTP/2 pseudo-header ordering and SETTINGS frames.</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/stealth-browser-launch">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>stealth-browser-launch</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 a5531fd9bd0d6a09cb3e3f7d6f7621404c2bd65bc035c8c178340ffe472f72fd</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

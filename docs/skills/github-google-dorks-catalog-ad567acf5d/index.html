@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="High-precision Google dorks for exposed configs, secrets, and credentials -- real-world validated">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>Google Dorks Catalog -- Exposed Configs &amp; Secrets · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>Google Dorks Catalog -- Exposed Configs &amp; Secrets</h1>
+<p class="lede">High-precision Google dorks for exposed configs, secrets, and credentials -- real-world validated</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-google-dorks-catalog-ad567acf5d/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-google-dorks-catalog-ad567acf5d-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/meta/google-dorks-catalog/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/meta/google-dorks-catalog/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><h4>When to Use</h4><ul><li>During <strong>passive reconnaissance</strong> (Phase 1) on every target</li><li>After crt.sh subdomain enumeration</li><li>Before any active scanning</li><li>Validated against 100+ real targets</li></ul><h4>Prerequisites</h4><ul><li>Explicit authorization, target boundaries, and rate limits for the target.</li><li>Tooling: <code>curl</code>, <code>openssl</code>, <code>python3</code>.</li><li>A writable evidence directory: <code>export OUTPUT_DIR=&quot;${OUTPUT_DIR:-./output}&quot; &amp;&amp; mkdir -p &quot;$OUTPUT_DIR&quot;</code>.</li><li>For any state-changing step (writes, uploads, credential attempts), obtain explicit confirmation immediately before the command.</li></ul><h4>How to Run</h4><pre><code class="language-bash"># Set once per engagement; every step below uses these.
+TARGET=&quot;example.com&quot;   # or the engagement target
+export OUTPUT_DIR=&quot;${OUTPUT_DIR:-./output}&quot;
+
+# Test dork results manually
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://$TARGET/.env&quot; | head -5
+# Verify GitHub found secrets
+python3 -c &quot;import json; print(json.loads(open(&#x27;result.json&#x27;).read()))&quot;</code></pre><h4>Procedure</h4><p>The phases below are the procedure. Keep each probe bounded (<code>--max-time</code>), record evidence beneath <code>OUTPUT_DIR</code>, and stop at the stop-conditions listed in Pitfalls.</p><h4>High-Precision Dorks</h4><h5>Critical Exposed Files</h5><pre><code>site:$target &quot;APP_KEY&quot;
+site:$target &quot;DB_PASSWORD&quot;
+site:$target &quot;-----BEGIN RSA PRIVATE KEY-----&quot;
+site:$target filetype:env
+site:$target inurl:git/config
+site:$target intitle:&quot;index of&quot; &quot;.env&quot;
+site:$target &quot;api_key&quot; OR &quot;apikey&quot; OR &quot;secret_key&quot;
+site:$target &quot;firebase&quot; &quot;apiKey&quot;
+site:$target &quot;supabase&quot; &quot;anon&quot; &quot;key&quot;
+site:$target inurl:&quot;/.env&quot; &quot;DB_PASSWORD&quot;
+site:$target &quot;client_secret&quot; &quot;redirect_uris&quot; extension:json
+site:$target &quot;private_key&quot; &quot;client_email&quot; extension:json</code></pre><h5>Exposed Configuration Files (ALL Extensions)</h5><pre><code>site:$target ext:log | ext:txt | ext:conf | ext:cnf | ext:ini | ext:env | ext:sh | ext:bak | ext:backup | ext:swp | ext:old | ext:~ | ext:git | ext:svn | ext:htpasswd | ext:htaccess | ext:json</code></pre><p>This covers:</p><ul><li><strong>logs</strong> -- tokens, SQL queries, emails in plain text</li><li><strong>txt/conf/cnf/ini</strong> -- server configurations, DB hosts</li><li><strong>env</strong> -- environment variables with credentials</li><li><strong>sh</strong> -- scripts with hardcoded passwords</li><li><strong>bak/backup/swp/old/~</strong> -- backup files with old versions</li><li><strong>git/svn</strong> -- exposed versioned repositories</li><li><strong>htpasswd/htaccess</strong> -- access control with hashes</li><li><strong>json</strong> -- service accounts, Firebase configs, Supabase configs</li></ul><h5>Service-Specific Dorks</h5><h6>Supabase</h6><pre><code>site:$target &quot;supabase.co&quot; &quot;anon_key&quot; OR &quot;SUPABASE_ANON_KEY&quot;</code></pre><h6>Firebase</h6><pre><code>site:$target &quot;firebase-adminsdk&quot; &quot;private_key_id&quot; extension:json</code></pre><h6>AWS</h6><pre><code>site:$target &quot;AKIA&quot; filetype:env NOT example NOT test</code></pre><h6>SendGrid</h6><pre><code>site:$target &quot;SG.&quot; filetype:env NOT example</code></pre><h6>MongoDB</h6><pre><code>site:$target &quot;mongodb+srv://&quot; &quot;password&quot;</code></pre><h6>PostgreSQL</h6><pre><code>site:$target &quot;postgresql://&quot; &quot;password&quot; ext:env</code></pre><h6>JWT Secrets</h6><pre><code>site:$target &quot;JWT_SECRET&quot; OR &quot;jwt_secret&quot; filetype:env</code></pre><h6>OpenAI API Keys</h6><pre><code>site:$target &quot;sk-&quot; filetype:env OR filetype:txt</code></pre><h6>GitHub Tokens</h6><pre><code>site:$target &quot;ghp_&quot; OR &quot;gho_&quot; OR &quot;ghu_&quot;</code></pre><h4>GitHub Code Search Patterns</h4><p>With GitHub personal token (much better results):</p><pre><code class="language-python">headers = {&quot;Authorization&quot;: &quot;token GH_TOKEN&quot;}
+base = &quot;https://api.github.com/search/code&quot;
+
+# SA Keys (Firebase/GCP) -- ~1 in 30 is valid
+params = {&quot;q&quot;: &#x27;&quot;type&quot;: &quot;service_account&quot; &quot;private_key&quot; &quot;project_id&quot;&#x27;}
+
+# .env with real credentials
+params = {&quot;q&quot;: &#x27;DB_PASSWORD+DB_HOST+APP_KEY+filename:.env+NOT+example+NOT+your+NOT+test&#x27;}
+
+# Supabase URLs + keys
+params = {&quot;q&quot;: &#x27;supabase.co+SUPABASE_URL+SUPABASE_ANON_KEY+NOT+example+NOT+your&#x27;}
+
+# AWS Keys
+params = {&quot;q&quot;: &#x27;AKIA+filename:.env+NOT+example+NOT+your&#x27;}
+
+# SendGrid keys
+params = {&quot;q&quot;: &#x27;SG.+filename:.env+NOT+example&#x27;}
+
+# MongoDB connection strings
+params = {&quot;q&quot;: &#x27;mongodb+srv://+password+filename:.env&#x27;}</code></pre><h4>Certificate SAN Discovery</h4><pre><code class="language-bash"># Extract SANs directly from the certificate
+openssl s_client -connect $TARGET:443 -servername $TARGET &lt;/dev/null 2&gt;/dev/null | \
+  openssl x509 -noout -ext subjectAltName | grep -Eo &#x27;DNS:[^,]+&#x27; | cut -d: -f2 | sort -u</code></pre><h4>Real-World Cases</h4><p><strong>Real-world case (redacted)</strong>: SSO certificate revealed ORG<em>DOMAIN</em>1, ORG<em>DOMAIN</em>2, ORG<em>DOMAIN</em>3 that didn&#x27;t appear in conventional CT searches.</p><h4>Pitfalls</h4><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Issue</th><th scope="col" style="text-align:left">Solution</th></tr></thead><tbody><tr><td style="text-align:left">Google rate limits</td><td style="text-align:left">Space out searches, use incognito, rotate IP</td></tr><tr><td style="text-align:left">GitHub API limits</td><td style="text-align:left">Use personal token (5000 req/hr)</td></tr><tr><td style="text-align:left">False positives from example repos</td><td style="text-align:left">Append NOT example NOT test NOT your</td></tr></tbody></table></div><h4>Verification</h4><pre><code class="language-bash"># Test dork results manually
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://$TARGET/.env&quot; | head -5
+# Verify GitHub found secrets
+python3 -c &quot;import json; print(json.loads(open(&#x27;result.json&#x27;).read()))&quot;</code></pre></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/meta/google-dorks-catalog">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>google-dorks-catalog</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 4b79d6d195c60ca7659f88910bf5235fbfbb917d0aa268f28e40cb10e4ee6a2b</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

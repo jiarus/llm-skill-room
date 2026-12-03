@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Enumerate hidden tables, fields, and endpoints via API error hints. Agnostic across PostgREST, Zod, FastAPI, GraphQL, and REST.">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>Fuzz with common table names — read the hints · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>Fuzz with common table names — read the hints</h1>
+<p class="lede">Enumerate hidden tables, fields, and endpoints via API error hints. Agnostic across PostgREST, Zod, FastAPI, GraphQL, and REST.</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-hunt-schema-enumeration-24871120ff/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-hunt-schema-enumeration-24871120ff-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/hunt-schema-enumeration/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/hunt-schema-enumeration/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><h4>When to Use</h4><p>The target API returns structured error messages (JSON) that hint at valid table names, field names, or endpoint paths. This is the single most productive black-box recon technique for REST/GraphQL APIs — one fuzz request reveals the entire database schema.</p><p>Most common on: PostgREST (Supabase), FastAPI (Python), Zod (Next.js/Node), tRPC, GraphQL, and any framework with validation error details enabled in production.</p><hr><h4>Prerequisites</h4><ul><li>Explicit authorization, target boundaries, and rate limits for the target.</li><li>Tooling: <code>curl</code>, <code>python3</code>.</li><li>A writable evidence directory: <code>export OUTPUT_DIR=&quot;${OUTPUT_DIR:-./output}&quot; &amp;&amp; mkdir -p &quot;$OUTPUT_DIR&quot;</code>.</li><li>For any state-changing step (writes, uploads, credential attempts), obtain explicit confirmation immediately before the command.</li></ul><h4>How to Run</h4><pre><code class="language-bash">SUPABASE_URL=&quot;https://PROJECT.supabase.co&quot;
+ANON_KEY=&quot;eyJ...&quot;
+
+# Fuzz with common table names — read the hints
+for table in users profiles posts products orders data config settings; do
+  echo &quot;=== $table ===&quot;
+  curl --max-time 30 --connect-timeout 10 -sk &quot;${SUPABASE_URL}/rest/v1/${table}?select=*&amp;limit=1&quot; \
+    -H &quot;apikey: ${ANON_KEY}&quot; \
+    -H &quot;Authorization: Bearer ${ANON_KEY}&quot; 2&gt;/dev/null | python3 -c &quot;
+import sys,json
+d=json.load(sys.stdin)
+hint=d.get(&#x27;hint&#x27;,&#x27;&#x27;)
+if hint: print(f&#x27;  -&gt; {hint}&#x27;)
+&quot;
+done</code></pre><h4>Procedure</h4><p>The phases below are the procedure. Keep each probe bounded (<code>--max-time</code>), record evidence beneath <code>OUTPUT_DIR</code>, and stop at the stop-conditions listed in Pitfalls.</p><h4>Phase 1 — PostgREST Error Hint Enumeration</h4><p>PostgREST is the REST API layer for Supabase/PostgreSQL. When you query a non-existent table, it returns a hint with the real table name.</p><pre><code class="language-bash">SUPABASE_URL=&quot;https://PROJECT.supabase.co&quot;
+ANON_KEY=&quot;eyJ...&quot;
+
+# Fuzz with common table names — read the hints
+for table in users profiles posts products orders data config settings; do
+  echo &quot;=== $table ===&quot;
+  curl --max-time 30 --connect-timeout 10 -sk &quot;${SUPABASE_URL}/rest/v1/${table}?select=*&amp;limit=1&quot; \
+    -H &quot;apikey: ${ANON_KEY}&quot; \
+    -H &quot;Authorization: Bearer ${ANON_KEY}&quot; 2&gt;/dev/null | python3 -c &quot;
+import sys,json
+d=json.load(sys.stdin)
+hint=d.get(&#x27;hint&#x27;,&#x27;&#x27;)
+if hint: print(f&#x27;  -&gt; {hint}&#x27;)
+&quot;
+done
+
+# The response pattern:
+# {&quot;hint&quot;:&quot;Perhaps you meant the table &#x27;public.real_table_name&#x27;&quot;}
+# {&quot;hint&quot;:&quot;Perhaps you meant the table &#x27;public.user_sessions&#x27;&quot;}</code></pre><p><strong>Build a wordlist for targeted fuzzing:</strong></p><pre><code class="language-bash"># Common patterns found in field:
+# - Game apps: hands, scores, sessions, players, items, inventory
+# - SaaS: subscriptions, subscribers, billing, invoices, teams, api_keys
+# - Health: patients, appointments, assessments, prescriptions
+# - Gov: citizens, certificates, documents, protocols
+# - Finance: transactions, accounts, wallets, withdrawals, deposits</code></pre><hr><h4>Phase 2 — Zod/FastAPI Validation Error Mining</h4><p>Modern frameworks return detailed validation errors exposing all expected fields.</p><h5>FastAPI (Python)</h5><pre><code class="language-bash"># POST with empty body or wrong fields
+curl --max-time 30 --connect-timeout 10 -sk -X POST &quot;https://api.target.com/endpoint&quot; \
+  -H &quot;Content-Type: application/json&quot; -d &#x27;{}&#x27; 2&gt;/dev/null
+# Response reveals ALL required fields:
+# {&quot;errors&quot;:{&quot;usuario&quot;:[&quot;required&quot;],&quot;senha&quot;:[&quot;required&quot;]}}</code></pre><h5>Zod (Next.js/Node)</h5><pre><code class="language-bash">curl --max-time 30 --connect-timeout 10 -sk -X POST &quot;https://target.com/api/workspaces&quot; \
+  -H &quot;Content-Type: application/json&quot; -d &#x27;{}&#x27; 2&gt;/dev/null
+# Response: {&quot;error&quot;:{&quot;name&quot;:&quot;ZodError&quot;,&quot;message&quot;:&quot;[\n  {\&quot;expected\&quot;:\&quot;string\&quot;,\&quot;path\&quot;:[\&quot;name\&quot;]}\n]&quot;}}</code></pre><hr><h4>Phase 3 — GraphQL Introspection</h4><pre><code class="language-bash"># Standard introspection query
+curl --max-time 30 --connect-timeout 10 -sk -X POST &quot;https://target.com/graphql&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;query&quot;:&quot;{__schema{types{name fields{name type{name}}}}}&quot;}&#x27; 2&gt;/dev/null
+
+# Even if introspection is disabled, error messages reveal type names:
+# &quot;Cannot query field &#x27;x&#x27; on type &#x27;User&#x27;. Did you mean &#x27;users&#x27;?&quot;</code></pre><hr><h4>Phase 4 — Aggressive Table Fuzzing</h4><p>Generate a comprehensive wordlist combining:</p><pre><code class="language-bash"># 1. From JS bundle analysis
+grep -Eo &#x27;from\([&quot;\x60][a-zA-Z_]+[&quot;\x60]\)&#x27; /tmp/target.js | sort -u
+
+# 2. From common patterns
+# Singular/plural: user/users, post/posts, product/products
+# Snake/camel: user_sessions, userSessions, UserSessions
+# Domain-specific: appointments, patients, assessments, certificates
+
+# 3. Systematic fuzz
+for table in $(cat /tmp/wordlist.txt); do
+  curl --max-time 30 --connect-timeout 10 -sk -w &quot;%{http_code}&quot; &quot;${BASE}/rest/v1/${table}?select=count&quot; \
+    -H &quot;apikey: ${KEY}&quot; 2&gt;/dev/null | tee -a /tmp/fuzz_results.txt
+done</code></pre><hr><h4>Pitfalls</h4><ul><li><strong>Schema enumeration without sensitive fields</strong> — knowing the API schema is recon. Need to demonstrate exploitable fields/mutations.</li><li><strong>GraphQL schema via introspection</strong> — introspection is a feature, not a bug (unless explicitly disabled in production).</li><li><strong>Database schema via error messages</strong> — SQL errors revealing table names is information disclosure, not schema-specific. Rate based on what&#x27;s disclosed.</li><li><strong>OpenAPI spec publicly accessible</strong> — <code>/swagger.json</code> or <code>/openapi.json</code> is intentionally public for API consumers. Rate based on exposed admin/internal endpoints.</li></ul><hr><h4>Verification</h4><ul><li><strong>PostgREST hit confirmed</strong>: Response is <code>[]</code> (empty array = table exists, RLS blocks read) or data returned</li><li><strong>Zod hit confirmed</strong>: Error lists exact field names and types expected</li><li><strong>FastAPI hit confirmed</strong>: 422 with <code>detail</code> array listing missing fields</li><li><strong>False positive</strong>: Generic 404 HTML page (not a JSON error)</li></ul><hr><h4>What Next</h4><ul><li>If PostgREST hints reveal tables → proceed to <code>hunt-write-gap</code> (test PATCH/POST/DELETE)</li><li>If Zod errors reveal fields → test <code>hunt-business-logic</code> (mass assignment, price tampering)</li><li>If FastAPI reveals auth schema → test <code>jwt-attack</code> or <code>api-noauth-hunt</code></li><li>Schema enumeration always leads to the next attack — never the final step</li></ul><hr></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/hunt-schema-enumeration">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>hunt-schema-enumeration</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 4427d90e68ae755e0b970364bde9426e5c3729f46e91888469998dcc28697904</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

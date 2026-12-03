@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Find leaked API keys, tokens, and credentials in public GitHub repositories.">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>GitHub Secret Hunting · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>GitHub Secret Hunting</h1>
+<p class="lede">Find leaked API keys, tokens, and credentials in public GitHub repositories.</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-github-secret-hunting-6654b934d1/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-github-secret-hunting-6654b934d1-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/github-secret-hunting/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/github-secret-hunting/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Scan public GitHub repositories for leaked API keys, tokens, passwords, and internal infrastructure details. Developers accidentally push secrets constantly — this skill uses targeted dorking, automated scanning tools, and real-time monitoring to find credentials before the developer notices and revokes them.</p><h4>When to Use</h4><ul><li>Target has public repositories under an organization account.</li><li>JS bundle analysis reveals internal service names — search GitHub for related config files.</li><li>Need to find valid API keys for cloud services, payment gateways, or third-party integrations.</li><li>The target uses CI/CD systems that may leak tokens in build logs or workflow files.</li><li>Want real-time monitoring for new secret leaks from the target org.</li></ul><h4>Prerequisites</h4><ul><li><code>terminal</code> with python3, curl, git.</li><li>GitHub Personal Access Token (only <code>public_repo</code> scope needed).</li><li>Tool dependencies: TruffleHog, GitDorker, gitleaks.</li></ul><h4>How to Run</h4><pre><code class="language-bash"># Basic GitHub code search for sensitive patterns in target repos
+echo &quot;target.com&quot; | while read domain; do
+  curl --max-time 30 --connect-timeout 10 -s -H &quot;Authorization: token $GITHUB_TOKEN&quot; \
+    &quot;https://api.github.com/search/code?q=$domain+filename:.env&quot; \
+    | jq &#x27;.items[]?.html_url&#x27;
+done</code></pre><h4>Quick Detection</h4><pre><code class="language-bash"># Basic GitHub code search for sensitive patterns in target repos
+echo &quot;target.com&quot; | while read domain; do
+  curl --max-time 30 --connect-timeout 10 -s -H &quot;Authorization: token $GITHUB_TOKEN&quot; \
+    &quot;https://api.github.com/search/code?q=$domain+filename:.env&quot; \
+    | jq &#x27;.items[]?.html_url&#x27;
+done</code></pre><h4>Procedure</h4><h5>Phase 1 — Targeted Dorking with GitDorker</h5><pre><code class="language-bash"># Clone the dork collection and run against target
+git clone https://github.com/Proviesec/github-dorks
+python3 GitDorker.py \
+  -tf $GITHUB_TOKEN \
+  -q target.com \
+  -d dorks/medium_dorks.txt \
+  -o gitdorker_target.txt
+
+# Also search by employee emails found in LinkedIn or metadata
+python3 GitDorker.py \
+  -tf $GITHUB_TOKEN \
+  -q &quot;john.doe@target.com&quot; \
+  -d dorks/medium_dorks.txt
+
+# Custom dork: find env files
+python3 GitDorker.py -tf $GITHUB_TOKEN \
+  -q &quot;org:target filename:.env DB_PASSWORD&quot; -d dorks/medium_dorks.txt</code></pre><h5>Phase 2 — TruffleHog Deep Scanning</h5><pre><code class="language-bash"># Scan a specific repo (finds secrets even in deleted commits)
+trufflehog git https://github.com/target/repo --results=verified
+
+# Scan entire GitHub org
+trufflehog github --org=target --token=$GITHUB_TOKEN \
+  --only-verified --threads=20 --json &gt; trufflehog_org.json
+
+# Docker variant
+docker run --rm -it trufflesecurity/trufflehog:latest \
+  github --only-verified --org=target
+
+# Parse verified secrets
+cat trufflehog_org.json | jq -r &#x27;select(.Verified == true) | &quot;\(.DetectorName): \(.RawV2)&quot;&#x27;</code></pre><h5>Phase 3 — Real-Time Monitoring with shhgit</h5><pre><code class="language-bash"># Monitor globally for secrets being pushed right now
+shhgit --search-query \
+  &#x27;path:*.env OR &quot;DB_PASSWORD=&quot; OR &quot;AWS_ACCESS_KEY_ID=&quot; OR &quot;-----BEGIN RSA PRIVATE KEY-----&quot;&#x27;
+
+# Monitor specific org
+shhgit --search-query \
+  &#x27;target.com (path:*.env OR &quot;DB_PASSWORD=&quot; OR &quot;api_key=&quot;)&#x27;</code></pre><h5>Phase 4 — File Type and Extension Search</h5><pre><code class="language-bash"># git-wild-hunt: find specific file types
+python3 git-wild-hunt.py \
+  -s &quot;org:Target extension:json filename:creds language:JSON&quot;
+python3 git-wild-hunt.py \
+  -s &quot;org:Target extension:sql filename:backup&quot;
+python3 git-wild-hunt.py \
+  -s &quot;target.com gitlab_token&quot;
+
+# Manual search patterns via GitHub API
+for pattern in &quot;filename:.env DB_PASSWORD&quot; &quot;filename:credentials.json&quot; \
+               &quot;filename:config.json api_key&quot; &quot;filename:id_rsa&quot; \
+               &quot;filename:.npmrc&quot; &quot;extension:pem BEGIN RSA&quot; \
+               &quot;filename:service-account.json&quot;; do
+  curl --max-time 30 --connect-timeout 10 -s -H &quot;Authorization: token $GITHUB_TOKEN&quot; \
+    &quot;https://api.github.com/search/code?q=target.com+$pattern&quot; \
+    | jq &#x27;.total_count, (.items[:3][].html_url)&#x27;
+done</code></pre><h5>Phase 5 — Hardcoded Credential Verification</h5><pre><code class="language-bash"># Pipeline: find → extract → verify
+echo &quot;target.com&quot; | gau | grep -E &#x27;\.js$|\.json$|\.env$|\.config$&#x27; \
+  | httpx -silent -mc 200 \
+  | parallel -j 10 &quot;curl --max-time 30 --connect-timeout 10 -s {} | grep -Eo \
+    &#x27;(?:api[_-]?key|secret|token)[\&quot;&#x27;\&#x27;&#x27;&#x27;]?\s*[:=]\s*[\&quot;&#x27;\&#x27;&#x27;&#x27;]?([A-Za-z0-9_\-]{20,})&#x27; \
+    | tee -a api_keys.txt&quot;
+
+# Verify found keys
+for key in $(cat api_keys.txt | awk -F&#x27;:&#x27; &#x27;{print $2}&#x27; | tr -d &#x27;&quot;&#x27;\&#x27;&#x27; &#x27; | sort -u); do
+  # OpenAI
+  curl --max-time 30 --connect-timeout 10 -s &quot;https://api.openai.com/v1/models&quot; -H &quot;Authorization: Bearer $key&quot; | jq &#x27;.data[].id&#x27; 2&gt;/dev/null &amp;&amp; echo &quot;VALID OPENAI: $key&quot;
+  # GitHub
+  curl --max-time 30 --connect-timeout 10 -s &quot;https://api.github.com/user&quot; -H &quot;Authorization: token $key&quot; | jq &#x27;.login&#x27; 2&gt;/dev/null &amp;&amp; echo &quot;VALID GITHUB: $key&quot;
+done</code></pre><h5>Phase 6 — GitLab Private Instances</h5><pre><code class="language-bash"># Discover self-hosted GitLab
+# Check: gitlab.target.com, git.target.com, code.target.com
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://gitlab.target.com/api/v4/projects?visibility=public&quot;
+
+# With a found token
+curl --max-time 30 --connect-timeout 10 --header &quot;PRIVATE-TOKEN: $GITLAB_TOKEN&quot; \
+  &quot;https://gitlab.target.com/api/v4/user&quot;
+curl --max-time 30 --connect-timeout 10 --header &quot;PRIVATE-TOKEN: $GITLAB_TOKEN&quot; \
+  &quot;https://gitlab.target.com/api/v4/projects?membership=true&amp;simple=true&quot;
+
+# Deep scan for secrets across accessible repos
+gitleaks detect \
+  --source https://gitlab.target.com \
+  --access-token $GITLAB_TOKEN -v</code></pre><h5>Phase 7 — Metadata Extraction from Public Documents</h5><pre><code class="language-bash"># metafinder: downloads public documents and extracts metadata
+# Reveals usernames, software versions, internal file paths, email patterns
+metafinder -d &quot;target.com&quot; -l 10 -go -bi -ba -o metadata_target.txt
+metafinder -d &quot;dev.target.com&quot; -l 10 -go -bi -ba -o metadata_dev.txt
+
+# Manual: check PDF metadata
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com/document.pdf&quot; -o doc.pdf
+exiftool doc.pdf | grep -i &quot;author\|creator\|producer&quot;</code></pre><h4>Pitfalls</h4><ul><li><strong>Most search results are documentation and examples, not real leaks.</strong> Focus on <code>.env</code>, <code>.config</code>, <code>.npmrc</code>, and CI/CD workflow files.</li><li><strong>Rate limiting on GitHub API is strict.</strong> Use multiple tokens or rotate IPs.</li><li><strong>Verified secrets may already be revoked.</strong> Always verify before reporting.</li><li><strong>Self-hosted GitLab instances may block external scanning.</strong> Test connectivity first.</li><li><strong>Never use found credentials for unauthorized access.</strong> Verify minimally, document, and report.</li></ul><h4>Verification</h4><ol><li>TruffleHog or GitDorker identifies a potential secret with context.</li><li>Verify the secret by making a minimal API call (e.g., <code>GET /user</code> for GitHub tokens).</li><li>Confirm the secret was committed recently (check commit date) — stale secrets are lower priority.</li><li>Check if the repo is public and the secret grants meaningful access (admin vs read-only).</li><li>Document the exact file path, commit hash, and line number for the report.</li></ol><hr><h4>Related Skills</h4><ul><li><strong><code>js-secrets-extraction</code></strong> — Find API keys and endpoints in JavaScript bundles that may lead to GitHub repos.</li><li><strong><code>hardcoded-credential-hunt</code></strong> — Detect hardcoded passwords in HTML, JS, and API responses.</li><li><strong><code>source-leak-hunt</code></strong> — Find exposed config files (.env, .git) on live web servers.</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/github-secret-hunting">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>github-secret-hunting</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 002efb20b51473c316bf9c2da779adef2e5fb70b886890289b5cc67d8f169460</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

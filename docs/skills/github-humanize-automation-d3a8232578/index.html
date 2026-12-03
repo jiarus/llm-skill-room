@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Human-like mouse, keyboard and scroll behavior for behavioral bot bypass.">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>Humanize Automation · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>Humanize Automation</h1>
+<p class="lede">Human-like mouse, keyboard and scroll behavior for behavioral bot bypass.</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-humanize-automation-d3a8232578/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-humanize-automation-d3a8232578-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/humanize-automation/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/humanize-automation/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Replace instant programmatic interactions with human-like mouse movements, keyboard typing, and scroll patterns. Patches Playwright&#x27;s API at the class level — <code>page.click()</code>, <code>page.type()</code>, <code>page.fill()</code>, and Locator methods are automatically replaced with Bézier-curved mouse paths, per-character typing with mistypes, and multi-phase scroll acceleration. One flag (<code>humanize=True</code>) enables all behavioral patches. No code changes required.</p><h4>When to Use</h4><ul><li>Target uses behavioral bot detection (mouse trajectory analysis, typing speed profiling).</li><li>reCAPTCHA v3 scores are low (&lt;0.3) despite correct browser fingerprint.</li><li>Target times out or challenges after rapid form submissions.</li><li>Need to simulate a real user browsing session for login or account creation.</li><li>Target uses <code>requestAnimationFrame</code>-based mouse movement tracking.</li></ul><h4>Prerequisites</h4><ul><li><code>terminal</code> with python3.</li><li><code>cloakbrowser</code> installed: <code>pip install cloakbrowser</code>.</li><li>Or standalone Playwright with custom patching: import <code>patch_page</code> from the humanize module.</li></ul><h4>How to Run</h4><pre><code class="language-bash">export TARGET=&quot;https://target.com/login&quot;
+export OUTPUT_DIR=&quot;${OUTPUT_DIR:-./output}&quot;
+
+python3 - &quot;$TARGET&quot; &lt;&lt;&#x27;PY&#x27;
+import sys
+from cloakbrowser import launch
+
+browser = launch(humanize=True)
+page = browser.new_page()
+page.goto(sys.argv[1])
+print(page.title())
+browser.close()
+PY</code></pre><h4>Quick Start</h4><pre><code class="language-python">from cloakbrowser import launch
+
+browser = launch(humanize=True)
+page = browser.new_page()
+page.goto(&quot;https://target.com/login&quot;)
+
+# All interactions are automatically humanized
+page.locator(&quot;#email&quot;).fill(&quot;user@example.com&quot;)     # per-character timing
+page.locator(&quot;#password&quot;).fill(&quot;password123&quot;)       # with thinking pauses
+page.locator(&quot;button[type=submit]&quot;).click()         # Bézier curve movement
+browser.close()</code></pre><h4>Procedure</h4><h5>Phase 1 — Default Humanization</h5><p>One flag enables all behavior patches:</p><pre><code class="language-python">browser = launch(
+    headless=False,
+    proxy=&quot;http://residential-proxy:port&quot;,
+    geoip=True,
+    humanize=True,  # enables all behavioral patches
+)
+page = browser.new_page()
+page.goto(&quot;https://target.com&quot;)
+
+# All Playwright interactions are replaced with human-like equivalents
+page.locator(&quot;input[name=&#x27;search&#x27;]&quot;).fill(&quot;restricted query&quot;)
+page.locator(&quot;button[type=&#x27;submit&#x27;]&quot;).click()</code></pre><h5>Phase 2 — Careful Mode (Slower, More Deliberate)</h5><p>For sites that profile interaction speed:</p><pre><code class="language-python">browser = launch(
+    humanize=True,
+    human_preset=&quot;careful&quot;,  # slower typing, more idle pauses
+)</code></pre><p>Careful preset changes: typing 100±50ms (vs 70±40ms), click aim 80-180ms (vs 60-140ms), <code>idle_between_actions</code> enabled with 0.4-1.0s pauses.</p><h5>Phase 3 — Custom Behavior Profile</h5><p>Override individual parameters for site-specific tuning:</p><pre><code class="language-python">from cloakbrowser import HumanConfig
+
+custom = HumanConfig(
+    typing_delay=150,
+    typing_delay_spread=60,
+    typing_pause_chance=0.15,
+    mistype_chance=0.03,
+    mouse_wobble_max=2.0,
+    click_aim_delay_input=(100, 200),
+    scroll_delta_base=(60, 100),
+    idle_between_actions=True,
+    idle_between_duration=(0.5, 1.5),
+)
+
+browser = launch(humanize=True, human_config=custom)</code></pre><h5>Phase 4 — Per-Call Overrides</h5><p>Override behavior for individual interactions:</p><pre><code class="language-python"># Slow, careful typing for password field
+page.locator(&quot;#password&quot;).fill(&quot;secret&quot;, human_config={&quot;typing_delay&quot;: 200})
+
+# Fast click (bypass aim delay)
+page.locator(&quot;#submit&quot;).click(human_config={&quot;click_aim_delay_input&quot;: (0, 0)})</code></pre><h5>Phase 5 — Standalone Humanization (Without CloakBrowser)</h5><p>Patch an existing Playwright page:</p><pre><code class="language-python">from playwright.sync_api import sync_playwright
+from cloakbrowser.human import patch_page, resolve_config
+
+pw = sync_playwright().start()
+browser = pw.chromium.launch()
+page = browser.new_page()
+
+# Apply humanization to an existing page
+config = resolve_config(&quot;default&quot;)
+patch_page(page, config)
+
+# All interactions now humanized
+page.locator(&quot;#email&quot;).fill(&quot;user@example.com&quot;)</code></pre><h4>Behavioral Parameters Reference</h4><h5>Mouse Movement</h5><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Parameter</th><th scope="col" style="text-align:left">Default</th><th scope="col" style="text-align:left">Effect</th></tr></thead><tbody><tr><td style="text-align:left"><code>mouse_steps_divisor</code></td><td style="text-align:left">8</td><td style="text-align:left">Controls smoothness (lower = smoother, more steps)</td></tr><tr><td style="text-align:left"><code>mouse_min_steps</code></td><td style="text-align:left">25</td><td style="text-align:left">Minimum steps per movement</td></tr><tr><td style="text-align:left"><code>mouse_max_steps</code></td><td style="text-align:left">80</td><td style="text-align:left">Maximum steps per movement</td></tr><tr><td style="text-align:left"><code>mouse_wobble_max</code></td><td style="text-align:left">1.5 px</td><td style="text-align:left">Sideways sinusoidal wobble amplitude</td></tr><tr><td style="text-align:left"><code>mouse_overshoot_chance</code></td><td style="text-align:left">0.15</td><td style="text-align:left">Probability of overshooting target</td></tr><tr><td style="text-align:left"><code>mouse_overshoot_px</code></td><td style="text-align:left">(3, 6) px</td><td style="text-align:left">Overshoot distance</td></tr></tbody></table></div><p><strong>Movement algorithm:</strong> Cubic Bézier curve with 2 random perpendicular control points → ease-in-out cubic easing → sinusoidal wobble → 15% overshoot chance with correction.</p><h5>Keyboard Typing</h5><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Parameter</th><th scope="col" style="text-align:left">Default</th><th scope="col" style="text-align:left">Effect</th></tr></thead><tbody><tr><td style="text-align:left"><code>typing_delay</code></td><td style="text-align:left">70 ms</td><td style="text-align:left">Average per-character delay</td></tr><tr><td style="text-align:left"><code>typing_delay_spread</code></td><td style="text-align:left">40 ms</td><td style="text-align:left">Random spread around delay</td></tr><tr><td style="text-align:left"><code>typing_pause_chance</code></td><td style="text-align:left">0.10</td><td style="text-align:left">Thinking pause probability per character</td></tr><tr><td style="text-align:left"><code>typing_pause_range</code></td><td style="text-align:left">(400, 1000) ms</td><td style="text-align:left">Thinking pause duration</td></tr><tr><td style="text-align:left"><code>mistype_chance</code></td><td style="text-align:left">0.02</td><td style="text-align:left">Typo probability per character</td></tr><tr><td style="text-align:left"><code>mistype_delay_notice</code></td><td style="text-align:left">(100, 300) ms</td><td style="text-align:left">Time before noticing typo</td></tr><tr><td style="text-align:left"><code>mistype_delay_correct</code></td><td style="text-align:left">(50, 150) ms</td><td style="text-align:left">Time to correct typo</td></tr><tr><td style="text-align:left"><code>field_switch_delay</code></td><td style="text-align:left">(800, 1500) ms</td><td style="text-align:left">Delay when switching between form fields</td></tr></tbody></table></div><p><strong>Typing algorithm:</strong> Per-character delay with random spread → 10% pause chance → 2% typo chance (nearby key → notice → backspace → retype) → Shift symbols via CDP <code>Input.dispatchKeyEvent</code> for <code>isTrusted=true</code>.</p><h5>Scrolling</h5><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Parameter</th><th scope="col" style="text-align:left">Default</th><th scope="col" style="text-align:left">Effect</th></tr></thead><tbody><tr><td style="text-align:left"><code>scroll_delta_base</code></td><td style="text-align:left">(80, 130) px</td><td style="text-align:left">Scroll distance per step</td></tr><tr><td style="text-align:left"><code>scroll_accel_steps</code></td><td style="text-align:left">(2, 3)</td><td style="text-align:left">Acceleration phase steps</td></tr><tr><td style="text-align:left"><code>scroll_decel_steps</code></td><td style="text-align:left">(2, 3)</td><td style="text-align:left">Deceleration phase steps</td></tr><tr><td style="text-align:left"><code>scroll_overshoot_chance</code></td><td style="text-align:left">0.10</td><td style="text-align:left">Probability of overshooting</td></tr><tr><td style="text-align:left"><code>scroll_overshoot_px</code></td><td style="text-align:left">(50, 150) px</td><td style="text-align:left">Overshoot distance</td></tr><tr><td style="text-align:left"><code>scroll_target_zone</code></td><td style="text-align:left">(0.20, 0.80)</td><td style="text-align:left">Target zone in viewport</td></tr><tr><td style="text-align:left"><code>scroll_settle_delay</code></td><td style="text-align:left">(300, 600) ms</td><td style="text-align:left">Delay after reaching target</td></tr></tbody></table></div><p><strong>Scroll algorithm:</strong> Accelerate (2-3 steps, 80-100px) → cruise (80-130px, burst into 20-40px wheel chunks at 8-20ms intervals) → decelerate (2-3 steps, 60-90px) → 10% overshoot chance with correction.</p><h5>Click Behavior</h5><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Parameter</th><th scope="col" style="text-align:left">Default</th><th scope="col" style="text-align:left">Effect</th></tr></thead><tbody><tr><td style="text-align:left"><code>click_aim_delay_input</code></td><td style="text-align:left">(60, 140) ms</td><td style="text-align:left">Delay before clicking input elements</td></tr><tr><td style="text-align:left"><code>click_aim_delay_button</code></td><td style="text-align:left">(80, 200) ms</td><td style="text-align:left">Delay before clicking buttons</td></tr><tr><td style="text-align:left"><code>click_hold_input</code></td><td style="text-align:left">(40, 100) ms</td><td style="text-align:left">Hold duration on inputs</td></tr><tr><td style="text-align:left"><code>click_hold_button</code></td><td style="text-align:left">(60, 150) ms</td><td style="text-align:left">Hold duration on buttons</td></tr><tr><td style="text-align:left"><code>click_input_x_range</code></td><td style="text-align:left">(0.05, 0.30)</td><td style="text-align:left">Click position within input (left side)</td></tr></tbody></table></div><h5>Idle Behavior</h5><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Parameter</th><th scope="col" style="text-align:left">Default</th><th scope="col" style="text-align:left">Effect</th></tr></thead><tbody><tr><td style="text-align:left"><code>idle_between_actions</code></td><td style="text-align:left">False</td><td style="text-align:left">Enable micro-movements between actions</td></tr><tr><td style="text-align:left"><code>idle_between_duration</code></td><td style="text-align:left">(0.3, 0.8) sec</td><td style="text-align:left">Idle duration between actions</td></tr><tr><td style="text-align:left"><code>idle_drift_px</code></td><td style="text-align:left">3 px</td><td style="text-align:left">Random cursor drift during idle</td></tr><tr><td style="text-align:left"><code>idle_pause_range</code></td><td style="text-align:left">(300, 1000) ms</td><td style="text-align:left">Idle pause duration</td></tr><tr><td style="text-align:left"><code>initial_cursor_x</code></td><td style="text-align:left">(400, 700) px</td><td style="text-align:left">Starting cursor X (address bar area)</td></tr><tr><td style="text-align:left"><code>initial_cursor_y</code></td><td style="text-align:left">(45, 60) px</td><td style="text-align:left">Starting cursor Y (address bar area)</td></tr></tbody></table></div><h5>Presets</h5><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Preset</th><th scope="col" style="text-align:left">Typing</th><th scope="col" style="text-align:left">Aim Delay</th><th scope="col" style="text-align:left">Idle Between</th><th scope="col" style="text-align:left">Use Case</th></tr></thead><tbody><tr><td style="text-align:left"><code>default</code></td><td style="text-align:left">70±40ms</td><td style="text-align:left">60-140ms</td><td style="text-align:left">No</td><td style="text-align:left">Normal human speed</td></tr><tr><td style="text-align:left"><code>careful</code></td><td style="text-align:left">100±50ms</td><td style="text-align:left">80-180ms</td><td style="text-align:left">Yes (0.4-1.0s)</td><td style="text-align:left">Slower, more deliberate</td></tr></tbody></table></div><h4>Pitfalls</h4><ul><li><strong>Humanize requires the wrapper.</strong> Connecting via CDP without the wrapper loses humanization — only fingerprint patches work over raw CDP.</li><li><strong>ElementHandle objects bypass humanization in Playwright.</strong> Use <code>page.click(selector)</code> or <code>page.locator(selector).*</code> — avoid <code>query_selector()</code> handles.</li><li><strong><code>page.fill()</code> with humanize clears existing content and types character by character.</strong> This is intentional but slower than raw <code>fill()</code>.</li><li><strong>Typing speed profiling exists.</strong> Some sites measure ms-between-keystrokes. Use <code>careful</code> preset or increase <code>typing_delay</code> for suspicious targets.</li><li><strong>Scroll-to-element is automatic.</strong> On click/hover, the element is scrolled into view with human scroll before interaction.</li><li><strong>CDP Isolated Worlds are used for stealth DOM queries.</strong> This prevents monkey-patch detection in the main JavaScript context.</li></ul><h4>Verification</h4><ol><li>Test against <code>https://deviceandbrowserinfo.com</code> — should show 24/24 behavioral signals passed.</li><li>Compare reCAPTCHA v3 scores with and without <code>humanize=True</code> — humanize should increase score by 0.2-0.4.</li><li>Use browser DevTools Performance tab to record a session — mouse events should show realistic timing curves, not instant jumps.</li><li>Verify <code>Input.dispatchKeyEvent</code> events have <code>isTrusted: true</code> in the event listener.</li></ol><hr><h4>Related Skills</h4><ul><li><strong><code>stealth-browser-launch</code></strong> — Launch the patched Chromium binary with C++ fingerprint modifications.</li><li><strong><code>tls-fingerprint-impersonation</code></strong> — TLS/JA4 fingerprint spoofing for HTTP-level evasion.</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/humanize-automation">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>humanize-automation</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 0110306d5fdf79862f90ed3c45e441b265a3c8abc3a6c663198214aa0686c598</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

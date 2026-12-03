@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Identify CMS, frameworks, and server technology stacks on live hosts.">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>CMS Detection · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>CMS Detection</h1>
+<p class="lede">Identify CMS, frameworks, and server technology stacks on live hosts.</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-cms-detection-c6f463d07a/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-cms-detection-c6f463d07a-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/cms-detection/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/cms-detection/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Identify the content management system, web framework, server software, and technology stack of every live host. Know which stack you&#x27;re attacking before you attack it — a WordPress site needs different tests than a Laravel API or a Spring Boot microservice. Multi-CMS detection covers WordPress, Drupal, Joomla, Magento, Shopify, Wix, Squarespace, Laravel, Django, Express, Spring Boot, and more.</p><h4>When to Use</h4><ul><li>You have a list of alive hosts and need to categorize them by technology.</li><li>WordPress-specific tests produced false positives (the site uses Drupal).</li><li>Need to identify which CMS version is running to match against known CVEs.</li><li>A host returns generic 200 on all paths — technology detection tells you what it actually runs.</li><li>Want to find sites running outdated versions of popular CMS platforms.</li></ul><h4>Prerequisites</h4><ul><li><code>terminal</code> with httpx, whatweb, wappalyzer, and curl.</li><li>A list of alive subdomains from <code>skill_view(name=&#x27;visual-recon&#x27;)</code> or <code>skill_view(name=&#x27;subdomain-enumeration&#x27;)</code>.</li></ul><h4>How to Run</h4><pre><code class="language-bash"># Fastest: httpx with built-in tech detection
+cat alive_subs.txt | httpx -silent -tech-detect -o tech_detect.txt
+
+# Deep: whatweb with aggressive checks
+whatweb -i alive_subs.txt -a 3 -t 50 --log-brief=cms_results.txt</code></pre><h4>Quick Detection</h4><pre><code class="language-bash"># Fastest: httpx with built-in tech detection
+cat alive_subs.txt | httpx -silent -tech-detect -o tech_detect.txt
+
+# Deep: whatweb with aggressive checks
+whatweb -i alive_subs.txt -a 3 -t 50 --log-brief=cms_results.txt</code></pre><h4>Procedure</h4><h5>Phase 1 — Bulk Technology Fingerprinting</h5><pre><code class="language-bash"># httpx — fast tech detection using Wappalyzer signatures
+cat alive_subs.txt | httpx -silent -tech-detect -o tech_httpx.txt
+
+# Parse results: extract unique technologies with counts
+cat tech_httpx.txt | awk -F&#x27; [&#x27; &#x27;{print $2}&#x27; | tr -d &#x27;]&#x27; | tr &#x27;,&#x27; &#x27;\n&#x27; \
+  | sed &#x27;s/^ *//&#x27; | sort | uniq -c | sort -rn &gt; tech_summary.txt
+
+# whatweb — deeper, identifies specific CMS versions
+whatweb -i alive_subs.txt -a 3 -t 50 \
+  --log-brief=cms_results.txt \
+  --log-json=cms_results.json
+
+# Parse whatweb JSON for versioned findings
+cat cms_results.json | jq -r &#x27;.[] | select(.version != null) | &quot;\(.target): \(.plugin) \(.version)&quot;&#x27; \
+  | sort -u &gt; versioned_cms.txt</code></pre><h5>Phase 2 — CMS-Specific Version Detection</h5><h6>WordPress</h6><pre><code class="language-bash"># Generator meta tag
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com&quot; | grep -Eo &#x27;&lt;meta name=&quot;generator&quot;[^&gt;]*content=&quot;WordPress [^&quot;]+&#x27; | head -1
+
+# RSS feed
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com/feed/&quot; | grep -Eo &#x27;&lt;generator&gt;https://wordpress.org/\?v=[^&lt;]+&#x27; | head -1
+
+# readme.html (often left accessible)
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com/readme.html&quot; | grep -Eo &quot;Version [0-9.]+&quot; | head -1
+
+# wp-json namespace
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com/wp-json/&quot; | jq -r &#x27;.namespaces[]&#x27; 2&gt;/dev/null</code></pre><h6>Drupal</h6><pre><code class="language-bash"># CHANGELOG.txt (Drupal&#x27;s canonical version leak)
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com/CHANGELOG.txt&quot; | head -5
+
+# Drupal specific paths
+curl --max-time 30 --connect-timeout 10 -skI &quot;https://target.com/user/login&quot; | grep -i &quot;drupal\|x-generator&quot;
+curl --max-time 30 --connect-timeout 10 -skI &quot;https://target.com/node/1&quot;</code></pre><h6>Joomla</h6><pre><code class="language-bash"># Joomla version files
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com/administrator/manifests/files/joomla.xml&quot; | grep -Eo &#x27;&lt;version&gt;[^&lt;]+&#x27; | head -1
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com/language/en-GB/en-GB.xml&quot; | grep -Eo &#x27;&lt;version&gt;[^&lt;]+&#x27;
+
+# Meta tag
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com&quot; | grep -Eo &#x27;&lt;meta name=&quot;generator&quot;[^&gt;]*content=&quot;Joomla[^&quot;]+&#x27; | head -1</code></pre><h6>Magento</h6><pre><code class="language-bash"># Magento version file
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com/magento_version&quot; | head -1
+# Composer lock
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com/composer.lock&quot; | jq -r &#x27;.packages[] | select(.name==&quot;magento/magento2-base&quot;) | .version&#x27; 2&gt;/dev/null</code></pre><h6>Laravel</h6><pre><code class="language-bash"># Laravel debug info
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com&quot; | grep -Eo &#x27;Laravel v[0-9.]+&#x27;
+# Composer lock
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com/composer.lock&quot; | jq -r &#x27;.packages[] | select(.name==&quot;laravel/framework&quot;) | .version&#x27; 2&gt;/dev/null</code></pre><h5>Phase 3 — Server and Framework Detection</h5><pre><code class="language-bash"># Server header — often removed but check anyway
+for host in $(cat alive_subs.txt); do
+  echo -n &quot;$host: &quot;
+  curl --max-time 30 --connect-timeout 10 -skI &quot;https://$host&quot; | grep -i &quot;server:\|x-powered-by:&quot; | tr &#x27;\n&#x27; &#x27; &#x27;
+  echo
+  sleep 0.3
+done &gt; server_headers.txt
+
+# Common server signatures and what they mean
+# nginx → likely PHP-FPM or Node.js proxy
+# Apache → shared hosting, cPanel
+# IIS → Windows, ASP.NET
+# LiteSpeed → shared hosting, WordPress optimized
+# cloudflare → CDN/WAF in front, need origin-ip-discovery
+# Microsoft-IIS/10.0 → Windows Server 2016+
+
+# Framework detection via specific paths
+# Django admin: /admin/ → redirect to /admin/login/
+# Rails: /assets/application-*.js pattern
+# Express: X-Powered-By: Express
+# Spring Boot: /actuator/health returns {&quot;status&quot;:&quot;UP&quot;}
+# Next.js: /_next/static/ chunks</code></pre><h5>Phase 4 — Technology Stack Categorization</h5><pre><code class="language-bash"># Categorize hosts by CMS for targeted testing
+echo &quot;=== WORDPRESS ===&quot;
+grep -i &quot;wordpress&quot; tech_detect.txt
+
+echo &quot;=== DRUPAL ===&quot;
+grep -i &quot;drupal&quot; tech_detect.txt
+
+echo &quot;=== OTHER CMS ===&quot;
+grep -iE &quot;joomla|magento|shopify|wix|squarespace|ghost&quot; tech_detect.txt
+
+echo &quot;=== FRAMEWORKS ===&quot;
+grep -iE &quot;laravel|django|rails|express|spring|next\.js|nuxt&quot; tech_detect.txt
+
+echo &quot;=== E-COMMERCE ===&quot;
+grep -iE &quot;woocommerce|magento|shopify|prestashop|opencart&quot; tech_detect.txt
+
+echo &quot;=== NO CMS (Static/Custom) ===&quot;
+cat alive_subs.txt | httpx -silent -td \
+  | grep -v -iE &quot;wordpress|drupal|joomla|magento|laravel|django|rails&quot;</code></pre><h5>Phase 5 — Version → CVE Mapping</h5><pre><code class="language-bash"># Map detected versions to known CVEs
+# WordPress: check https://wpscan.com/wordpress-security/vulnerability-database/
+# Drupal: check https://www.drupal.org/security
+# Magento: check https://magento.com/security/patches
+
+# searchsploit — local ExploitDB search
+searchsploit wordpress 6.5
+searchsploit drupal 10.2
+searchsploit joomla 5.1
+
+# nuclei — automated CVE detection on detected CMS
+nuclei -l wordpress_sites.txt -t nuclei-templates/http/cves/2024/</code></pre><h4>Pitfalls</h4><ul><li><strong>Generator meta tags can be spoofed.</strong> A site claiming &quot;WordPress 7.0&quot; may be running 6.5. Cross-check with readme.html or RSS feed.</li><li><strong>Technology detection is signature-based.</strong> Custom themes may strip or modify signatures.</li><li><strong>CDN caching may serve stale version info.</strong> Force cache bypass with random query parameters.</li><li><strong>whatweb can trigger WAF blocks on aggressive scans.</strong> Use <code>-a 2</code> (less aggressive) on protected targets.</li><li><strong>Headless CMS (Strapi, Contentful) has no version file.</strong> Look for API endpoints instead.</li></ul><h4>Verification</h4><ol><li>At least two independent methods confirm the same CMS/version (meta tag + readme + wp-json).</li><li>Version-specific paths exist (e.g., <code>/wp-admin/</code> for WordPress, <code>/user/login</code> for Drupal).</li><li>Framework-specific endpoints respond correctly (e.g., <code>/actuator/health</code> for Spring Boot).</li><li>Document: hostname, CMS, version, detection method, and whether the version has known CVEs.</li></ol><hr><h4>Related Skills</h4><ul><li><strong><code>source-leak-hunt</code></strong> — Once CMS is identified, enumerate its specific paths and endpoints.</li><li><strong><code>wordpress-plugin-hunt</code></strong> — Deep plugin version detection for WordPress targets.</li><li><strong><code>wp-mass-recon</code></strong> — Batch WordPress vulnerability scanning.</li><li><strong><code>visual-recon</code></strong> — Confirm CMS detection with visual screenshot verification.</li><li><strong><code>deep-invade</code></strong> — Run nuclei CVE scans against detected versions.</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/cms-detection">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>cms-detection</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 00e934de26b777712ee20a41ff5f57e8de14db7daf282378f8346180558bf003</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

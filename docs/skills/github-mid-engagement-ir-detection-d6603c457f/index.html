@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Methodology for detecting client SOC patches, attacker activity, and security-state changes that occur DURING a red-team engagement — and converting those observations into deliverable findings. Built from authorized red">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>Bash watcher — runs every 5 min during engagement, alerts on shifts · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>Bash watcher — runs every 5 min during engagement, alerts on shifts</h1>
+<p class="lede">Methodology for detecting client SOC patches, attacker activity, and security-state changes that occur DURING a red-team engagement — and converting those observations into deliverable findings. Built from authorized red</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-mid-engagement-ir-detection-d6603c457f/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-mid-engagement-ir-detection-d6603c457f-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/mid-engagement-ir-detection/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/mid-engagement-ir-detection/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><h4>When to Use</h4><ul><li>Running any active test against a target with active SOC monitoring, including assume-breach or white-box engagements.</li><li>A previously-confirmed finding stops reproducing, or baseline timing shifts unexpectedly.</li><li>Response sizes change between test windows, or new WAF cookies/headers appear that were not there at session start.</li><li>Lockout or error rates change between test windows, especially LOCKED counts for credential attacks.</li></ul><p>Do not use for bug bounty (the client does not know you are there), pure recon with no state change, or one-off vulnerability scanning with no temporal dimension.</p><h4>Prerequisites</h4><ul><li>Explicit authorization, target boundaries, and rate limits for the target.</li><li>Tooling: <code>curl</code>, <code>python3</code>.</li><li>A writable evidence directory: <code>export OUTPUT_DIR=&quot;${OUTPUT_DIR:-./output}&quot; &amp;&amp; mkdir -p &quot;$OUTPUT_DIR&quot;</code>.</li><li>For any state-changing step (writes, uploads, credential attempts), obtain explicit confirmation immediately before the command.</li></ul><h4>How to Run</h4><pre><code class="language-bash"># Bash watcher — runs every 5 min during engagement, alerts on shifts
+
+cd &quot;$ENGAGEMENT_DIR&quot;
+
+# Re-measure baseline timing on key targets
+for target in &quot;$@&quot;; do
+  ms=$(curl -sk -o /dev/null -w &quot;%{time_total}&quot; &quot;$target&quot; --max-time 30 --connect-timeout 10)
+  ms_int=$(echo &quot;$ms * 1000&quot; | bc | cut -d. -f1)
+  echo &quot;$(date -u +%FT%TZ) $target $ms_int&quot; &gt;&gt; baseline_history.log
+done
+
+# Diff against pre-session baseline
+python3 - &lt;&lt; &#x27;PY&#x27;
+import json, time
+baseline = json.load(open(&quot;engagement_log/baseline.json&quot;))
+for line in open(&quot;baseline_history.log&quot;):
+    parts = line.strip().split()
+    ts, target, ms = parts[0], parts[1], int(parts[2])
+    if target in baseline[&quot;targets&quot;]:
+        pre = baseline[&quot;targets&quot;][target][&quot;baseline_response_time_ms&quot;]
+        if abs(ms - pre) &gt; pre * 0.5:  # &gt;50% shift
+            print(f&quot;ALERT {ts} {target} time {pre} -&gt; {ms}&quot;)
+PY</code></pre><h4>Procedure</h4><p>The phases below are the procedure. Keep each probe bounded (<code>--max-time</code>), record evidence beneath <code>OUTPUT_DIR</code>, and stop at the stop-conditions listed in Pitfalls.</p><h4>The core insight</h4><p>In a real red-team engagement against a competent SOC, the security state of the target is <strong>not static</strong>. It changes during your test in response to your traffic. These state changes are:</p><ol><li><strong>Themselves valuable findings</strong> (positive operational observations about IR responsiveness)</li><li><strong>Confirmation evidence</strong> (mid-engagement patch = the original vulnerability was real)</li><li><strong>Classification signals</strong> (WAF rule deployment vs code fix — different remediation depth)</li></ol><p>Anti-pattern: treating reproduction failure as evidence the original signal was a false positive. <strong>Original PoC artifacts captured before the change are still the vulnerability finding.</strong></p><hr><h4>The discipline — capture before, diff after</h4><h5>Before any active test:</h5><pre><code class="language-python"># Capture pre-test fingerprint of the target
+fingerprint = {
+    &quot;ts_pre&quot;: time.time(),
+    &quot;ip_seen&quot;: &quot;&lt;operator-src-ip&gt;&quot;,
+    &quot;baseline_response_time_ms&quot;: &lt;measure&gt;,
+    &quot;baseline_response_size_bytes&quot;: &lt;measure&gt;,
+    &quot;response_headers&quot;: &lt;capture set&gt;,
+    &quot;waf_cookies&quot;: &lt;list&gt;,
+    &quot;lockout_count_in_state&quot;: &lt;count from o365_attempts.json&gt;,
+}</code></pre><p>Persist to <code>engagement_log/fingerprint_pre.json</code>.</p><h5>During the test:</h5><p>Log every test result with full context (timestamp, IP, payload, response code, response size, response time, headers if relevant) to JSONL append-only.</p><h5>After the test session OR on first failed-recheck:</h5><pre><code class="language-python">fingerprint_post = same structure
+delta = {
+    &quot;baseline_time_change_ms&quot;: post.time - pre.time,
+    &quot;baseline_size_change_bytes&quot;: post.size - pre.size,
+    &quot;new_headers_appeared&quot;: post.headers - pre.headers,
+    &quot;new_waf_cookies&quot;: post.cookies - pre.cookies,
+    &quot;new_lockouts&quot;: post.locked_count - pre.locked_count,
+}</code></pre><p>If any delta is significant — <strong>investigate, don&#x27;t retract</strong>.</p><hr><h4>The three primary IR observations</h4><h5>Observation 1 — Mid-engagement WAF rule deployment</h5><p><strong>Symptoms:</strong></p><ul><li>Original payloads return identical response → no signal at all on recheck</li><li>Body size identical to baseline (login page reflection)</li><li>Timing reverts to baseline regardless of payload</li><li>New cookie or header in responses (e.g., <code>cf-bm</code>, <code>__cf_bm</code>, <code>awselb</code>)</li><li>Specific keyword in URL/body now triggers different response code (403, 406, 429)</li></ul><p><strong>Confirmation:</strong> retry with WAF-evasion variants:</p><ul><li>URL-encode the payload differently (<code>%27</code> vs <code>%5cu0027</code>)</li><li>Change request method (POST → PUT, GET → POST)</li><li>Different content-type (form-urlencoded → multipart)</li><li>Slower pace (5s → 60s between requests)</li><li>Mixed-case keywords (<code>SLEEP</code> → <code>SlEeP</code>)</li></ul><p>If WAF-evasion variants restore the signal, the mitigation is at the WAF layer (bypassable).</p><p>If even WAF-evasion variants stay blocked, the mitigation is likely in code.</p><p><strong>Finding template:</strong></p><pre><code>Subject: Mid-engagement mitigation deployed for &lt;vulnerability X&gt;
+Observation: At engagement timestamp T0, vulnerability &lt;X&gt; on &lt;endpoint&gt; was
+confirmed via &lt;PoC&gt;. At T0+&lt;minutes&gt;, recheck via the original payload no longer
+reproduces the timing/error/size differential. &lt;WAF-evasion variant&gt; [does/does
+not] restore the signal.
+
+Description: This pattern is consistent with the client SOC observing engagement
+traffic and deploying a mitigation in real time. Mitigation depth assessment:
+[at-WAF, bypassable] vs [in-code, durable].
+
+Impact (positive): Client SOC has both detection-grade visibility into application
+traffic AND the authority to deploy mitigations within ~&lt;minutes&gt; of detection.
+
+Impact (caveat): The original vulnerability did exist and was exploitable for at
+least the engagement window before mitigation. If the mitigation is at the WAF
+layer only, the underlying code-level flaw remains exploitable via alternative
+payloads.
+
+Recommendation:
+1. Verify the mitigation is in code (parameterized queries, input sanitization),
+   not just at the WAF layer.
+2. Audit the codebase for the same root cause across sister applications.
+3. (Positive) Document the IR responsiveness as a capability metric.</code></pre><h5>Observation 2 — Active concurrent attacker</h5><p><strong>Symptoms:</strong></p><ul><li>Many <code>AADSTS50053</code> (LOCKED) responses despite your 1-attempt-per-user discipline</li><li>Lockouts cluster alphabetically or by some other sort key</li><li>New lockouts appear DURING your engagement (diff before/after)</li><li>LOCKED rate exceeds expected baseline (in our engagement: 11% of all attempts → red flag)</li></ul><p><strong>Math check:</strong></p><ul><li>Your discipline: 1 attempt per user lifetime</li><li>Smart Lockout default: lockout after 10 failed attempts; lockout duration starts at 60 seconds and grows with each subsequent lockout (not a flat 10-minute window)</li><li>Therefore: IF command-line logs confirm exactly 1 attempt/user (no burst retries, no parallel-goroutine duplicate sends, no command-line misconfiguration), you cannot mathematically cause Smart Lockout — verify <code>journal.jsonl</code> shows 1 attempt/user before asserting this</li><li>Therefore: every NEW AADSTS50053 accumulating during the window (per before/after diff) was caused by someone else; pre-existing locks may stem from the legitimate user&#x27;s own failures or a prior test run, so attribute only the newly-accumulating locks to an external party</li></ul><p><strong>Confirmation:</strong></p><ul><li>Sort locked accounts alphabetically; if they cluster, attacker is using sorted username list</li><li>Compare pre-session lockout count vs post-session — new locks during your session = attacker is active <em>right now</em></li><li>Probe a known-active &quot;system&quot; account (<code>noreply@</code>, <code>info@</code>, <code>oc@</code>) — if it&#x27;s locked, attacker is hitting service mailboxes too (typically MFA-exempt → high-value to attackers)</li></ul><p><strong>Finding template:</strong></p><pre><code>Subject: Active external password-spray campaign detected during engagement
+
+Observation: During M365 ROPC validation against the &lt;tenant&gt; Entra tenant, &lt;N&gt;
+unique principals returned AADSTS50053 (Smart Lockout) when probed with a single
+password attempt at safe pace. Ourcommand-line journal (journal.jsonl) confirms exactly
+1 attempt per user with no duplicate sends, so under the Smart Lockout default
+(lockout after 10 failed attempts) we cannot have caused these lockouts. The
+attribution below applies to the &lt;K&gt; NEW locks that accumulated during our
+engagement window between &lt;timestamp_start&gt; and &lt;timestamp_end&gt; (per before/after
+diff); pre-existing locks are not attributed to this campaign.
+
+Description: The pattern (alphabetical clustering, real-time accumulation,
+including system mailboxes) is consistent with an external attacker performing
+a username-list-driven password spray attack against the tenant.
+
+Impact: An external adversary is actively attempting to compromise corporate
+M365 accounts. The attacker has knowledge of the user-email schema and a
+password-guess wordlist. &lt;List of locked accounts is now in attacker&#x27;s hands&gt;
+(Smart Lockout differentiates valid from invalid usernames).
+
+Recommendation (CRITICAL — within 24h):
+1. Open a P1 incident with the SOC. Pull Entra sign-in logs for the &lt;N&gt; locked
+   accounts over the last 30-60 days. Identify source IPs and time windows.
+2. Apply Conditional Access rule blocking sign-ins from outside &lt;expected geo&gt;
+   for non-admin accounts.
+3. Enable Identity Protection&#x27;s User Risk policy with auto-reset on high risk.
+4. Force tenant-wide password reset for all &lt;N&gt; previously-locked accounts.
+5. Audit service accounts for MFA exemptions; ensure all human-interactive
+   accounts have phishing-resistant MFA.
+
+Evidence: engagement_log/poc/m365/locked_accounts.txt (&lt;N&gt; entries with timestamps)</code></pre><h5>Observation 3 — Detection-induced rate limiting / IP blocks</h5><p><strong>Symptoms:</strong></p><ul><li>Specific IP starts returning 403 / 429 / 451 after a window of normal responses</li><li>Specific IP starts seeing dramatically slower responses (3x+ baseline)</li><li>TLS handshake fails or RST mid-connection</li><li>DNS suddenly returns NXDOMAIN for hosts that resolved before</li><li>Some hosts work from one IP but not another</li></ul><p><strong>Confirmation:</strong></p><ul><li>Rotate to a different IP and retry — if works, you got rate-limited/blocked</li><li>Compare TTL on DNS responses — sudden short TTL = active mitigation deployed</li><li>Check <code>Server:</code>, <code>Via:</code>, <code>CF-Cache-Status:</code> headers for CDN-introduced limits</li></ul><p><strong>Finding template (operational note, usually low/info severity):</strong></p><pre><code>Subject: Engagement traffic detected — IP &lt;X&gt; rate-limited at &lt;timestamp&gt;
+
+Observation: After ~&lt;N&gt; requests in &lt;window&gt; from IP &lt;X&gt;, target &lt;hostname&gt;
+began returning &lt;code&gt; for all subsequent requests. Rotation to IP &lt;Y&gt;
+restored normal responses.
+
+Description: Active anti-automation control at the perimeter (CDN/WAF/origin).
+
+Impact (positive): Volumetric anti-automation is functional.
+
+Impact (caveat): Rotation defeats this control trivially (cloud VMs cost &lt;$5).
+A patient adversary or spray-from-residential-proxies attacker is not affected.</code></pre><hr><h4>State diff — the key technique</h4><p>Maintain three pieces of state:</p><h5>1. <code>engagement_log/baseline.json</code> — captured at session start</h5><pre><code class="language-json">{
+  &quot;ts&quot;: &quot;2026-05-08T13:00:00&quot;,
+  &quot;source_ip&quot;: &quot;&lt;operator-src-ip&gt;&quot;,
+  &quot;targets&quot;: {
+    &quot;https://target.example.com/login&quot;: {
+      &quot;baseline_response_time_ms&quot;: 584,
+      &quot;baseline_response_size_bytes&quot;: 11966,
+      &quot;headers_seen&quot;: [&quot;Server: Apache&quot;, &quot;X-Powered-By: PHP/8.0.26&quot;],
+      &quot;set_cookie_names&quot;: [&quot;PHPSESSID&quot;]
+    }
+  },
+  &quot;m365&quot;: {
+    &quot;lockout_count&quot;: 247,
+    &quot;valid_creds_count&quot;: 0
+  }
+}</code></pre><h5>2. <code>engagement_log/journal.jsonl</code> — append-only test log</h5><p>Every test logs:</p><pre><code class="language-jsonl">{&quot;ts&quot;:&quot;...&quot;,&quot;ip&quot;:&quot;...&quot;,&quot;tool&quot;:&quot;...&quot;,&quot;target&quot;:&quot;...&quot;,&quot;payload&quot;:&quot;...&quot;,&quot;resp_code&quot;:...,&quot;resp_size&quot;:...,&quot;resp_ms&quot;:...,&quot;verdict&quot;:&quot;...&quot;,&quot;notes&quot;:&quot;...&quot;}</code></pre><h5>3. <code>engagement_log/state_changes.jsonl</code> — observed deltas</h5><p>When a state change is detected, append:</p><pre><code class="language-jsonl">{&quot;ts_observed&quot;:&quot;2026-05-08T14:30:00&quot;,&quot;change_type&quot;:&quot;baseline_time_shift&quot;,&quot;target&quot;:&quot;https://&lt;employee-app-host&gt;/&lt;app&gt;/login.php&quot;,&quot;baseline_pre_ms&quot;:24412,&quot;baseline_post_ms&quot;:90403,&quot;interpretation&quot;:&quot;likely WAF rule deployed&quot;,&quot;actions_taken&quot;:[&quot;tested WAF-evasion variants — no signal restoration&quot;,&quot;documented as IR-mitigation finding&quot;]}</code></pre><p>This third file is your finding evidence. Every entry is a candidate finding.</p><hr><h4>Tooling — automated state-change detection</h4><pre><code class="language-bash"># Bash watcher — runs every 5 min during engagement, alerts on shifts
+
+cd &quot;$ENGAGEMENT_DIR&quot;
+
+# Re-measure baseline timing on key targets
+for target in &quot;$@&quot;; do
+  ms=$(curl -sk -o /dev/null -w &quot;%{time_total}&quot; &quot;$target&quot; --max-time 30 --connect-timeout 10)
+  ms_int=$(echo &quot;$ms * 1000&quot; | bc | cut -d. -f1)
+  echo &quot;$(date -u +%FT%TZ) $target $ms_int&quot; &gt;&gt; baseline_history.log
+done
+
+# Diff against pre-session baseline
+python3 - &lt;&lt; &#x27;PY&#x27;
+import json, time
+baseline = json.load(open(&quot;engagement_log/baseline.json&quot;))
+for line in open(&quot;baseline_history.log&quot;):
+    parts = line.strip().split()
+    ts, target, ms = parts[0], parts[1], int(parts[2])
+    if target in baseline[&quot;targets&quot;]:
+        pre = baseline[&quot;targets&quot;][target][&quot;baseline_response_time_ms&quot;]
+        if abs(ms - pre) &gt; pre * 0.5:  # &gt;50% shift
+            print(f&quot;ALERT {ts} {target} time {pre} -&gt; {ms}&quot;)
+PY</code></pre><p>For lockout-count tracking on M365:</p><pre><code class="language-bash"># Run every 30 min during M365 spray
+LOCK_COUNT=$(grep -c &#x27;&quot;AADSTS50053&quot;&#x27; engagement_log/o365_results.jsonl)
+echo &quot;$(date -u +%FT%TZ) lockout_count $LOCK_COUNT&quot; &gt;&gt; lockout_history.log
+# Diff first vs last to surface delta</code></pre><hr><h4>The &quot;single signal recanted&quot; rule</h4><p>If a confirmed-vulnerable finding stops reproducing:</p><ol><li><strong>DO NOT delete the original PoC.</strong> Original timestamps + payloads + response captures are forever.</li><li><strong>Capture the new state in detail.</strong> What&#x27;s the recheck response? What&#x27;s different?</li><li><strong>Try at least 3 alternative vectors</strong> before declaring &quot;indeterminate&quot;.</li><li><strong>If none restore the signal</strong>, document as &quot;vulnerability confirmed at T0, mitigation observed at T0+&lt;delta&gt;, mitigation depth: [WAF | code]&quot;.</li><li><strong>Both states go in the report.</strong> The original finding + the IR observation.</li></ol><p>This is the discipline that distinguishes professional red team from &quot;hobbyist scanning&quot;. Your client wants the timeline of vulnerability + mitigation, not just the static state.</p><hr><h4>Why this is a finding (selling it to the client)</h4><p>When you tell a client &quot;I confirmed SQLi at 14:24, you deployed a mitigation by 14:55, here&#x27;s the original PoC and here&#x27;s why you should still verify the fix is in code&quot;:</p><ul><li><strong>Confirmed the vulnerability existed</strong> (auditor-grade evidence)</li><li><strong>Confirmed the mitigation was deployed</strong> (positive ops finding for the SOC)</li><li><strong>Identified the depth question</strong> (WAF vs code — different remediation cost)</li><li><strong>Demonstrated red-team value</strong> (you proved both the bug AND the IR responsiveness)</li></ul><p>This is a more valuable deliverable than &quot;I confirmed SQLi&quot; alone, because it captures the engagement&#x27;s full operational picture.</p><hr><h4>Anti-patterns to avoid</h4><ul><li><strong>&quot;Recheck failed → false positive.&quot;</strong> No. Recheck failed because the target changed. Investigate the change.</li><li><strong>&quot;It&#x27;s no longer vulnerable, drop the finding.&quot;</strong> No. It WAS vulnerable. The finding stays. Add a &quot;current state: mitigated&quot; annotation.</li><li><strong>&quot;They patched it, mission accomplished.&quot;</strong> No. WAF rule != code fix. Verify the depth.</li><li><strong>&quot;Don&#x27;t tell the client we observed their patch.&quot;</strong> Yes, do. It&#x27;s a positive finding about their IR.</li><li><strong>&quot;Don&#x27;t include the locked accounts list — they&#x27;ll think we caused it.&quot;</strong> No. Math + journaling discipline proves you didn&#x27;t. Include the list with the math.</li></ul><hr><h4>Bridge to neighboring skills</h4><ul><li><code>redteam-mindset</code> — broader discipline framework; this skill is a specific application</li><li><code>m365-entra-attack</code> — specific case for M365 / Smart Lockout differential</li><li><code>evidence-hygiene</code> — how to capture and redact PoC evidence properly</li><li><code>report-writing</code> — finding template for IR observations</li><li><code>bb-methodology</code> — note that this skill is INAPPROPRIATE for bug bounty (no real-time IR there)</li></ul><hr><h4>One-line summary</h4><p><strong>Your engagement leaves a footprint. The footprint changes the target. Capture both states. Both are findings.</strong></p><hr><h4>Pitfalls</h4><ul><li><strong>IR detection but no response plan</strong> — detecting the blue team is reacting to you is intel. Without a plan to adapt, it&#x27;s just observation.</li><li><strong>False positives from normal operations</strong> — increased logging during business hours is normal. Distinguish IR-specific signals (new IPS rules, account lockouts, SIEM correlation alerts).</li><li><strong>Alerting the SOC via heavy scanning</strong> — aggressive scans trigger IR. The finding should be what you learn from their response, not that you triggered it.</li><li><strong>Assuming detection means you&#x27;re caught</strong> — detection is one step in the IR kill chain. Containment, eradication, and recovery follow. You may still have time.</li><li><strong>Not documenting timeline</strong> — the exact time detection occurred, what changed, and how you adapted is the deliverable. Without timeline, you have no evidence.</li></ul><hr><h4>Verification</h4><ul><li>Every observation carries UTC timestamps before and after the change, plus the original PoC captured before the shift.</li><li>The mitigation is classified as WAF rule, rate limit, or code fix; a changed response alone is not a finding.</li><li>Baseline and post-change samples are stored beneath <code>${OUTPUT_DIR:-./output}</code> so the delta is reproducible.</li></ul><hr><h4>Related Skills &amp; Chains</h4><ul><li><strong><code>redteam-mindset</code></strong> — This skill is a specific application of the broader red-team discipline. Engagement flow: <code>redteam-mindset</code> loaded at engagement start → baseline-capture habit built in → when response patterns shift mid-test, <code>mid-engagement-ir-detection</code> activates to capture the SOC-patch state as a NEW finding (defensive-action observed = client capability metric, not &quot;the bug got fixed so we lose the finding&quot;).</li><li><strong><code>evidence-hygiene</code></strong> — Mid-engagement IR detection produces TWO states (pre-patch and post-patch); both need disciplined evidence capture or the second finding can&#x27;t be defended. Engagement flow: baseline screenshots + timestamped request/response dumps at session start → response shift detected → second capture set with explicit timestamp delta → both packaged together.</li><li><strong><code>m365-entra-attack</code></strong> — The single richest source of mid-engagement IR signal in modern engagements. Engagement flow: M365 spray triggers AADSTS50053 lockout → baseline lockout policy captured → if lockout window changes mid-test (e.g., from 60min to 24hr) → <code>mid-engagement-ir-detection</code> captures the policy change as a finding (&quot;CA policy hardened mid-engagement; defensive response measured&quot;).</li><li><strong><code>enterprise-vpn-attack</code></strong> + <strong><code>vmware-vcenter-attack</code></strong> — Critical-infrastructure CVE exploitation is the highest-noise activity; expect SOC to patch within hours. Engagement flow: confirmed VPN/vCenter CVE → baseline capture BEFORE exploitation attempt → if appliance updates mid-test, capture as defensive-action finding → report both the original CVE AND the IR-response.</li><li><strong><code>redteam-report-template</code></strong> — IR-observation findings get their own Subject in the deliverable, framed differently from technical-vuln findings. Engagement flow: <code>mid-engagement-ir-detection</code> captures behavior-change event → <code>triage-validation</code> 7-Question Gate (specifically: &quot;is the behavior-change attributable to my activity?&quot;) → <code>redteam-report-template</code> packages as a &quot;client capability observation&quot; with explicit timeline and detection-latency metric.</li><li><strong><code>password-spray-methodology</code></strong> — Universal password spray pipeline across all protocols + error code differentials</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/mid-engagement-ir-detection">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>mid-engagement-ir-detection</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 333278a9af341e672fedef2e8645ef49411ae054b32f03e7bf8f261079598746</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

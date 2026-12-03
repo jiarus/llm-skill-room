@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Use when an authorized target exposes WordPress core, plugin, theme, REST, or XML-RPC behavior.">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>WordPress Security Assessment · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>WordPress Security Assessment</h1>
+<p class="lede">Use when an authorized target exposes WordPress core, plugin, theme, REST, or XML-RPC behavior.</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-hunt-wordpress-f22b37397a/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-hunt-wordpress-f22b37397a-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/hunt-wordpress/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/hunt-wordpress/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Map WordPress core, REST, XML-RPC, plugins, themes, authentication boundaries, and adjacent installations before selecting a vulnerability-specific test. WordPress presence, a public route, or a version match is not a finding by itself.</p><h4>When to Use</h4><ul><li>HTML, headers, assets, cookies, or routes identify WordPress.</li><li><code>/wp-json/</code>, <code>/wp-login.php</code>, <code>/xmlrpc.php</code>, or <code>/wp-content/</code> is reachable.</li><li>JavaScript or source code references a WordPress backend.</li><li>A staging or subdirectory installation may differ from the main site.</li></ul><h4>Prerequisites</h4><ul><li>Explicit authorization and current target boundaries.</li><li><code>curl</code> and <code>jq</code>; <code>wpscan</code> is optional.</li><li>Approved test identities for role or authorization checks.</li><li>A controlled callback service only when blind SSRF testing is authorized.</li><li>Explicit approval immediately before registration, upload, password, plugin,<br>or other state-changing tests.</li></ul><h4>How to Run</h4><p>Begin with a bounded, read-only map:</p><pre><code class="language-bash">TARGET=&quot;https://www.example.test&quot;
+OUTPUT_DIR=&quot;${OUTPUT_DIR:-./output/wordpress}&quot;
+mkdir -p &quot;$OUTPUT_DIR&quot;
+
+for path in \
+  / \
+  /wp-json/ \
+  /wp-login.php \
+  /xmlrpc.php \
+  /readme.html \
+  /author-sitemap.xml; do
+  curl -sS --max-time 10 \
+    -o /dev/null \
+    -w &#x27;%{http_code} %{content_type} %{size_download} %{url_effective}\n&#x27; \
+    &quot;$TARGET$path&quot;
+  sleep 1
+done</code></pre><h4>Procedure</h4><h5>1. Confirm WordPress</h5><p>Use multiple signals:</p><pre><code class="language-bash">curl -sS --max-time 10 &quot;$TARGET/&quot; \
+  | grep -Eio &#x27;wp-content|wp-includes|wp-json|wordpress&#x27; \
+  | sort -u
+
+curl -sS --max-time 10 &quot;$TARGET/wp-json/&quot; \
+  -o &quot;$OUTPUT_DIR/rest-index.json&quot;
+
+jq -r &#x27;.namespaces[]? // empty&#x27; &quot;$OUTPUT_DIR/rest-index.json&quot; \
+  | sort -u \
+  &gt; &quot;$OUTPUT_DIR/rest-namespaces.txt&quot;</code></pre><p>A generic <code>200</code> response is insufficient. Compare suspicious paths with a random nonexistent path to detect catch-all routing.</p><h5>2. Map Core, Theme, and Plugin Assets</h5><pre><code class="language-bash">curl -sS --max-time 10 &quot;$TARGET/&quot; \
+  | grep -Eo &quot;wp-content/(plugins|themes)/[^/?\&quot;&#x27;]+&quot; \
+  | sort -u \
+  &gt; &quot;$OUTPUT_DIR/components.txt&quot;</code></pre><p>Confirm a component with at least two signals when practical: an asset path, REST namespace, readme or changelog, HTML marker, or versioned file. Match CVEs only after establishing the exact affected version and prerequisite.</p><p>Use <code>wordpress-plugin-hunt</code> for plugin discovery and version validation.</p><h5>3. Map REST Data and Authorization</h5><pre><code class="language-bash">for path in \
+  /wp-json/ \
+  /wp-json/wp/v2/types \
+  /wp-json/wp/v2/posts?per_page=2 \
+  /wp-json/wp/v2/pages?per_page=2 \
+  /wp-json/wp/v2/users?per_page=2; do
+  curl -sS --max-time 10 \
+    -D &quot;$OUTPUT_DIR/headers.tmp&quot; \
+    -o &quot;$OUTPUT_DIR/body.tmp&quot; \
+    &quot;$TARGET$path&quot;
+  printf &#x27;%s %s\n&#x27; &quot;$path&quot; &quot;$(wc -c &lt; &quot;$OUTPUT_DIR/body.tmp&quot;)&quot;
+  sleep 1
+done</code></pre><p>Classify the response before assigning impact:</p><ul><li>published posts and pages are usually public by design;</li><li>usernames may increase phishing or authentication risk but are not account<br>takeover;</li><li>email addresses, roles, drafts, settings, form entries, orders, and logs need<br>separate access-control review;</li><li>a plugin namespace may exist while every operation remains protected.</li></ul><p>For authorization claims, compare anonymous, user A, user B, and an approved privileged identity against the same synthetic object.</p><h5>4. Validate CORS in a Browser</h5><pre><code class="language-bash">curl -sS --max-time 10 \
+  -D &quot;$OUTPUT_DIR/cors-headers.txt&quot; \
+  -o &quot;$OUTPUT_DIR/cors-body.txt&quot; \
+  -H &#x27;Origin: https://attacker.example&#x27; \
+  &quot;$TARGET/wp-json/wp/v2/users?per_page=2&quot;</code></pre><p>Header reflection is only a lead. Credentialed CORS impact requires:</p><ol><li>an untrusted origin accepted by the response;</li><li><code>Access-Control-Allow-Credentials: true</code> when cookies are required;</li><li>an approved authenticated browser session;</li><li>browser JavaScript that can read non-public data;</li><li>an anonymous or public-data negative control.</li></ol><p>Use <code>cors-credential-wordpress</code> for the complete browser workflow.</p><h5>5. Classify XML-RPC</h5><pre><code class="language-bash">curl -sS --max-time 15 \
+  -X POST &quot;$TARGET/xmlrpc.php&quot; \
+  -H &#x27;Content-Type: text/xml&#x27; \
+  --data-binary \
+  &#x27;&lt;methodCall&gt;&lt;methodName&gt;system.listMethods&lt;/methodName&gt;&lt;/methodCall&gt;&#x27; \
+  -o &quot;$OUTPUT_DIR/xmlrpc-methods.xml&quot;
+
+grep -Eo &#x27;&lt;string&gt;[^&lt;]+&lt;/string&gt;&#x27; &quot;$OUTPUT_DIR/xmlrpc-methods.xml&quot; \
+  | sed -E &#x27;s#&lt;/?string&gt;##g&#x27; \
+  | sort -u</code></pre><p>Do not follow redirects during protocol classification. A valid <code>methodResponse</code> proves XML-RPC behavior; a status code alone does not. Credential testing, multicall amplification, uploads, and SSRF bypasses require their own authorization and safety limits. Use <code>xmlrpc-exploitation</code> only when the relevant method and prerequisites have been confirmed.</p><h5>6. Check Staging and Secondary Installations</h5><p>Certificate transparency, archives, and asset paths may reveal staging hosts or subdirectory installations. Compare:</p><ul><li>WordPress and plugin versions;</li><li>authentication and WAF behavior;</li><li>REST and XML-RPC exposure;</li><li>debug configuration and source files;</li><li>shared cookies, credentials, storage, and deployment paths.</li></ul><p>A weaker staging control matters only when the environment is in scope and its impact is demonstrated. Use <code>staging-subdomain-hunt</code> for a bounded comparison.</p><h5>7. Check Source and Error Exposure</h5><p>Probe only the paths justified by the observed stack. Validate content rather than status:</p><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Candidate</th><th scope="col" style="text-align:left">Required content</th></tr></thead><tbody><tr><td style="text-align:left"><code>.git/HEAD</code></td><td style="text-align:left">Git ref such as <code>ref: refs/heads/...</code></td></tr><tr><td style="text-align:left"><code>.env</code></td><td style="text-align:left">Configuration assignments, not generic HTML</td></tr><tr><td style="text-align:left"><code>debug.log</code> or <code>error_log</code></td><td style="text-align:left">Real application errors or sensitive runtime data</td></tr><tr><td style="text-align:left">backup archive</td><td style="text-align:left">Correct file signature and meaningful contents</td></tr><tr><td style="text-align:left">directory listing</td><td style="text-align:left">Directory index markers and actual entries</td></tr></tbody></table></div><p>Use <code>source-leak-hunt</code> and <code>error-log-mining</code>; retain only the minimum sanitized sample needed to demonstrate exposure.</p><h5>8. Build a Candidate Attack Path</h5><p>Connect only verified prerequisites:</p><pre><code class="language-text">observed component
+  -&gt; exact version and configuration
+  -&gt; reachable vulnerable operation
+  -&gt; approved identity or synthetic object
+  -&gt; reproduced security impact</code></pre><p>Registration, XML-RPC, an upload route, and an executable PHP configuration do not automatically form an RCE chain. Confirm the role capability, upload validation, storage path, and execution behavior independently.</p><h4>Pitfalls</h4><ul><li>WordPress routes frequently sit behind CDN, cache, or catch-all behavior.</li><li><code>GET /xmlrpc.php</code> returning <code>405</code> does not classify a valid POST method call.</li><li>A REST namespace does not prove that a plugin operation is unauthenticated.</li><li>Public author metadata is not automatically sensitive.</li><li>Plugin versions can be hidden, backported, or reported by stale assets.</li><li>Large logs, sitemaps, and REST collections can cause unnecessary data<br>collection; request bounded samples.</li><li>Default credential attempts, password spraying, registration, uploads, and<br>writes require explicit authorization and agreed lockout limits.</li></ul><h4>Verification</h4><ul><li>WordPress is confirmed from content, not only a status code.</li><li>Every component finding includes a second signal or explains why one is not<br>available.</li><li>Every CVE association includes exact version and prerequisite evidence.</li><li>REST authorization uses approved identities and a negative control.</li><li>CORS impact is reproduced in a browser with non-public data.</li><li>XML-RPC behavior uses a protocol-valid response or controlled callback.</li><li>State-changing tests use synthetic records, preserve cleanup evidence, and<br>remain within scope.</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/hunt-wordpress">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>hunt-wordpress</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 d4d04be2f96dca517977e25b317c2e3b71ddb22d3c622728741d14e058c76dd7</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

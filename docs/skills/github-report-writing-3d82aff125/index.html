@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Bug bounty report writing for H1/Bugcrowd/Intigriti/Immunefi — report templates, human tone guidelines, impact-first writing, CVSS 3.1 scoring, title formula, impact statement formula, severity decision guide, downgrade">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>REPORT WRITING · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>REPORT WRITING</h1>
+<p class="lede">Bug bounty report writing for H1/Bugcrowd/Intigriti/Immunefi — report templates, human tone guidelines, impact-first writing, CVSS 3.1 scoring, title formula, impact statement formula, severity decision guide, downgrade</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-report-writing-3d82aff125/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-report-writing-3d82aff125-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/report-writing/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/report-writing/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Impact-first. Human tone. No theoretical language. Triagers are people.</p><hr><h4>When to Use</h4><ul><li>Validating a finding and before submitting.</li></ul><h4>Prerequisites</h4><ul><li>Explicit authorization, target boundaries, and rate limits for the target.</li><li>Tooling: <code>curl</code>, <code>mysql</code>.</li><li>A writable evidence directory: <code>export OUTPUT_DIR=&quot;${OUTPUT_DIR:-./output}&quot; &amp;&amp; mkdir -p &quot;$OUTPUT_DIR&quot;</code>.</li><li>For any state-changing step (writes, uploads, credential attempts), obtain explicit confirmation immediately before the command.</li></ul><h4>How to Run</h4><pre><code class="language-bash">TARGET=&quot;example.com&quot;
+export OUTPUT_DIR=&quot;${OUTPUT_DIR:-./output}&quot;
+mkdir -p &quot;$OUTPUT_DIR/reports&quot;
+
+# Draft from the validated finding, then review every claim
+$EDITOR &quot;$OUTPUT_DIR/reports/finding-01.md&quot;
+grep -niE &#x27;\b(could|may|potentially)\b&#x27; &quot;$OUTPUT_DIR/reports/finding-01.md&quot;</code></pre><h4>Procedure</h4><p>The phases below are the procedure. Keep each probe bounded (<code>--max-time</code>), record evidence beneath <code>OUTPUT_DIR</code>, and stop at the stop-conditions listed in Pitfalls.</p><h4>THE MOST IMPORTANT RULE</h4><blockquote><p><strong>Never use &quot;could potentially&quot; or &quot;could be used to&quot; or &quot;may allow&quot;.</strong> Either it does the thing or it doesn&#x27;t. If you haven&#x27;t proved it, don&#x27;t claim it.</p></blockquote><pre><code>BAD:  &quot;This vulnerability could potentially allow an attacker to access user data.&quot;
+GOOD: &quot;An attacker can access any user&#x27;s order history by changing the user_id
+       parameter to the target user&#x27;s ID. I confirmed this using two test accounts:
+       attacker@test.com (ID 123) successfully retrieved victim@test.com (ID 456)
+       orders, including their shipping address and payment method last 4 digits.&quot;</code></pre><hr><h4>TITLE FORMULA</h4><pre><code>[Bug Class] in [Exact Endpoint/Feature] allows [attacker role] to [impact] [victim scope]</code></pre><p><strong>Good titles (specific, impact-first):</strong></p><pre><code>IDOR in /api/v2/invoices/{id} allows authenticated user to read any customer&#x27;s invoice data
+Missing auth on POST /api/admin/users allows unauthenticated attacker to create admin accounts
+Stored XSS in profile bio field executes in admin panel — allows privilege escalation
+SSRF via image import URL parameter reaches AWS EC2 metadata service
+Race condition in coupon redemption allows same code to be used unlimited times</code></pre><p><strong>Bad titles (vague, useless to triager):</strong></p><pre><code>IDOR vulnerability found
+Broken access control
+XSS in user input
+Security issue in API
+Unauthorized access to user data</code></pre><hr><h4>HACKERONE REPORT TEMPLATE</h4><pre><code class="language-markdown">## Summary
+
+[One paragraph: what the bug is, where it is, what an attacker can do. Be specific.
+Include: endpoint, method, parameter, data exposed, required access level.]
+
+Example: &quot;The `/api/users/{user_id}/orders` endpoint does not verify that the
+authenticated user owns the requested user_id. An attacker can enumerate any
+user&#x27;s order history, including PII (email, address, phone) and purchase history,
+by incrementing the user_id parameter. No privileges beyond a standard free
+account are required.&quot;
+
+## Vulnerability Details
+
+**Vulnerability Type:** IDOR / Broken Object Level Authorization
+**CVSS 3.1 Score:** 6.5 (Medium) — AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N
+**Affected Endpoint:** GET /api/users/{user_id}/orders
+
+## Steps to Reproduce
+
+**Environment:**
+- Attacker account: attacker@test.com, user_id = 123
+- Victim account: victim@test.com, user_id = 456
+- Target: https://target.com
+
+**Steps:**
+
+1. Log in as attacker@test.com, obtain Bearer token
+
+2. Send the following request:
+</code></pre><p>GET /api/users/456/orders HTTP/1.1 Host: target.com Authorization: Bearer ATTACKER<em>TOKEN</em>HERE</p><pre><code>
+3. Observe response:
+
+```json
+{
+  &quot;orders&quot;: [
+    {&quot;id&quot;: 789, &quot;items&quot;: [...], &quot;email&quot;: &quot;victim@test.com&quot;, &quot;address&quot;: &quot;123 Main St...&quot;}
+  ]
+}</code></pre><p>The response contains victim&#x27;s full order history and PII despite being requested by a different user.</p><h4>Impact</h4><p>An authenticated attacker can enumerate all user orders by iterating user_id values. This exposes: full name, email, shipping address, purchase history, and payment method (last 4). With ~100K users, this represents a mass PII breach affecting all registered users. Exploitation requires only a free account and takes minutes with a simple loop.</p><h4>Recommended Fix</h4><p>Add server-side ownership verification:</p><pre><code class="language-python">if order.user_id != current_user.id:
+    raise Forbidden()</code></pre><h4>Supporting Materials</h4><p>[Screenshot showing attacker&#x27;s session returning victim&#x27;s order data] [Video walkthrough if available]</p><pre><code>
+---
+
+## BUGCROWD REPORT TEMPLATE
+
+```markdown
+# [IDOR] User order history accessible without authorization via /api/users/{id}/orders
+
+**VRT Category:** Broken Access Control &gt; IDOR &gt; P2
+
+## Description
+
+[Same impact-first paragraph as HackerOne summary]
+
+## Steps to Reproduce
+
+[Same structured steps — exact HTTP requests, exact responses]
+
+## Proof of Concept
+
+[Screenshot/video showing the actual impact]
+
+## Expected vs Actual Behavior
+
+**Expected:** 403 Forbidden when user_id does not match authenticated user
+**Actual:** 200 OK with victim&#x27;s full order data
+
+## Severity Justification
+
+P2 (High) — Direct read access to other users&#x27; PII. Affects all user accounts.
+No user interaction required. Exploitable by any authenticated user.
+Automated enumeration could exfil all [N] user records in minutes.
+
+## Remediation
+
+Add ownership verification: `if order.user_id != current_user.id: raise 403`</code></pre><hr><h4>INTIGRITI REPORT TEMPLATE</h4><pre><code class="language-markdown"># [Bug Class]: [Exact Impact] in [Endpoint/Feature]
+
+## Description
+
+[Impact-first paragraph. Start with what an attacker can do, not with how you found it.
+Include: endpoint, method, parameter, data exposed, required privileges.]
+
+## Steps to Reproduce
+
+**Environment:**
+- Attacker: email=attacker@test.com (standard account, no special role)
+- Victim: email=victim@test.com
+- Tested: [date]
+
+**Reproduction steps:**
+
+1. [Login as attacker / visit URL / send request]
+
+2. Send the following HTTP request:
+
+\```http
+METHOD /endpoint HTTP/1.1
+Host: target.com
+Authorization: Bearer ATTACKER_TOKEN
+Content-Type: application/json
+
+{&quot;param&quot;: &quot;victim_id_here&quot;}
+\```
+
+3. Observe response contains victim&#x27;s private data:
+
+\```json
+{&quot;email&quot;: &quot;victim@test.com&quot;, &quot;address&quot;: &quot;123 Main St&quot;, ...}
+\```
+
+## Impact
+
+[Specific, quantified impact. What data, how many users, what can attacker do.]
+
+CVSS 3.1 Score: X.X ([Severity]) — AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N
+
+## Remediation
+
+[1-3 sentence concrete fix. Include code if helpful.]
+
+## Attachments
+
+[Screenshot or Loom video showing the impact — Intigriti triagers prefer video for complex bugs]</code></pre><p><strong>Intigriti-specific notes:</strong></p><ul><li>Title format: <code>[Bug Class]: [One-line impact]</code> (no formula required, but keep it specific)</li><li>Severity is set by you: Critical/High/Medium/Low/Exceptional</li><li>CVSS 3.1 is standard (CVSS 4.0 also accepted on newer programs)</li><li>PoC video is valued much more than screenshot alone — record with Loom</li><li>Safe harbor: Intigriti enforces it, be comfortable going slightly aggressive with testing</li></ul><hr><h4>IMMUNEFI REPORT TEMPLATE</h4><pre><code class="language-markdown"># [Bug Class] — [Protocol Name] — [Severity]
+
+## Summary
+
+[One paragraph with: root cause, affected function, economic impact, attack cost.
+Include numbers where possible: &quot;attacker can drain $X in Y transactions.&quot;]
+
+## Vulnerability Details
+
+**Contract:** `VulnerableContract.sol`
+**Function:** `claimRedemption()`
+**Bug Class:** Accounting State Desynchronization
+**Severity:** Critical
+
+### Root Cause
+
+[Exact code snippet showing the vulnerable code with comments]
+
+## Proof of Concept
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+// Foundry PoC — run: forge test --match-test test_exploit -vvvv
+
+contract ExploitTest is Test {
+    // ... full working exploit
+}</code></pre><h4>Impact</h4><p>[Quantified: &quot;Attacker can drain X% of TVL = $Y at current rates. Requires $Z gas. Attack is repeatable.&quot;]</p><h4>Recommended Fix</h4><p>[Specific code change with before/after]</p><pre><code>
+---
+
+## CVSS 3.1 QUICK SCORING
+
+### Formula</code></pre><p>CVSS = f(AV, AC, PR, UI, S, C, I, A)</p><pre><code>
+### Metric Quick Picks
+
+| Metric | Value | Weight | When |
+|---|---|---|---|
+| **Attack Vector (AV)** | Network | +0.85 | Via internet |
+| | Local | +0.55 | Local access needed |
+| **Attack Complexity (AC)** | Low | +0.77 | Repeatable |
+| | High | +0.44 | Race/timing needed |
+| **Privileges Required (PR)** | None | +0.85 | No login |
+| | Low | +0.62 | Regular user account |
+| | High | +0.27 | Admin account |
+| **User Interaction (UI)** | None | +0.85 | No victim action |
+| | Required | +0.62 | Victim must click |
+| **Scope (S)** | Changed | higher | Affects browser/OS/other |
+| | Unchanged | lower | Stays in app |
+| **Confidentiality (C)** | High | +0.56 | All data exposed |
+| | Low | +0.22 | Limited data |
+| **Integrity (I)** | High | +0.56 | Can modify any data |
+| **Availability (A)** | High | +0.56 | Crashes service |
+
+### Typical Scores by Bug Class
+
+| Bug | Typical CVSS | Severity |
+|---|---|---|
+| IDOR (read PII) | 6.5 | Medium |
+| IDOR (write/delete) | 7.5 | High |
+| Auth bypass → admin | 9.8 | Critical |
+| Stored XSS (any user) | 5.4–8.8 | Med–High |
+| SQLi (data exfil) | 8.6 | High |
+| SSRF (cloud metadata) | 9.1 | Critical |
+| Race condition (double spend) | 7.5 | High |
+| GraphQL auth bypass | 8.7 | High |
+| JWT none algorithm | 9.1 | Critical |
+
+---
+
+## SEVERITY DECISION GUIDE
+
+### Critical (P1)
+- Full account takeover of any user without interaction
+- Remote code execution
+- SQLi with ability to dump/modify entire DB
+- Auth bypass to admin panel
+- SSRF to cloud metadata → IAM credentials exfil
+
+### High (P2)
+- Mass PII exposure (email, phone, SSN, payment data)
+- Privilege escalation from user to admin
+- SSRF reaching internal services (data returned)
+- Stored XSS executing for all users of sensitive feature
+- Payment bypass / financial loss without limit
+
+### Medium (P3)
+- IDOR on specific user&#x27;s non-critical data
+- XSS on low-sensitivity page requiring victim interaction
+- CSRF on important but non-critical action
+- Rate limit bypass on OTP (with effort demonstrated)
+
+### Low (P4)
+- Information disclosure (non-sensitive, no PII)
+- Clickjacking on sensitive action WITH working PoC
+- CORS on limited data
+
+---
+
+## SEVERITY SELF-ASSESSMENT
+
+Each YES raises severity:</code></pre><ol><li>Exposes PII / health / financial data of other users?        → +1 severity</li><li>Allows account takeover or privilege escalation?             → +2 severity</li><li>Requires ZERO user interaction from victim?                  → +1 severity</li><li>Affects ALL users (not specific condition)?                  → +1 severity</li><li>Remotely exploitable with no internal network access?        → baseline for High+</li></ol><pre><code>
+---
+
+## DOWNGRADE COUNTERS
+
+| Program Says | Counter With |
+|---|---|
+| &quot;Requires authentication&quot; | &quot;Attacker needs only a free account — no special role or permission&quot; |
+| &quot;Limited impact&quot; | &quot;Affects [N] users / exposes [PII type] / $[amount] at risk&quot; |
+| &quot;Already known&quot; | &quot;Show me the report number — I searched hacktivity and found none&quot; |
+| &quot;By design&quot; | &quot;Show me the documentation stating this is intended behavior&quot; |
+| &quot;Low CVSS&quot; | &quot;CVSS doesn&#x27;t capture business impact — attacker can extract [X] in [Y] minutes&quot; |
+| &quot;Not exploitable&quot; | &quot;Here is the exact response showing victim&#x27;s data returned to attacker session&quot; |
+
+---
+
+## THE 60-SECOND PRE-SUBMIT CHECKLIST
+</code></pre><p>[ ] Title follows formula: [Class] in [endpoint] allows [actor] to [impact] [ ] First sentence states exact impact in plain English [ ] Steps to Reproduce has exact HTTP request (copy-paste ready) [ ] Response showing the bug is included (screenshot or JSON body) [ ] Two test accounts used — not just one account testing itself [ ] CVSS score calculated and included [ ] Recommended fix is 1-2 sentences (not a lecture) [ ] No typos in endpoint paths or parameter names [ ] Report is &lt; 600 words — triagers skim long reports [ ] Severity claimed matches impact described — don&#x27;t overclaim [ ] Never used &quot;could potentially&quot; or &quot;may allow&quot; [ ] PoC is reproducible by triager from a fresh state</p><pre><code>
+---
+
+## CVSS 4.0 QUICK REFERENCE (newer programs)
+
+CVSS 4.0 replaced CVSS 3.1 in November 2023. Some newer programs require it.
+
+### Key Differences from CVSS 3.1
+
+| Metric | CVSS 3.1 | CVSS 4.0 |
+|---|---|---|
+| Attack Vector | Network/Adjacent/Local/Physical | Same |
+| Attack Complexity | Low/High | Low/High |
+| **NEW**: Attack Requirements | (didn&#x27;t exist) | None/Present (replaces some PR/UI) |
+| Privileges Required | None/Low/High | Same |
+| User Interaction | None/Required | None/Passive/Active |
+| Scope | Unchanged/Changed | REMOVED |
+| **NEW**: Sub-Impact metrics | (didn&#x27;t exist) | Vulnerable/Subsequent system impact |
+
+### CVSS 4.0 Score Examples
+
+| Finding | CVSS 4.0 Score | Vector |
+|---|---|---|
+| Unauthenticated RCE | 10.0 | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H |
+| IDOR read PII, auth required | 6.9 | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N |
+| Stored XSS, admin views it | 8.2 | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:H/VI:H/VA:N/SC:H/SI:H/SA:N |
+| SSRF → cloud metadata | 8.7 | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:H/SI:H/SA:N |
+
+### Quick CVSS 4.0 Calculator</code></pre><p>Use: https://www.first.org/cvss/calculator/4.0 Key fields: VC/VI/VA = Vulnerable System Confidentiality/Integrity/Availability SC/SI/SA = Subsequent System (downstream impact) AT = None (no special condition) | Present (race/specific config needed) UI = None | Passive (victim visits URL) | Active (victim takes explicit action)</p><pre><code>
+**Practical rule**: If program uses CVSS 4.0 and you don&#x27;t know the vector, use the calculator and include the full string starting with `CVSS:4.0/AV:...`. Programs cannot dispute a valid vector string.
+
+---
+
+## HUMAN TONE GUIDELINES
+
+**Write to a person, not a system:**
+- Triagers are tired. Get to the impact in sentence 1.
+- Use &quot;I&quot; not &quot;the researcher&quot; — you found it, own it
+- Short paragraphs, bullet points for steps
+- Hyperlink relevant docs if needed
+
+**Escalation language (when payout is being downgraded):**</code></pre><p>&quot;This vulnerability does not require any special privileges — only a free account.&quot; &quot;The exposed data includes [PII type], which is subject to GDPR requirements.&quot; &quot;An attacker can automate this with a simple loop — all [N] records in minutes.&quot; &quot;This is exploitable externally without network access to any internal system.&quot; &quot;The impact is equivalent to a full data breach of [feature/data type].&quot;</p><pre><code>
+**Avoid:**
+- Jargon the triager might not know
+- 5-paragraph explanations of what IDOR is (they know)
+- Theoretical chains (&quot;could be combined with X to...&quot;)
+- Passive voice (&quot;it was observed that...&quot;)
+- Qualifying language (&quot;seems to,&quot; &quot;appears to&quot;)
+
+---
+
+## STEPS TO REPRODUCE FORMAT (triager-optimized)
+
+```markdown
+**Setup:**
+- Account A (attacker): email=attacker@test.com, ID=111
+- Account B (victim): email=victim@test.com, ID=222
+- Both created via normal registration — no special access
+
+**Steps:**
+
+1. Log in as Account A
+2. Send this request (replace `111` with victim ID `222`):
+
+\```
+GET /api/v2/resource/222 HTTP/1.1
+Host: target.com
+Authorization: Bearer ACCOUNT_A_TOKEN
+\```
+
+3. Response contains Account B&#x27;s private data:
+
+\```json
+{&quot;id&quot;: 222, &quot;email&quot;: &quot;victim@test.com&quot;, &quot;name&quot;: &quot;Victim User&quot;, &quot;address&quot;: &quot;...&quot;}
+\```
+
+**Expected:** 403 Forbidden
+**Actual:** 200 OK with victim&#x27;s private data</code></pre><hr><h4>Pitfalls</h4><ul><li><strong>Executive summary as afterthought</strong> — it&#x27;s the ONLY section executives read. Lead with business impact, not technical details.</li><li><strong>&quot;Could&quot; and &quot;may&quot; language</strong> — these words signal theoretical findings. Use &quot;allows an attacker to&quot; and &quot;demonstrated by.&quot;</li><li><strong>No reproduction steps</strong> — &quot;I found XSS on /search&quot; is worthless without the exact HTTP request that triggers it.</li><li><strong>CVSS mismatch with impact</strong> — claiming Critical but describing Low impact destroys credibility. CVSS score must match the demonstrated impact.</li><li><strong>Over-long reports</strong> — triagers skim reports. Keep the body under 600 words. Use attachments for detailed evidence.</li><li><strong>AI-sounding language</strong> — words like &quot;comprehensive,&quot; &quot;leverage,&quot; &quot;seamless,&quot; &quot;ensure&quot; signal AI-generated content. Be direct and human.</li></ul><hr><h4>Verification</h4><ul><li>No <code>could</code>, <code>may</code>, or <code>potentially</code> survives the final pass; every claim states demonstrated behavior.</li><li>The title follows the bug-class / endpoint / impact / victim-scope formula with the exact endpoint.</li><li>Each finding includes a reproduction command and captured response beneath <code>${OUTPUT_DIR:-./output}</code>.</li></ul><hr><h4>Related Skills &amp; Chains</h4><ul><li><strong><code>triage-validation</code></strong> — When deciding whether to write a report at all. Workflow primitive: NEVER open this skill before <code>triage-validation</code>&#x27;s 7-Question Gate passes; a finding that fails the gate should be killed, not written up.</li><li><strong><code>bugcrowd-reporting</code></strong> — When the target is a Bugcrowd program. Workflow primitive: this skill&#x27;s body template is the foundation; <code>bugcrowd-reporting</code> overlays VRT selection, severity-request paragraph, OOS-clause rebuttals on top.</li><li><strong><code>evidence-hygiene</code></strong> — When PoC screenshots / HARs are being attached to the report. Workflow primitive: every artifact referenced in the &quot;Supporting Materials&quot; / &quot;Proof of Concept&quot; section gets routed through <code>evidence-hygiene</code> for cookie + PII redaction before attachment.</li><li><strong><code>redteam-report-template</code></strong> — When the engagement is an external red team (NOT bug bounty). Workflow primitive: confirm engagement mode via <code>bb-methodology</code> PART 0; if red-team, swap this skill out for <code>redteam-report-template</code> (different audience, different structure: Subject / Observations / Description / Impact / Recommendation / PoC).</li></ul><hr><h4>Operator Notes</h4><blockquote><p>Engagement-derived additions to the vendored foundation. Wisdom from real authorized engagements + Phase 2 verification across this repo&#x27;s 31+ skill-area live tests. The upstream methodology covers the WHAT; this layer covers the WHEN-IT-ACTUALLY-WORKS and the FAILURE-MODES.</p></blockquote><h5>Title formula in practice</h5><p><code>&lt;asset&gt; | &lt;bug class&gt; | &lt;impact&gt;</code> — three components, no fluff. Triagers read titles in roughly three seconds and use them to order the queue.</p><ul><li>BAD: &quot;Interesting finding on /api/users&quot;</li><li>BAD: &quot;IDOR vulnerability in API&quot;</li><li>GOOD: &quot;Authenticated IDOR on /api/users/{uid} -&gt; admin email + role disclosure&quot;</li><li>GOOD: &quot;Unauthenticated SSRF on /preview?url= -&gt; AWS metadata 169.254.169.254 reachable&quot;</li></ul><p>The bad titles get opened last. The good titles get opened first. Same finding, different queue position, different triage day, different payout speed.</p><h5>What triagers actually read</h5><p>Their reading sequence on a fresh report:</p><ol><li><strong>Title</strong> (3 seconds)</li><li><strong>First paragraph of impact / summary</strong> (15 seconds)</li><li><strong>The curl command or HTTP request block</strong> (30 seconds)</li><li><strong>Reproduction steps</strong> (only if the first three were convincing)</li><li><strong>Everything else</strong> (only on follow-up review)</li></ol><p>Optimize the top of the report ruthlessly. Save narrative for the middle. Triagers who are convinced by step 3 will rubber-stamp the rest; triagers who aren&#x27;t convinced by step 3 won&#x27;t read step 5.</p><h5>CVSS 3.1 vs Bugcrowd VRT vs H1 default severity</h5><p>These three systems disagree about 30% of the time. The most common gap: a finding that scores CVSS 7.x (High) maps to Bugcrowd P4 (Low) or H1 Medium-default. When the platform default rates lower than CVSS:</p><ol><li><strong>File the severity-request paragraph as the first body section.</strong> Bugcrowd respects this. (See <code>bugcrowd-reporting</code> for the canonical template.)</li><li><strong>Anchor the request in CVSS vector string + business impact, not feelings.</strong> &quot;CVSS 3.1 AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N = 7.5 High because Confidentiality:High applies to cross-tenant data exposure.&quot;</li><li><strong>Cite the platform&#x27;s own VRT entry</strong> that matches your finding. Don&#x27;t argue against the platform; route within it.</li></ol><p>An authorized bug-bounty engagement saw P4-default findings escalated to P3 via the severity-request paragraph. The escalation isn&#x27;t automatic — you have to ask, with grounded reasoning, in the first body section.</p><h5>Evidence rotation</h5><p>Everything in the submission body is logged forever by the platform. Operate accordingly:</p><ul><li>Use throwaway test accounts created specifically for the engagement.</li><li>Rotate cookies / tokens after each submission (don&#x27;t reuse the cookie that&#x27;s pasted in the report).</li><li>Never paste production cookies, real user emails, or real PII into the report body — redact in the PoC step.</li><li>Screenshots of admin panels: blur the user list, blur the URL bar if it contains tokens.</li></ul><p>Cross-link <code>evidence-hygiene</code> for the full capture-and-redact protocol.</p><h5>Data Hygiene in Skills &amp; Public Documentation</h5><p>Skills, README files, and any public-facing documentation must be <strong>fully agnostic</strong>. Never include:</p><ul><li>Company names, domains, or brand names</li><li>Employee names, emails, or personal identifiers</li><li>Specific vulnerability details tied to identifiable targets</li><li>Project IDs, bucket names, or internal hostnames</li></ul><p>Use agnostic patterns instead:</p><pre><code>BAD:  &quot;customer.example had PHPInfo + XMLRPC -&gt; RCE&quot;
+GOOD: &quot;e-commerce target had PHPInfo + XMLRPC -&gt; RCE&quot;
+
+BAD:  &quot;info@company-name.example exposed via REST API&quot;
+GOOD: &quot;corporate email pattern exposed via REST API&quot;
+
+BAD:  &quot;customer.example MySQL 3306 OPEN&quot;
+GOOD: &quot;healthcare SaaS target had MySQL 3306 exposed&quot;</code></pre><p>Per-target findings with full detail live beneath the operator-selected <code>OUTPUT_DIR</code>. Skills store patterns, techniques, and methodology rather than engagement evidence.</p><p><strong>When writing a skill or README:</strong></p><ul><li>Use <code>TARGET</code>, <code>example.com</code>, <code>evil.com</code> as placeholders</li><li>Use sector-level descriptions (e.g., &quot;healthcare SaaS,&quot; &quot;e-commerce,&quot; &quot;government portal&quot;)</li><li>Aggregate statistics (e.g., &quot;~7-8% of WP sites have CORS&quot;) rather than per-target specifics</li><li>If a real-world example is essential, strip all identifying details: replace domain with sector, remove emails, anonymize project IDs</li></ul><h5>Templates by platform — when they differ</h5><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Platform</th><th scope="col" style="text-align:left">Tone</th><th scope="col" style="text-align:left">Required Structure</th><th scope="col" style="text-align:left">Severity Mechanism</th></tr></thead><tbody><tr><td style="text-align:left">HackerOne</td><td style="text-align:left">Narrative</td><td style="text-align:left">Summary -&gt; Steps -&gt; Impact -&gt; Suggested fix</td><td style="text-align:left">Triager-set, contestable</td></tr><tr><td style="text-align:left">Bugcrowd</td><td style="text-align:left">Structured</td><td style="text-align:left">Severity request -&gt; VRT category -&gt; Title -&gt; Body -&gt; Remediation</td><td style="text-align:left">VRT-default + manual override paragraph</td></tr><tr><td style="text-align:left">Intigriti</td><td style="text-align:left">Between</td><td style="text-align:left">Summary -&gt; PoC -&gt; Impact -&gt; Recommendation</td><td style="text-align:left">Researcher-proposed, triager-confirmed</td></tr><tr><td style="text-align:left">Immunefi</td><td style="text-align:left">PoC-first</td><td style="text-align:left">Working PoC code -&gt; Walkthrough -&gt; Impact -&gt; Severity</td><td style="text-align:left">Foundry/Hardhat code is the primary deliverable</td></tr></tbody></table></div><p>Picking the wrong template style costs validity. A narrative-heavy Bugcrowd report misses the VRT mapping the triager needs; a structured H1 report reads as terse and gets follow-up questions that delay payout.</p><h5>The single biggest report-writing mistake</h5><p>Claiming an attack works &quot;in theory&quot; or &quot;could be chained to [bigger impact]&quot; without demonstrating it. Triage-validation Q6 (impact beyond technically possible) kills these on the validation side; report-writing has to mirror it on the writing side.</p><p>Two valid paths:</p><ol><li><strong>Show concrete impact end-to-end.</strong> Capture the chain on a test account. Paste the full request/response sequence. Done.</li><li><strong>Downgrade the severity claim to match what you actually demonstrated.</strong> &quot;IDOR on /api/users/{uid} reading email + role&quot; is real and reportable; &quot;IDOR chained to potential admin takeover&quot; is not until you demonstrate the takeover.</li></ol><p>Pick one. Never split the difference with &quot;could potentially&quot; or &quot;may allow&quot; — those phrases are the triager&#x27;s signal that the report is theoretical, and theoretical reports get N/A.</p><ul><li><strong><code>bb-methodology</code></strong> — When Phase 5&#x27;s report-writing step starts. Workflow primitive: Phase 5 calls <code>/report</code> which loads this skill for the platform-specific template (H1 / Bugcrowd / Intigriti / Immunefi).</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/report-writing">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>report-writing</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 998d597af7ac44e5abaaf5f2e5e6bcea85bf5c9b41cfe34e0ff9e2788b9f184b</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

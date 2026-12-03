@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Detect and verify subdomain takeover via dangling CNAME to unclaimed services.">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>Subdomain Takeover Detection · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>Subdomain Takeover Detection</h1>
+<p class="lede">Detect and verify subdomain takeover via dangling CNAME to unclaimed services.</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-subdomain-takeover-hunt-3629130ff9/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-subdomain-takeover-hunt-3629130ff9-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/subdomain-takeover-hunt/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/subdomain-takeover-hunt/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Detect subdomains pointing to unregistered or unclaimed third-party cloud services. When a CNAME record points to a service that no longer exists, an attacker can register that resource and serve arbitrary content under the target&#x27;s subdomain — enabling phishing, cookie theft, and full origin impersonation.</p><h4>When to Use</h4><ul><li>Subdomain enumeration produces a large list — scan for lingering DNS records.</li><li>Target uses cloud services with shared-namespace identifiers (Heroku, S3, Azure, Zendesk, Shopify).</li><li>A subdomain returns NXDOMAIN, 404, or &quot;no such app&quot; error pages.</li><li>The CNAME target is a service with user-registrable names.</li></ul><h4>Prerequisites</h4><ul><li><code>terminal</code> with curl, dnsx, subfinder.</li><li><code>subzy</code> or <code>subjack</code> installed for automated detection.</li><li>List of alive subdomains from <code>subdomain-enumeration</code>.</li></ul><h4>How to Run</h4><pre><code class="language-bash"># DNS resolution with CNAME extraction
+dnsx -retry 3 -a -cname -resp -silent -l alive_subs.txt | tee dns_records.txt
+
+# Automated takeover scan
+subzy run --targets alive_subs.txt --hide_fails --vuln</code></pre><h4>Quick Detection</h4><pre><code class="language-bash"># DNS resolution with CNAME extraction
+dnsx -retry 3 -a -cname -resp -silent -l alive_subs.txt | tee dns_records.txt
+
+# Automated takeover scan
+subzy run --targets alive_subs.txt --hide_fails --vuln</code></pre><h4>Procedure</h4><h5>Phase 1 — Extract CNAME Records</h5><pre><code class="language-bash"># Get all CNAME records
+cat alive_subs.txt | dnsx -silent -cname -resp-only &gt; cname_targets.txt
+
+# Filter to suspicious services
+grep -iE &quot;heroku|s3\.amazonaws|azure|zendesk|shopify|github\.io|bitbucket|surge\.sh|netlify|vercel|ghost\.io|readme|statuspage|pantheon|desk\.com|campaignmonitor|intercom|unbounce|wordpress\.com|cargo\.collective&quot; \
+  cname_targets.txt &gt; takeover_candidates.txt</code></pre><h5>Phase 2 — Automated Detection</h5><pre><code class="language-bash"># subzy — fast, shows vulnerable + fingerprint
+subzy run --targets alive_subs.txt --hide_fails --vuln
+
+# subjack — with custom fingerprints
+subjack -w alive_subs.txt -t 100 -timeout 30 -o takeover_results.txt \
+  -ssl -c ~/subjack/fingerprints.json -v
+
+# nuclei — takeover templates
+nuclei -l alive_subs.txt \
+  -t nuclei-templates/takeovers/ \
+  -o nuclei_takeover_results.txt</code></pre><h5>Phase 3 — Manual Verification</h5><pre><code class="language-bash"># For each candidate, verify the service is claimable
+CANDIDATE=&quot;api.target.com&quot;
+
+# Check what the CNAME points to
+dig $CANDIDATE CNAME +short
+
+# Check HTTP response
+curl --max-time 30 --connect-timeout 10 -skI &quot;https://$CANDIDATE&quot; | head -10
+
+# Key service-specific verification:
+
+# Heroku: visit https://CANDIDATE — &quot;no such app&quot; = claimable
+# S3: curl -s https://BUCKET_NAME.s3.amazonaws.com — 404 NoSuchBucket = claimable
+# Zendesk: visit https://CANDIDATE — &quot;account not found&quot; = claimable
+# GitHub Pages: dig CNAME returns user.github.io — 404 = claimable
+# Azure: visit https://CANDIDATE — &quot;tenant not found&quot; = claimable
+# Shopify: visit https://CANDIDATE — &quot;Sorry, this shop is currently unavailable&quot;</code></pre><h5>Phase 4 — S3 Takeover Pipeline</h5><pre><code class="language-bash">subfinder -d target.com -silent \
+  | dnsx -silent -cname \
+  | grep &quot;s3.amazonaws&quot; \
+  | while read line; do
+      sub=$(echo &quot;$line&quot; | awk &#x27;{print $1}&#x27; | sed &#x27;s/\.$//&#x27;)
+      curl --max-time 30 --connect-timeout 10 -sk &quot;https://$sub&quot; | grep -q &quot;NoSuchBucket&quot; &amp;&amp; echo &quot;CLAIMABLE: $sub&quot;
+    done</code></pre><h5>Phase 5 — Service Fingerprint Reference</h5><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Service</th><th scope="col" style="text-align:left">Error message or indicator</th><th scope="col" style="text-align:left">Claimable signal</th></tr></thead><tbody><tr><td style="text-align:left">Heroku</td><td style="text-align:left">&quot;No such app&quot; / &quot;There&#x27;s nothing here&quot;</td><td style="text-align:left">Yes</td></tr><tr><td style="text-align:left">S3</td><td style="text-align:left">&quot;NoSuchBucket&quot; / &quot;The specified bucket does not exist&quot;</td><td style="text-align:left">Yes</td></tr><tr><td style="text-align:left">Azure</td><td style="text-align:left">&quot;tenant not found&quot; / &quot;This tenant is not found&quot;</td><td style="text-align:left">Yes</td></tr><tr><td style="text-align:left">Zendesk</td><td style="text-align:left">&quot;account not found&quot; / &quot;Help Center Closed&quot;</td><td style="text-align:left">Yes</td></tr><tr><td style="text-align:left">GitHub Pages</td><td style="text-align:left">404 &quot;There isn&#x27;t a GitHub Pages site here&quot;</td><td style="text-align:left">Yes</td></tr><tr><td style="text-align:left">Shopify</td><td style="text-align:left">&quot;Sorry, this shop is currently unavailable&quot;</td><td style="text-align:left">Yes</td></tr><tr><td style="text-align:left">Netlify</td><td style="text-align:left">&quot;Not Found&quot; / &quot;Site not found&quot;</td><td style="text-align:left">Yes</td></tr><tr><td style="text-align:left">Vercel</td><td style="text-align:left">404 — &quot;DEPLOYMENT<em>NOT</em>FOUND&quot;</td><td style="text-align:left">Yes</td></tr><tr><td style="text-align:left">Bitbucket</td><td style="text-align:left">&quot;Repository not found&quot;</td><td style="text-align:left">Yes</td></tr><tr><td style="text-align:left">Surge.sh</td><td style="text-align:left">&quot;project not found&quot;</td><td style="text-align:left">Yes</td></tr><tr><td style="text-align:left">Readme.io</td><td style="text-align:left">&quot;Project not found&quot;</td><td style="text-align:left">Yes</td></tr><tr><td style="text-align:left">Statuspage</td><td style="text-align:left">404 — status page not found</td><td style="text-align:left">Yes</td></tr><tr><td style="text-align:left">Desk.com</td><td style="text-align:left">&quot;This site is currently not available&quot;</td><td style="text-align:left">Yes</td></tr><tr><td style="text-align:left">Campaign Monitor</td><td style="text-align:left">&quot;Trying to get your email from&quot;</td><td style="text-align:left">Yes</td></tr><tr><td style="text-align:left">Intercom</td><td style="text-align:left">&quot;This page is reserved for Intercom customers&quot;</td><td style="text-align:left">Yes</td></tr><tr><td style="text-align:left">Unbounce</td><td style="text-align:left">&quot;The requested URL was not found&quot;</td><td style="text-align:left">Yes</td></tr><tr><td style="text-align:left">WordPress.com</td><td style="text-align:left">&quot;Do you want to register domain.wordpress.com?&quot;</td><td style="text-align:left">Yes</td></tr></tbody></table></div><h4>Pitfalls</h4><ul><li><strong>Resolving CNAME to a CDN service is not a finding.</strong> Cloudflare/CloudFront/Akamai subdomains are not claimable.</li><li><strong>The CNAME may point to a valid, in-use service.</strong> Always verify the error page before claiming a finding.</li><li><strong>Some services block automated scanners.</strong> Visit the URL in a browser to confirm.</li><li><strong>Subdomain takeover requires registration of the target resource.</strong> Never register resources without explicit authorization.</li><li><strong>Wildcard DNS (<code>*.target.com</code> → IP) produces false positives.</strong> Filter out wildcard responses before scanning for takeover.</li></ul><h4>Verification</h4><ol><li><code>dig SUBDOMAIN CNAME +short</code> returns a service with user-registrable namespace.</li><li><code>curl --max-time 30 --connect-timeout 10 -sk https://SUBDOMAIN</code> returns the service-specific error page indicating the resource is available.</li><li>The CNAME target is NOT resolving to a CDN or load balancer.</li><li>Document the exact error message and service type before reporting.</li></ol><hr><h4>Related Skills</h4><ul><li><strong><code>subdomain-enumeration</code></strong> — Generate the subdomain list for takeover scanning.</li><li><strong><code>origin-ip-discovery</code></strong> — If takeover is found, check if the same IP hosts other services.</li><li><strong><code>port-service-discovery</code></strong> — Scan the CNAME-resolved IP for additional exposed services.</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/subdomain-takeover-hunt">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>subdomain-takeover-hunt</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 47da190a46ede91f3287862a567a31e3be68c0d9171b38f8ca718031794e3166</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

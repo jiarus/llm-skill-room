@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Use when choosing which browser, TLS, HTTP/2, or behavior impersonation layer applies to a blocked probe.">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>Evasion Stack Guide · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>Evasion Stack Guide</h1>
+<p class="lede">Use when choosing which browser, TLS, HTTP/2, or behavior impersonation layer applies to a blocked probe.</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-evasion-stack-guide-7dc77fcb5d/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-evasion-stack-guide-7dc77fcb5d-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/meta/evasion-stack-guide/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/meta/evasion-stack-guide/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Four skills cover four different layers of client impersonation. They are complementary, not interchangeable. Pick the lowest layer that explains the block, verify it fixes the response, and only then add the next layer.</p><h4>When to Use</h4><ul><li>Requests are blocked or challenged even though the URL and method are correct.</li><li>A WAF/CDN returns a challenge page, 403 with no body, or a bot score wall.</li><li>You are unsure whether the block is IP-based, TLS-based, HTTP/2-based, or behavioral.</li></ul><h4>Prerequisites</h4><ul><li>Authorization for the target and an understanding of its rate limits.</li><li>A control request that shows <em>what</em> the block looks like (status, body, headers).</li></ul><h4>How to Run</h4><p>Diagnose the layer, then load the owning skill:</p><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Symptom</th><th scope="col" style="text-align:left">Layer</th><th scope="col" style="text-align:left">Skill</th></tr></thead><tbody><tr><td style="text-align:left">Block follows your IP; rotating egress changes the result</td><td style="text-align:left">Network</td><td style="text-align:left"><code>ops-proxyns</code></td></tr><tr><td style="text-align:left"><code>curl</code> blocked but a real browser passes; block independent of headers</td><td style="text-align:left">TLS (JA3/JA4)</td><td style="text-align:left"><code>tls-fingerprint-impersonation</code></td></tr><tr><td style="text-align:left">TLS matches but H2 frames/headers give you away (Akamai, some CF setups)</td><td style="text-align:left">HTTP/2</td><td style="text-align:left"><code>http2-header-impersonation</code></td></tr><tr><td style="text-align:left">Requests pass but JS challenge/fingerprint flags automation</td><td style="text-align:left">Browser binary</td><td style="text-align:left"><code>stealth-browser-launch</code></td></tr><tr><td style="text-align:left">Page loads but interactions score as bot (reCAPTCHA v3, Turnstile)</td><td style="text-align:left">Behavior</td><td style="text-align:left"><code>humanize-automation</code></td></tr></tbody></table></div><h4>Procedure</h4><ol><li><strong>Establish the baseline.</strong> Send the same request with <code>curl</code>, with the<br>impersonated stack, and (if possible) with a real browser. Compare status,<br>body, and <code>Set-Cookie</code>/challenge markers.</li><li><strong>Rotate egress first</strong> (<code>ops-proxyns</code>). If the block disappears, it was<br>IP-reputation; stop here.</li><li><strong>Match TLS</strong> (<code>tls-fingerprint-impersonation</code>). If <code>curl</code> fails but a<br>browser passes with identical headers, the TLS ClientHello is the tell.</li><li><strong>Match HTTP/2</strong> (<code>http2-header-impersonation</code>). Pseudo-header order and<br>SETTINGS frames are a separate fingerprint from TLS.</li><li><strong>Match the browser binary</strong> (<code>stealth-browser-launch</code>) when a JS challenge<br>must execute: fingerprint flags, WebGL, WebRTC, timezone.</li><li><strong>Match behavior</strong> (<code>humanize-automation</code>) last: mouse paths, typing cadence,<br>scroll. Behavioral scoring only matters after the lower layers pass.</li></ol><h4>Pitfalls</h4><ul><li><strong>Layer confusion.</strong> Adding browser stealth when the block is TLS-level<br>wastes hours; always identify the failing layer with the baseline comparison.</li><li><strong>Stacking everything by default.</strong> Each layer adds brittleness and<br>detectability surface. Add layers only when the previous one is verified clean.</li><li><strong>Evasion is not authorization.</strong> Defeating a bot wall does not change scope;<br>rate limits and authorization rules still apply.</li></ul><h4>Verification</h4><ul><li>The impersonated request returns the same status/body class as the real<br>browser control, not merely a different error.</li><li>Each added layer is justified by a failed test at the layer below.</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/meta/evasion-stack-guide">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>evasion-stack-guide</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 4bcc5ac4cf3d877349c37d2f5e6798d4a0b2918d075015711c10e0564d03c6dd</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

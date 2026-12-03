@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Nmap scan for MySQL, Redis, FTP, SSH, internal API services.">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>Port &amp; Service Discovery Skill · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>Port &amp; Service Discovery Skill</h1>
+<p class="lede">Nmap scan for MySQL, Redis, FTP, SSH, internal API services.</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-port-service-discovery-fd927a01d7/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-port-service-discovery-fd927a01d7-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/port-service-discovery/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/port-service-discovery/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Use scoped Nmap discovery to identify services adjacent to web applications, including databases, remote administration, mail, caches, and non-standard API ports. An open port is an observation; service identity and unauthorized access require separate validation.</p><h4>When to Use</h4><ul><li>Running <code>deep-invade</code> Phase 6 on a high-value target.</li><li>After surface recon shows no exploitable web vulnerabilities — pivot to infrastructure.</li><li>When the target is a SaaS with backend APIs on non-standard ports.</li><li>After discovering a staging subdomain — check for database/admin ports.</li></ul><h4>Prerequisites</h4><ul><li><code>nmap</code> available in the execution environment.</li><li>Target domain or IP address.</li><li>For full port scan: patience (can take 10-60 minutes for all 65535 ports).</li></ul><h4>How to Run</h4><pre><code class="language-bash"># Fast top-100 port scan (30 seconds)
+nmap -F --open -T4 TARGET -oN nmap_fast.txt
+
+# Top 1000 ports (2-3 minutes)
+nmap --top-ports 1000 --open -T4 TARGET -oN nmap_1000.txt
+
+# Service version detection on open ports
+nmap -sV -p $(grep &#x27;open&#x27; nmap_fast.txt | cut -d/ -f1 | tr &#x27;\n&#x27; &#x27;,&#x27;) TARGET
+
+# Firewall bypass: fragment packets
+nmap -f -F TARGET</code></pre><h4>Quick Reference</h4><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Port</th><th scope="col" style="text-align:left">Service</th><th scope="col" style="text-align:left">Finding Severity</th></tr></thead><tbody><tr><td style="text-align:left">3306</td><td style="text-align:left">MySQL</td><td style="text-align:left">Critical (if open to internet)</td></tr><tr><td style="text-align:left">27017</td><td style="text-align:left">MongoDB</td><td style="text-align:left">Critical (if no auth)</td></tr><tr><td style="text-align:left">6379</td><td style="text-align:left">Redis</td><td style="text-align:left">Critical (if no auth)</td></tr><tr><td style="text-align:left">5432</td><td style="text-align:left">PostgreSQL</td><td style="text-align:left">High</td></tr><tr><td style="text-align:left">1433</td><td style="text-align:left">MS SQL Server</td><td style="text-align:left">High</td></tr><tr><td style="text-align:left">21</td><td style="text-align:left">FTP</td><td style="text-align:left">High (anonymous login?)</td></tr><tr><td style="text-align:left">22</td><td style="text-align:left">SSH</td><td style="text-align:left">Info (check for weak auth)</td></tr><tr><td style="text-align:left">8080/8081/8082/8084</td><td style="text-align:left">Internal APIs</td><td style="text-align:left">High (backend services exposed)</td></tr><tr><td style="text-align:left">9200</td><td style="text-align:left">Elasticsearch</td><td style="text-align:left">High (data exposure)</td></tr><tr><td style="text-align:left">25/587</td><td style="text-align:left">SMTP</td><td style="text-align:left">Medium (open relay?)</td></tr><tr><td style="text-align:left">110/143/993</td><td style="text-align:left">POP3/IMAP</td><td style="text-align:left">Info</td></tr><tr><td style="text-align:left">8443</td><td style="text-align:left">HTTPS alt (admin panels)</td><td style="text-align:left">Medium</td></tr><tr><td style="text-align:left">9090</td><td style="text-align:left">Prometheus/Cockpit</td><td style="text-align:left">Medium</td></tr><tr><td style="text-align:left">3000</td><td style="text-align:left">Grafana/Node.js dev</td><td style="text-align:left">Medium</td></tr></tbody></table></div><h4>Procedure</h4><h5>Step 1 — Fast Top-100 Scan</h5><pre><code class="language-bash">TARGET=&quot;$1&quot;
+OUTDIR=&quot;$OUTDIR/ports&quot;
+mkdir -p &quot;$OUTDIR&quot;
+
+echo &quot;[*] Fast scan (top 100 ports) on $TARGET...&quot;
+nmap -F --open -T4 --max-retries 1 --host-timeout 60s &quot;$TARGET&quot; -oN &quot;$OUTDIR/${TARGET}_fast.nmap&quot; 2&gt;/dev/null
+
+echo &quot;[*] Open ports:&quot;
+grep &#x27;open&#x27; &quot;$OUTDIR/${TARGET}_fast.nmap&quot; || echo &quot;  None found&quot;</code></pre><h5>Step 2 — Service Version Detection</h5><pre><code class="language-bash">TARGET=&quot;$1&quot;
+OUTDIR=&quot;$OUTDIR/ports&quot;
+
+# Get comma-separated list of open ports
+OPEN_PORTS=$(grep &#x27;^[0-9]&#x27; &quot;$OUTDIR/${TARGET}_fast.nmap&quot; | awk -F/ &#x27;{print $1}&#x27; | tr &#x27;\n&#x27; &#x27;,&#x27; | sed &#x27;s/,$//&#x27;)
+
+if [[ -n &quot;$OPEN_PORTS&quot; ]]; then
+  echo &quot;[*] Service detection on ports: $OPEN_PORTS&quot;
+  nmap -sV --version-intensity 5 -p &quot;$OPEN_PORTS&quot; &quot;$TARGET&quot; -oN &quot;$OUTDIR/${TARGET}_services.nmap&quot; 2&gt;/dev/null
+
+  echo &quot;[*] Services:&quot;
+  grep &#x27;open&#x27; &quot;$OUTDIR/${TARGET}_services.nmap&quot;
+else
+  echo &quot;[-] No open ports found&quot;
+fi</code></pre><h5>Step 3 — Critical Exposure Check</h5><pre><code class="language-bash">TARGET=&quot;$1&quot;
+OUTDIR=&quot;$OUTDIR/ports&quot;
+
+echo &quot;[*] Critical exposure assessment:&quot;
+
+# MySQL (3306)
+if grep -q &#x27;3306.*open&#x27; &quot;$OUTDIR/${TARGET}_fast.nmap&quot; 2&gt;/dev/null; then
+  echo &quot;&quot;
+  echo &quot;[CRITICAL] MySQL 3306 OPEN — attempting banner grab...&quot;
+  # Try to get MySQL version
+  mysql_info=$(timeout 5 nc -w 3 &quot;$TARGET&quot; 3306 &lt;/dev/null 2&gt;/dev/null | head -1)
+  [[ -n &quot;$mysql_info&quot; ]] &amp;&amp; echo &quot;  Banner: $mysql_info&quot;
+
+  # Test for no-auth MySQL
+  echo &quot;  Testing anonymous access...&quot;
+  # This typically requires mysql client; note methodology
+  echo &quot;  Manual check: mysql -h $TARGET -u root --skip-ssl&quot;
+  echo &quot;  Manual check: mysql -h $TARGET -u admin --skip-ssl&quot;
+fi
+
+# MongoDB (27017)
+if grep -q &#x27;27017.*open&#x27; &quot;$OUTDIR/${TARGET}_fast.nmap&quot; 2&gt;/dev/null; then
+  echo &quot;&quot;
+  echo &quot;[CRITICAL] MongoDB 27017 OPEN&quot;
+  echo &quot;  Manual check: mongosh mongodb://$TARGET:27017&quot;
+fi
+
+# Redis (6379)
+if grep -q &#x27;6379.*open&#x27; &quot;$OUTDIR/${TARGET}_fast.nmap&quot; 2&gt;/dev/null; then
+  echo &quot;&quot;
+  echo &quot;[HIGH] Redis 6379 OPEN — testing no-auth access...&quot;
+  redis_test=$(timeout 5 bash -c &quot;echo -e &#x27;PING\r\nINFO\r\n&#x27; | nc -w 3 &#x27;$TARGET&#x27; 6379 2&gt;/dev/null&quot;)
+  if echo &quot;$redis_test&quot; | grep -q &quot;PONG&quot;; then
+    echo &quot;  [CRITICAL] Redis NO AUTH — full access!&quot;
+    echo &quot;  Response: $(echo &quot;$redis_test&quot; | head -5)&quot;
+  else
+    echo &quot;  Redis requires auth (or connection failed)&quot;
+  fi
+fi
+
+# Internal API ports (8080-8089)
+for port in 8080 8081 8082 8084 8088 8443 3000 5000 9000 9090; do
+  if grep -q &quot;${port}.*open&quot; &quot;$OUTDIR/${TARGET}_fast.nmap&quot; 2&gt;/dev/null; then
+    echo &quot;&quot;
+    echo &quot;[HIGH] Port $port OPEN — probing HTTP...&quot;
+    http_code=$(curl -sk -o /dev/null -w &quot;%{http_code}&quot; --max-time 5 --connect-timeout 5 &quot;http://$TARGET:$port/&quot; 2&gt;/dev/null)
+
+    if [[ &quot;$http_code&quot; != &quot;000&quot; ]]; then
+      echo &quot;  HTTP $http_code on port $port&quot;
+      title=$(curl -sk --max-time 5 --connect-timeout 5 &quot;http://$TARGET:$port/&quot; 2&gt;/dev/null | grep -Po &#x27;&lt;title&gt;\K[^&lt;]+&#x27;)
+      [[ -n &quot;$title&quot; ]] &amp;&amp; echo &quot;  Title: $title&quot;
+
+      # Check for Swagger/API docs
+      for api_path in &quot;swagger.json&quot; &quot;api-docs&quot; &quot;swagger-ui.html&quot; &quot;graphql&quot; &quot;actuator/health&quot;; do
+        api_code=$(curl -sk -o /dev/null -w &quot;%{http_code}&quot; --max-time 5 --connect-timeout 5 &quot;http://$TARGET:$port/$api_path&quot;)
+        [[ &quot;$api_code&quot; == &quot;200&quot; ]] &amp;&amp; echo &quot;  [API] http://$TARGET:$port/$api_path (HTTP 200)&quot;
+        sleep 0.2
+      done
+    fi
+  fi
+done
+
+# FTP (21) — check for anonymous login
+if grep -q &#x27;21.*open&#x27; &quot;$OUTDIR/${TARGET}_fast.nmap&quot; 2&gt;/dev/null; then
+  echo &quot;&quot;
+  echo &quot;[HIGH] FTP 21 OPEN — testing anonymous login...&quot;
+  anon_test=$(timeout 10 bash -c &quot;echo -e &#x27;anonymous\nanonymous\n&#x27; | nc -w 3 &#x27;$TARGET&#x27; 21 2&gt;/dev/null&quot;)
+  if echo &quot;$anon_test&quot; | grep -qi &quot;230&quot;; then
+    echo &quot;  [CRITICAL] Anonymous FTP login successful!&quot;
+  elif echo &quot;$anon_test&quot; | grep -qi &quot;530\|331&quot;; then
+    echo &quot;  Anonymous FTP: requires auth&quot;
+  fi
+fi
+
+# SSH (22) — check for weak ciphers
+if grep -q &#x27;22.*open&#x27; &quot;$OUTDIR/${TARGET}_fast.nmap&quot; 2&gt;/dev/null; then
+  echo &quot;&quot;
+  echo &quot;[INFO] SSH 22 OPEN&quot;
+  ssh_banner=$(timeout 5 nc -w 3 &quot;$TARGET&quot; 22 &lt;/dev/null 2&gt;/dev/null | head -1)
+  [[ -n &quot;$ssh_banner&quot; ]] &amp;&amp; echo &quot;  Banner: $ssh_banner&quot;
+fi</code></pre><h5>Step 4 — Extended Port Range (when fast scan finds nothing)</h5><pre><code class="language-bash">TARGET=&quot;$1&quot;
+OUTDIR=&quot;$OUTDIR/ports&quot;
+
+# If no ports found in top-100, expand to top-1000
+if ! grep -q &#x27;open&#x27; &quot;$OUTDIR/${TARGET}_fast.nmap&quot; 2&gt;/dev/null; then
+  echo &quot;[*] No ports in top-100, scanning top-1000...&quot;
+  nmap --top-ports 1000 --open -T4 --max-retries 1 --host-timeout 120s &quot;$TARGET&quot; -oN &quot;$OUTDIR/${TARGET}_1000.nmap&quot; 2&gt;/dev/null
+
+  OPEN=$(grep &#x27;open&#x27; &quot;$OUTDIR/${TARGET}_1000.nmap&quot;)
+  if [[ -z &quot;$OPEN&quot; ]]; then
+    # Try SYN scan with fragmentation for firewall evasion
+    echo &quot;[*] Still nothing — trying fragmented SYN scan...&quot;
+    nmap -f -sS -F --open -T4 &quot;$TARGET&quot; -oN &quot;$OUTDIR/${TARGET}_frag.nmap&quot; 2&gt;/dev/null
+  fi
+fi</code></pre><h5>Step 5 — Firewall/WAF Fingerprinting</h5><pre><code class="language-bash">TARGET=&quot;$1&quot;
+
+echo &quot;[*] WAF/CDN detection:&quot;
+
+# Check for Cloudflare
+cf_header=$(curl -skI --max-time 5 --connect-timeout 5 &quot;https://$TARGET/&quot; 2&gt;/dev/null | grep -i &quot;cf-ray\|cloudflare&quot;)
+[[ -n &quot;$cf_header&quot; ]] &amp;&amp; echo &quot;  Cloudflare detected&quot;
+
+# Check for AWS CloudFront
+cf_header=$(curl -skI --max-time 5 --connect-timeout 5 &quot;https://$TARGET/&quot; 2&gt;/dev/null | grep -i &quot;x-amz-cf\|cloudfront&quot;)
+[[ -n &quot;$cf_header&quot; ]] &amp;&amp; echo &quot;  AWS CloudFront detected&quot;
+
+# Check origin IP (bypass CDN)
+echo &quot;[*] Historical DNS records for origin IP discovery:&quot;
+# SecurityTrails, DNSDumpster, etc. — use HTTP fetch for these
+echo &quot;  Manual: securitytrails.com/domain/$TARGET/dns/a&quot;
+echo &quot;  Manual: dnsdumpster.com&quot;
+
+# Try direct IP connection (if known)
+# curl -sk --resolve &quot;$TARGET:443:ORIGIN_IP&quot; &quot;https://$TARGET/&quot;</code></pre><h4>Pitfalls</h4><ul><li><strong>nmap SYN scan requires raw-socket privileges.</strong> Use <code>-sT</code> (TCP connect)<br>when the execution environment does not grant them.</li><li><strong>Rate limiting on port scans.</strong> Some providers (AWS, Cloudflare) rate-limit or block port scans. Use <code>-T2</code> (polite timing) and <code>--max-retries 1</code> on sensitive targets.</li><li><strong>MySQL/MongoDB banner grab may not work.</strong> Some DBs require TLS negotiation (MySQL 8.0+ defaults to <code>caching_sha2_password</code>). Banner may be empty.</li><li><strong>Internal API ports may time out.</strong> Some services only respond to specific Host headers or valid HTTP requests. Use <code>curl</code> with various Host headers.</li></ul><h4>Verification</h4><ul><li>Every open port MUST be confirmed with service version detection (<code>nmap -sV</code>).</li><li>MySQL access MUST be tested with actual connection attempt (not just port open).</li><li>Redis no-auth MUST return <code>PONG</code> to <code>PING</code> command.</li><li>FTP anonymous MUST return code 230 (login successful).</li><li>All findings MUST be documented with exact port, service, version, and access level.</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/port-service-discovery">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>port-service-discovery</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 789e35b5dddcfee4218058c7b01224ab2c063d89767476ffa714e614390db31b</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

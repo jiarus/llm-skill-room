@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Discover origin IPs behind CDN/WAF via favicon hash, DNS history, and SSL certs.">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>Origin IP Discovery · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>Origin IP Discovery</h1>
+<p class="lede">Discover origin IPs behind CDN/WAF via favicon hash, DNS history, and SSL certs.</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-origin-ip-discovery-e9e311703e/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-origin-ip-discovery-e9e311703e-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/origin-ip-discovery/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/origin-ip-discovery/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Discover the real server IP behind CDN/WAF protections (Cloudflare, Akamai, Fastly). When the origin IP is found, the raw server is exposed without firewall rules, rate limiting, or application-layer filtering. Techniques include favicon hash fingerprinting across Shodan, historical DNS records from passive sources, SSL certificate SAN field matching, and Google Analytics ID cross-referencing.</p><h4>When to Use</h4><ul><li>Target is behind Cloudflare/Akamai and returns 403 or CAPTCHA challenges on all requests.</li><li>You need direct access to the origin to bypass WAF rules.</li><li>Subdomain enumeration reveals internal/staging hosts on non-CDN IPs.</li><li>The target uses a single favicon across all infrastructure.</li><li>SSL certificates share the same organization name across IPs.</li></ul><h4>Prerequisites</h4><ul><li><code>terminal</code> with curl, python3, and shodan CLI.</li><li>Shodan API key: <code>shodan init &lt;KEY&gt;</code>.</li><li>Target favicon file or URL.</li></ul><h4>How to Run</h4><pre><code class="language-bash"># Check Cloudflare presence
+curl --max-time 30 --connect-timeout 10 -sI &quot;https://target.com&quot; | grep -i &quot;cf-ray\|server: cloudflare&quot;
+
+# If Cloudflare detected, check for common origin leaks
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com/cdn-cgi/trace&quot; | grep -E &quot;ip=|colo=&quot;</code></pre><h4>Quick Detection</h4><pre><code class="language-bash"># Check Cloudflare presence
+curl --max-time 30 --connect-timeout 10 -sI &quot;https://target.com&quot; | grep -i &quot;cf-ray\|server: cloudflare&quot;
+
+# If Cloudflare detected, check for common origin leaks
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com/cdn-cgi/trace&quot; | grep -E &quot;ip=|colo=&quot;</code></pre><h4>Procedure</h4><h5>Phase 1 — Favicon Hash Fingerprinting</h5><pre><code class="language-bash"># Get favicon hash
+FAVICON_URL=&quot;https://target.com/favicon.ico&quot;
+curl --max-time 30 --connect-timeout 10 -sk &quot;$FAVICON_URL&quot; -o favicon_target.ico
+
+# Calculate hash
+python3 -c &quot;
+import hashlib, base64
+with open(&#x27;favicon_target.ico&#x27;, &#x27;rb&#x27;) as f:
+    hash_bytes = base64.b64encode(hashlib.md5(f.read()).digest())
+    print(f&#x27;favicon hash: {hash_bytes.decode()}&#x27;)
+&quot;
+
+# Search Shodan for IPs serving this favicon
+HASH=$(python3 -c &quot;
+import hashlib, base64
+with open(&#x27;favicon_target.ico&#x27;,&#x27;rb&#x27;) as f:
+    print(base64.b64encode(hashlib.md5(f.read()).digest()).decode())
+&quot;)
+shodan search &quot;http.favicon.hash:$HASH&quot; --fields ip_str,port,org,hostnames
+
+# Automatedtools
+python3 favUp.py -ff favicon_target.ico --shodan-cli
+python3 favUp.py --web target.com -sc</code></pre><h5>Phase 2 — Historical DNS Records</h5><pre><code class="language-bash"># SecurityTrails — DNS history
+curl --max-time 30 --connect-timeout 10 -s &quot;https://securitytrails.com/domain/target.com/history/a&quot; \
+  -H &quot;APIKEY: $SECURITYTRAILS_KEY&quot; \
+  | jq &#x27;.records[].values[].ip&#x27; | sort -u
+
+# AlienVault OTX — passive DNS
+curl --max-time 30 --connect-timeout 10 -s &quot;https://otx.alienvault.com/api/v1/indicators/domain/target.com/passive_dns&quot; \
+  | jq &#x27;.passive_dns[].address&#x27; | sort -u
+
+# Automatedtools
+echo &quot;target.com&quot; | originiphunter
+cat domains.txt | originiphunter</code></pre><h5>Phase 3 — SSL Certificate Search</h5><pre><code class="language-bash"># crt.sh — find all certs for the domain, extract unique IPs from SAN fields
+curl --max-time 30 --connect-timeout 10 -s &quot;https://crt.sh/?q=%25.target.com&amp;output=json&quot; \
+  | jq -r &#x27;.[].name_value&#x27; | tr &#x27;,&#x27; &#x27;\n&#x27; | sort -u &gt; cert_domains.txt
+
+# Censys — search by parsed names
+# Web: https://search.censys.io — query: parsed.names: target.com
+
+# Shodan — search by SSL subject CN
+shodan search &quot;ssl.cert.subject.cn:target.com&quot; --fields ip_str,port,org
+
+# Netlas — deep infrastructure search
+# Web: https://netlas.io — query: domain:*.target.com</code></pre><h5>Phase 4 — Google Analytics ID Cross-Referencing</h5><pre><code class="language-bash"># Extract Analytics ID from target pages
+curl --max-time 30 --connect-timeout 10 -s &quot;https://target.com&quot; | grep -Po &#x27;(?:UA-|G-|GTM-)[A-Z0-9]+&#x27;
+
+# Find all domains sharing the same GA ID
+curl --max-time 30 --connect-timeout 10 -s &quot;https://api.hackertarget.com/analyticslookup/?q=UA-XXXXXXXX-X&quot;
+curl --max-time 30 --connect-timeout 10 -s &quot;https://builtwith.com/relationships/target.com&quot;
+
+# Automated
+cat subdomains.txt | analyticsrelationships</code></pre><h5>Phase 5 — Common Origin Leak Vectors</h5><pre><code class="language-bash"># Direct IP in page source
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com&quot; | grep -Po &#x27;\b(?:\d{1,3}\.){3}\d{1,3}\b&#x27; | sort -u
+
+# DNS CNAME chain — may expose origin
+dig target.com ANY +noall +answer
+dig www.target.com CNAME +short
+
+# MX records — mail server often shares infrastructure
+dig target.com MX +short
+
+# SPF records — may contain non-CDN IPs
+dig target.com TXT +short | grep -Po &#x27;\b(?:\d{1,3}\.){3}\d{1,3}\b&#x27;
+
+# Subdomain with different IP pattern
+subfinder -d target.com -silent | dnsx -silent -a -resp-only | sort -u &gt; all_ips.txt
+# Filter out Cloudflare IPs (104.x, 172.64-71.x)
+grep -vE &#x27;^104\.(1[6-9]|2[0-9]|3[0-1])\.|^172\.(6[4-9]|7[0-1])\.&#x27; all_ips.txt &gt; non_cf_ips.txt
+# Probe each for the target&#x27;s content
+for ip in $(cat non_cf_ips.txt); do
+  curl --max-time 30 -sk --connect-timeout 5 &quot;https://$ip&quot; -H &quot;Host: target.com&quot; -o /dev/null -w &quot;%{http_code} $ip\n&quot;
+done | grep -v &quot;^403\|^000&quot;</code></pre><h5>Phase 6 — Validate Origin</h5><pre><code class="language-bash"># Check if IP serves the target&#x27;s content
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://ORIGIN_IP&quot; -H &quot;Host: target.com&quot; | grep -o &#x27;&lt;title&gt;[^&lt;]*&lt;/title&gt;&#x27;
+
+# Verify favicon matches
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://ORIGIN_IP/favicon.ico&quot; -H &quot;Host: target.com&quot; -o favicon_origin.ico
+md5sum favicon_target.ico favicon_origin.ico  # should match
+
+# Probe ports directly on origin
+naabu -host ORIGIN_IP -p - -rate 2000</code></pre><h4>Pitfalls</h4><ul><li><strong>Cloudflare may block your IP on repeated scans.</strong> Rotate user-agents and proxies.</li><li><strong>Shodan queries require an API key.</strong> Free tier is rate-limited.</li><li><strong>The origin may also be behind firewall rules.</strong> Even if you find the IP, it may only accept traffic from Cloudflare&#x27;s IP ranges.</li><li><strong>Google Analytics IDs are shared across unrelated sites.</strong> Verify by favicon or content match before claiming a finding.</li><li><strong>Non-CDN IPs from subdomains may be load balancers,</strong> not the actual web server origin. Probe with Host header to confirm.</li></ul><h4>Verification</h4><ol><li>Favicon hash matches between CDN-cached site and direct origin IP.</li><li>HTTPS request to origin IP with <code>Host: target.com</code> returns the same page content.</li><li>Open ports on origin differ from CDN-proxied ports (origin exposes SSH, MySQL, etc.).</li><li>SSL certificate on the origin IP lists the target domain in SAN.</li></ol><hr><h4>Related Skills</h4><ul><li><strong><code>subdomain-enumeration</code></strong> — Generate the subdomain list needed for IP deduplication.</li><li><strong><code>vhost-enumeration</code></strong> — Once origin IP is found, enumerate virtual hosts.</li><li><strong><code>port-mass-scan</code></strong> — Scan origin IP for exposed services.</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/origin-ip-discovery">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>origin-ip-discovery</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 5a037636478b5a94c8df4e7fd23584c9272b42e776c68c65cec96bf8a398cab6</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

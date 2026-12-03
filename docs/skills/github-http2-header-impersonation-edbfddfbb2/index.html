@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Spoof HTTP/2 SETTINGS frames and pseudo-header order per browser profile.">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>HTTP/2 Header Impersonation · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>HTTP/2 Header Impersonation</h1>
+<p class="lede">Spoof HTTP/2 SETTINGS frames and pseudo-header order per browser profile.</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-http2-header-impersonation-edbfddfbb2/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-http2-header-impersonation-edbfddfbb2-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/http2-header-impersonation/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/http2-header-impersonation/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Spoof HTTP/2 SETTINGS frames, pseudo-header ordering, and browser-specific HTTP headers to match real browsers at the protocol level. Targets the detection gap between TLS fingerprinting (ClientHello) and JavaScript fingerprinting — the HTTP/2 connection setup and header structure that anti-bot systems analyze. Matches Chrome, Firefox, Safari iOS, and OkHttp (Android) profiles with exact window sizes, header list limits, and header ordering.</p><h4>When to Use</h4><ul><li>TLS fingerprint is correct but target still detects non-browser HTTP behavior.</li><li>Target uses HTTP/2-specific detection (SETTINGS frame analysis, pseudo-header order).</li><li>Need browser-accurate <code>sec-ch-ua</code>, <code>Accept</code>, <code>Accept-Encoding</code>, <code>Priority</code>, and <code>sec-fetch-*</code> headers.</li><li>Mobile API endpoints require Android OkHttp header profiles.</li><li>Combining with TLS impersonation for a complete network-level browser profile.</li></ul><h4>Prerequisites</h4><ul><li><code>terminal</code> with python3.</li><li><code>pip install impit</code> (includes HTTP/2 impersonation via patched h2 library).</li><li>Or standalone: use the header lists below to configure curl/httpx manually.</li></ul><h4>How to Run</h4><pre><code class="language-bash"># Compare default client headers with a browser profile
+export TARGET=&quot;https://target.com&quot;
+
+python3 - &lt;&lt;&#x27;PY&#x27;
+import os
+import requests
+
+url = os.environ[&quot;TARGET&quot;]
+default = requests.get(url, timeout=15)
+browser = requests.get(url, timeout=15, headers={
+    &quot;User-Agent&quot;: &quot;Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.176 Safari/537.36&quot;,
+    &quot;Accept&quot;: &quot;text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8&quot;,
+    &quot;Accept-Language&quot;: &quot;en-US,en;q=0.9&quot;,
+    &quot;Sec-Fetch-Site&quot;: &quot;none&quot;,
+    &quot;Sec-Fetch-Mode&quot;: &quot;navigate&quot;,
+    &quot;Sec-Fetch-User&quot;: &quot;?1&quot;,
+    &quot;Sec-Fetch-Dest&quot;: &quot;document&quot;,
+})
+print(f&quot;default: {default.status_code} {len(default.content)}b&quot;)
+print(f&quot;browser: {browser.status_code} {len(browser.content)}b&quot;)
+if default.status_code != browser.status_code or len(default.content) != len(browser.content):
+    print(&quot;DIFFERENTIAL — header-based detection likely&quot;)
+PY</code></pre><h4>Quick Detection</h4><pre><code class="language-bash"># Check if target sends different responses based on HTTP headers
+# Compare browser-like headers vs curl defaults
+
+python3 -c &quot;
+import requests
+
+# curl default headers
+r1 = requests.get(&#x27;https://target.com&#x27;)
+print(f&#x27;Default: {r1.status_code}&#x27;)
+
+# Browser-like headers
+r2 = requests.get(&#x27;https://target.com&#x27;, headers={
+    &#x27;User-Agent&#x27;: &#x27;Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.176 Safari/537.36&#x27;,
+    &#x27;Accept&#x27;: &#x27;text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8&#x27;,
+    &#x27;Accept-Language&#x27;: &#x27;en-US,en;q=0.9&#x27;,
+    &#x27;Accept-Encoding&#x27;: &#x27;gzip, deflate, br, zstd&#x27;,
+    &#x27;sec-ch-ua&#x27;: &#x27;\&quot;Chromium\&quot;;v=\&quot;142\&quot;, \&quot;Google Chrome\&quot;;v=\&quot;142\&quot;&#x27;,
+    &#x27;sec-ch-ua-platform&#x27;: &#x27;\&quot;Windows\&quot;&#x27;,
+    &#x27;sec-ch-ua-mobile&#x27;: &#x27;?0&#x27;,
+})
+print(f&#x27;Browser: {r2.status_code}&#x27;)
+&quot;</code></pre><h4>Procedure</h4><h5>Phase 1 — Full Browser Profile via impit</h5><p>The impit library applies HTTP/2 SETTINGS, pseudo-header order, and HTTP headers from a single profile:</p><pre><code class="language-python">from impit import Impit
+
+# Chrome 142 — complete HTTP/2 + TLS + headers profile
+impit = (
+    Impit.builder()
+    .with_fingerprint(&quot;chrome142&quot;)
+    .build()
+)
+
+response = impit.get(&quot;https://target.com&quot;)
+# Headers sent: sec-ch-ua, User-Agent, Accept, Accept-Encoding, Accept-Language,
+#              sec-ch-ua-platform, sec-ch-ua-mobile, Priority, sec-fetch-*
+# HTTP/2 SETTINGS: stream_window=6291456, conn_window=15663105, max_header=262144
+# Pseudo-header order: :method :authority :scheme :path :protocol :status</code></pre><h5>Phase 2 — Manual Header Configuration</h5><p>For curl/httpx without impit, configure headers manually to match browser profiles:</p><h6>Chrome 142 Desktop Headers</h6><pre><code class="language-bash">curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com&quot; \
+  -H &quot;User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.176 Safari/537.36&quot; \
+  -H &quot;Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7&quot; \
+  -H &quot;Accept-Language: en-US,en;q=0.9&quot; \
+  -H &quot;Accept-Encoding: gzip, deflate, br, zstd&quot; \
+  -H &quot;sec-ch-ua: \&quot;Chromium\&quot;;v=\&quot;142\&quot;, \&quot;Google Chrome\&quot;;v=\&quot;142\&quot;, \&quot;Not?A_Brand\&quot;;v=\&quot;99\&quot;&quot; \
+  -H &quot;sec-ch-ua-arch: \&quot;x86\&quot;&quot; \
+  -H &quot;sec-ch-ua-bitness: \&quot;64\&quot;&quot; \
+  -H &quot;sec-ch-ua-full-version-list: \&quot;Chromium\&quot;;v=\&quot;142.0.7444.176\&quot;, \&quot;Google Chrome\&quot;;v=\&quot;142.0.7444.176\&quot;, \&quot;Not?A_Brand\&quot;;v=\&quot;99.0.0.0\&quot;&quot; \
+  -H &quot;sec-ch-ua-mobile: ?0&quot; \
+  -H &quot;sec-ch-ua-model: \&quot;\&quot;&quot; \
+  -H &quot;sec-ch-ua-platform: \&quot;Windows\&quot;&quot; \
+  -H &quot;sec-ch-ua-platform-version: \&quot;15.0.0\&quot;&quot; \
+  -H &quot;sec-ch-ua-wow64: ?0&quot; \
+  -H &quot;sec-fetch-dest: document&quot; \
+  -H &quot;sec-fetch-mode: navigate&quot; \
+  -H &quot;sec-fetch-site: none&quot; \
+  -H &quot;sec-fetch-user: ?1&quot; \
+  -H &quot;Upgrade-Insecure-Requests: 1&quot; \
+  -H &quot;Priority: u=0, i&quot;</code></pre><h6>Firefox 144 Desktop Headers</h6><pre><code class="language-bash">curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com&quot; \
+  -H &quot;User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:144.0) Gecko/20100101 Firefox/144.0&quot; \
+  -H &quot;Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8&quot; \
+  -H &quot;Accept-Language: en-US,en;q=0.5&quot; \
+  -H &quot;Accept-Encoding: gzip, deflate, br, zstd&quot; \
+  -H &quot;sec-ch-ua: \&quot;Firefox\&quot;;v=\&quot;144\&quot;, \&quot;Not?A_Brand\&quot;;v=\&quot;99\&quot;&quot; \
+  -H &quot;sec-ch-ua-mobile: ?0&quot; \
+  -H &quot;sec-ch-ua-platform: \&quot;Windows\&quot;&quot; \
+  -H &quot;sec-fetch-dest: document&quot; \
+  -H &quot;sec-fetch-mode: navigate&quot; \
+  -H &quot;sec-fetch-site: none&quot; \
+  -H &quot;sec-fetch-user: ?1&quot; \
+  -H &quot;TE: trailers&quot; \
+  -H &quot;Upgrade-Insecure-Requests: 1&quot; \
+  -H &quot;Priority: u=0, i&quot;</code></pre><h6>Safari iOS 18 Headers</h6><pre><code class="language-bash">curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com&quot; \
+  -H &quot;User-Agent: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.7 Mobile/15E148 Safari/604.1&quot; \
+  -H &quot;Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8&quot; \
+  -H &quot;Accept-Language: en-US,en;q=0.9&quot; \
+  -H &quot;Accept-Encoding: gzip, deflate, br&quot; \
+  -H &quot;sec-fetch-dest: document&quot; \
+  -H &quot;sec-fetch-mode: navigate&quot; \
+  -H &quot;sec-fetch-site: none&quot;</code></pre><h6>OkHttp 4 (Android) Headers</h6><pre><code class="language-bash">curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com&quot; \
+  -H &quot;User-Agent: okhttp/4.12.0&quot; \
+  -H &quot;Accept: application/json, text/plain, */*&quot; \
+  -H &quot;Accept-Language: en-US,en;q=0.9&quot; \
+  -H &quot;Accept-Encoding: gzip, deflate, br&quot; \
+  -H &quot;Connection: Keep-Alive&quot;</code></pre><h5>Phase 3 — HTTP/2 SETTINGS Frame Spoofing</h5><p>HTTP/2 SETTINGS frames are sent during connection setup. curl doesn&#x27;t expose them — use impit or a patched HTTP client:</p><pre><code class="language-python">from impit import Impit
+
+# Chrome HTTP/2 SETTINGS:
+#   SETTINGS_MAX_CONCURRENT_STREAMS: 1000
+#   SETTINGS_INITIAL_WINDOW_SIZE: 6291456
+#   SETTINGS_MAX_HEADER_LIST_SIZE: 262144
+# Firefox HTTP/2 SETTINGS:
+#   SETTINGS_MAX_CONCURRENT_STREAMS: 125
+#   SETTINGS_INITIAL_WINDOW_SIZE: 131072
+
+impit = Impit.builder().with_fingerprint(&quot;chrome142&quot;).build()
+response = impit.get(&quot;https://target.com&quot;)</code></pre><h5>Phase 4 — Pseudo-Header Order</h5><p>Browsers send HTTP/2 pseudo-headers in specific orders. This is enforced at the h2 library level:</p><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Browser</th><th scope="col" style="text-align:left">Pseudo-Header Order</th></tr></thead><tbody><tr><td style="text-align:left">Chrome</td><td style="text-align:left"><code>:method</code>, <code>:authority</code>, <code>:scheme</code>, <code>:path</code>, <code>:protocol</code>, <code>:status</code></td></tr><tr><td style="text-align:left">Firefox</td><td style="text-align:left"><code>:method</code>, <code>:path</code>, <code>:authority</code>, <code>:scheme</code>, <code>:protocol</code>, <code>:status</code></td></tr><tr><td style="text-align:left">Safari iOS</td><td style="text-align:left"><code>:method</code>, <code>:scheme</code>, <code>:authority</code>, <code>:path</code>, <code>:protocol</code>, <code>:status</code></td></tr><tr><td style="text-align:left">OkHttp</td><td style="text-align:left"><code>:method</code>, <code>:path</code>, <code>:authority</code>, <code>:scheme</code>, <code>:protocol</code>, <code>:status</code></td></tr></tbody></table></div><p><strong>Detection:</strong> Some reverse proxies inspect pseudo-header order to distinguish browsers. Firefox places <code>:path</code> before <code>:authority</code> — a unique fingerprint. Safari places <code>:scheme</code> second — another differentiator.</p><h5>Phase 5 — Header Prioritization</h5><p>Custom headers take priority over fingerprint defaults to avoid conflicts:</p><pre><code class="language-python">impit = Impit.builder().with_fingerprint(&quot;chrome142&quot;).build()
+
+# Custom headers WIN over fingerprint defaults for same header name
+response = impit.get(&quot;https://target.com&quot;, headers={
+    &quot;Authorization&quot;: &quot;Bearer custom-token&quot;,
+    &quot;X-Custom-Header&quot;: &quot;value&quot;,
+})
+# Authorization is added; all fingerprint headers still applied for unset names</code></pre><h5>Phase 6 — Accept-Encoding Strategy</h5><p>Browser Accept-Encoding values differ significantly:</p><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Browser</th><th scope="col" style="text-align:left">Accept-Encoding</th></tr></thead><tbody><tr><td style="text-align:left">Chrome 142</td><td style="text-align:left"><code>gzip, deflate, br, zstd</code></td></tr><tr><td style="text-align:left">Chrome 100-116</td><td style="text-align:left"><code>gzip, deflate, br</code></td></tr><tr><td style="text-align:left">Firefox</td><td style="text-align:left"><code>gzip, deflate, br, zstd</code></td></tr><tr><td style="text-align:left">Safari iOS</td><td style="text-align:left"><code>gzip, deflate, br</code></td></tr><tr><td style="text-align:left">OkHttp 4</td><td style="text-align:left"><code>gzip, deflate, br</code></td></tr></tbody></table></div><p><strong>Detection:</strong> Some CDNs return different content based on Accept-Encoding (brotli vs zstd capability profiling). Match encoding capabilities to your target browser.</p><h4>Pitfalls</h4><ul><li><strong>curl cannot spoof HTTP/2 SETTINGS frames.</strong> Only use curl-based headers for HTTP/1.1 targets or when TLS fingerprinting is the primary concern, not HTTP/2.</li><li><strong>Header order matters in HTTP/2.</strong> Some detectors check the order of header fields, not just their presence.</li><li><strong><code>sec-ch-ua</code> must match User-Agent.</strong> Using Chrome headers with Firefox UA creates an inconsistency that detectors flag.</li><li><strong><code>sec-ch-ua</code> format is version-specific.</strong> Chrome 100+ uses different brand strings than Chrome 124+.</li><li><strong>Mobile headers without TLS matching is detectable.</strong> Using Safari iOS headers over a desktop TLS fingerprint is flagged.</li><li><strong>Custom headers are deduplicated case-insensitively.</strong> Adding <code>User-Agent</code> as custom overrides the fingerprint&#x27;s User-Agent.</li></ul><h4>Verification</h4><ol><li>Test against <code>https://httpbin.org/headers</code> — verify all sent headers match the intended browser profile.</li><li>For HTTP/2 SETTINGS verification, use <code>https://nghttp2.org/httpbin/headers</code> or a local nghttp2 server.</li><li>Compare response size/content between browser-impostor and real browser — identical responses indicate the headers are accepted.</li><li>Check Cloudflare <code>cf-ja4</code> header — it encodes HTTP/2 fingerprint along with TLS.</li></ol><hr><h4>Related Skills</h4><ul><li><strong><code>tls-fingerprint-impersonation</code></strong> — TLS ClientHello and JA3/JA4 fingerprint spoofing.</li><li><strong><code>stealth-browser-launch</code></strong> — Full browser automation with C++ fingerprint patches.</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/http2-header-impersonation">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>http2-header-impersonation</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 bac5a06964792722ef9264405f972e2d5fcb7c0bcb623f11870c0026b8ce3068</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

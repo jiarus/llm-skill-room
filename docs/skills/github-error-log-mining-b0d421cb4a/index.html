@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Mine error_log for creds, paths, SQL when leak hunt finds.">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>Error Log Mining Skill · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>Error Log Mining Skill</h1>
+<p class="lede">Mine error_log for creds, paths, SQL when leak hunt finds.</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-error-log-mining-b0d421cb4a/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-error-log-mining-b0d421cb4a-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/error-log-mining/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/error-log-mining/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Discover and analyze exposed PHP <code>error_log</code> files for server paths, database errors, SQL fragments, API-key candidates, email addresses, and internal addresses. Collect a bounded sample and validate the sensitivity of its content instead of inferring impact from file size or status.</p><h4>When to Use</h4><ul><li>Running <code>deep-invade</code> Phase 2 on a high-value target.</li><li><code>skill_view(name=&#x27;source-leak-hunt&#x27;)</code> found an <code>error_log</code> file with HTTP 200.</li><li>Target has PHP (WordPress, Laravel, custom PHP) with <code>display_errors</code> possibly enabled.</li><li>You need server-side context (paths, DB structure) before attempting exploitation.</li></ul><h4>Prerequisites</h4><ul><li><code>terminal</code> with curl, grep, and python3.</li><li>Target URL with potential error_log at common paths.</li><li>Disk space: error logs can be multi-GB. Use <code>curl -r</code> for range requests on large files.</li></ul><h4>How to Run</h4><pre><code class="language-bash">TARGET=&quot;https://example.com&quot;
+
+# Paths to probe
+for path in &quot;error_log&quot; &quot;wp-content/debug.log&quot; &quot;debug.log&quot; &quot;errors.log&quot; \
+  &quot;php_errors.log&quot; &quot;wp-content/error.log&quot; &quot;logs/error.log&quot;; do
+  code=$(curl -sk -o /dev/null -w &quot;%{http_code}&quot; --max-time 5 --connect-timeout 5 &quot;$TARGET/$path&quot;)
+  [[ &quot;$code&quot; == &quot;200&quot; ]] &amp;&amp; echo &quot;FOUND: $TARGET/$path&quot;
+done
+
+# Download and analyze
+curl --max-time 30 --connect-timeout 10 -sk &quot;$TARGET/error_log&quot; -o error_log.txt
+python3 analyze_log.py error_log.txt</code></pre><h4>Quick Reference</h4><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Extraction Target</th><th scope="col" style="text-align:left">Python regex</th><th scope="col" style="text-align:left">Value</th></tr></thead><tbody><tr><td style="text-align:left">Server paths</td><td style="text-align:left"><code>re.findall(r&#x27;/home/[^\s:)]+&#x27;, txt)</code></td><td style="text-align:left">Full directory structure</td></tr><tr><td style="text-align:left">Email addresses</td><td style="text-align:left"><code>re.findall(r&#x27;[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}&#x27;, txt)</code></td><td style="text-align:left">Admin emails</td></tr><tr><td style="text-align:left">DB credentials</td><td style="text-align:left"><code>DB_USER[^=]*=[\s&#x27;\&quot;]*([^&#x27;\&quot;;\s]+)</code> <code>DB_PASSWORD[^=]*=[\s&#x27;\&quot;]*([^&#x27;\&quot;;\s]+)</code> <code>DB_HOST[^=]*=[\s&#x27;\&quot;]*([^&#x27;\&quot;;\s]+)</code> <code>DB_NAME[^=]*=[\s&#x27;\&quot;]*([^&#x27;\&quot;;\s]+)</code></td><td style="text-align:left">Database access</td></tr><tr><td style="text-align:left">API keys</td><td style="text-align:left"><code>sk-[a-zA-Z0-9]{20,60}</code> <code>AIza[0-9A-Za-z_-]{35}</code> <code>AKIA[0-9A-Z]{16}</code> <code>eyJ[a-zA-Z0-9_-]{10,}\.[a-zA-Z0-9_-]{10,}\.[a-zA-Z0-9_-]{10,}</code></td><td style="text-align:left">Stripe, Google, AWS, JWT</td></tr><tr><td style="text-align:left">SQL queries</td><td style="text-align:left">`(?:SELECT\</td><td style="text-align:left">INSERT\</td></tr><tr><td style="text-align:left">WordPress salts</td><td style="text-align:left">`(?:AUTH_KEY\</td><td style="text-align:left">SECURE<em>AUTH</em>KEY\</td></tr><tr><td style="text-align:left">PHP error types</td><td style="text-align:left"><code>Counter(re.findall(r&#x27;PHP\s+\w+:&#x27;, txt)).most_common(10)</code></td><td style="text-align:left">Error breakdown</td></tr><tr><td style="text-align:left">Date range</td><td style="text-align:left"><code>re.findall(r&#x27;\[(\d{2}-\w{3}-\d{4})&#x27;, txt)</code></td><td style="text-align:left">Log freshness</td></tr></tbody></table></div><h4>Procedure</h4><h5>Step 1 — Discover Error Log Location</h5><pre><code class="language-bash">TARGET=&quot;$1&quot;
+OUTDIR=&quot;$OUTDIR/error_logs/$TARGET&quot;
+mkdir -p &quot;$OUTDIR&quot;
+
+echo &quot;[*] Probing common error log paths on $TARGET...&quot;
+
+ERROR_LOG_PATHS=(
+  &quot;error_log&quot;
+  &quot;wp-content/debug.log&quot;
+  &quot;debug.log&quot;
+  &quot;errors.log&quot;
+  &quot;php_errors.log&quot;
+  &quot;wp-content/error.log&quot;
+  &quot;logs/error.log&quot;
+  &quot;log/error.log&quot;
+  &quot;tmp/php-errors.log&quot;
+  &quot;wp-content/plugins/debug.log&quot;
+  &quot;wp-content/themes/debug.log&quot;
+)
+
+FOUND_LOGS=()
+
+for path in &quot;${ERROR_LOG_PATHS[@]}&quot;; do
+  code=$(curl -sk -o /dev/null -w &quot;%{http_code}&quot; --max-time 5 --connect-timeout 5 &quot;https://$TARGET/$path&quot; 2&gt;/dev/null)
+
+  if [[ &quot;$code&quot; == &quot;200&quot; ]]; then
+    # Quick content check to avoid SPA false positives
+    sample=$(curl -sk --max-time 5 --connect-timeout 5 -r 0-500 &quot;https://$TARGET/$path&quot; 2&gt;/dev/null)
+    if echo &quot;$sample&quot; | grep -qiE &#x27;PHP|Error|Warning|Stack trace|\[[0-9]{2}-[A-Za-z]{3}-[0-9]{4}&#x27;; then
+      echo &quot;[FOUND] https://$TARGET/$path&quot;
+      FOUND_LOGS+=(&quot;https://$TARGET/$path&quot;)
+    fi
+  fi
+  sleep 0.3
+done
+
+echo &quot;[+] Found ${#FOUND_LOGS[@]} error log(s)&quot;</code></pre><h5>Step 2 — Download and Sample Large Logs</h5><pre><code class="language-bash">TARGET=&quot;$1&quot;
+OUTDIR=&quot;$OUTDIR/error_logs/$TARGET&quot;
+
+for url in &quot;${FOUND_LOGS[@]}&quot;; do
+  fname=$(echo &quot;$url&quot; | sed &#x27;s|https\?://||&#x27; | sed &#x27;s|/|_|g&#x27;)
+
+  echo &quot;[*] Downloading $url...&quot;
+
+  # First, check file size
+  size=$(curl -skI --max-time 10 --connect-timeout 10 &quot;$url&quot; 2&gt;/dev/null | grep -i &quot;content-length&quot; | awk &#x27;{print $2}&#x27; | tr -d &#x27;\r&#x27;)
+
+  if [[ -n &quot;$size&quot; &amp;&amp; &quot;$size&quot; -gt 10000000 ]]; then
+    echo &quot;  Large file (${size} bytes) — sampling first 5MB...&quot;
+    curl -sk --max-time 30 --connect-timeout 10 -r 0-5000000 &quot;$url&quot; -o &quot;$OUTDIR/${fname}_sample.txt&quot; 2&gt;/dev/null
+  elif [[ -n &quot;$size&quot; &amp;&amp; &quot;$size&quot; -gt 1000000 ]]; then
+    echo &quot;  Medium file (${size} bytes) — downloading full...&quot;
+    curl -sk --max-time 30 --connect-timeout 10 &quot;$url&quot; -o &quot;$OUTDIR/${fname}.txt&quot; 2&gt;/dev/null
+  else
+    echo &quot;  Small file — downloading full...&quot;
+    curl -sk --max-time 15 --connect-timeout 10 &quot;$url&quot; -o &quot;$OUTDIR/${fname}.txt&quot; 2&gt;/dev/null
+  fi
+  sleep 0.5
+done</code></pre><h5>Step 3 — Extract Intelligence</h5><pre><code class="language-bash">TARGET=&quot;$1&quot;
+OUTDIR=&quot;$OUTDIR/error_logs/$TARGET&quot;
+
+for logfile in &quot;$OUTDIR&quot;/*.txt &quot;$OUTDIR&quot;/*_sample.txt; do
+  [[ ! -f &quot;$logfile&quot; ]] &amp;&amp; continue
+
+  echo &quot;&quot;
+  echo &quot;═══════════ $(basename &quot;$logfile&quot;) ═══════════&quot;
+  echo &quot;&quot;
+
+  # 1. Server Paths
+  echo &quot;[SERVER PATHS]&quot;
+  grep -Eo &#x27;(/[a-zA-Z0-9_/.-]+\.php)&#x27; &quot;$logfile&quot; 2&gt;/dev/null | sort -u | head -20
+
+  # 2. Email Addresses
+  echo &quot;&quot;
+  echo &quot;[EMAIL ADDRESSES]&quot;
+  grep -Eo &#x27;[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}&#x27; &quot;$logfile&quot; 2&gt;/dev/null | sort -u | head -15
+
+  # 3. Database Credentials
+  echo &quot;&quot;
+  echo &quot;[DB CREDENTIALS &amp; CONNECTIONS]&quot;
+  grep -iE &#x27;mysql_connect|mysqli_connect|new PDO|pg_connect|DB_HOST|DB_USER|DB_PASSWORD|DB_NAME|database.*password|dsn.*mysql&#x27; &quot;$logfile&quot; 2&gt;/dev/null | head -10
+
+  # 4. SQL Queries
+  echo &quot;&quot;
+  echo &quot;[SQL QUERIES]&quot;
+  grep -iE &#x27;(SELECT|INSERT|UPDATE|DELETE|CREATE TABLE|ALTER TABLE|DROP TABLE).*(FROM|INTO|SET)&#x27; &quot;$logfile&quot; 2&gt;/dev/null | head -10
+
+  # 5. API Keys &amp; Tokens
+  echo &quot;&quot;
+  echo &quot;[API KEYS &amp; TOKENS]&quot;
+  grep -iE &#x27;api[_-]?key|api[_-]?secret|access[_-]?token|auth[_-]?token|bearer [A-Za-z0-9_\-]{20,}|sk-[A-Za-z0-9]{20,}|key=[A-Za-z0-9]{20,}&#x27; &quot;$logfile&quot; 2&gt;/dev/null | head -10
+
+  # 6. Internal IPs
+  echo &quot;&quot;
+  echo &quot;[INTERNAL IPs]&quot;
+  grep -Po &#x27;(?:10\.|172\.(?:1[6-9]|2[0-9]|3[01])\.|192\.168\.)\d{1,3}\.\d{1,3}&#x27; &quot;$logfile&quot; 2&gt;/dev/null | sort -u | head -10
+
+  # 7. WordPress specific
+  echo &quot;&quot;
+  echo &quot;[WORDPRESS PATHS]&quot;
+  grep -Po &#x27;/wp-content/(?:plugins|themes|uploads)/[a-zA-Z0-9_/.-]+&#x27; &quot;$logfile&quot; 2&gt;/dev/null | sort -u | head -15
+
+  # 8. PHP Error Summary
+  echo &quot;&quot;
+  echo &quot;[ERROR SUMMARY]&quot;
+  echo &quot;  Fatal errors:    $(grep -ci &#x27;Fatal error&#x27; &quot;$logfile&quot; 2&gt;/dev/null || echo 0)&quot;
+  echo &quot;  Warnings:        $(grep -ci &#x27;Warning&#x27; &quot;$logfile&quot; 2&gt;/dev/null || echo 0)&quot;
+  echo &quot;  Notices:         $(grep -ci &#x27;Notice&#x27; &quot;$logfile&quot; 2&gt;/dev/null || echo 0)&quot;
+  echo &quot;  Parse errors:    $(grep -ci &#x27;Parse error&#x27; &quot;$logfile&quot; 2&gt;/dev/null || echo 0)&quot;
+  echo &quot;  Deprecated:      $(grep -ci &#x27;Deprecated&#x27; &quot;$logfile&quot; 2&gt;/dev/null || echo 0)&quot;
+  echo &quot;  Stack traces:    $(grep -ci &#x27;Stack trace&#x27; &quot;$logfile&quot; 2&gt;/dev/null || echo 0)&quot;
+
+  # 9. Date Range
+  echo &quot;&quot;
+  echo &quot;[DATE RANGE]&quot;
+  first=$(grep -Eo &#x27;\[[0-9]{2}-[A-Za-z]{3}-[0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2}[^\]]*\]&#x27; &quot;$logfile&quot; 2&gt;/dev/null | head -1)
+  last=$(grep -Eo &#x27;\[[0-9]{2}-[A-Za-z]{3}-[0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2}[^\]]*\]&#x27; &quot;$logfile&quot; 2&gt;/dev/null | tail -1)
+  [[ -n &quot;$first&quot; ]] &amp;&amp; echo &quot;  First: $first&quot;
+  [[ -n &quot;$last&quot; ]] &amp;&amp; echo &quot;  Last:  $last&quot;
+
+  # 10. Plugin/Theme Names from Paths
+  echo &quot;&quot;
+  echo &quot;[PLUGINS FROM ERRORS]&quot;
+  grep -Po &#x27;/wp-content/plugins/\K[a-zA-Z0-9_-]+&#x27; &quot;$logfile&quot; 2&gt;/dev/null | sort -u | head -20
+
+  echo &quot;&quot;
+  echo &quot;[THEMES FROM ERRORS]&quot;
+  grep -Po &#x27;/wp-content/themes/\K[a-zA-Z0-9_-]+&#x27; &quot;$logfile&quot; 2&gt;/dev/null | sort -u | head -10
+  sleep 0.3
+done</code></pre><h5>Step 4 — Extract Actionable Intelligence</h5><pre><code class="language-bash">TARGET=&quot;$1&quot;
+OUTDIR=&quot;$OUTDIR/error_logs/$TARGET&quot;
+SUMMARY=&quot;$OUTDIR/intel_summary.md&quot;
+
+cat &gt; &quot;$SUMMARY&quot; &lt;&lt; EOF
+# Error Log Intelligence — $TARGET
+
+## Credentials Found
+EOF
+
+for logfile in &quot;$OUTDIR&quot;/*.txt &quot;$OUTDIR&quot;/*_sample.txt; do
+  [[ ! -f &quot;$logfile&quot; ]] &amp;&amp; continue
+
+  # DB credentials
+  grep -iE &#x27;DB_HOST|DB_USER|DB_PASSWORD|DB_NAME&#x27; &quot;$logfile&quot; 2&gt;/dev/null | while read -r line; do
+    echo &quot;- $line&quot; &gt;&gt; &quot;$SUMMARY&quot;
+  done
+
+  # API keys
+  grep -iE &#x27;api[_-]?key.*=|api[_-]?secret.*=|access[_-]?token.*=&#x27; &quot;$logfile&quot; 2&gt;/dev/null | while read -r line; do
+    echo &quot;- $line&quot; &gt;&gt; &quot;$SUMMARY&quot;
+  done
+done
+
+echo &quot;&quot; &gt;&gt; &quot;$SUMMARY&quot;
+echo &quot;## Server Paths&quot; &gt;&gt; &quot;$SUMMARY&quot;
+grep -Eo &#x27;/[a-zA-Z0-9_/.-]+\.php&#x27; &quot;$OUTDIR&quot;/*.txt 2&gt;/dev/null | sort -u | head -30 | while read -r line; do
+  echo &quot;- $line&quot; &gt;&gt; &quot;$SUMMARY&quot;
+done
+
+echo &quot;&quot; &gt;&gt; &quot;$SUMMARY&quot;
+echo &quot;## Email Addresses&quot; &gt;&gt; &quot;$SUMMARY&quot;
+grep -Eo &#x27;[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}&#x27; &quot;$OUTDIR&quot;/*.txt 2&gt;/dev/null | sort -u | while read -r line; do
+  echo &quot;- $line&quot; &gt;&gt; &quot;$SUMMARY&quot;
+done
+
+echo &quot;&quot; &gt;&gt; &quot;$SUMMARY&quot;
+echo &quot;## Plugins Discovered&quot; &gt;&gt; &quot;$SUMMARY&quot;
+grep -Po &#x27;/wp-content/plugins/\K[a-zA-Z0-9_-]+&#x27; &quot;$OUTDIR&quot;/*.txt 2&gt;/dev/null | sort -u | while read -r line; do
+  echo &quot;- $line&quot; &gt;&gt; &quot;$SUMMARY&quot;
+done
+
+echo &quot;&quot;
+echo &quot;[+] Intelligence summary saved to $SUMMARY&quot;</code></pre><h5>Step 5 — Cross-Reference with Other Findings</h5><pre><code class="language-bash"># Does error log reveal the DB name? Cross-ref with wp-config leak
+DB_NAME=$(grep -Po &#x27;DB_NAME[&quot;\x27\s:=]+[&quot;\x27][a-zA-Z0-9_]+&#x27; $OUTDIR/error_logs/*/intel_summary.md 2&gt;/dev/null)
+echo &quot;DB name from logs: $DB_NAME&quot;
+
+# Does it reveal internal hostnames?
+HOSTNAMES=$(grep -Po &#x27;(?:[a-zA-Z0-9-]+\.(?:internal|local|lan|corp|priv))&#x27; $OUTDIR/error_logs/*/*.txt 2&gt;/dev/null | sort -u)
+[[ -n &quot;$HOSTNAMES&quot; ]] &amp;&amp; echo &quot;Internal hostnames:&quot; &amp;&amp; echo &quot;$HOSTNAMES&quot;
+
+# Are there file inclusion paths that indicate LFI potential?
+LFI_PATHS=$(grep -Po &#x27;(?:include|require|include_once|require_once)\s*\(\s*[\x27&quot;]([^\x27&quot;]+\.php)&#x27; $OUTDIR/error_logs/*/*.txt 2&gt;/dev/null | sort -u)
+[[ -n &quot;$LFI_PATHS&quot; ]] &amp;&amp; echo &quot;Potential LFI paths:&quot; &amp;&amp; echo &quot;$LFI_PATHS&quot;</code></pre><h4>Bounded Log Miner</h4><pre><code class="language-python">import re
+from collections import Counter
+
+def mine_error_log(txt):
+    results = {}
+
+    # Server paths
+    results[&#x27;paths&#x27;] = sorted(set(re.findall(r&#x27;/home/[^\s:)]+&#x27;, txt)))[:20]
+
+    # Email addresses
+    results[&#x27;emails&#x27;] = sorted(set(re.findall(r&#x27;[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}&#x27;, txt)))[:20]
+
+    # DB credentials (4 patterns extracted from php error context)
+    db_creds = set()
+    for pat in [r&quot;DB_USER[^=]*=[\s&#x27;\&quot;]*([^&#x27;\&quot;;\s]+)&quot;,
+                r&quot;DB_PASSWORD[^=]*=[\s&#x27;\&quot;]*([^&#x27;\&quot;;\s]+)&quot;,
+                r&quot;DB_HOST[^=]*=[\s&#x27;\&quot;]*([^&#x27;\&quot;;\s]+)&quot;,
+                r&quot;DB_NAME[^=]*=[\s&#x27;\&quot;]*([^&#x27;\&quot;;\s]+)&quot;]:
+        for m in re.findall(pat, txt): db_creds.add(m)
+    results[&#x27;db_creds&#x27;] = sorted(db_creds)
+
+    # API keys (5 pattern classes — all extracted from error context)
+    api_keys = set()
+    for pat in [r&#x27;sk-[a-zA-Z0-9]{20,60}&#x27;,           # Stripe
+                r&#x27;AIza[0-9A-Za-z_-]{35}&#x27;,            # Google
+                r&#x27;AKIA[0-9A-Z]{16}&#x27;,                  # AWS IAM
+                r&#x27;pk_[a-zA-Z0-9]+&#x27;,                   # Publishable keys
+                r&#x27;eyJ[a-zA-Z0-9_-]{10,}\.[a-zA-Z0-9_-]{10,}\.[a-zA-Z0-9_-]{10,}&#x27;]:  # JWT
+        for m in re.findall(pat, txt): api_keys.add(m)
+    results[&#x27;api_keys&#x27;] = sorted(api_keys)[:10]
+
+    # SQL queries
+    results[&#x27;sql_queries&#x27;] = re.findall(
+        r&#x27;(?:SELECT|INSERT|UPDATE|DELETE|CREATE TABLE|ALTER TABLE)[^;]{0,300}&#x27;,
+        txt, re.I)[:10]
+
+    # WordPress salts (session hijack potential)
+    results[&#x27;wp_salts&#x27;] = re.findall(
+        r&quot;(?:AUTH_KEY|SECURE_AUTH_KEY|LOGGED_IN_KEY|NONCE_KEY|AUTH_SALT|SECURE_AUTH_SALT|LOGGED_IN_SALT|NONCE_SALT)[^,;]+&quot;,
+        txt)
+
+    # Error type breakdown
+    results[&#x27;error_types&#x27;] = Counter(re.findall(r&#x27;PHP\s+\w+:&#x27;, txt)).most_common(10)
+
+    # Date range
+    dates = re.findall(r&#x27;\[(\d{2}-\w{3}-\d{4})&#x27;, txt)
+    if dates:
+        results[&#x27;date_range&#x27;] = f&quot;{dates[0]} to {dates[-1]} ({len(set(dates))} unique dates)&quot;
+
+    return results</code></pre><h4>Pitfalls</h4><ul><li><strong>Error logs can be very large.</strong> Check <code>Content-Length</code> before downloading<br>and use a bounded range such as <code>curl -r 0-5000000</code> for an initial sample.</li><li><strong>Logs may contain PII.</strong> Email addresses, IPs, and usernames in error logs may constitute a data breach. Handle responsibly.</li><li><strong>Log rotation may truncate.</strong> The visible error_log may only contain recent entries. Check for rotated logs (<code>error_log.1</code>, <code>error_log.old</code>, <code>error_log-YYYYMMDD</code>).</li><li><strong>Some hosts return garbage.</strong> A 200 on <code>/error_log</code> might be a custom 404 page or SPA catch-all. Always check content for <code>PHP </code> + error type pattern before analyzing.</li><li><strong>Old logs ≠ current vulnerability.</strong> A 2013 error log doesn&#x27;t mean the current site is vulnerable. Cross-reference log timeline with the server tech stack.</li></ul><h4>Verification</h4><ul><li>Error log MUST contain PHP error patterns (<code>[date] PHP Warning:</code>, <code>Stack trace:</code>, <code>Fatal error:</code>) to be valid.</li><li>Every credential extracted MUST be tested for validity (try MySQL connect, API key validation).</li><li>Server paths MUST match the known directory structure (e.g., <code>/home/user/public_html/</code>).</li><li>Document the error log URL, file size, date range, and key findings for the report.</li><li>API keys from error logs are almost always production keys (unlike JS bundle keys which are often restricted).</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/error-log-mining">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>error-log-mining</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 0baa818070bcea0c0a0528be72ab52ffdb7f54c0be92b50e793e90b9673fef9e</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

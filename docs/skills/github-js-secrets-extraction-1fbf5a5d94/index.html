@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Analyze JS bundles and source maps for hardcoded secrets, API keys, JWTs, and internal endpoints">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>JS Bundle &amp; Source Map Analysis -- Secret Extraction · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>JS Bundle &amp; Source Map Analysis -- Secret Extraction</h1>
+<p class="lede">Analyze JS bundles and source maps for hardcoded secrets, API keys, JWTs, and internal endpoints</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-js-secrets-extraction-1fbf5a5d94/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-js-secrets-extraction-1fbf5a5d94-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/js-secrets-extraction/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/js-secrets-extraction/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><h4>When to Use</h4><ul><li><strong>ALWAYS</strong> after initial web enumeration</li><li>When you find modern SPA (React, Angular, Vue)</li><li>When target uses Firebase, Supabase, Auth0</li><li>Higher yield than directory scanning on many targets</li></ul><h4>Prerequisites</h4><ul><li>Explicit authorization, target boundaries, and rate limits for the target.</li><li>Tooling: <code>curl</code>, <code>python3</code>, <code>waybackurls</code>.</li><li>A writable evidence directory: <code>export OUTPUT_DIR=&quot;${OUTPUT_DIR:-./output}&quot; &amp;&amp; mkdir -p &quot;$OUTPUT_DIR&quot;</code>.</li><li>For any state-changing step (writes, uploads, credential attempts), obtain explicit confirmation immediately before the command.</li></ul><h4>How to Run</h4><pre><code class="language-bash">curl --max-time 30 --connect-timeout 10 -s &quot;https://target.com&quot; &gt; index.html
+grep -Eo &#x27;src=&quot;[^&quot;]*\.js&quot;&#x27; index.html | cut -d&#x27;&quot;&#x27; -f2 | while read js; do
+  curl --max-time 30 --connect-timeout 10 -s &quot;https://target.com$js&quot; &gt; &quot;$(basename $js)&quot;
+done
+
+# Search for secrets in bundles
+grep -rEn &quot;(apiKey|api_key|API_KEY|token|secret|password|clientId|client_id|auth0|firebase|supabase)[\&quot;&#x27;\&quot;]?[[:space:]]*[:=][[:space:]]*[\&quot;&#x27;\&#x27;][^\&quot;&#x27;\&#x27;]{8,}&quot; *.js</code></pre><h4>Procedure</h4><p>The phases below are the procedure. Keep each probe bounded (<code>--max-time</code>), record evidence beneath <code>OUTPUT_DIR</code>, and stop at the stop-conditions listed in Pitfalls.</p><h4>Why Analyze JS Bundles</h4><p>Modern JavaScript bundles (Webpack, Vite, esbuild) often contain:</p><ul><li>Hardcoded API keys and tokens</li><li>Internal API URLs</li><li>Firebase, Auth0, Supabase configurations</li><li>Environment variables (VITE<em>*, REACT</em>APP<em>*, NEXT</em>PUBLIC_*)</li><li>Internal routes</li></ul><h4>Bundle Download and Analysis</h4><pre><code class="language-bash">curl --max-time 30 --connect-timeout 10 -s &quot;https://target.com&quot; &gt; index.html
+grep -Eo &#x27;src=&quot;[^&quot;]*\.js&quot;&#x27; index.html | cut -d&#x27;&quot;&#x27; -f2 | while read js; do
+  curl --max-time 30 --connect-timeout 10 -s &quot;https://target.com$js&quot; &gt; &quot;$(basename $js)&quot;
+done
+
+# Search for secrets in bundles
+grep -rEn &quot;(apiKey|api_key|API_KEY|token|secret|password|clientId|client_id|auth0|firebase|supabase)[\&quot;&#x27;\&quot;]?[[:space:]]*[:=][[:space:]]*[\&quot;&#x27;\&#x27;][^\&quot;&#x27;\&#x27;]{8,}&quot; *.js</code></pre><h4>Source Map Reconstruction</h4><pre><code class="language-bash">curl --max-time 30 --connect-timeout 10 -sI &quot;https://target.com/assets/index-abc123.js.map&quot;
+curl --max-time 30 --connect-timeout 10 -sI &quot;https://target.com/static/js/main.12345.js.map&quot;
+
+# If HTTP 200, use for reconstruction:
+# https://unminify.com
+# https://source-map-visualization.netlify.app</code></pre><p><strong>Real-world case</strong>: Enterprise Angular SPA admin, 2 JS bundles (250KB each) exposed:</p><ul><li>Internal API URL (apiv3.empresa.com.br)</li><li>Firebase API key (AIzaSy...2GXA)</li><li>Encryption keys (AD5oDjsJaTJOzLe1Llj9mz)</li><li>Cloudinary upload endpoint</li></ul><h4>Port-Specific URL Analysis</h4><p>Modern deployments often serve the main SPA on port 443 and admin/API on separate ports (8080, 8081, 8084). <strong>Always check JS bundles on ALL discovered ports:</strong></p><pre><code class="language-bash"># Check source maps on every open port
+for port in 443 8080 8081 8084; do
+  curl --max-time 30 --connect-timeout 10 -sI &quot;https://target.com:$port/static/js/main.*.js.map&quot; 2&gt;/dev/null
+  curl --max-time 30 --connect-timeout 10 -sI &quot;https://target.com:$port/assets/index-*.js.map&quot; 2&gt;/dev/null
+done</code></pre><p>Source maps on administrative or alternate-port applications may expose a different route and configuration set from the public SPA. Analyze each authorized application independently.</p><h4>Admin Portal JS Analysis Pattern</h4><p>When you find an admin portal on a separate port, the JS bundle often contains different secrets than the main site:</p><pre><code class="language-python">base = &quot;https://target.com:8080&quot;  # Admin portal
+js = requests.get(f&quot;{base}/static/js/main.*.js&quot;).text
+
+# 1. Extract ALL API URLs
+api_urls = re.findall(r&#x27;https?://[^\&quot;\&#x27;[[:space:]]\\n,)&gt;\\]]+&#x27;, js)
+# 2. Find base API URL (the backend this admin talks to)
+# 3. Look for hardcoded credentials, API keys, auth patterns
+# 4. Extract route paths for the admin app
+routes = re.findall(r&#x27;[\&quot;\&#x27;](/[a-zA-Z0-9_/.-]*(?:admin|chat|bot|message|user|auth|login|token|config|setting|dashboard|hospital|pharmacy|drug|payment)[a-zA-Z0-9_/.-]*)[\&quot;\&#x27;]&#x27;, js, re.IGNORECASE)</code></pre><h4>Source Map Content Analysis (1,200+ Files)</h4><p>When source maps are available, analyze the <code>sourcesContent</code> array for hardcoded secrets:</p><pre><code class="language-python">import json, re
+data = json.loads(open(&quot;bundle.js.map&quot;).read())
+all_source = &quot; &quot;.join(data.get(&quot;sourcesContent&quot;, []))
+
+# Search for credentials in the original source
+patterns = {
+    &quot;password&quot;: r&#x27;[\&quot;\&#x27;]([^\&quot;\&#x27;]*(?:password|passwd|pwd)[^\&quot;\&#x27;]*)[\&quot;\&#x27;]\s*[:=]\s*[\&quot;\&#x27;]([^\&quot;\&#x27;]+)[\&quot;\&#x27;]&#x27;,
+    &quot;token&quot;: r&#x27;[\&quot;\&#x27;]([^\&quot;\&#x27;]*(?:token|jwt|api_key|apikey|secret)[^\&quot;\&#x27;]*)[\&quot;\&#x27;]\s*[:=]\s*[\&quot;\&#x27;]([^\&quot;\&#x27;]+)[\&quot;\&#x27;]&#x27;,
+}
+for name, pat in patterns.items():
+    matches = re.findall(pat, all_source, re.IGNORECASE)
+    if matches:
+        print(f&quot;[{name}] {matches[:5]}&quot;)</code></pre><ul><li>Cloudinary upload endpoint</li></ul><h4>Secret Regex Patterns Catalog</h4><pre><code class="language-python">import re
+
+patterns = {
+    &quot;Firebase API Key&quot;: r&#x27;apiKey:\s*[\&quot;\&#x27;]([^\&quot;\&#x27;]{30,})&#x27;,
+    &quot;AWS Key&quot;: r&#x27;(?:AKIA|ASIA)[A-Z0-9]{16}&#x27;,
+    &quot;Google API Key&quot;: r&#x27;AIza[0-9A-Za-z\\-_]{35}&#x27;,
+    &quot;JWT&quot;: r&#x27;eyJ[A-Za-z0-9_\\-]{20,}\.[A-Za-z0-9_\\-]{20,}\.[A-Za-z0-9_\\-]{10,}&#x27;,
+    &quot;Mercado Pago&quot;: r&#x27;APP_USR-[a-f0-9]{8,}&#x27;,
+    &quot;Stripe&quot;: r&#x27;(?:sk_live|pk_live)_[A-Za-z0-9]{24,}&#x27;,
+    &quot;Auth0 Domain&quot;: r&#x27;(?:domain|auth0_domain):\s*[\&quot;\&#x27;]([^\&quot;\&#x27;]+\.auth0\.com)&#x27;,
+    &quot;Auth0 Client ID&quot;: r&#x27;(?:client_id|clientId|AUTH0_CLIENT_ID):\s*[\&quot;\&#x27;]([^\&quot;\&#x27;]{20,})&#x27;,
+    &quot;Supabase URL&quot;: r&#x27;(?:supabaseUrl|SUPABASE_URL):\s*[\&quot;\&#x27;](https://[^\&quot;\&#x27;]+\.supabase\.co)&#x27;,
+    &quot;Supabase Key&quot;: r&#x27;(?:supabaseKey|anonKey|SUPABASE_ANON_KEY):\s*[\&quot;\&#x27;](eyJ[A-Za-z0-9_\\-]+\.[A-Za-z0-9_\\-]+\.[A-Za-z0-9_\\-]+)&#x27;,
+    &quot;Heroku&quot;: r&#x27;[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}&#x27;,
+    &quot;Generic Secret&quot;: r&#x27;(?:secret|password|token|key):\s*[\&quot;\&#x27;]([^\&quot;\&#x27;]{8,})&#x27;,
+}</code></pre><h4>Batch Bundle Download + Grep</h4><pre><code class="language-python">import requests, re, json
+
+base = &quot;https://target.com&quot;
+html = requests.get(base).text
+
+# Extract all JS URLs
+js_urls = re.findall(r&#x27;src=&quot;([^&quot;]*\.js)&quot;&#x27;, html)
+for js_url in js_urls:
+    if js_url.startswith(&quot;/&quot;):
+        js_url = base + js_url
+    content = requests.get(js_url).text
+    for name, pattern in patterns.items():
+        matches = re.findall(pattern, content)
+        for m in matches:
+            if isinstance(m, tuple):
+                m = m[0]
+            if len(m) &gt; 6:
+                print(f&quot;[{name}] {m[:80]}&quot;)</code></pre><h4>Pitfalls</h4><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Issue</th><th scope="col" style="text-align:left">Solution</th></tr></thead><tbody><tr><td style="text-align:left">Bundles too large</td><td style="text-align:left">Use grep -Eo with specific patterns</td></tr><tr><td style="text-align:left">Minified code (1 char names)</td><td style="text-align:left">Use source maps for reconstruction</td></tr><tr><td style="text-align:left">False positive matches</td><td style="text-align:left">Validate keys by testing API endpoint</td></tr><tr><td style="text-align:left">Rate limiting</td><td style="text-align:left">Add delays between bundle downloads</td></tr></tbody></table></div><hr><h4>Backend URL Discovery</h4><p>JS bundles frequently leak production backend URLs, enabling direct API attacks bypassing CDN/WAF:</p><pre><code class="language-bash"># Platform-specific backend URL patterns
+grep -Eo &#x27;https?://[a-zA-Z0-9.\-]+\.(fly\.dev|azurewebsites\.net|onrender\.com|vercel\.app|netlify\.app)[^&quot;&#x27;\&#x27;&#x27; ]{0,40}&#x27; /tmp/*.js
+grep -Eo &#x27;https?://[a-zA-Z0-9.\-]+\.(supabase\.co|r2\.dev|blob\.vercel-storage\.com)[^&quot;&#x27;\&#x27;&#x27; ]{0,40}&#x27; /tmp/*.js
+
+# Edge function URLs
+grep -Eo &#x27;functions/v1/[a-zA-Z0-9_\-]+&#x27; /tmp/*.js
+
+# Internal API paths
+grep -Eo &#x27;[&quot;\x60]/api/v1/[a-zA-Z0-9_\-/]+[&quot;\x60]&#x27; /tmp/*.js</code></pre><h5>Real Field Patterns</h5><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Pattern</th><th scope="col" style="text-align:left">Platform</th><th scope="col" style="text-align:left">Example</th><th scope="col" style="text-align:left">Secret?</th></tr></thead><tbody><tr><td style="text-align:left"><code>*.fly.dev</code></td><td style="text-align:left">Fly.io</td><td style="text-align:left"><code>ht-prod-backend.fly.dev</code></td><td style="text-align:left">✅ Backend URL</td></tr><tr><td style="text-align:left"><code>*.azurewebsites.net</code></td><td style="text-align:left">Azure</td><td style="text-align:left"><code>consigpro-api-prod-...</code></td><td style="text-align:left">✅ Backend URL</td></tr><tr><td style="text-align:left"><code>*.onrender.com</code></td><td style="text-align:left">Render</td><td style="text-align:left"><code>clickcity-api.onrender.com</code></td><td style="text-align:left">✅ Backend URL</td></tr><tr><td style="text-align:left"><code>*.supabase.co</code></td><td style="text-align:left">Supabase</td><td style="text-align:left"><code>jxhvjufqtabpeieyhkgk.supabase.co</code></td><td style="text-align:left">✅ Anon key is public; backend URL is intel</td></tr><tr><td style="text-align:left"><code>*.r2.dev</code></td><td style="text-align:left">Cloudflare R2</td><td style="text-align:left"><code>pub-xxx.r2.dev</code></td><td style="text-align:left">✅ Storage URL</td></tr><tr><td style="text-align:left"><code>functions/v1/*</code></td><td style="text-align:left">Supabase Edge</td><td style="text-align:left"><code>provision-openrouter-key</code></td><td style="text-align:left">✅ Endpoint name</td></tr><tr><td style="text-align:left"><code>dpl_*</code></td><td style="text-align:left">Vercel DPL</td><td style="text-align:left"><code>dpl_BCoyPsxxYLZ...</code></td><td style="text-align:left">❌ <strong>NOT a secret</strong> — public deploy ID</td></tr></tbody></table></div><h4>Verification</h4><pre><code class="language-bash"># Test Firebase API key
+curl --max-time 30 --connect-timeout 10 -s &quot;https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=AIza...&quot;
+# Test Supabase anon key
+curl --max-time 30 --connect-timeout 10 -s &quot;https://PROJECT.supabase.co/rest/v1/users?limit=1&quot; -H &quot;apikey: ANON_KEY&quot; -H &quot;Authorization: Bearer ANON_KEY&quot;</code></pre><h5>Phase 5 — Source Map Exploitation</h5><p>Recover full pre-compiled source code when <code>.js.map</code> files are left in production:</p><pre><code class="language-bash"># Find .map files via Wayback Machine
+curl --max-time 30 --connect-timeout 10 -s &quot;https://web.archive.org/cdx/search/cdx?url=*.target.com/*&amp;collapse=urlkey&amp;output=text&amp;fl=original&amp;filter=original:.*\.js\.map$&quot; \
+  | sort -u &gt; map_urls.txt
+
+# Download and extract source
+wget https://target.com/static/app.js.map
+node -e &quot;
+const map = require(&#x27;./app.js.map&#x27;);
+map.sources.forEach((src, i) =&gt; {
+  const fs = require(&#x27;fs&#x27;);
+  fs.writeFileSync(src.split(&#x27;/&#x27;).pop(), map.sourcesContent[i]);
+});
+print(&#x27;Extracted &#x27; + map.sources.length + &#x27; source files&#x27;);
+&quot;
+
+# Quick check: does a JS file have an available map?
+curl --max-time 30 --connect-timeout 10 -skI &quot;https://target.com/static/app.js.map&quot; | grep &quot;200\|Content-Type&quot;</code></pre><h5>Phase 6 — Deep JS Crawling</h5><p>Crawl JS files recursively for embedded URLs, APIs, and IPs:</p><pre><code class="language-bash"># lazyegg — crawls JS files for links, APIs, IPs
+python3 lazyegg.py https://target.com
+python3 lazyegg.py https://target.com/js/auth.js
+
+# Combine with waybackurls for deep coverage
+waybackurls target.com \
+  | grep &#x27;\.js$&#x27; \
+  | awk -F &#x27;?&#x27; &#x27;{print $1}&#x27; \
+  | sort -u \
+  | xargs -I{} bash -c &#x27;python3 lazyegg.py &quot;{}&quot; --js_urls --domains --ips&#x27; \
+  &gt; lazyegg_output.txt
+
+# subjs — extract JS URLs from any URL list
+cat all_urls.txt | subjs | tee js_files_full.txt</code></pre><h5>Phase 7 — Per-File AI-Assisted Code Review</h5><p>JS bundles are source code — even minified. A disciplined per-file (per-chunk) review finds what autonomous agents miss:</p><pre><code class="language-bash"># 1. Download all JS chunks
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com&quot; | grep -Eo &#x27;src=&quot;[^&quot;]+\.js[^&quot;]*&quot;&#x27; | \
+  cut -d&#x27;&quot;&#x27; -f2 | while read js; do
+    curl --max-time 30 --connect-timeout 10 -sk &quot;$js&quot; -o &quot;chunks/$(basename $js)&quot;
+  done
+
+# 2. Per-chunk pattern review for dangerous sinks
+for chunk in chunks/*.js; do
+  echo &quot;=== $chunk ===&quot;
+  # eval / new Function (arbitrary code execution)
+  grep -Pon &#x27;eval\s*\(|new\s+Function\s*\(&#x27; &quot;$chunk&quot;
+  # Hardcoded API keys/secrets
+  grep -Pon &#x27;(?:api[_-]?key|secret|token|password|bearer)\s*[:=]\s*[&quot;\x27][^&quot;\x27]{8,}&#x27; &quot;$chunk&quot;
+  # postMessage without origin check
+  grep -Pon &#x27;postMessage\s*\(&#x27; &quot;$chunk&quot;
+  # Prototype pollution patterns
+  grep -Eon &#x27;__proto__|constructor\.prototype&#x27; &quot;$chunk&quot;
+  # Debug/test code in production
+  grep -Eoin &#x27;debug|test|staging|localhost&#x27; &quot;$chunk&quot;
+  # Client-trusted flags
+  grep -Pon &#x27;(?:isAdmin|isVip|isPremium|isModerator|role)\s*[=:]\s*true&#x27; &quot;$chunk&quot;
+done &gt; ai_review_findings.txt
+
+# 3. Review findings — each is a CANDIDATE, not confirmed
+grep -c &quot;===&quot; ai_review_findings.txt  # files reviewed
+grep -c &quot;:&quot; ai_review_findings.txt     # candidate findings</code></pre><p>Key insight: autonomous agents told &quot;find bugs&quot; in a whole codebase burn budget and miss things. A guaranteed per-file pass with fixed output structure produces repeatable hits. Each finding still needs manual PoC verification.</p></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/js-secrets-extraction">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>js-secrets-extraction</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 63754f2db5ce715a6d7786717936c27690618643bb12221a598afeed6274ca6c</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

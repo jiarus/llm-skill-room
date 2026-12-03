@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Use when two or more verified findings may combine into a higher-impact authorized attack path.">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>Cross-Attack Chains · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>Cross-Attack Chains</h1>
+<p class="lede">Use when two or more verified findings may combine into a higher-impact authorized attack path.</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-cross-attack-chains-ed6757f3fc/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-cross-attack-chains-ed6757f3fc-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/chains/cross-attack-chains/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/chains/cross-attack-chains/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>An attack chain is a sequence of verified security behaviors in which each step provides a prerequisite for the next. Several findings on the same target do not form a chain unless the dependency between them is demonstrated.</p><h4>When to Use</h4><ul><li>Two or more validated findings affect the same trust boundary.</li><li>One finding exposes an identity, token, route, host, or capability needed by<br>another.</li><li>A report needs to distinguish standalone impact from compound impact.</li><li>The next chain step cannot be tested safely and must be labeled inferred.</li></ul><h4>Prerequisites</h4><ul><li>Captured evidence and negative controls for every component finding.</li><li>Current authorization for the compound test and any increased side effects.</li><li>Approved identities, synthetic records, callbacks, and cleanup procedure.</li><li>A clear stop condition for sensitive data, availability, or scope changes.</li></ul><h4>How to Run</h4><p>Create a chain record beneath the target output directory:</p><pre><code class="language-bash">TARGET_ID=&quot;example-test&quot;
+OUTPUT_DIR=&quot;${OUTPUT_DIR:-./output}&quot;
+CHAIN_DIR=&quot;$OUTPUT_DIR/$TARGET_ID/chains&quot;
+
+mkdir -p &quot;$CHAIN_DIR&quot;
+touch &quot;$CHAIN_DIR/EXPLOIT_CHAINS.md&quot;</code></pre><p>Use evidence states consistently:</p><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">State</th><th scope="col" style="text-align:left">Meaning</th></tr></thead><tbody><tr><td style="text-align:left">Observed</td><td style="text-align:left">Present in captured output</td></tr><tr><td style="text-align:left">Confirmed</td><td style="text-align:left">Security impact reproduced with a control</td></tr><tr><td style="text-align:left">Inferred</td><td style="text-align:left">Plausible dependency that has not been tested</td></tr><tr><td style="text-align:left">Not tested</td><td style="text-align:left">Excluded by scope, safety, or missing prerequisites</td></tr></tbody></table></div><h4>Procedure</h4><h5>1. Normalize Component Findings</h5><p>For each component, record:</p><ul><li>expected and observed behavior;</li><li>target, identity, and timestamp;</li><li>positive evidence and negative control;</li><li>side effects and cleanup;</li><li>demonstrated impact;</li><li>assumptions and testing limits.</li></ul><p>Discard scanner labels and version-only leads that have not passed their owning skill&#x27;s verification.</p><h5>2. Draw the Dependency</h5><pre><code class="language-text">Finding A
+  output: approved user identifier
+  enables: object lookup in Finding B
+
+Finding B
+  output: unauthorized synthetic object read
+  enables: none</code></pre><p>If A and B are merely co-located, document them separately.</p><h5>3. Test the Transition</h5><p>The transition is the core of the chain. Demonstrate that the exact output from one step is accepted by the next step under the same authorized conditions.</p><p>Examples:</p><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Candidate path</th><th scope="col" style="text-align:left">Transition to prove</th></tr></thead><tbody><tr><td style="text-align:left">Source map to hidden API</td><td style="text-align:left">Extracted base URL resolves to the tested API</td></tr><tr><td style="text-align:left">User enumeration to IDOR</td><td style="text-align:left">Enumerated identifier addresses another approved identity&#x27;s object</td></tr><tr><td style="text-align:left">CORS to protected-data read</td><td style="text-align:left">Approved browser session returns non-public response to controlled origin</td></tr><tr><td style="text-align:left">SSRF to internal service</td><td style="text-align:left">Controlled callback or response identifies the internal service</td></tr><tr><td style="text-align:left">Exposed credential to repository access</td><td style="text-align:left">Scoped credential is valid for an approved test resource</td></tr></tbody></table></div><p>Do not use real user data, broad credential testing, or destructive operations to bridge a missing transition.</p><h5>4. Recalculate Compound Impact</h5><p>State:</p><ol><li>what each component demonstrates alone;</li><li>what additional capability the verified transition creates;</li><li>which final impact was reproduced;</li><li>which downstream consequences remain inferred.</li></ol><p>The chain severity cannot exceed the evidence. A theoretical final step does not become confirmed because earlier steps worked.</p><h5>5. Preserve Cleanup and Limits</h5><p>Record removal of synthetic users, objects, uploads, callbacks, and temporary tokens. If testing stops before the final step, explain why and preserve the last confirmed state.</p><h4>Pitfalls</h4><ul><li>Co-occurrence is not dependency.</li><li>A username is not a credential.</li><li>A valid credential does not imply access to every service.</li><li>File upload does not imply code execution.</li><li>Internal reachability does not imply control of an internal service.</li><li>Several low-confidence steps compound uncertainty, not confidence.</li><li>Compound testing may need authorization beyond the individual findings.</li></ul><h4>Verification</h4><ul><li>Every component passed its owning skill&#x27;s verification.</li><li>Every arrow has evidence that the preceding output enables the next input.</li><li>Negative controls distinguish the path from public or expected behavior.</li><li>State-changing steps use synthetic resources and include cleanup.</li><li>Inferred and not-tested steps remain visibly labeled.</li><li>The final report separates demonstrated impact from plausible consequences.</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/chains/cross-attack-chains">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>cross-attack-chains</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 18aeb4da53c05e21545e0bdb42100eec8701fef8b781b2551f47017ba9d18e75</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

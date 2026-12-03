@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Meme coin and token security audit — rug pull detection (honeypot, hidden mint, fee manipulation, LP lock bypass), Solana SPL token analysis (freeze authority, mint authority, metadata mutability), Token-2022 extension r">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>MEME COIN &amp; TOKEN SECURITY AUDIT · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>MEME COIN &amp; TOKEN SECURITY AUDIT</h1>
+<p class="lede">Meme coin and token security audit — rug pull detection (honeypot, hidden mint, fee manipulation, LP lock bypass), Solana SPL token analysis (freeze authority, mint authority, metadata mutability), Token-2022 extension r</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-meme-coin-audit-01509bb1b6/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-meme-coin-audit-01509bb1b6-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/meme-coin-audit/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/meme-coin-audit/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Fast-kill rug pull detection and deep token security analysis for EVM and Solana meme coins.</p><hr><h4>When to Use</h4><ul><li>Any token audit, rug pull assessment, meme coin security review.</li><li>Pre-investment due diligence.</li></ul><h4>Prerequisites</h4><ul><li>Explicit authorization, target boundaries, and rate limits for the target.</li><li>Tooling: standard Linux HTTP tooling (<code>curl</code>, <code>jq</code>).</li><li>A writable evidence directory: <code>export OUTPUT_DIR=&quot;${OUTPUT_DIR:-./output}&quot; &amp;&amp; mkdir -p &quot;$OUTPUT_DIR&quot;</code>.</li><li>For any state-changing step (writes, uploads, credential attempts), obtain explicit confirmation immediately before the command.</li></ul><h4>How to Run</h4><pre><code class="language-bash">TARGET=&quot;0x0000000000000000000000000000000000000000&quot;   # token contract
+export OUTPUT_DIR=&quot;${OUTPUT_DIR:-./output}&quot;
+
+# Pull verified source and LP state before trusting any dashboard badge
+curl --max-time 30 --connect-timeout 10 -s \
+  &quot;https://api.etherscan.io/api?module=contract&amp;action=getsourcecode&amp;address=$TARGET&quot; \
+  | jq -r &#x27;.result[0].SourceCode&#x27; | tee &quot;$OUTPUT_DIR/token-source.sol&quot;</code></pre><h4>Procedure</h4><p>The phases below are the procedure. Keep each probe bounded (<code>--max-time</code>), record evidence beneath <code>OUTPUT_DIR</code>, and stop at the stop-conditions listed in Pitfalls.</p><h4>PRE-DIVE KILL SIGNALS</h4><p>Check these BEFORE reading a single line of code. If any are true, skip the audit — the token is likely a rug or not worth the time.</p><h5>Hard Kills (Skip Immediately)</h5><ul><li><strong>Contract not verified</strong> on Etherscan/Solscan → Cannot audit source = cannot trust</li><li><strong>Deployer wallet</strong> has history of rug pulls (check Etherscan deployer page)</li><li><strong>Token age &lt; 1 hour</strong> AND no known team → Too early, wait for more data</li><li><strong>Mint authority retained</strong> (Solana) AND no cap → Infinite mint = certain rug</li><li><strong>Freeze authority retained</strong> (Solana) on meme coin → Honeypot confirmed</li><li><strong>Transfer hook present</strong> (Token-2022) with mutable hook program → Honeypot vector</li><li><strong>Permanent delegate</strong> extension (Token-2022) → Can steal all holder tokens</li></ul><h5>Soft Kills (Proceed with Extreme Caution)</h5><ul><li>Top holder &gt; 20% of supply (excluding DEX pools)</li><li>LP not burned or locked in verified contract</li><li>Contract is upgradeable / proxy with retained admin</li><li>Less than $5K liquidity in the pool</li><li>No social presence / anonymous deployer with no history</li></ul><hr><h4>THE ONE RULE</h4><blockquote><p><strong>&quot;Check ALL authorities and owner functions. The retained authority IS the rug vector.&quot;</strong></p><p>Every rug pull requires a privileged operation: mint, blacklist, fee change, LP removal, or authority abuse. If you find the privilege, you found the bug.</p></blockquote><hr><h4>BUG CLASSES (8 TOKEN-SPECIFIC)</h4><h5>1. HIDDEN MINT / UNLIMITED SUPPLY</h5><blockquote><p>Common rug pattern. Deployer mints tokens post-launch, dumps on LP.</p></blockquote><p><strong>Quick grep (EVM):</strong></p><pre><code class="language-bash">grep -rn &quot;function mint\|_mint(\|_balances\[.*\] +=&quot; src/ --include=&quot;*.sol&quot; | grep -v &quot;test\|lib\|node_modules&quot;</code></pre><p><strong>Quick grep (Solana):</strong></p><pre><code class="language-bash">grep -rn &quot;MintTo\|mint_to\|mint_authority&quot; src/ --include=&quot;*.rs&quot; | grep -v &quot;test\|target&quot;</code></pre><p><strong>Kill if:</strong> MAX_SUPPLY enforced in every mint path, or mint function removed entirely.</p><h5>2. HONEYPOT / TRANSFER RESTRICTION</h5><blockquote><p>Common scam pattern. Buy works, sell blocked.</p></blockquote><p><strong>Quick grep:</strong></p><pre><code class="language-bash">grep -rn &quot;blacklist\|isBlacklisted\|_bots\|maxTxAmount\|approve.*override\|tradingEnabled&quot; src/ --include=&quot;*.sol&quot;</code></pre><p><strong>Solana equivalent:</strong></p><pre><code class="language-bash">grep -rn &quot;freeze_authority\|transfer_hook\|TransferHook\|permanent_delegate&quot; src/ --include=&quot;*.rs&quot;</code></pre><p><strong>Kill if:</strong> No blacklist mapping, no transfer hooks, no freeze authority.</p><h5>3. FEE MANIPULATION</h5><blockquote><p>Common rug pattern. Sell fee set to 99% after initial buys.</p></blockquote><p><strong>Quick grep:</strong></p><pre><code class="language-bash">grep -rn &quot;setFee\|setSellFee\|_taxFee\|_sellFee&quot; src/ --include=&quot;*.sol&quot;
+grep -rn &quot;function set.*Fee&quot; -A5 src/ --include=&quot;*.sol&quot; | grep -v &quot;require\|MAX\|&lt;=&quot;</code></pre><p><strong>Kill if:</strong> Fee setter has <code>require(fee &lt;= MAX_FEE)</code> with MAX_FEE &lt;= 10%.</p><h5>4. LIQUIDITY POOL DRAIN</h5><blockquote><p>LP removal, migration, or manipulation to crash price.</p></blockquote><p><strong>Quick grep:</strong></p><pre><code class="language-bash">grep -rn &quot;migrateLP\|emergencyWithdraw\|\.sync()\|setPair\|setRouter&quot; src/ --include=&quot;*.sol&quot;</code></pre><p><strong>Kill if:</strong> LP tokens burned to dead address, no migration function, no pair setter.</p><h5>5. BONDING CURVE MANIPULATION</h5><blockquote><p>Exploits in pump.fun-style bonding curves.</p></blockquote><p><strong>Quick grep:</strong></p><pre><code class="language-bash">grep -rn &quot;virtualReserve\|setCurve\|graduate\|bonding_curve&quot; src/ --include=&quot;*.sol&quot; --include=&quot;*.rs&quot;</code></pre><p><strong>Kill if:</strong> Curve parameters immutable, graduation permissionless.</p><h5>6. AUTHORITY RETENTION (SOLANA)</h5><blockquote><p>Retained mint/freeze/update authorities on Solana tokens.</p></blockquote><p><strong>Quick grep:</strong></p><pre><code class="language-bash">grep -rn &quot;mint_authority\|freeze_authority\|update_authority\|close_authority&quot; src/ --include=&quot;*.rs&quot;
+grep -rn &quot;set_authority.*None&quot; src/ --include=&quot;*.rs&quot;  # Good sign: revocation</code></pre><p><strong>Kill if:</strong> All authorities = None, verified on-chain.</p><h5>7. FAKE RENOUNCE / HIDDEN OWNERSHIP</h5><blockquote><p>Ownership appears renounced but backdoor control retained.</p></blockquote><p><strong>Quick grep:</strong></p><pre><code class="language-bash">grep -rn &quot;renounceOwnership.*override\|_shadowAdmin\|_backupOwner\|selfdestruct&quot; src/ --include=&quot;*.sol&quot;</code></pre><p><strong>Kill if:</strong> renounceOwnership NOT overridden, no second admin role, no selfdestruct.</p><h5>8. SANDWICH AMPLIFICATION BY DESIGN</h5><blockquote><p>Contract makes holders maximally sandwichable.</p></blockquote><p><strong>Quick grep:</strong></p><pre><code class="language-bash">grep -rn &quot;swapExactTokensForETH&quot; -A5 src/ --include=&quot;*.sol&quot; | grep &quot;0,&quot;
+grep -rn &quot;swapThreshold\|_rebase\|mandatoryPool&quot; src/ --include=&quot;*.sol&quot;</code></pre><p><strong>Kill if:</strong> Auto-swap has proper slippage, no rebase mechanics.</p><hr><h4>FAST RED-FLAG SWEEP</h4><p>Run the 8 bug-class greps above across the source tree for fast red-flag detection. Together they catch:</p><ul><li>Direct mint/balance manipulation</li><li>Blacklist and transfer restriction patterns</li><li>Unbounded fee setters</li><li>LP migration and emergency withdraw functions</li><li>Fake renounce overrides</li><li>Zero slippage auto-swaps</li><li>All Solana authority patterns</li><li>Token-2022 dangerous extensions</li></ul><p><strong>Source grep does NOT check</strong> (verify these out-of-band):</p><ul><li>On-chain state (use Etherscan/Solscan for authority verification)</li><li>Holder distribution (use DEXTools/Birdeye)</li><li>LP lock status (use Unicrypt/PinkLock/Solscan)</li><li>Deployer wallet history (manual check)</li></ul><hr><h4>FOUNDRY POC TEMPLATE (TOKEN EXPLOITS)</h4><pre><code class="language-solidity">// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+import &quot;forge-std/Test.sol&quot;;
+import &quot;../src/Token.sol&quot;;
+
+contract TokenExploitTest is Test {
+    Token token;
+    address owner = makeAddr(&quot;owner&quot;);
+    address victim = makeAddr(&quot;victim&quot;);
+    address attacker = makeAddr(&quot;attacker&quot;);
+
+    // Uniswap V2 router (mainnet fork)
+    address constant ROUTER = 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D;
+    address constant WETH = 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2;
+
+    function setUp() public {
+        vm.createSelectFork(&quot;mainnet&quot;);
+        // Deploy token as owner
+        vm.startPrank(owner);
+        token = new Token();
+        // Add liquidity...
+        vm.stopPrank();
+    }
+
+    function test_hiddenMint_rug() public {
+        // Step 1: Victim buys tokens
+        vm.startPrank(victim);
+        // ... buy tokens on Uniswap
+        vm.stopPrank();
+
+        // Step 2: Owner mints and dumps
+        vm.startPrank(owner);
+        uint256 supplyBefore = token.totalSupply();
+        token.mint(owner, 1_000_000_000e18);
+        assertGt(token.totalSupply(), supplyBefore, &quot;Supply should increase&quot;);
+        // ... sell minted tokens
+        vm.stopPrank();
+
+        // Step 3: Victim&#x27;s tokens are now worthless
+        // Assert token price crashed
+    }
+
+    function test_honeypot_blacklist() public {
+        // Step 1: Victim buys
+        vm.startPrank(victim);
+        // ... buy tokens
+        vm.stopPrank();
+
+        // Step 2: Owner blacklists victim
+        vm.startPrank(owner);
+        token.blacklist(victim);
+        vm.stopPrank();
+
+        // Step 3: Victim cannot sell
+        vm.startPrank(victim);
+        vm.expectRevert(&quot;Blacklisted&quot;);
+        token.transfer(address(1), 100e18);
+        vm.stopPrank();
+    }
+
+    function test_fee_manipulation_rug() public {
+        // Step 1: Verify initial fee is low
+        assertEq(token.sellFee(), 3); // 3%
+
+        // Step 2: Owner sets fee to 99%
+        vm.prank(owner);
+        token.setFees(3, 99); // Buy 3%, Sell 99%
+
+        // Step 3: Victim sells — loses 99% to fees
+        vm.startPrank(victim);
+        uint256 balanceBefore = address(victim).balance;
+        // ... sell tokens
+        // Assert: received almost nothing
+        vm.stopPrank();
+    }
+}</code></pre><hr><h4>SOLANA QUICK CHECKS (NO SOURCE CODE NEEDED)</h4><p>When you don&#x27;t have source code, check on-chain:</p><pre><code>1. MINT AUTHORITY → solana account &lt;MINT&gt; --output json | check mint_authority
+   - Should be null
+   - If Some(pubkey) → CRITICAL: can mint infinite tokens
+
+2. FREEZE AUTHORITY → same as above, check freeze_authority
+   - Should be null
+   - If Some(pubkey) → CRITICAL: honeypot
+
+3. LP STATUS → Check Raydium/Orca pool
+   - LP burned? (tokens sent to 1111...1111)
+   - LP locked? (in verified locker with no backdoor)
+   - LP held by deployer? → CRITICAL: instant rug
+
+4. TOP HOLDERS → Birdeye/Solscan holders tab
+   - Top 10 &lt; 30% of supply (excluding pools)
+   - Creator wallets (check first transactions)
+
+5. PROGRAM UPGRADEABILITY
+   - Is the program upgradeable? → can change any logic
+   - Upgrade authority should be None for immutable programs
+
+6. TOKEN-2022 EXTENSIONS
+   - Any transfer hook? → potential honeypot
+   - Permanent delegate? → CRITICAL</code></pre><hr><h4>Pitfalls</h4><ul><li><strong>Auditing without Solidity knowledge</strong> — Web3 auditing requires understanding of reentrancy, delegatecall, tx.origin, and access control patterns specific to smart contracts.</li><li><strong>Unverified contract without source</strong> — you can&#x27;t audit what you can&#x27;t read. Use decompilers (Dedaub, Panoramix) but acknowledge limitations.</li><li><strong>Front-running without practical exploit</strong> — MEV is a known design consideration, not always a vulnerability. Demonstrate actual fund extraction.</li><li><strong>Tokenomics flaws as security bugs</strong> — inflation bugs, minting flaws, and fee manipulation are finance issues unless they enable unauthorized token creation.</li><li><strong>Ignoring proxy patterns</strong> — UUPS, Transparent, and Beacon proxies have different upgrade risks. Audit the proxy implementation separately from the logic contract.</li></ul><hr><h4>Verification</h4><ul><li>Every finding names the chain and contract address, and the reviewed source is verified or the decompiler limitation is stated.</li><li>Exploit claims run as a PoC on a pinned fork; &quot;the deployer could rug&quot; is informational unless the current state proves it.</li><li>LP-lock claims cite the lock contract and its actual lock parameters, not a DexScreener badge.</li></ul><hr><h4>Related Skills &amp; Chains</h4><ul><li><strong><code>web3-audit</code></strong> — When the target is a DeFi protocol (not just a token). Workflow primitive: this skill&#x27;s 8 token-specific bug classes are a subset of <code>web3-audit</code>&#x27;s scope; if the target has lending / vault / oracle logic beyond the token contract itself, also load <code>web3-audit</code> for the broader 10 DeFi bug classes.</li><li><strong><code>triage-validation</code></strong> — When deciding if a rug-pull finding qualifies as a bug bounty submission. Workflow primitive: many &quot;rug vector&quot; observations are pre-rug warnings, not exploitable bugs in a deployed protocol; run 7Q gate to distinguish &quot;the deployer COULD rug&quot; (informational) from &quot;the contract IS exploitable now&quot; (reportable).</li><li><strong><code>report-writing</code></strong> — When writing up a confirmed token security finding for Immunefi / private bounty. Workflow primitive: Foundry PoC template here feeds into <code>report-writing</code>&#x27;s Immunefi body template.</li><li><strong><code>offensive-osint</code></strong> — When the token has off-chain infrastructure (project website, Telegram, deployer doxxing). Workflow primitive: on-chain audit is this skill&#x27;s domain; deployer wallet history, social presence, and project legitimacy checks route to <code>offensive-osint</code>.</li><li><strong><code>bb-methodology</code></strong> — When confirming engagement mode. Workflow primitive: PART 0 separates &quot;pre-investment due diligence&quot; (this skill&#x27;s primary use) from &quot;Immunefi bug bounty submission&quot; (different reporting + severity standards); the answer routes which post-audit handoff is correct.</li></ul><hr><h4>Operator Notes</h4><blockquote><p>Engagement-derived + 2026-specific additions to the vendored foundation. Wisdom from real authorized engagements + Phase 2 verification across this repo&#x27;s 31+ skill-area live tests. The upstream content covers the WHAT; this layer covers the WHEN-IT-WORKS-vs-WHEN-IT-DOESN&#x27;T.</p></blockquote><h5>Solana-specific signals — 2025-2026 reality</h5><p>Token-2022 transfer hooks are the new rug-pull vector. Hook authority can be set to a single key; that key can pause / blacklist / fee-on-transfer arbitrary addresses post-launch. Always check hook authority + permanent-delegate authority for Token-2022 mints:</p><pre><code class="language-bash"># get mint extensions for a Token-2022 mint
+spl-token display &lt;MINT_ADDRESS&gt; --program-id TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb
+# look for: TransferHook { authority: ... }, PermanentDelegate { delegate: ... }</code></pre><p>If TransferHook authority is non-null → the holder of that key can revoke transfer rights mid-trade. If PermanentDelegate is non-null → that delegate can move any holder&#x27;s tokens at any time (effectively a built-in confiscation). Either alone is rug-class.</p><p>pump.fun bonding curves can be manipulated via the curve&#x27;s K-parameter; mint authority retained beyond bonding-curve completion is the classic exit-scam shape. Check <code>mintAuthority</code> AFTER the curve completes — legitimate launches null it, scams retain it for the post-graduation dump.</p><h5>Honeypot detection — beyond the obvious</h5><p><code>transfer()</code> succeeds in dry-run but fails on certain addresses (sender allowlist / blocklist). Test with: simulated buy → simulated transfer to a different address → simulated sell. If buy + transfer succeed but sell fails, it&#x27;s a honeypot.</p><p>Quick triage matrix:</p><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Test</th><th scope="col" style="text-align:left">Honeypot Signal</th></tr></thead><tbody><tr><td style="text-align:left">Buy from random wallet</td><td style="text-align:left">Succeeds (must — or no one would touch it)</td></tr><tr><td style="text-align:left">Transfer to second random wallet</td><td style="text-align:left">Often fails on honeypot</td></tr><tr><td style="text-align:left">Sell from original wallet</td><td style="text-align:left">Fails or applies &gt; 50% tax</td></tr><tr><td style="text-align:left">Sell from team-controlled wallet</td><td style="text-align:left">Succeeds (the giveaway)</td></tr></tbody></table></div><p>Cross-source verification: solana-rugcheck, rugcheck.xyz, dexscreener risk signals, honeypot.is (EVM). Never trust a single source — rug-checkers can be fooled by deferred-malice patterns (clean for first 7 days, hook activates later).</p><h5>LP lock claims — verify, don&#x27;t trust</h5><p>LP-lock badges on DexScreener mean nothing without on-chain verification. Check the actual lock contract (Unicrypt, TeamFinance, Bonkbot, PinkLock) for:</p><ul><li><strong>Unlock date</strong> — the on-chain timestamp, not the badge text</li><li><strong>Lock owner</strong> — is it the deployer&#x27;s wallet? Are there multiple lockers fragmenting the LP?</li><li><strong>Extension / shortening permission</strong> — some lock contracts allow the owner to SHORTEN the lock; that&#x27;s an exit hatch dressed as a lock</li><li><strong>Lock contract bytecode</strong> — verify it&#x27;s the canonical locker, not a fork with backdoors</li></ul><p>Some &quot;locked&quot; LPs are 1-day locks renewed weekly — visually the same as a year lock to the buyer, but the deployer can let it lapse on any Tuesday. Always read the lock contract source on the chain explorer.</p><h5>Pre-investment due diligence in under 5 minutes</h5><p>The 6-question fast filter:</p><ol><li>Mint authority null?</li><li>Freeze authority null?</li><li>Update authority null (for metadata immutability)?</li><li>LP locked in a verified contract for &gt; 6 months?</li><li>Top 10 holders concentration &lt; 30% (excluding pools/burn addresses)?</li><li>Bonding curve completed (for pump.fun) AND post-completion mint authority null?</li></ol><p>Five &quot;no&quot;s = walk away. Three &quot;no&quot;s = high risk, only enter with size you&#x27;d walk away from. Two &quot;no&quot;s with strong narrative + thin liquidity = the canonical retail trap.</p><h5>MEV / sandwich amplification on illiquid mints</h5><p>Buying into a mint with &lt; $50K liquidity guarantees you&#x27;ll be sandwiched. The bot infrastructure on Solana and Ethereum is institutionalized in 2026 — Jito MEV-share and private order-flow auctions. If your trade size &gt; 1% of available liquidity, expect sandwich loss &gt; 5%; &gt; 5% of liquidity, expect &gt; 20% slippage from sandwich alone.</p><p>Mitigations (rank by 2026 effectiveness):</p><ol><li><strong>Jito bundles</strong> (Solana) — submit with priority tip, atomic with no MEV window</li><li><strong>Flashbots Protect RPC</strong> (Ethereum) — private mempool submission</li><li><strong>MEV-protected DEX aggregators</strong> — Jupiter&#x27;s slippage protection, 1inch Fusion, CoWSwap</li><li><strong>Splitting orders</strong> — N smaller trades vs 1 large; reduces sandwich profitability per trade</li></ol><p>If the mint is so illiquid that even split orders sandwich — that&#x27;s the signal to skip the trade, not the signal to use better tooling.</p></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/meme-coin-audit">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>meme-coin-audit</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 698ed4cbb176c119606d6d8b3d4764667c0cd81cc0e78e75cce8f9b16cfd0ca4</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

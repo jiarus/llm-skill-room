@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Pick sectors, compile targets, batch recon for campaigns.">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>Sector Recon Methodology Skill · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>Sector Recon Methodology Skill</h1>
+<p class="lede">Pick sectors, compile targets, batch recon for campaigns.</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-sector-recon-methodology-ea187edf83/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-sector-recon-methodology-ea187edf83-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/meta/sector-recon-methodology/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/meta/sector-recon-methodology/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Methodology for selecting non-regulated industry sectors with the highest WordPress vulnerability rates, compiling company domain lists, and running batch reconnaissance within authorized engagements. Distilled from surveying 600+ US company domains across 28 sectors under bug bounty and authorized testing programs.</p><h4>When to Use</h4><ul><li>Planning a new recon campaign and need to choose sectors.</li><li>Expanding from tested sectors into new ones.</li><li>Building target lists from sector keywords via crt.sh.</li><li>After <code>recon-playbook</code> Phase 0 — this skill provides the sector intelligence.</li><li>Comparing your findings against baseline vulnerability rates per sector.</li></ul><h4>Prerequisites</h4><ul><li><code>curl</code>, <code>jq</code>, <code>httpx</code>, and <code>subfinder</code>.</li><li>Understanding of the US regulatory landscape (HIPAA, GLBA, PCI-DSS) — regulated sectors have near-zero vulnerability rates.</li><li>An execution environment with explicit concurrency and rate limits.</li></ul><h4>How to Run</h4><pre><code class="language-bash"># Generate targets for a sector
+SECTOR=&quot;landscaping&quot;
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://crt.sh/?q=%25.${SECTOR}%25&amp;output=json&quot; | jq -r &#x27;.[].name_value&#x27; | \
+  sed &#x27;s/\*\.//g&#x27; | sed &#x27;s/^www\.//&#x27; | sort -u &gt; ${SECTOR}_targets.txt</code></pre><p><strong>Script</strong>: <code>scripts/parallel_sector_probe.py</code> — OPSEC-controlled batch probe with random delays, generates per-domain findings files. Run <code>python3 scripts/parallel_sector_probe.py targets.txt output_dir/</code> for a full WP/CORS/XMLRPC/leak scan.</p><h4>Quick Reference</h4><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Tier</th><th scope="col" style="text-align:left">Sectors</th><th scope="col" style="text-align:left">Typical WP Rate</th><th scope="col" style="text-align:left">Best Pattern</th><th scope="col" style="text-align:left">Notes</th></tr></thead><tbody><tr><td style="text-align:left">1</td><td style="text-align:left">Law, Landscaping, Pools, Pest, Roofing, Dental, Gyms, Real Estate, HVAC, Property, Auto Repair, Photography</td><td style="text-align:left">30-50%</td><td style="text-align:left">CORS + WP users</td><td style="text-align:left">Minimal WAF, GoDaddy/Bluehost</td></tr><tr><td style="text-align:left">2</td><td style="text-align:left">Cleaning, Moving, Accounting, Septic, Window, Car Wash, Bakery, Locksmith, Solar, Chimney, Fire, Pet Grooming</td><td style="text-align:left">20-40%</td><td style="text-align:left">Source leaks, CORS</td><td style="text-align:left">Mixed hosting, some WAF</td></tr><tr><td style="text-align:left">3</td><td style="text-align:left">Car Dealers, Insurance, Travel, Banks, Healthcare</td><td style="text-align:left">0-5%</td><td style="text-align:left">N/A</td><td style="text-align:left">Enterprise WAF, regulated, no WP</td></tr></tbody></table></div><h4>Sector Vulnerability Rankings</h4><h5>Tier 1 — High Yield (15-25% vulnerability rate)</h5><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Sector</th><th scope="col" style="text-align:left">Vuln Rate</th><th scope="col" style="text-align:left">Top Pattern</th><th scope="col" style="text-align:left">WordPress Rate</th><th scope="col" style="text-align:left">WAF Protection</th><th scope="col" style="text-align:left">Best Targets</th></tr></thead><tbody><tr><td style="text-align:left">Law Firms</td><td style="text-align:left">25%</td><td style="text-align:left">P-06 (CORS auth)</td><td style="text-align:left">~30%</td><td style="text-align:left">Minimal</td><td style="text-align:left">Solo/small firm, GoDaddy-hosted</td></tr><tr><td style="text-align:left">Landscaping</td><td style="text-align:left">20%</td><td style="text-align:left">WP-01 (user enum)</td><td style="text-align:left">~50%</td><td style="text-align:left">Minimal</td><td style="text-align:left">Local SMB, franchise model</td></tr><tr><td style="text-align:left">Pool Services</td><td style="text-align:left">20%</td><td style="text-align:left">WP-01 (user enum)</td><td style="text-align:left">~45%</td><td style="text-align:left">Minimal</td><td style="text-align:left">Summer-seasonal businesses</td></tr><tr><td style="text-align:left">Pest Control</td><td style="text-align:left">20%</td><td style="text-align:left">P-02 (CORS)</td><td style="text-align:left">~40%</td><td style="text-align:left">Minimal</td><td style="text-align:left">Franchise-heavy</td></tr><tr><td style="text-align:left">Roofing</td><td style="text-align:left">15%</td><td style="text-align:left">WP-01, P-17</td><td style="text-align:left">~45%</td><td style="text-align:left">Minimal</td><td style="text-align:left">Local contractors</td></tr><tr><td style="text-align:left">Dental Clinics</td><td style="text-align:left">15%</td><td style="text-align:left">WP-01 (user enum)</td><td style="text-align:left">~35%</td><td style="text-align:left">Some</td><td style="text-align:left">Single-dentist practices</td></tr><tr><td style="text-align:left">Gyms/Fitness</td><td style="text-align:left">15%</td><td style="text-align:left">WP-01 (user enum)</td><td style="text-align:left">~40%</td><td style="text-align:left">Some</td><td style="text-align:left">CrossFit, yoga, martial arts</td></tr><tr><td style="text-align:left">Real Estate</td><td style="text-align:left">15%</td><td style="text-align:left">P-02 (CORS)</td><td style="text-align:left">~40%</td><td style="text-align:left">Some</td><td style="text-align:left">Independent brokerages</td></tr><tr><td style="text-align:left">HVAC/Plumbing</td><td style="text-align:left">14%</td><td style="text-align:left">WP-01, P-02</td><td style="text-align:left">~35%</td><td style="text-align:left">Some</td><td style="text-align:left">Franchise-heavy, staging common</td></tr><tr><td style="text-align:left">Property Management</td><td style="text-align:left">15%</td><td style="text-align:left">P-02 (CORS)</td><td style="text-align:left">~30%</td><td style="text-align:left">Some</td><td style="text-align:left">PII-heavy sector</td></tr><tr><td style="text-align:left">Photography</td><td style="text-align:left">10%</td><td style="text-align:left">WP-01 (user enum)</td><td style="text-align:left">~50%</td><td style="text-align:left">Some</td><td style="text-align:left">Portfolio sites, often WP</td></tr><tr><td style="text-align:left">Funeral Homes</td><td style="text-align:left">10%</td><td style="text-align:left">WP-01 (user enum)</td><td style="text-align:left">~33%</td><td style="text-align:left">Minimal</td><td style="text-align:left">WordPress + user enum found on 2 targets (funeral.example.com, memorial.example.com)</td></tr><tr><td style="text-align:left">Senior Living</td><td style="text-align:left">17%</td><td style="text-align:left">P-02 (CORS) + XMLRPC</td><td style="text-align:left">~33%</td><td style="text-align:left">Cloudflare</td><td style="text-align:left">senior-living.example.com (80 XMLRPC methods + CORS + multicall), senior-living2.example.com (CORS) — 2/12 tested = CRITICAL findings</td></tr></tbody></table></div><h5>Tier 2 — Medium Yield (5-14% vulnerability rate)</h5><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Sector</th><th scope="col" style="text-align:left">Vuln Rate</th><th scope="col" style="text-align:left">Notes</th></tr></thead><tbody><tr><td style="text-align:left">Cleaning Services</td><td style="text-align:left">13%</td><td style="text-align:left">Carpet, window, mold remediation</td></tr><tr><td style="text-align:left">Moving Companies</td><td style="text-align:left">6%</td><td style="text-align:left">Fewer WP, more SaaS platforms</td></tr><tr><td style="text-align:left">Accounting/CPA</td><td style="text-align:left">5%</td><td style="text-align:left">Some regulated, some not — financial data at risk</td></tr><tr><td style="text-align:left">Septic Services</td><td style="text-align:left">25% source leaks</td><td style="text-align:left">Massive source leak rate (.env, .git, wp-config)</td></tr><tr><td style="text-align:left">Window Cleaning</td><td style="text-align:left">25% CORS</td><td style="text-align:left">Small operations, DIY WP</td></tr><tr><td style="text-align:left">Car Washes</td><td style="text-align:left">20% source leaks</td><td style="text-align:left">Dockerfile, swagger, actuator endpoints common</td></tr><tr><td style="text-align:left">Bakeries</td><td style="text-align:left">18% CORS wildcard</td><td style="text-align:left">28 leaked files on one target</td></tr><tr><td style="text-align:left">Locksmiths</td><td style="text-align:left">20% WP users + XMLRPC</td><td style="text-align:left">38 subdomains on one target</td></tr><tr><td style="text-align:left">Solar Installers</td><td style="text-align:left">Minimal</td><td style="text-align:left">Major brands use enterprise platforms</td></tr><tr><td style="text-align:left">Chimney Sweeps</td><td style="text-align:left">~10% CORS + XMLRPC</td><td style="text-align:left">Small family businesses, WP common</td></tr><tr><td style="text-align:left">Fire Restoration</td><td style="text-align:left">~10%</td><td style="text-align:left">Franchise model (Servpro, Belfor)</td></tr><tr><td style="text-align:left">Pet Grooming</td><td style="text-align:left">20% WP users</td><td style="text-align:left">Dogtopia, Camp Bow Wow — WP detected</td></tr></tbody></table></div><h5>Critical Finding Example (from 248-target new sector expansion)</h5><p><strong>pool-company.example.com — Critical (Score 9):</strong></p><ul><li>3 users exposed via REST API (wpadmin ID=1 — default admin account)</li><li>CORS credential reflection confirmed</li><li>XMLRPC system.multicall active</li><li><strong>Attack chain:</strong> CORS phishing → exfiltrate user data → brute force wpadmin via XMLRPC multicall → full site takeover</li></ul><h5>Tier 3 — Zero/Low Yield (0-3% vulnerability rate)</h5><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Sector</th><th scope="col" style="text-align:left">Vuln Rate</th><th scope="col" style="text-align:left">Why</th></tr></thead><tbody><tr><td style="text-align:left">Car Dealerships</td><td style="text-align:left">0%</td><td style="text-align:left">Enterprise CDK/Dealertrack platforms, not WordPress</td></tr><tr><td style="text-align:left">Travel Agencies</td><td style="text-align:left">0%</td><td style="text-align:left">SaaS (Sabre, Amadeus), not self-hosted</td></tr><tr><td style="text-align:left">Banks/Credit Unions</td><td style="text-align:left">0%</td><td style="text-align:left">GLBA regulated, mandatory security</td></tr><tr><td style="text-align:left">Major Healthcare</td><td style="text-align:left">0%</td><td style="text-align:left">HIPAA regulated, HITRUST certified</td></tr><tr><td style="text-align:left">Home Services</td><td style="text-align:left">0%</td><td style="text-align:left">Angi/Thumbtack platforms, not self-hosted</td></tr></tbody></table></div><p><strong>Skip these sectors</strong> unless you have specific intelligence suggesting WordPress usage.</p><h4>Procedure</h4><h5>Step 1 — Sector Selection</h5><pre><code class="language-bash">OUTDIR=&quot;$OUTDIR/sectors&quot;
+mkdir -p &quot;$OUTDIR&quot;
+
+echo &quot;[*] Sector vulnerability potential assessment:&quot;
+echo &quot;&quot;
+
+# Run quick sector probe: crt.sh → httpx → WP detection → user count
+probe_sector() {
+  local sector=&quot;$1&quot;
+  local file=&quot;$OUTDIR/${sector}_probe.txt&quot;
+
+  echo &quot;[*] Probing sector: $sector&quot;
+
+  # Get domains from crt.sh
+  curl -sk --max-time 20 --connect-timeout 10 &quot;https://crt.sh/?q=%25.${sector}%25&amp;output=json&quot; 2&gt;/dev/null | \
+    jq -r &#x27;.[].name_value&#x27; 2&gt;/dev/null | sed &#x27;s/\*\.//g&#x27; | sed &#x27;s/^www\.//&#x27; | \
+    grep -E &#x27;^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$&#x27; | sort -u | head -50 &gt; &quot;$OUTDIR/${sector}_domains.txt&quot;
+
+  # Option C: Manual known-company list (when crt.sh/subfinder time out)
+  if [[ ! -s &quot;$OUTDIR/${sector}_domains.txt&quot; ]]; then
+    echo &quot;  crt.sh empty — using manual known-company list&quot;
+    # Generate known US companies in this sector
+    # Example: for &quot;vet&quot; or &quot;pet_care&quot; sector, known chains include:
+    cat &gt; &quot;$OUTDIR/${sector}_domains.txt&quot; &lt;&lt; &#x27;EOF&#x27;
+[VET_CLINIC]
+[VET_CHAIN]
+[PET_RETAILER]
+[VET_CORPORATE]
+[VET_HOSPITAL]
+[VET_SPECIALIST]
+[ANIMAL_CLINIC]
+[VET_CLINIC]
+[TRADE_PUBLICATION]
+EOF
+  fi
+
+  local total=$(wc -l &lt; &quot;$OUTDIR/${sector}_domains.txt&quot;)
+  echo &quot;  Domains: $total&quot;
+
+  # Probe with httpx
+  httpx -silent -l &quot;$OUTDIR/${sector}_domains.txt&quot; -threads 30 -status-code -tech-detect \
+    -o &quot;$OUTDIR/${sector}_alive.txt&quot; 2&gt;/dev/null
+
+  local alive=$(wc -l &lt; &quot;$OUTDIR/${sector}_alive.txt&quot;)
+  echo &quot;  Live: $alive&quot;
+
+  # WordPress count
+  local wp=$(grep -ci &#x27;wordpress&#x27; &quot;$OUTDIR/${sector}_alive.txt&quot; 2&gt;/dev/null || echo 0)
+  echo &quot;  WordPress: $wp&quot;
+
+  # Quick user enumeration on WP targets
+  local users=0
+  grep -i &#x27;wordpress&#x27; &quot;$OUTDIR/${sector}_alive.txt&quot; 2&gt;/dev/null | awk &#x27;{print $1}&#x27; | head -10 | while read -r url; do
+    ucount=$(curl -sk --max-time 5 --connect-timeout 5 &quot;$url/wp-json/wp/v2/users&quot; 2&gt;/dev/null | python3 -c &quot;import sys,json; d=json.load(sys.stdin); print(len(d) if isinstance(d,list) else 0)&quot; 2&gt;/dev/null || echo 0)
+    [[ &quot;$ucount&quot; -gt 0 ]] &amp;&amp; echo &quot;    $url: $ucount users&quot; &gt;&gt; &quot;$OUTDIR/${sector}_users.txt&quot;
+  done
+
+  local user_targets=$(wc -l &lt; &quot;$OUTDIR/${sector}_users.txt&quot; 2&gt;/dev/null || echo 0)
+  echo &quot;  User leaks: $user_targets&quot;
+
+  # Score the sector
+  echo &quot;$sector | domains=$total | alive=$alive | wp=$wp | user_leaks=$user_targets&quot; &gt;&gt; &quot;$OUTDIR/sector_scores.txt&quot;
+}
+
+# Probe top candidate sectors
+for sector in &quot;landscaping&quot; &quot;roofing&quot; &quot;hvac&quot; &quot;pools&quot; &quot;plumbing&quot; &quot;lawn-care&quot; \
+  &quot;pest-control&quot; &quot;law-firm&quot; &quot;dentist&quot; &quot;gym&quot; &quot;real-estate&quot; &quot;auto-repair&quot; \
+  &quot;moving-company&quot; &quot;photography&quot; &quot;cleaning-service&quot; &quot;church&quot;; do
+  probe_sector &quot;$sector&quot;
+  sleep 3  # Rate limit
+done
+
+echo &quot;&quot;
+echo &quot;[*] Sector scores:&quot;
+sort -t&#x27;|&#x27; -k5 -rn &quot;$OUTDIR/sector_scores.txt&quot; 2&gt;/dev/null | head -15</code></pre><h5>Step 2 — Target List Compilation</h5><pre><code class="language-bash">OUTDIR=&quot;$OUTDIR/sectors&quot;
+
+# For selected high-yield sectors, compile full target lists
+SELECTED_SECTORS=(&quot;landscaping&quot; &quot;roofing&quot; &quot;pools&quot; &quot;plumbing&quot; &quot;pest-control&quot; &quot;law-firm&quot;)
+
+echo &quot;[*] Compiling target lists for selected sectors...&quot;
+
+&gt; &quot;$OUTDIR/all_targets.txt&quot;
+
+for sector in &quot;${SELECTED_SECTORS[@]}&quot;; do
+  echo &quot;  Sector: $sector&quot;
+
+  # crt.sh wildcard search
+  curl -sk --max-time 20 --connect-timeout 10 &quot;https://crt.sh/?q=%25.${sector}%25&amp;output=json&quot; 2&gt;/dev/null | \
+    jq -r &#x27;.[].name_value&#x27; 2&gt;/dev/null | sed &#x27;s/\*\.//g&#x27; | sed &#x27;s/^www\.//&#x27; | \
+    grep -E &#x27;^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$&#x27; | sort -u &gt; &quot;$OUTDIR/${sector}_all.txt&quot;
+
+  # Also try subfinder
+  subfinder -d &quot;${sector}.com&quot; -silent 2&gt;/dev/null &gt;&gt; &quot;$OUTDIR/${sector}_all.txt&quot;
+
+  # Add to master list with sector label
+  while read -r domain; do
+    echo &quot;$domain|$sector&quot; &gt;&gt; &quot;$OUTDIR/all_targets.txt&quot;
+  done &lt; &quot;$OUTDIR/${sector}_all.txt&quot;
+
+  sleep 2
+done
+
+# Clean: remove CDN domains, parking pages, known false positives
+echo &quot;[*] Cleaning target list...&quot;
+
+# Remove common false positives
+grep -viE &#x27;cloudflare|akamai|fastly|awsdns|googleusercontent|azurewebsites&#x27; &quot;$OUTDIR/all_targets.txt&quot; | \
+  sort -u &gt; &quot;$OUTDIR/all_targets_clean.txt&quot;
+
+total=$(wc -l &lt; &quot;$OUTDIR/all_targets_clean.txt&quot;)
+echo &quot;[+] $total clean targets across ${#SELECTED_SECTORS[@]} sectors&quot;</code></pre><h5>Step 3 — Sector Baseline Statistics</h5><p>After batch recon (using <code>recon-playbook</code>), compute per-sector stats:</p><pre><code class="language-bash">OUTDIR=&quot;$OUTDIR/sectors&quot;
+FINDINGS_DIR=&quot;$OUTDIR/playbook/phase2_findings&quot;
+
+echo &quot;[*] Computing sector statistics...&quot;
+
+# Extract sector from target list
+declare -A SECTOR_WP
+declare -A SECTOR_CORS
+declare -A SECTOR_XMLRPC
+declare -A SECTOR_LEAKS
+declare -A SECTOR_TOTAL
+
+# Read target list
+while IFS=&#x27;|&#x27; read -r domain sector; do
+  [[ -z &quot;$sector&quot; ]] &amp;&amp; continue
+  ((SECTOR_TOTAL[$sector]++))
+
+  findings_file=&quot;$FINDINGS_DIR/${domain}_p2.md&quot;
+  if [[ -f &quot;$findings_file&quot; ]]; then
+    grep -q &quot;WordPress:&quot; &quot;$findings_file&quot; &amp;&amp; ((SECTOR_WP[$sector]++))
+    grep -q &quot;CORS:&quot; &quot;$findings_file&quot; &amp;&amp; ((SECTOR_CORS[$sector]++))
+    grep -q &quot;XMLRPC:&quot; &quot;$findings_file&quot; &amp;&amp; ((SECTOR_XMLRPC[$sector]++))
+    grep -q &quot;Source leak:&quot; &quot;$findings_file&quot; &amp;&amp; ((SECTOR_LEAKS[$sector]++))
+  fi
+done &lt; &quot;$OUTDIR/all_targets_clean.txt&quot;
+
+# Print sector report
+echo &quot;&quot;
+echo &quot;## Sector Vulnerability Report&quot;
+echo &quot;&quot;
+echo &quot;| Sector | Targets | WP | CORS | XMLRPC | Leaks | Rate |&quot;
+echo &quot;|--------|---------|-----|------|--------|-------|------|&quot;
+
+for sector in &quot;${!SECTOR_TOTAL[@]}&quot;; do
+  total=${SECTOR_TOTAL[$sector]}
+  wp=${SECTOR_WP[$sector]:-0}
+  cors=${SECTOR_CORS[$sector]:-0}
+  xmlrpc=${SECTOR_XMLRPC[$sector]:-0}
+  leaks=${SECTOR_LEAKS[$sector]:-0}
+  vulns=$((cors + xmlrpc + leaks))
+  rate=$(python3 -c &quot;print(f&#x27;{$vulns/$total*100:.1f}%&#x27;)&quot; 2&gt;/dev/null || echo &quot;0%&quot;)
+
+  echo &quot;| $sector | $total | $wp | $cors | $xmlrpc | $leaks | $rate |&quot;
+done</code></pre><h5>Step 4 — Sector Recon Skill Template</h5><p>When creating a new sector-specific recon skill, use this template:</p><pre><code class="language-markdown">---
+name: recon-SECTORNAME
+description: Reconnaissance workflow for SECTOR NAME companies.
+version: 1.1.0
+revision_date: 2026-07-25
+license: MIT
+platforms: [linux]
+tags: [recon, sector, SECTORNAME]
+category: recon
+---
+
+# SECTOR NAME Recon Skill
+
+[2-3 sentence description of sector-specific attack surface]
+
+## When to Use
+
+- Targeting SECTOR NAME companies for recon.
+- [Sector-specific trigger]
+
+## Quick Reference
+
+| Attack Surface | Expected Prevalence | Top Pattern |
+|----------------|---------------------|-------------|
+| WordPress | XX% | WP-01 |
+| CORS | XX% | V1 |
+| XMLRPC | XX% | WP-05 |
+| Source leaks | XX% | P-17 |
+
+## Attack Surface Signals
+
+- [Sector-specific CMS/platform signals]
+- [Common third-party integrations]
+- [Typical infrastructure patterns]
+- [PII/regulated data vectors]
+
+## Sector-Specific Bypasses
+
+- [WAF/CDN patterns for this sector]
+- [Rate limiting characteristics]
+- [Common security gaps]
+
+## Real Examples
+
+- [Target name]: [finding] (severity)
+- [Target name]: [finding] (severity)
+
+## Related Skills
+
+- wp-mass-recon
+- cors-credential-wordpress
+- xmlrpc-exploitation
+- source-leak-hunt</code></pre><h4>Pitfalls</h4><ul><li><strong>Sector keyword overlap.</strong> <code>pest control</code> may return <code>pest-control.example.com</code> (the SaaS, not pest control companies). Filter by domain patterns typical of SMBs.</li><li><strong>crt.sh noise from CDN/cloud.</strong> Domains like <code>*.cloudfront.net</code> or <code>*.awsdns-*.org</code> appear in sector crt.sh queries. Filter aggressively.</li><li><strong>crt.sh / subfinder timeouts.</strong> Both tools frequently hang or return empty for low-traffic sectors or during high-demand windows. When they fail, fall back to manually compiling known US companies in the sector: use top-ranked national chains, franchise directories, and industry association member lists. Known-company lists are often more productive than sparse API results for long-tail sectors.</li><li><strong>Sector saturation.</strong> After scanning 50+ targets per sector, you&#x27;ll see the same patterns. Move to new sectors once the baseline is established.</li><li><strong>Corporate vs. franchise.</strong> Some sectors (HVAC, pest control) have both corporate parent domains and individual franchise domains. The franchise domains are softer targets.</li></ul><h4>Verification</h4><ul><li>Sector vulnerability rates should be based on at least 20 scanned targets.</li><li>Every sector should have at least one WordPress detection, CORS finding, or source leak to be considered &quot;productive.&quot;</li><li>Zero-yield sectors should be re-verified with a different methodology before being fully written off.</li><li>Sector reports should include: total targets, alive hosts, WP detected, vulnerabilities found, top patterns, and representative examples.</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/meta/sector-recon-methodology">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>sector-recon-methodology</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 eaf4ea7c88e7563bd5612ca19630853f420c84dd6040b283e07369694574b2fb</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Spoof TLS ClientHello and JA4 fingerprints for browser impersonation.">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>TLS Fingerprint Impersonation · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>TLS Fingerprint Impersonation</h1>
+<p class="lede">Spoof TLS ClientHello and JA4 fingerprints for browser impersonation.</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-tls-fingerprint-impersonation-8a37d68d8d/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-tls-fingerprint-impersonation-8a37d68d8d-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/tls-fingerprint-impersonation/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/tls-fingerprint-impersonation/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Spoof TLS ClientHello parameters — cipher suites, key exchange groups, signature algorithms, and extension order — to match real browsers at the JA3/JA4 fingerprint level. Uses patched rustls to rebuild the TLS layer with browser-identical configurations. Bypasses TLS fingerprinting detection (Cloudflare, Akamai, F5) that flags non-browser TLS stacks. Supports 20 browser profiles including Chrome 100-142, Firefox 128-144, Safari iOS 18, and OkHttp 3-5 (Android).</p><h4>When to Use</h4><ul><li>Target returns 403/blocked on curl/httpx even with correct User-Agent headers.</li><li>Cloudflare or Akamai is fingerprinting TLS ClientHello (JA3/JA4 mismatch with browser).</li><li>API probing requires mobile-app impersonation (OkHttp fingerprint for Android).</li><li>Need high-throughput HTTP requests that pass TLS fingerprint checks without running a full browser.</li><li>Target shows different behavior based on TLS fingerprint (mobile vs desktop endpoints).</li></ul><h4>Prerequisites</h4><ul><li><code>terminal</code> with python3.</li><li>Python: <code>pip install impit</code> (wraps the Rust library via PyO3).</li><li>Or Node.js: <code>npm install impit</code> (native binding).</li><li>Or Rust: <code>impit</code> crate with patched dependencies in Cargo.toml.</li></ul><h4>How to Run</h4><pre><code class="language-bash"># Check if a target blocks non-browser TLS
+curl --max-time 30 --connect-timeout 10 -sk https://target.com | head -1
+# If 403, test with browser impersonation:
+python3 -c &quot;
+from impit import Impit
+impit = Impit.builder().with_fingerprint(&#x27;chrome142&#x27;).build()
+r = impit.get(&#x27;https://target.com&#x27;).text
+print(r[:200])
+&quot;</code></pre><h4>Quick Detection</h4><pre><code class="language-bash"># Check if a target blocks non-browser TLS
+curl --max-time 30 --connect-timeout 10 -sk https://target.com | head -1
+# If 403, test with browser impersonation:
+python3 -c &quot;
+from impit import Impit
+impit = Impit.builder().with_fingerprint(&#x27;chrome142&#x27;).build()
+r = impit.get(&#x27;https://target.com&#x27;).text
+print(r[:200])
+&quot;</code></pre><h4>Procedure</h4><h5>Phase 1 — Browser Profile Selection</h5><p>Choose the right fingerprint for your target:</p><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Profile</th><th scope="col" style="text-align:left">Use case</th><th scope="col" style="text-align:left">Key differentiator</th></tr></thead><tbody><tr><td style="text-align:left"><code>chrome142</code></td><td style="text-align:left">Modern desktop</td><td style="text-align:left">Latest Chrome, post-quantum KEX (X25519MLKEM768), GREASE</td></tr><tr><td style="text-align:left"><code>chrome100</code></td><td style="text-align:left">Legacy systems</td><td style="text-align:left">Older cipher suites, no GREASE in key exchange</td></tr><tr><td style="text-align:left"><code>firefox144</code></td><td style="text-align:left">Firefox desktop</td><td style="text-align:left">Different pseudo-header order, FFDHE groups, SHA-1 signatures</td></tr><tr><td style="text-align:left"><code>safari_ios18</code></td><td style="text-align:left">iOS mobile</td><td style="text-align:left">3DES ciphers, duplicate signature algorithm, no session tickets</td></tr><tr><td style="text-align:left"><code>okhttp4</code></td><td style="text-align:left">Android apps</td><td style="text-align:left">BoringSSL profile, no GREASE, no ECH, simpler cipher suites</td></tr><tr><td style="text-align:left"><code>chrome124</code></td><td style="text-align:left">Common default</td><td style="text-align:left">Good balance of modern compatibility and detection pass rate</td></tr></tbody></table></div><pre><code class="language-python">from impit import Impit
+
+# Chrome 142 (latest)
+client = Impit.builder().with_fingerprint(&quot;chrome142&quot;).build()
+
+# Firefox 144
+client = Impit.builder().with_fingerprint(&quot;firefox144&quot;).build()
+
+# Safari iOS 18 (mobile API endpoints)
+client = Impit.builder().with_fingerprint(&quot;ios18&quot;).build()
+
+# OkHttp 4 (Android app impersonation)
+client = Impit.builder().with_fingerprint(&quot;okhttp4&quot;).build()</code></pre><h5>Phase 2 — Basic Request</h5><pre><code class="language-python">from impit import Impit
+
+impit = (
+    Impit.builder()
+    .with_fingerprint(&quot;chrome142&quot;)
+    .with_ignore_tls_errors(True)  # for self-signed certs during recon
+    .with_http3()                   # HTTP/3 support
+    .with_fallback_to_vanilla(True) # retry without fingerprint if blocked
+    .build()
+)
+
+response = impit.get(&quot;https://target.com&quot;)
+print(response.status_code)
+print(response.headers)
+print(response.text()[:500])</code></pre><h5>Phase 3 — With Proxy</h5><pre><code class="language-python">impit = (
+    Impit.builder()
+    .with_fingerprint(&quot;chrome142&quot;)
+    .with_proxy(&quot;http://user:pass@residential-proxy:8080&quot;)
+    .with_default_timeout(15_000)  # 15 seconds in milliseconds
+    .build()
+)
+
+response = impit.get(&quot;https://target.com/api/endpoint&quot;)</code></pre><h5>Phase 4 — Custom Headers</h5><pre><code class="language-python"># Custom headers are merged with fingerprint defaults
+# Fingerprint headers have lower priority — custom headers win on conflict
+response = impit.get(
+    &quot;https://target.com/api/v1&quot;,
+    headers={
+        &quot;X-Forwarded-For&quot;: &quot;203.0.113.42&quot;,
+        &quot;Authorization&quot;: &quot;Bearer token&quot;,
+    }
+)</code></pre><h5>Phase 5 — Cookie Session</h5><pre><code class="language-python">from impit.cookie import Jar
+
+impit = (
+    Impit.builder()
+    .with_fingerprint(&quot;chrome142&quot;)
+    .with_cookie_store(Jar())  # persistent cookie jar
+    .build()
+)
+
+# Login
+impit.post(&quot;https://target.com/login&quot;, json={
+    &quot;username&quot;: &quot;admin&quot;, &quot;password&quot;: &quot;admin&quot;
+})
+
+# Authenticated request — cookies preserved automatically
+response = impit.get(&quot;https://target.com/dashboard&quot;)</code></pre><h5>Phase 6 — Fingerprint Selection Logic</h5><p>Choose based on target characteristics:</p><pre><code class="language-python">def select_fingerprint(target_url):
+    &quot;&quot;&quot;Auto-select browser fingerprint based on target.&quot;&quot;&quot;
+    if &quot;mobile&quot; in target_url or &quot;api/v2&quot; in target_url:
+        return &quot;ios18&quot;
+    elif &quot;android&quot; in target_url or &quot;play.google&quot; in target_url:
+        return &quot;okhttp4&quot;
+    elif target_url.startswith(&quot;https://&quot;):
+        return &quot;chrome142&quot;  # default for modern HTTPS
+    return &quot;chrome124&quot;</code></pre><h5>Phase 7 — JA4 Hash Validation</h5><p>Verify your TLS fingerprint is working correctly:</p><pre><code class="language-bash"># Test against a site that returns JA4 hash in response headers
+python3 -c &quot;
+from impit import Impit
+impit = Impit.builder().with_fingerprint(&#x27;chrome142&#x27;).build()
+r = impit.get(&#x27;https://cloudflare.com/cdn-cgi/trace&#x27;)
+print(r.text())
+# Look for JA4 hash in trace output or response headers
+&quot;</code></pre><h4>Browser Fingerprint Reference</h4><h5>TLS Configuration per Browser</h5><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Feature</th><th scope="col" style="text-align:left">Chrome 142</th><th scope="col" style="text-align:left">Firefox 144</th><th scope="col" style="text-align:left">Safari iOS 18</th><th scope="col" style="text-align:left">OkHttp 4</th></tr></thead><tbody><tr><td style="text-align:left">TLS versions</td><td style="text-align:left">1.3 + 1.2</td><td style="text-align:left">1.3 + 1.2</td><td style="text-align:left">1.3 + 1.2</td><td style="text-align:left">1.3 + 1.2</td></tr><tr><td style="text-align:left">GREASE cipher</td><td style="text-align:left">✅ (pos 1)</td><td style="text-align:left">❌</td><td style="text-align:left">✅</td><td style="text-align:left">❌</td></tr><tr><td style="text-align:left">GREASE key exchange</td><td style="text-align:left">✅ (pos 1)</td><td style="text-align:left">❌</td><td style="text-align:left">✅</td><td style="text-align:left">❌</td></tr><tr><td style="text-align:left">Post-quantum (MLKEM768)</td><td style="text-align:left">✅</td><td style="text-align:left">✅</td><td style="text-align:left">✅</td><td style="text-align:left">❌</td></tr><tr><td style="text-align:left">FFDHE groups</td><td style="text-align:left">❌</td><td style="text-align:left">✅ (2048/3072)</td><td style="text-align:left">❌</td><td style="text-align:left">❌</td></tr><tr><td style="text-align:left">SHA-1 signatures</td><td style="text-align:left">❌</td><td style="text-align:left">✅</td><td style="text-align:left">✅ (legacy)</td><td style="text-align:left">✅ (RSA only)</td></tr><tr><td style="text-align:left">ECH GREASE</td><td style="text-align:left">✅</td><td style="text-align:left">✅</td><td style="text-align:left">❌</td><td style="text-align:left">❌</td></tr><tr><td style="text-align:left">3DES ciphers</td><td style="text-align:left">❌</td><td style="text-align:left">❌</td><td style="text-align:left">✅</td><td style="text-align:left">❌</td></tr><tr><td style="text-align:left">Certificate compression</td><td style="text-align:left">Brotli</td><td style="text-align:left">Zlib+Brotli+Zstd</td><td style="text-align:left">Zlib</td><td style="text-align:left">❌</td></tr><tr><td style="text-align:left">Delegated credentials</td><td style="text-align:left">❌</td><td style="text-align:left">✅</td><td style="text-align:left">❌</td><td style="text-align:left">❌</td></tr><tr><td style="text-align:left">Session tickets</td><td style="text-align:left">✅</td><td style="text-align:left">✅</td><td style="text-align:left">❌</td><td style="text-align:left">✅</td></tr><tr><td style="text-align:left">Duplicate signatures</td><td style="text-align:left">❌</td><td style="text-align:left">❌</td><td style="text-align:left">✅ (RsaPssRsaSha384)</td><td style="text-align:left">❌</td></tr></tbody></table></div><h5>HTTP/2 Settings per Browser</h5><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Browser</th><th scope="col" style="text-align:left">Stream Window</th><th scope="col" style="text-align:left">Connection Window</th><th scope="col" style="text-align:left">Pseudo-Header Order</th></tr></thead><tbody><tr><td style="text-align:left">Chrome</td><td style="text-align:left">6,291,456</td><td style="text-align:left">15,663,105</td><td style="text-align:left"><code>:method :authority :scheme :path</code></td></tr><tr><td style="text-align:left">Firefox</td><td style="text-align:left">131,072</td><td style="text-align:left">12,517,377</td><td style="text-align:left"><code>:method :path :authority :scheme</code></td></tr><tr><td style="text-align:left">Safari iOS</td><td style="text-align:left">2,097,152</td><td style="text-align:left">10,485,760</td><td style="text-align:left"><code>:method :scheme :authority :path</code></td></tr><tr><td style="text-align:left">OkHttp</td><td style="text-align:left">16,777,216</td><td style="text-align:left">16,777,216</td><td style="text-align:left"><code>:method :path :authority :scheme</code></td></tr></tbody></table></div><h5>Multipart Boundary Format</h5><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Browser</th><th scope="col" style="text-align:left">Format</th><th scope="col" style="text-align:left">Example</th></tr></thead><tbody><tr><td style="text-align:left">Chrome</td><td style="text-align:left"><code>----WebKitFormBoundary</code> + 16 alphanumeric</td><td style="text-align:left"><code>----WebKitFormBoundaryx8fH3kLm9pQr2sTv</code></td></tr><tr><td style="text-align:left">Firefox</td><td style="text-align:left"><code>----geckoformboundary</code> + hex u64 values</td><td style="text-align:left"><code>----geckoformboundary3fa8c10e5d6b2904</code></td></tr><tr><td style="text-align:left">OkHttp</td><td style="text-align:left">UUID v4</td><td style="text-align:left"><code>550e8400-e29b-41d4-a716-446655440000</code></td></tr></tbody></table></div><h4>Pitfalls</h4><ul><li><strong>Not all sites use TLS fingerprinting.</strong> Test with curl first — if it works, TLS fingerprinting is not the blocker.</li><li><strong>Fingerprint must match User-Agent.</strong> Using Chrome TLS with Firefox UA headers will be detected.</li><li><strong>HTTP/1.1-only sites don&#x27;t use HTTP/2 impersonation.</strong> The <code>with_http3()</code> flag only matters for sites that support it.</li><li><strong>OkHttp 3 is TLS 1.2 only.</strong> Some modern servers reject TLS 1.2 connections.</li><li><strong>TLS fingerprint caching means first request is slowest.</strong> <code>CryptoProvider</code> instances are cached per fingerprint — subsequent requests are fast.</li><li><strong>Vanilla fallback may leak your real TLS fingerprint.</strong> Disable <code>vanilla_fallback</code> if stealth is critical.</li></ul><h4>Verification</h4><ol><li>Confirm TLS fingerprint matches target browser using <code>https://www.howsmyssl.com/</code> or Cloudflare trace endpoint.</li><li>Check <code>cf-ja4</code> response header when hitting Cloudflare-protected sites.</li><li>Verify response status changes from 403 → 200 when using browser fingerprint vs vanilla curl.</li><li>Test with multiple browser profiles to find the one that passes the target&#x27;s detection.</li></ol><hr><h4>Related Skills</h4><ul><li><strong><code>http2-header-impersonation</code></strong> — HTTP/2 pseudo-header ordering and SETTINGS frame matching.</li><li><strong><code>stealth-browser-launch</code></strong> — Full browser automation with C++ fingerprint patches for JS-heavy targets.</li><li><strong><code>humanize-automation</code></strong> — Human-like interaction patterns for behavioral detection bypass.</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/tls-fingerprint-impersonation">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>tls-fingerprint-impersonation</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 d08216db0e54e28a49ada9c7d9bd3847e233403995aced6c97e82b414b800a61</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

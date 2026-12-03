@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Discover hidden virtual hosts via Host header fuzzing and SSL certificate parsing.">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>Virtual Host Enumeration · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>Virtual Host Enumeration</h1>
+<p class="lede">Discover hidden virtual hosts via Host header fuzzing and SSL certificate parsing.</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-vhost-enumeration-0a9fda4883/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-vhost-enumeration-0a9fda4883-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/vhost-enumeration/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/vhost-enumeration/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Discover hidden virtual hosts on IP addresses by fuzzing the <code>Host</code> header. Many servers only respond to specific domain names and remain invisible to standard subdomain enumeration. VHOST fuzzing exposes internal services, development environments, and admin panels that share the same IP but answer to different hostnames.</p><h4>When to Use</h4><ul><li>You have a list of target IPs from <code>skill_view(name=&#x27;origin-ip-discovery&#x27;)</code> or <code>skill_view(name=&#x27;port-service-discovery&#x27;)</code>.</li><li>A server returns default/blank pages for unknown Host headers.</li><li>Subdomain enumeration may have missed internal-only hostnames.</li><li>SSL certificates on an IP list multiple domain names in the SAN field.</li><li>You need to map internal services behind a reverse proxy.</li></ul><h4>Prerequisites</h4><ul><li><code>terminal</code> with curl, ffuf, dnsx, and httpx.</li><li>A DNS wordlist for hostname fuzzing.</li><li>A list of target IP addresses.</li></ul><h4>How to Run</h4><pre><code class="language-bash"># Basic VHOST fuzz on a single IP
+ffuf -u http://TARGET_IP \
+  -w /path/to/wordlist.txt \
+  -H &quot;Host: FUZZ.target.com&quot; \
+  -fs 0 -mc 200,301,302,401,403</code></pre><h4>Quick Detection</h4><pre><code class="language-bash"># Basic VHOST fuzz on a single IP
+ffuf -u http://TARGET_IP \
+  -w /path/to/wordlist.txt \
+  -H &quot;Host: FUZZ.target.com&quot; \
+  -fs 0 -mc 200,301,302,401,403</code></pre><h4>Procedure</h4><h5>Phase 1 — Host Header Fuzzing</h5><pre><code class="language-bash"># Fuzz for virtual hosts matching the target domain pattern
+ffuf -u http://TARGET_IP \
+  -w $DNS_WORDLIST \
+  -H &quot;Host: FUZZ.target.com&quot; \
+  -fs DEFAULT_RESPONSE_SIZE \
+  -mc 200,301,302,401,403 \
+  -o vhost_ffuf.json
+
+# HTTPS variant
+ffuf -u https://target.com \
+  -w $DNS_WORDLIST \
+  -H &quot;Host: FUZZ.target.com&quot; \
+  -mc 200,301,302,401,403
+
+# Fuzz multiple IPs with a wordlist
+cat unique_ips.txt | while read ip; do
+  ffuf -u &quot;http://$ip&quot; \
+    -w $DNS_WORDLIST \
+    -H &quot;Host: FUZZ.target.com&quot; \
+    -fs 0 -mc 200,301,302 -o &quot;vhost_$ip.json&quot;
+  sleep 0.5
+done</code></pre><h5>Phase 2 — Response Filtering</h5><pre><code class="language-bash"># Auto-calibrate: ffuf detects default response size and filters it out
+ffuf -u http://TARGET_IP \
+  -w $DNS_WORDLIST \
+  -H &quot;Host: FUZZ.target.com&quot; \
+  -ac -sf -s \
+  -mc 200
+
+# Manual calibration: find the default response size first
+curl --max-time 30 --connect-timeout 10 -s http://TARGET_IP -H &quot;Host: nonexistentxxxxx12345.target.com&quot; | wc -c
+# Use that size as -fs filter</code></pre><h5>Phase 3 — Accessing VHOST Targets</h5><pre><code class="language-bash"># Method 1 — direct curl with Host header
+curl --max-time 30 --connect-timeout 10 -H &quot;Host: dev.target.com&quot; http://TARGET_IP
+
+# Method 2 — /etc/hosts injection for browser access
+echo &quot;TARGET_IP  dev.target.com internal.target.com admin.target.com&quot; | sudo tee -a /etc/hosts
+# Then open http://dev.target.com in browser
+
+# Method 3 — httpx with custom host resolution
+echo &quot;http://dev.target.com&quot; | httpx -silent</code></pre><h5>Phase 4 — SSL Certificate SAN Enumeration</h5><pre><code class="language-bash"># Extract hostnames from SSL certificate
+echo | openssl s_client -connect TARGET_IP:443 -servername target.com 2&gt;/dev/null \
+  | openssl x509 -noout -text \
+  | grep -Po &#x27;DNS:[^,\s]+&#x27; | cut -d: -f2 | sort -u
+
+# Batch: extract hostnames from all discovered IPs
+cat unique_ips.txt | while read ip; do
+  echo | timeout 5 openssl s_client -connect $ip:443 2&gt;/dev/null \
+    | openssl x509 -noout -text 2&gt;/dev/null \
+    | grep -Po &#x27;DNS:[^,\s]+&#x27; | cut -d: -f2 | sort -u &gt;&gt; ssl_hostnames.txt
+  sleep 0.5
+done
+
+# Check which of those hostnames resolve to the target
+cat ssl_hostnames.txt | dnsx -silent -a -resp-only | sort -u</code></pre><h5>Phase 5 — PTR Reverse DNS on IP Ranges</h5><pre><code class="language-bash"># If you have IP ranges, resolve PTR records to find hostnames
+echo &quot;10.0.0.0/23&quot; | dnsx -silent -resp-only -ptr
+
+# Batch on multiple CIDR ranges
+cat cidr_ranges.txt | mapcidr -silent | dnsx -ptr -resp-only -silent &gt; ptr_domains.txt</code></pre><h5>Phase 6 — Content Differencing</h5><pre><code class="language-bash"># For each found VHOST, take a screenshot for visual triage
+cat found_vhosts.txt | gowitness file -f - --no-http -P ./vhost_screenshots/
+
+# Compare content across hosts — different content = different service
+for host in $(cat found_vhosts.txt); do
+  curl --max-time 30 --connect-timeout 10 -sk &quot;http://TARGET_IP&quot; -H &quot;Host: $host&quot; | md5sum
+  sleep 0.3
+done | sort</code></pre><h4>Pitfalls</h4><ul><li><strong>Wildcard DNS returns valid HTTP for any Host header.</strong> Use auto-calibration (<code>-ac</code>) and verify manually.</li><li><strong>The default virtual host may return a generic page for unknown names.</strong> Calibrate <code>-fs</code> with a known-nonexistent hostname.</li><li><strong>SSL/TLS prevents content comparison without SNI.</strong> Use <code>openssl s_client -servername</code> for each hostname.</li><li><strong>Some servers accept any Host header.</strong> This produces false positives — verify each finding with manual curl.</li><li><strong>Internal-only services may not be accessible from your IP.</strong> They may require internal network access.</li></ul><h4>Verification</h4><ol><li>ffuf returns a status code and response size different from the calibrated default.</li><li>Manual curl with the discovered Host header returns meaningful content (not the default page).</li><li>The discovered hostname is not in the public subdomain list (previously unknown).</li><li>SSL certificate SAN field confirms the hostname belongs on this server.</li><li>Take a screenshot and confirm it&#x27;s a distinct application or service.</li></ol><hr><h4>Related Skills</h4><ul><li><strong><code>subdomain-enumeration</code></strong> — Generate the DNS wordlist and existing subdomains.</li><li><strong><code>origin-ip-discovery</code></strong> — Find the origin IPs that need VHOST scanning.</li><li><strong><code>source-leak-hunt</code></strong> — Once VHOSTs are found, fuzz directories and endpoints.</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/vhost-enumeration">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>vhost-enumeration</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 3b58b2d4abad44009f6d7bb25199b5c8e4eb15eb096d1040618db6ae51a120c1</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

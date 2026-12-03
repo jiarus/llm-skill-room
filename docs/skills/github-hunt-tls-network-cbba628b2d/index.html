@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Hunt TLS/SSL and DNS misconfigurations — missing HSTS (downgrade attack), weak cipher suites, expired/invalid certificates, mTLS bypass, missing SPF/DKIM/DMARC (email spoofing), DNS Zone Transfer (AXFR), dangling CNAME s">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>HUNT-TLS-NETWORK — TLS/SSL &amp; DNS Security · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>HUNT-TLS-NETWORK — TLS/SSL &amp; DNS Security</h1>
+<p class="lede">Hunt TLS/SSL and DNS misconfigurations — missing HSTS (downgrade attack), weak cipher suites, expired/invalid certificates, mTLS bypass, missing SPF/DKIM/DMARC (email spoofing), DNS Zone Transfer (AXFR), dangling CNAME s</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-hunt-tls-network-cbba628b2d/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-hunt-tls-network-cbba628b2d-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/hunt-tls-network/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/hunt-tls-network/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><h4>When to Use</h4><ul><li>Recon to find infrastructure weaknesses.</li><li>To TRIAGE them honestly before reporting.</li></ul><h4>Prerequisites</h4><ul><li>Explicit authorization, target boundaries, and rate limits for the target.</li><li>Tooling: <code>curl</code>, <code>dig</code>, <code>dnsx</code>, <code>nmap</code>, <code>openssl</code>, <code>python3</code>, <code>sslyze</code>, <code>swaks</code>, <code>testssl.sh</code>.</li><li>A writable evidence directory: <code>export OUTPUT_DIR=&quot;${OUTPUT_DIR:-./output}&quot; &amp;&amp; mkdir -p &quot;$OUTPUT_DIR&quot;</code>.</li><li>For any state-changing step (writes, uploads, credential attempts), obtain explicit confirmation immediately before the command.</li></ul><h4>How to Run</h4><pre><code class="language-bash"># Set once per engagement; every step below uses these.
+TARGET=&quot;example.com&quot;   # or the engagement target
+export OUTPUT_DIR=&quot;${OUTPUT_DIR:-./output}&quot;
+
+# Quick TLS test with testssl.sh
+brew install testssl
+testssl.sh --fast $TARGET 2&gt;/dev/null | grep -E &quot;CRITICAL|HIGH|MEDIUM|OK|NOT&quot; | head -30
+
+# Or use sslyze (Python)
+pip3 install sslyze
+python3 -m sslyze $TARGET --json_out /tmp/sslyze_$TARGET.json 2&gt;/dev/null
+cat /tmp/sslyze_$TARGET.json | python3 -m json.tool | grep -i &quot;vulnerability\|insecure\|error&quot; | head -20
+
+# Check certificate expiry and chain
+echo | openssl s_client -connect $TARGET:443 -servername $TARGET 2&gt;/dev/null | \
+  openssl x509 -noout -dates -subject -issuer 2&gt;/dev/null
+
+# Check for weak ciphers manually (a successful handshake = the cipher is OFFERED, not exploitable)</code></pre><h4>Procedure</h4><p>The phases below are the procedure. Keep each probe bounded (<code>--max-time</code>), record evidence beneath <code>OUTPUT_DIR</code>, and stop at the stop-conditions listed in Pitfalls.</p><h4>Reality Check (Read First)</h4><p>Most findings in this class are <strong>Info/Low and routinely rejected</strong> as &quot;best-practice&quot; / &quot;missing-hardening&quot; by triage. This skill exists to stop you wasting a submission. Two questions before you report anything here:</p><ol><li><strong>Is there a real victim and a real action?</strong> &quot;Missing HSTS&quot; is not a vulnerability — <em>demonstrated session-cookie capture from a victim you MitM&#x27;d</em> is. &quot;Missing CAA&quot; is never a vulnerability you can demonstrate.</li><li><strong>Does the program accept it?</strong> Many programs explicitly list missing SPF/DMARC, missing security headers, weak ciphers without exploit, and CAA as <strong>out of scope</strong>. Read scope first; quote the in-scope line in your report.</li></ol><p><strong>What actually pays in this class (in order):</strong></p><ul><li><strong>Dangling-CNAME / dangling-A subdomain takeover</strong> — you control content on <code>target.com</code> subdomain. Real impact, real bounty. (Owned in depth by <code>hunt-subdomain</code>; covered here for the TLS/DNS recon angle.)</li><li><strong>Spoofable DMARC, proven by delivered-to-inbox email</strong> — not &quot;p=none exists&quot; but an actual mail from <code>ceo@target.com</code> landing in a real inbox with a passing/none DMARC verdict in the headers.</li><li><strong>DNS AXFR returning internal hosts</strong> — full internal hostname/IP map. Concrete recon value, often Medium.</li><li><strong>mTLS / client-cert bypass on an internal service</strong> — reaching authenticated-only functionality without the cert. Real auth bypass = High.</li><li><strong>Exploited TLS weakness with a working decrypt/MitM PoC</strong> — almost never achievable remotely in 2024-2026 against a patched stack; see Phase 1 caveats.</li></ul><p><strong>What does NOT pay (do not report standalone):</strong> missing CAA, missing HSTS with no MitM PoC, missing security headers alone, weak-cipher <em>support</em> without an exploit, self-signed cert on a non-prod host, TLS 1.0/1.1 <em>enabled</em> without a downgrade victim.</p><hr><h4>Phase 1 — TLS/SSL Audit</h4><pre><code class="language-bash"># Quick TLS test with testssl.sh
+brew install testssl
+testssl.sh --fast $TARGET 2&gt;/dev/null | grep -E &quot;CRITICAL|HIGH|MEDIUM|OK|NOT&quot; | head -30
+
+# Or use sslyze (Python)
+pip3 install sslyze
+python3 -m sslyze $TARGET --json_out /tmp/sslyze_$TARGET.json 2&gt;/dev/null
+cat /tmp/sslyze_$TARGET.json | python3 -m json.tool | grep -i &quot;vulnerability\|insecure\|error&quot; | head -20
+
+# Check certificate expiry and chain
+echo | openssl s_client -connect $TARGET:443 -servername $TARGET 2&gt;/dev/null | \
+  openssl x509 -noout -dates -subject -issuer 2&gt;/dev/null
+
+# Check for weak ciphers manually (a successful handshake = the cipher is OFFERED, not exploitable)
+openssl s_client -connect $TARGET:443 -cipher RC4-SHA 2&gt;/dev/null | grep -i &quot;cipher\|handshake&quot;
+openssl s_client -connect $TARGET:443 -cipher DES-CBC3-SHA 2&gt;/dev/null | grep -i &quot;cipher\|handshake&quot;
+
+# Protocol downgrade surface — TLS 1.0/1.1 still negotiable?
+openssl s_client -connect $TARGET:443 -tls1   2&gt;/dev/null | grep -E &quot;Protocol|Cipher&quot;
+openssl s_client -connect $TARGET:443 -tls1_1 2&gt;/dev/null | grep -E &quot;Protocol|Cipher&quot;</code></pre><p><strong>Accuracy / triage notes — do not over-claim TLS bugs:</strong></p><ul><li><strong>Offered ≠ exploitable.</strong> testssl/sslyze flagging RC4, 3DES, or TLS 1.0 means the server <em>negotiates</em> it. That is a hardening finding, <strong>not</strong> a demonstrated decrypt. Without a PoC it is Info/Low and frequently OOS.</li><li><strong>SWEET32 (CVE-2016-2183)</strong> — 3DES birthday attack. Requires a long-lived TLS session, an on-path attacker, and ~hundreds of GB / hours of same-key traffic. Realistically un-demonstrable in a bug bounty; report only the <em>support</em> of 3DES, expect Low/Info.</li><li><strong>POODLE (CVE-2014-3566)</strong> — SSLv3 CBC padding oracle. Needs <strong>SSLv3 actually enabled</strong>; almost no modern stack offers it. Confirm with <code>testssl.sh --poodle</code> (or <code>nmap --script ssl-poodle</code>) — modern OpenSSL 3.x dropped the <code>-ssl3</code> flag. If SSLv3 won&#x27;t negotiate, there is no POODLE.</li><li><strong>FREAK (CVE-2015-0204)</strong> and <strong>DROWN (CVE-2016-0800)</strong> — require export-grade RSA / a shared SSLv2 endpoint respectively. Both are pre-conditions you must <em>prove present</em>, not assume. DROWN needs SSLv2 reachable on <em>some</em> host sharing the cert/key — scan for SSLv2 with <code>testssl.sh --drown</code> (or <code>nmap --script sslv2-drown</code>) across the cert&#x27;s SAN list before claiming it; modern OpenSSL has no <code>-ssl2</code> flag.</li><li><strong>Heartbleed (CVE-2014-0160)</strong> — if you genuinely find an unpatched OpenSSL 1.0.1 leaking memory, that <em>is</em> High/Critical with a real PoC (dump containing keys/cookies). Verify with <code>testssl.sh --heartbleed</code> and capture leaked bytes; this is the rare TLS bug worth a full report.</li></ul><hr><h4>Phase 2 — HSTS Check</h4><pre><code class="language-bash"># Check HSTS header on main domain and all subdomains
+curl --max-time 30 --connect-timeout 10 -sI &quot;https://$TARGET/&quot; | grep -i &quot;strict-transport-security&quot;
+# Expected: Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+
+# Check critical subdomains (login, api, auth)
+for sub in login auth api account pay www; do
+  HSTS=$(curl --max-time 30 --connect-timeout 10 -sI &quot;https://$sub.$TARGET/&quot; 2&gt;/dev/null | grep -i &quot;strict-transport-security&quot;)
+  if [ -z &quot;$HSTS&quot; ]; then
+    echo &quot;[!] MISSING HSTS: https://$sub.$TARGET/&quot;
+  else
+    echo &quot;[OK] $sub.$TARGET: $HSTS&quot;
+  fi
+done
+
+# Check HTTP (non-HTTPS) redirect
+curl --max-time 30 --connect-timeout 10 -sI &quot;http://$TARGET/&quot; | grep -i &quot;location&quot;
+# Should redirect to HTTPS immediately
+
+# HSTS preload check
+curl --max-time 30 --connect-timeout 10 -s &quot;https://hstspreload.org/api/v2/status?domain=$TARGET&quot; | python3 -m json.tool 2&gt;/dev/null</code></pre><hr><h4>Phase 3 — DNS Zone Transfer (AXFR)</h4><pre><code class="language-bash"># Find nameservers
+dig NS $TARGET +short
+
+# Attempt zone transfer on each nameserver
+for NS in $(dig NS $TARGET +short); do
+  echo &quot;=== Trying AXFR from $NS ===&quot;
+  dig AXFR $TARGET @$NS 2&gt;/dev/null | grep -v &quot;^;&quot; | head -30
+done
+
+# Zone transfer via alternativetools
+host -t AXFR $TARGET $(dig NS $TARGET +short | head -1) 2&gt;/dev/null | head -30
+nmap -sn --script dns-zone-transfer $TARGET 2&gt;/dev/null | head -30
+
+# If AXFR succeeds → full internal hostname map
+# Look for: internal IPs, staging servers, admin hostnames, CI/CD servers</code></pre><hr><h4>Phase 4 — Email Security (SPF/DKIM/DMARC)</h4><pre><code class="language-bash"># Check SPF record
+dig TXT $TARGET +short | grep &quot;v=spf1&quot;
+# Missing SPF → potential email spoofing
+
+# Check DMARC
+dig TXT _dmarc.$TARGET +short
+# Missing DMARC → attacker can send as @target.com with no enforcement
+
+# Check DKIM selectors (common: default, google, mail, k1)
+for selector in default google mail k1 selector1 selector2 s1 s2 dkim; do
+  RESULT=$(dig TXT $selector._domainkey.$TARGET +short 2&gt;/dev/null)
+  [ -n &quot;$RESULT&quot; ] &amp;&amp; echo &quot;DKIM selector found: $selector → $RESULT&quot;
+done
+
+# --- Spoofability evaluation (heuristic only; PROOF is the swaks test below) ---
+SPF=$(dig +short TXT &quot;$TARGET&quot; | tr -d &#x27;&quot;&#x27; | grep -i &quot;v=spf1&quot;)
+DMARC=$(dig +short TXT &quot;_dmarc.$TARGET&quot; | tr -d &#x27;&quot;&#x27; | grep -i &quot;v=DMARC1&quot;)
+# Bulk alternative: dnsx -silent -l targets.txt -txt -resp-only | grep -iE &quot;v=spf1|v=DMARC1&quot;
+
+# SPF &quot;+all&quot; / &quot;all&quot; with no qualifier = pass-everything = spoofable from any IP
+echo &quot;$SPF&quot; | grep -Eq &#x27;[+ ]all($|[^-~?])&#x27; &amp;&amp; echo &quot;[CRITICAL] SPF passes all senders (+all)&quot;
+echo &quot;$SPF&quot; | grep -q &quot;~all&quot; &amp;&amp; echo &quot;[INFO] SPF softfail (~all) — may still deliver to inbox&quot;
+[ -z &quot;$SPF&quot; ] &amp;&amp; echo &quot;[INFO] No SPF record&quot;
+
+# Correct DMARC-absence check: test the variable for emptiness, do NOT pipe dig|wc -c
+if [ -z &quot;$DMARC&quot; ]; then
+  echo &quot;[INFO] No DMARC record (no published policy)&quot;
+else
+  POLICY=$(echo &quot;$DMARC&quot; | grep -oiE &#x27;p=[a-z]+&#x27; | head -1)
+  echo &quot;[INFO] DMARC present: $POLICY&quot;
+  echo &quot;$POLICY&quot; | grep -qi &quot;p=none&quot; &amp;&amp; echo &quot;  -&gt; p=none: monitors only, does NOT block spoofed mail&quot;
+  echo &quot;$POLICY&quot; | grep -qiE &quot;p=(quarantine|reject)&quot; &amp;&amp; echo &quot;  -&gt; enforcing policy: spoofing likely blocked at receiver&quot;
+fi</code></pre><p><strong>Why the original <code>dig ... | wc -c | grep &#x27;^1$&#x27;</code> check was broken:</strong> empty <code>dig +short  # Bulk: dnsx -silent -l file -a -resp-only</code> output is a zero-length string; piped through <code>wc -c</code> it usually yields <code>0</code>, and the surrounding newline handling is shell-dependent, so the <code>^1$</code> match misfires both ways. Always capture into a variable and test <code>[ -z &quot;$VAR&quot; ]</code>.</p><h5>Spoofability is a RECEIVER decision, not a record-reading exercise</h5><p>Do not report &quot;missing DMARC = email spoofing&quot; from <code>dig</code> output alone. DMARC <code>p=none</code> (or absent) means the <strong>sending domain published no enforcement</strong> — but the <strong>receiving</strong> mail provider (Gmail, M365, the program&#x27;s own MX) may still junk or reject your spoof based on SPF, its own heuristics, or ARC. The only proof that survives triage is a <strong>message you delivered to a real inbox</strong>.</p><pre><code class="language-bash"># PROOF: send a spoofed mail and confirm INBOX delivery (use a tester account you own)
+# Use an account on the receiver the program actually uses (check their MX: dig MX $TARGET)
+swaks --to your-tester@gmail.com \
+      --from &quot;CEO &lt;ceo@$TARGET&gt;&quot; \
+      --header &quot;Subject: [TEST] DMARC spoof PoC for $TARGET&quot; \
+      --body &quot;Authorized bug-bounty test. Spoofed from-domain: $TARGET&quot; \
+      --server &quot;an-smtp-relay-you-control-or-localhost&quot;</code></pre><p><strong>Confirmation gate — a spoof PoC is only valid if you can show:</strong></p><ol><li>The message landed in <strong>Inbox</strong> (not Spam/Junk), screenshot the folder.</li><li>The raw headers: <code>Authentication-Results:</code> showing <code>dmarc=none|fail</code> AND the mail was still <strong>delivered</strong> (not bounced). A bounce or a Spam-folder landing is NOT a finding — note it and move on.</li><li>The visible <code>From:</code> shows <code>@$TARGET</code> to the recipient (header-from spoof, the one that matters for phishing), not just an <code>envelope-from</code> trick.</li></ol><p>Severity is <strong>Medium at best</strong>, and only if delivered-to-inbox. Many programs mark email-auth findings OOS outright — check scope first.</p><hr><h4>Phase 5 — Security Headers Audit</h4><pre><code class="language-bash"># Check all security headers
+HEADERS=$(curl --max-time 30 --connect-timeout 10 -sI &quot;https://$TARGET/&quot;)
+
+# Check each critical header
+for HEADER in &quot;Strict-Transport-Security&quot; &quot;Content-Security-Policy&quot; &quot;X-Frame-Options&quot; \
+              &quot;X-Content-Type-Options&quot; &quot;Referrer-Policy&quot; &quot;Permissions-Policy&quot;; do
+  RESULT=$(echo &quot;$HEADERS&quot; | grep -i &quot;$HEADER&quot;)
+  if [ -z &quot;$RESULT&quot; ]; then
+    echo &quot;[MISSING] $HEADER&quot;
+  else
+    echo &quot;[OK] $HEADER: $RESULT&quot;
+  fi
+done
+
+# Automated security headers check
+curl --max-time 30 --connect-timeout 10 -s &quot;https://securityheaders.com/?q=https://$TARGET&amp;followRedirects=on&quot; | \
+  grep -Po &quot;grade-\K[A-F+]&quot; | head -3</code></pre><hr><h4>Phase 6 — Certificate Transparency (Subdomain Discovery)</h4><pre><code class="language-bash"># crt.sh — certificate transparency logs
+curl --max-time 30 --connect-timeout 10 -s &quot;https://crt.sh/?q=%25.$TARGET&amp;output=json&quot; | \
+  python3 -m json.tool 2&gt;/dev/null | grep &quot;name_value&quot; | \
+  grep -Po &#x27;&quot;name_value&quot;: &quot;\K[^&quot;]+&#x27; | \
+  sed &#x27;s/\*\.//g&#x27; | sort -u &gt; recon/$TARGET/ct-subdomains.txt
+
+echo &quot;[+] CT subdomains found: $(wc -l &lt; recon/$TARGET/ct-subdomains.txt)&quot;
+
+# Compare with existing subdomain list
+comm -23 &lt;(sort recon/$TARGET/ct-subdomains.txt) \
+         &lt;(sort recon/$TARGET/subdomains.txt 2&gt;/dev/null) | head -20
+# New entries = recently issued certs = new services to investigate</code></pre><hr><h4>Phase 6.5 — Dangling Records → Subdomain Takeover (the finding that actually pays)</h4><p>This is the highest-impact item in the whole skill. A CNAME/A record pointing at a deprovisioned third-party resource (S3 bucket, Azure CDN/App Service, GitHub Pages, Heroku, Fastly, etc.) lets you claim that resource and serve content from <code>*.target.com</code>. Full depth lives in <code>hunt-subdomain</code>; here is the TLS/DNS-recon entry point.</p><pre><code class="language-bash"># For each subdomain from CT logs, resolve the CNAME chain and check for a live origin
+while read sub; do
+  CNAME=$(dig +short CNAME &quot;$sub&quot; | head -1)
+  # Bulk: dnsx -silent -l file -cname -resp-only
+  [ -z &quot;$CNAME&quot; ] &amp;&amp; continue
+  CODE=$(curl -s -o /dev/null -w &quot;%{http_code}&quot; --max-time 8 --connect-timeout 8 &quot;https://$sub/&quot; 2&gt;/dev/null)
+  echo &quot;$sub -&gt; $CNAME  [http $CODE]&quot;
+done &lt; recon/$TARGET/ct-subdomains.txt | tee recon/$TARGET/cname-map.txt
+
+# Flag CNAMEs that point at known takeoverable providers, then confirm the
+# fingerprint string in the body (e.g. &quot;NoSuchBucket&quot;, &quot;There isn&#x27;t a GitHub Pages site here&quot;,
+# &quot;Fastly error: unknown domain&quot;, &quot;The specified bucket does not exist&quot;, Azure &quot;Web App - Unavailable&quot;).</code></pre><p><strong>Validation gate — a takeover claim requires you to actually claim it:</strong></p><ol><li>Confirm the dangling target is <strong>unregistered/claimable</strong> (the S3 bucket name is free, the Heroku app does not exist, etc.) — the provider error fingerprint alone is necessary but NOT sufficient.</li><li><strong>Register the resource yourself</strong> and serve a unique canary file, e.g. <code>https://$sub/&lt;random&gt;.txt</code> returning a string only you know. Screenshot it served over the victim subdomain with valid TLS.</li><li>Tear it down immediately after PoC; never leave attacker-controlled content live on the target&#x27;s domain.</li></ol><p>Impact: cookie scope theft (cookies set for <code>.target.com</code>), OAuth <code>redirect_uri</code>/CORS-trust abuse, phishing on a trusted origin. Typically <strong>High</strong> (Critical if it sits at an OAuth/SSO redirect or shares session cookies).</p><hr><h4>Phase 7 — CAA Records (recon signal only — NOT a reportable finding)</h4><pre><code class="language-bash"># CAA records DECLARE which CAs the domain owner permits to issue certs.
+dig CAA $TARGET +short
+dig CAA &quot;*.$TARGET&quot; +short</code></pre><p><strong>Do NOT report &quot;missing CAA&quot; as a vulnerability.</strong> This is the most common false positive in this class. Correct framing:</p><ul><li>A <strong>missing CAA record does not let any attacker obtain a certificate.</strong> It only means the owner has not <em>opted into</em> restricting which CAs may issue. With or without CAA, an attacker still needs to pass Domain Control Validation (HTTP-01 / DNS-01 / email) — which requires already controlling the domain, DNS, or web root.</li><li>The &quot;fraudulent issuance&quot; scenario requires <strong>CA compromise or social-engineering a CA</strong> into mis-issuing. That is out of scope for essentially every bug-bounty program and is not something you can demonstrate. CAA enforcement is a CA-side control, not an attacker-facing surface.</li><li>CAA is <strong>Info-tier hardening at most</strong>, and routinely closed as Won&#x27;t-Fix / OOS. Mention it in a recon notes appendix if at all; never file it standalone.</li></ul><p><strong>Where CAA recon IS useful (no finding, just intel):</strong> the <code>issue</code>/<code>issuewild</code> values tell you which CA the org uses (e.g. <code>letsencrypt.org</code>, <code>digicert.com</code>, <code>amazon.com</code>). That hints at automation (ACME) and at where a <em>real</em> takeover (Phase 6.5 dangling records) could let you mint a valid cert via DCV because you&#x27;d control the host.</p><hr><h4>Phase 8 — mTLS Bypass Attempts</h4><pre><code class="language-bash"># Check if endpoint requires client certificate
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://$TARGET/internal/&quot; 2&gt;&amp;1 | grep -i &quot;ssl\|certificate\|403\|401&quot;
+
+# Try without client cert (should fail)
+curl --max-time 30 --connect-timeout 10 -sk --cert &quot;&quot; &quot;https://$TARGET/internal/api&quot; | head -5
+
+# Try common bypass paths (some apps skip mTLS on health checks)
+for path in /health /ping /status /metrics /api/health; do
+  STATUS=$(curl --max-time 30 --connect-timeout 10 -sk -o /dev/null -w &quot;%{http_code}&quot; &quot;https://$TARGET$path&quot;)
+  echo &quot;$path: $STATUS&quot;
+done
+
+# Header-injection bypass — nginx/HAProxy/Envoy commonly terminate mTLS at the edge and
+# forward the verdict as a request header the backend trusts. If the edge does NOT strip
+# client-supplied copies of that header, you spoof a verified client. Try the real header
+# names used by each proxy:
+for combo in \
+  &quot;X-SSL-Client-Verify: SUCCESS|X-SSL-Client-S-DN: CN=admin&quot; \
+  &quot;ssl-client-verify: SUCCESS|ssl-client-subject-dn: CN=admin&quot; \
+  &quot;X-Client-Verify: SUCCESS|X-Client-DN: CN=admin,O=target&quot; \
+  &quot;X-Forwarded-Client-Cert: By=spiffe://x;Hash=0;Subject=\&quot;CN=admin\&quot;&quot;; do
+  H1=&quot;${combo%%|*}&quot;; H2=&quot;${combo##*|}&quot;
+  echo &quot;== $H1 / $H2 ==&quot;
+  curl --max-time 30 --connect-timeout 10 -sk &quot;https://$TARGET/internal/api&quot; -H &quot;$H1&quot; -H &quot;$H2&quot; -o /dev/null -w &quot;%{http_code}\n&quot;
+done</code></pre><p><strong>mTLS-bypass validation — this is a real auth bypass, so prove access, not just a status code:</strong></p><ul><li>A <code>200</code> could be a generic page. Confirm you reached <strong>authenticated-only functionality</strong>: show data/an action that is impossible without the client cert (e.g. an admin-only object, an internal-only response body).</li><li>Distinguish <em>server policy</em> from <em>server state</em>: a <code>403</code> flipping to <code>200</code> with the spoofed header is meaningful; a <code>200</code> for both with and without the header means the path was never protected (no finding).</li><li>For the bypass-path angle (<code>/health</code>, <code>/metrics</code>): only a finding if that endpoint exposes <strong>sensitive data</strong> (internal IPs, build secrets, Prometheus metrics revealing internal topology) — an empty <code>200 OK</code> health probe is not.</li><li>Capture the request/response pair in Burp Repeater so the spoofed header → privileged response is unambiguous.</li></ul><hr><h4>Chain Table</h4><p>Severities below are calibrated to what triage actually accepts. They are deliberately conservative; do not inflate them in a report.</p><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">TLS/DNS finding</th><th scope="col" style="text-align:left">Realistic standalone severity</th><th scope="col" style="text-align:left">Notes / what raises it</th></tr></thead><tbody><tr><td style="text-align:left">Dangling-CNAME subdomain takeover (claimed + canary served)</td><td style="text-align:left"><strong>High</strong></td><td style="text-align:left">Critical if at OAuth <code>redirect_uri</code>/SSO or sharing <code>.target.com</code> session cookies</td></tr><tr><td style="text-align:left">mTLS / client-cert bypass reaching authed functionality</td><td style="text-align:left"><strong>High</strong></td><td style="text-align:left">Must show privileged data/action, not just a 200</td></tr><tr><td style="text-align:left">AXFR returning internal hosts/IPs</td><td style="text-align:left"><strong>Medium</strong></td><td style="text-align:left">Recon value; pairs with internal-service findings</td></tr><tr><td style="text-align:left">Spoofable DMARC, <strong>delivered to a real inbox</strong> (PoC headers)</td><td style="text-align:left"><strong>Medium</strong></td><td style="text-align:left">Often OOS — check scope; Inbox (not Spam) + delivered required. <em>Reading <code>p=none</code> from <code>dig</code> alone = Info, do not file</em></td></tr><tr><td style="text-align:left">Heartbleed / live memory leak with captured secrets</td><td style="text-align:left"><strong>High–Critical</strong></td><td style="text-align:left">Only with an actual dump containing keys/cookies</td></tr><tr><td style="text-align:left">Missing HSTS on auth subdomain</td><td style="text-align:left"><strong>Low / Info</strong></td><td style="text-align:left">NOT High — exploitation needs an active MitM position you cannot demonstrate remotely; report only with a working downgrade-capture PoC</td></tr><tr><td style="text-align:left">Weak cipher <em>support</em> (RC4/3DES/SWEET32) with no decrypt PoC</td><td style="text-align:left"><strong>Info / Low</strong></td><td style="text-align:left">Hardening only; frequently OOS</td></tr><tr><td style="text-align:left">Missing CAA</td><td style="text-align:left"><strong>Info (do not file)</strong></td><td style="text-align:left">Absence does not enable issuance; not attacker-demonstrable</td></tr></tbody></table></div><hr><h4>Tools</h4><pre><code class="language-bash"># testssl.sh — comprehensive TLS audit
+brew install testssl
+testssl.sh $TARGET
+
+# sslyze — Python TLS scanner
+pip3 install sslyze
+
+# MXToolbox for email security
+curl --max-time 30 --connect-timeout 10 -s &quot;https://mxtoolbox.com/api/v1/Lookup/spf?argument=$TARGET&quot; 2&gt;/dev/null
+
+# dmarc-inspector
+curl --max-time 30 --connect-timeout 10 -s &quot;https://dmarcian.com/dmarc-inspector/?domain=$TARGET&quot; 2&gt;/dev/null</code></pre><hr><h4>Pitfalls</h4><ul><li><strong>TLS version without exploit</strong> — TLS 1.0/1.1 support is a configuration finding, not a vulnerability (unless paired with a specific downgrade attack).</li><li><strong>Weak cipher without exploit</strong> — RC4, 3DES, etc. are weak but exploitation requires active MITM. Document the attack scenario.</li><li><strong>Self-signed certificate</strong> — self-signed certs are common on internal services. On public services, this is a phishing risk (Low-Medium).</li><li><strong>Certificate transparency log monitoring</strong> — finding subdomains via CT logs is recon, not a vulnerability. The finding is what those subdomains expose.</li><li><strong>Heartbleed/POODLE test</strong> — these legacy TLS vulnerabilities are extremely rare in 2024+. Test but don&#x27;t spend excessive time.</li></ul><hr><h4>Verification</h4><p>Each finding ships only with the proof listed — never the <code>dig</code>/header output alone.</p><ul><li><strong>Subdomain takeover:</strong> you registered the dangling resource and served a unique canary over <code>https://sub.target.com/</code> with valid TLS. Screenshot + canary string. (Tear down after.)</li><li><strong>mTLS bypass:</strong> spoofed client-verify header returns <em>privileged</em> data/action that the cert-required path otherwise denies. Burp request/response pair.</li><li><strong>AXFR:</strong> zone transfer returns internal hostnames/IPs from an authoritative NS. Full transcript.</li><li><strong>DMARC spoof:</strong> swaks-sent mail with <code>From: @target.com</code> <strong>delivered to a real Inbox</strong> (not Spam), raw <code>Authentication-Results</code> headers attached. A bounce or Spam landing = no finding.</li><li><strong>HSTS missing:</strong> only reportable with a working downgrade PoC capturing a victim cookie over plaintext — otherwise it is best-practice noise.</li></ul><p><strong>Severity (conservative — matches the Chain Table):</strong></p><ul><li>Subdomain takeover (claimed): High (Critical at OAuth/SSO redirect or shared session cookie)</li><li>mTLS bypass to authed functionality: High</li><li>AXFR returning internal hosts: Medium</li><li>DMARC spoof delivered-to-inbox: Medium (often OOS — verify scope)</li><li>HSTS missing on auth (with downgrade PoC): Low–Medium; without PoC: Info</li><li>Weak cipher support without decrypt PoC: Info–Low</li><li>Missing security headers / missing CAA only: Info (usually do not file)</li></ul><p><strong>Pre-submission scope gate:</strong> before filing ANY item here, confirm the program does not list it as out of scope (email-auth, missing-headers, weak-TLS-without-exploit, and CAA are commonly OOS). Quote the in-scope line in your report.</p><hr></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/hunt-tls-network">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>hunt-tls-network</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 13a2b822ad5abd44a63e45cb115819b6def145a9f07cdf65c81ab089826b519c</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

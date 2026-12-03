@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Screenshot all live hosts for rapid visual triage and technology fingerprinting.">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>Visual Recon · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>Visual Recon</h1>
+<p class="lede">Screenshot all live hosts for rapid visual triage and technology fingerprinting.</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-visual-recon-899f2f9e71/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-visual-recon-899f2f9e71-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/visual-recon/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/visual-recon/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Automatically screenshot every live host to triage hundreds of subdomains visually instead of manually opening each one. Combined with technology fingerprinting, this reveals technology stacks, default CMS install pages, admin panels, and misconfigured services at a glance. Process 500+ hosts in minutes and identify high-value targets by visual inspection.</p><h4>When to Use</h4><ul><li>You have 100+ live subdomains and need to prioritize targets quickly.</li><li>Manual browsing is too slow for bulk reconnaissance.</li><li>Need to identify default install pages (WordPress setup, phpMyAdmin login, Jenkins dashboard).</li><li>Want to compare visual fingerprints across subdomains (shared infrastructure).</li><li>Target serves different content based on User-Agent or geolocation.</li></ul><h4>Prerequisites</h4><ul><li><code>terminal</code> gowitness, httpx, and curl.</li><li><code>gowitness</code> installed: <code>go install github.com/sensepost/gowitness@latest</code>.</li><li>A list of alive subdomains from <code>subdomain-enumeration</code>.</li></ul><h4>How to Run</h4><pre><code class="language-bash"># gowitness — fast, Go-based screenshot tool
+gowitness file -f alive_subs.txt \
+  -P ./screenshots/ \
+  --no-http \
+  --timeout 15 \
+  --resolution-x 1440 \
+  --resolution-y 900
+
+# With database for searchable results
+gowitness file -f alive_subs.txt -P ./screenshots/ --no-http \
+  --db gowitness.db --chrome-window-x 1440 --chrome-window-y 900
+
+# Query results
+gowitness report list --db gowitness.db</code></pre><h4>Quick Start</h4><pre><code class="language-bash">gowitness file -f alive_subs.txt -P ./screenshots/ --no-http</code></pre><h4>Procedure</h4><h5>Phase 1 — Mass Screenshot Capture</h5><pre><code class="language-bash"># gowitness — fast, Go-based screenshot tool
+gowitness file -f alive_subs.txt \
+  -P ./screenshots/ \
+  --no-http \
+  --timeout 15 \
+  --resolution-x 1440 \
+  --resolution-y 900
+
+# With database for searchable results
+gowitness file -f alive_subs.txt -P ./screenshots/ --no-http \
+  --db gowitness.db --chrome-window-x 1440 --chrome-window-y 900
+
+# Query results
+gowitness report list --db gowitness.db
+gowitness report generate --db gowitness.db
+
+# eyewitness — with HTML report generation
+python3 EyeWitness.py \
+  -f alive_subs.txt \
+  --web \
+  -d ./eyewitness_output/ \
+  --timeout 15 \
+  --no-prompt</code></pre><h5>Phase 2 — Headless Mode for JS-Rendered Sites</h5><pre><code class="language-bash"># Single-page applications need JS execution
+gowitness single -u https://[SPA_COMPANY] \
+  -P ./screenshots/ \
+  --chrome-window-x 1440 --chrome-window-y 900
+
+# Batch headless capture
+cat spa_urls.txt | while read url; do
+  gowitness single -u &quot;$url&quot; -P ./screenshots/
+done</code></pre><h5>Phase 3 — Visual Analysis Patterns</h5><p>Review screenshots for high-value patterns:</p><pre><code class="language-bash"># Extract all titles from screenshots for quick filtering
+gowitness report list --db gowitness.db \
+  | grep -iE &quot;login|admin|dashboard|setup|install|phpmyadmin|jenkins|grafana|api|dev|staging|test&quot;
+
+# Look for default error pages (identifies specific web servers)
+gowitness report list --db gowitness.db \
+  | grep -iE &quot;404|403|502|503|default|maintenance|under construction&quot;</code></pre><p><strong>What to look for:</strong></p><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Screenshot shows</th><th scope="col" style="text-align:left">Meaning</th></tr></thead><tbody><tr><td style="text-align:left">WordPress install page</td><td style="text-align:left">Fresh WordPress — test registration on /wp-admin/install.php</td></tr><tr><td style="text-align:left">phpMyAdmin login</td><td style="text-align:left">Database access panel — try default creds</td></tr><tr><td style="text-align:left">Jenkins login</td><td style="text-align:left">CI/CD server — check for unauthenticated access</td></tr><tr><td style="text-align:left">Grafana/Prometheus</td><td style="text-align:left">Monitoring dashboard — check for public data</td></tr><tr><td style="text-align:left">IIS default page</td><td style="text-align:left">Windows server — check for ASP.NET endpoints</td></tr><tr><td style="text-align:left">Apache default page</td><td style="text-align:left">Standard Linux server — check for server-status</td></tr><tr><td style="text-align:left">Error stack traces</td><td style="text-align:left">Debug mode enabled — extract server paths and versions</td></tr><tr><td style="text-align:left">Directory listing</td><td style="text-align:left">Readable file tree — check for config files</td></tr><tr><td style="text-align:left">Login form on custom port</td><td style="text-align:left">Internal admin panel — highest priority target</td></tr></tbody></table></div><h5>Phase 4 — Visual Diffing (Multi-Environment)</h5><pre><code class="language-bash"># Compare screenshots across subdomains to find shared infrastructure
+# Same visual = shared server = if one is vulnerable, all are
+
+ls screenshots/ | cut -d&#x27;-&#x27; -f1 | sort | uniq -c | sort -rn
+# High count of identical-looking sites = mass vulnerability potential</code></pre><h5>Phase 5 — Technology Fingerprinting from Screenshots</h5><pre><code class="language-bash"># whatweb — identifies CMS, frameworks, servers
+whatweb -i alive_subs.txt -a 3 -t 50 --log-brief=cms_results.txt
+
+# wappalyzer CLI — detailed tech stack
+wappalyzer https://target.com
+
+# httpx with tech detection built-in
+cat alive_subs.txt | httpx -silent -tech-detect -o tech_detected.txt
+
+# Extract unique technologies
+cat tech_detected.txt | awk -F&#x27;[&#x27; &#x27;{print $2}&#x27; | tr -d &#x27;]&#x27; | tr &#x27;,&#x27; &#x27;\n&#x27; \
+  | sort | uniq -c | sort -rn</code></pre><h5>Phase 6 — Screenshot-Based Triage Pipeline</h5><pre><code class="language-bash"># Full pipeline: subdomains → alive → screenshot → filter → prioritize
+cat all_subs.txt \
+  | httpx -silent -mc 200 -o alive_200.txt
+
+gowitness file -f alive_200.txt -P ./screenshots/ --no-http
+
+# Generate report for manual review
+gowitness report generate --db gowitness.db -o ./report/
+
+# Extract login/admin pages for priority testing
+gowitness report list --db gowitness.db \
+  | grep -iE &quot;login|admin|sign.?in|dashboard|panel|manage&quot; \
+  &gt; priority_targets.txt</code></pre><h4>Pitfalls</h4><ul><li><strong>Large screenshot batches can overwhelm disk.</strong> 500 screenshots at 1440x900 ≈ 300MB.</li><li><strong>JS-heavy SPAs may render as blank.</strong> Use headless mode with longer timeout.</li><li><strong>Redirect chains produce screenshots of the redirect target.</strong> This is correct — you want the final destination.</li><li><strong>CAPTCHA pages waste screenshots.</strong> Filter CAPTCHA hosts before screenshotting.</li><li><strong>Timeout on slow servers.</strong> <code>--timeout 15</code> is usually sufficient; increase for slow connections.</li></ul><h4>Verification</h4><ol><li>Screenshots exist for all hosts in <code>alive_subs.txt</code>.</li><li>Visual inspection confirms each screenshot shows meaningful content (not blank, not error).</li><li>Technology detection matches the visual fingerprint (WordPress favicon = WordPress CMS).</li><li>Priority targets (login panels, admin dashboards, dev environments) are identified and moved to next phase.</li></ol><hr><h4>Related Skills</h4><ul><li><strong><code>subdomain-enumeration</code></strong> — Generate the list of alive subdomains.</li><li><strong><code>source-leak-hunt</code></strong> — Deep dive into individual hosts found via screenshots.</li><li><strong><code>cms-detection</code></strong> — Automated CMS and framework detection on discovered hosts.</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/visual-recon">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>visual-recon</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 ee1f0ce86a2f8ad5296fb9b54ab994e188545cb050f85c63789ffae1b47f58b6</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Client-facing red-team deliverable format — codifies the Subject / Observations / Description / Impact / Recommendation / PoC structure used for external red-team engagements (not bug-bounty platform reports). Different">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>Prerequisite: pandoc installed (apt/dnf/brew install pandoc) · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>Prerequisite: pandoc installed (apt/dnf/brew install pandoc)</h1>
+<p class="lede">Client-facing red-team deliverable format — codifies the Subject / Observations / Description / Impact / Recommendation / PoC structure used for external red-team engagements (not bug-bounty platform reports). Different</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-redteam-report-template-41047c9b26/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-redteam-report-template-41047c9b26-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/redteam-report-template/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/redteam-report-template/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><h4>When to Use</h4><ul><li>The engagement is &quot;external red team for an enterprise client&quot; (not H1/Bugcrowd/Intigriti), when generating the final report, when the client has specified a custom report format.</li><li>When packaging findings into DOCX/PDF.</li></ul><h4>Prerequisites</h4><ul><li>Explicit authorization, target boundaries, and rate limits for the target.</li><li>Tooling: <code>curl</code>, <code>python3</code>.</li><li>A writable evidence directory: <code>export OUTPUT_DIR=&quot;${OUTPUT_DIR:-./output}&quot; &amp;&amp; mkdir -p &quot;$OUTPUT_DIR&quot;</code>.</li><li>For any state-changing step (writes, uploads, credential attempts), obtain explicit confirmation immediately before the command.</li></ul><h4>How to Run</h4><pre><code class="language-bash"># Prerequisite: pandoc installed (apt/dnf/brew install pandoc)
+
+# Convert (add --reference-doc=/path/to/reference.docx for a branded template)
+pandoc REPORT_FINAL.md \
+  -o REPORT_FINAL.docx \
+  --resource-path=engagement_log/poc \
+  --toc \
+  --toc-depth=2 \
+  --highlight-style=tango
+
+# Verify image count
+python3 - &lt;&lt;&#x27;PY&#x27;
+from docx import Document
+d = Document(&#x27;REPORT_FINAL.docx&#x27;)
+imgs = [r for r in d.part.rels.values() if &#x27;image&#x27; in r.target_ref]
+print(f&#x27;Embedded images: {len(imgs)}&#x27;)
+print(f&#x27;Paragraphs: {len(d.paragraphs)}&#x27;)
+print(f&#x27;Headings: {sum(1 for p in d.paragraphs if p.style.name.startswith(&quot;Heading&quot;))}&#x27;)
+PY</code></pre><h4>Procedure</h4><p>The phases below are the procedure. Keep each probe bounded (<code>--max-time</code>), record evidence beneath <code>OUTPUT_DIR</code>, and stop at the stop-conditions listed in Pitfalls.</p><h4>When to use</h4><p>Use this skill for <strong>client-deliverable</strong> reports:</p><ul><li>External red-team engagements with a signed SOW</li><li>Pentest reports going to a CISO / IT-Sec team (not a triager)</li><li>Findings that will be reviewed by both technical and non-technical stakeholders</li><li>Reports that need DOCX/PDF output (not just markdown / platform UI)</li></ul><p>Do NOT use for:</p><ul><li>Bug-bounty platform submissions (use <code>report-writing</code> / <code>bugcrowd-reporting</code> instead)</li><li>Quick proof-of-concept memos</li><li>Internal team writeups</li></ul><hr><h4>The 6-section format per finding</h4><p>This is the canonical structure each finding follows:</p><pre><code class="language-markdown">## Finding F##: &lt;descriptive title&gt;
+
+**Severity:** Critical / High / Medium / Low / Informational
+**Status:** Confirmed / Patched mid-engagement / Suspected (1 signal)
+**CVSS 3.1:** &lt;score&gt; (&lt;vector&gt;)
+**Affected Asset:** &lt;URL / IP / app name&gt;
+
+### 1. Subject
+&lt;One-line statement of the issue. Plain English, no jargon.&gt;
+
+### 2. Observations
+&lt;Bulleted list of what was observed during testing. Concrete facts only — no interpretation yet.&gt;
+- &lt;Observation 1&gt;
+- &lt;Observation 2&gt;
+- ...
+
+### 3. Description
+&lt;Technical explanation of the vulnerability. 2-4 paragraphs. Reader should understand WHY the observations indicate a vulnerability, what the underlying flaw is.&gt;
+
+### 4. Impact
+&lt;What an attacker could achieve. Concrete attacker outcomes, NOT generic CIA triad statements. Tie to the client&#x27;s business — money, data, reputation, regulatory exposure.&gt;
+
+### 5. Recommendation
+&lt;Specific, actionable remediation. Vendor patch, configuration change, code-level fix. Avoid &quot;implement security best practices&quot; — say what specifically.&gt;
+
+### 6. Proof of Concept (PoC)
+&lt;Steps to reproduce, numbered. Include the exact HTTP requests, payloads,tools used.&gt;
+
+**Step 1:** &lt;action&gt;
+```http
+&lt;full HTTP request or curl one-liner&gt;</code></pre><p><strong>Step 2:</strong> &lt;action&gt;</p><pre><code>&lt;response excerpt&gt;</code></pre><p><strong>Screenshot:</strong> ![F##<em>descriptive</em>name](screenshots/F##<em>descriptive</em>name.png)</p><pre><code>
+---
+
+## Severity &amp; status disciplines
+
+### Severity table (client-facing — different from CVSS-only)
+
+| Severity | Business definition | CVSS rough range |
+|---|---|---|
+| Critical | Direct revenue/data loss without prerequisites | 9.0-10.0 |
+| High | Full account/system takeover with limited prerequisites | 7.0-8.9 |
+| Medium | Significant data exposure or partial compromise | 4.0-6.9 |
+| Low | Information disclosure with limited exploitation path | 0.1-3.9 |
+| Informational | Hygiene finding, no immediate exploit | N/A |
+
+### Status field (red-team-specific)
+
+This is the field that distinguishes red-team deliverables from bug-bounty reports. Use one of:
+
+- **Confirmed** — reproduced multiple times, with full PoC
+- **Confirmed; patched mid-engagement** — was reproducible, client patched during the test window (still ship the finding — see `mid-engagement-ir-detection`)
+- **Confirmed; partially reproducible** — works but needs specific conditions
+- **Suspected (1 signal)** — single indicator, not confirmed (rare — usually drop)
+- **Out-of-band** — finding from passive recon, not actively tested
+
+---
+
+## Mistakes to avoid (from authorized-engagement)
+
+### 1. Don&#x27;t retract findings that stopped reproducing
+If a finding was confirmed and then stopped working, that is almost always a CLIENT PATCH, not a finding-was-false. The correct response is &quot;Confirmed; patched mid-engagement&quot; with timestamps showing when it broke. See `mid-engagement-ir-detection`.
+
+### 2. Don&#x27;t hedge in the Impact section
+Bad: &quot;An attacker could potentially be able to access user data, which may lead to...&quot;
+Good: &quot;An attacker reads any user&#x27;s profile data. Demonstrated on test user `victim@target.com` at 14:22 IST.&quot;
+
+### 3. Don&#x27;t generic-CIA the impact
+Bad: &quot;Loss of confidentiality and integrity of customer data&quot;
+Good: &quot;Read access to 247,000 customer records including PAN cards, addresses, GST numbers. India DPDPA Section 33 mandates 72-hour breach disclosure to DPB.&quot;
+
+### 4. Don&#x27;t list every recon finding as a finding
+Recon notes (subdomains found, ports open, technologies fingerprinted) belong in a separate **Recon / Attack Surface** appendix, not the findings list. A finding must have an attacker-attainable outcome.
+
+### 5. Don&#x27;t bury the PoC
+Each finding MUST have reproducible steps. The PoC section is what proves the finding to a skeptical reader. If you can&#x27;t write the PoC clearly, the finding probably isn&#x27;t ready to ship.
+
+---
+
+## Document-level structure
+</code></pre><ol><li>Executive Summary (1 page, non-technical)<ul><li>Engagement overview (dates, scope)</li><li>Risk posture summary (heat-map: &lt;X critical, Y high, Z medium...&gt;)</li><li>Top 3 strategic recommendations</li><li>Comparison to industry baseline (optional)</li></ul></li><li>Engagement Details<ul><li>Scope (in-scope, out-of-scope, exclusions)</li><li>Methodology (recon → exploit → reporting; or align with PTES / OSSTMM)</li><li>Tools used</li><li>Timeline (start / end / key milestones)</li><li>Team</li></ul></li><li>Risk Summary Table<br>| F# | Title | Severity | Status |<br>|----|-------|----------|--------|<br>| F01 | ... | Critical | Confirmed |<br>...</li><li>Findings (one per ## section, in severity order — Critical first)</li><li>Attack Surface / Recon Appendix<ul><li>Subdomains discovered</li><li>Open ports / services</li><li>Technology fingerprints</li><li>APKs found</li><li>Credentials in breach corpora (count + sample only — redact)</li><li>Identity-fabric map (IdP, MFA posture)</li></ul></li><li>Indicators of Compromise (IoCs)<ul><li>Source IPs used during testing (so SOC can correlate)</li><li>User-Agent strings</li><li>Test accounts created</li><li>Files uploaded (with cleanup status)</li></ul></li><li>Cleanup Statement<ul><li>Confirmation that all test artifacts (accounts, uploads, persistence) were removed</li><li>Outstanding cleanup items requiring client action</li></ul></li><li>Appendices (raw output, screenshots index, full target list)</li></ol><pre><code>
+---
+
+## DOCX generation pipeline (markdown → docx with embedded images)
+
+```bash
+# Prerequisite: pandoc installed (apt/dnf/brew install pandoc)
+
+# Convert (add --reference-doc=/path/to/reference.docx for a branded template)
+pandoc REPORT_FINAL.md \
+  -o REPORT_FINAL.docx \
+  --resource-path=engagement_log/poc \
+  --toc \
+  --toc-depth=2 \
+  --highlight-style=tango
+
+# Verify image count
+python3 - &lt;&lt;&#x27;PY&#x27;
+from docx import Document
+d = Document(&#x27;REPORT_FINAL.docx&#x27;)
+imgs = [r for r in d.part.rels.values() if &#x27;image&#x27; in r.target_ref]
+print(f&#x27;Embedded images: {len(imgs)}&#x27;)
+print(f&#x27;Paragraphs: {len(d.paragraphs)}&#x27;)
+print(f&#x27;Headings: {sum(1 for p in d.paragraphs if p.style.name.startswith(&quot;Heading&quot;))}&#x27;)
+PY</code></pre><h5>Image filename convention</h5><pre><code>screenshots/F&lt;NN&gt;_&lt;descriptive&gt;.png
+
+Examples:
+F01_locked_accounts.png
+F02a_saml_landing.png
+F02b_saml_ca_block_page.png
+F03_sqli_timing_chart.png
+F15_saml_metadata.png</code></pre><p>Variants get letter suffixes (F02a, F02b). Always zero-pad finding number.</p><hr><h4>Writing tone — for client deliverables</h4><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Section</th><th scope="col" style="text-align:left">Tone</th></tr></thead><tbody><tr><td style="text-align:left">Subject</td><td style="text-align:left">Plain English, jargon-free, 1 line</td></tr><tr><td style="text-align:left">Observations</td><td style="text-align:left">Bulleted facts, past tense (&quot;observed that...&quot;)</td></tr><tr><td style="text-align:left">Description</td><td style="text-align:left">Technical but accessible; assume CISO reader</td></tr><tr><td style="text-align:left">Impact</td><td style="text-align:left">Business-translated; tie to revenue/regulation</td></tr><tr><td style="text-align:left">Recommendation</td><td style="text-align:left">Imperative, specific, actionable</td></tr><tr><td style="text-align:left">PoC</td><td style="text-align:left">Operator-level technical; copy-pasteable</td></tr></tbody></table></div><p><strong>Always:</strong></p><ul><li>Use past tense for observations (&quot;The endpoint returned a 200 status code&quot;)</li><li>Use present tense for descriptions of the flaw (&quot;The application does not validate...&quot;)</li><li>Use imperative for recommendations (&quot;Apply patch ... by ...&quot;)</li><li>Number reproduction steps; never &quot;first... then... also...&quot;</li></ul><p><strong>Never:</strong></p><ul><li>&quot;Could potentially&quot; — prove it or drop it</li><li>&quot;It might be possible&quot; — same</li><li>&quot;We recommend implementing security best practices&quot; — say which one specifically</li><li>&quot;The application is vulnerable to...&quot; without saying what specifically</li></ul><hr><h4>Audience translation — same finding, different framing</h4><p>Example: hardcoded JWT in APK</p><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Section</th><th scope="col" style="text-align:left">Technical framing</th><th scope="col" style="text-align:left">CISO framing</th><th scope="col" style="text-align:left">Board framing</th></tr></thead><tbody><tr><td style="text-align:left">Impact</td><td style="text-align:left">&quot;JWT signing key extracted from APK enables forging admin tokens&quot;</td><td style="text-align:left">&quot;Anyone with the customer-facing mobile app can read any customer&#x27;s invoice&quot;</td><td style="text-align:left">&quot;A leaked secret in our mobile app lets attackers impersonate users&quot;</td></tr></tbody></table></div><p>The same finding&#x27;s Impact paragraph should cover both ends — start with the business outcome, then drop into technical detail.</p><hr><h4>Findings that are sometimes wrongly excluded</h4><p>Red-team deliverables should include — not just bug-bounty payable bugs:</p><ul><li><strong>Information disclosure that helps attack mapping</strong> (CodeIgniter debug toolbar leaking routes, version banners on appliances) — Medium</li><li><strong>User enumeration</strong> (Microsoft OneDrive 302 vs 404 differential) — Medium</li><li><strong>Pre-existing security state observations</strong> (247 accounts already locked by external attacker; weak password policies) — Informational with stakeholder relevance</li><li><strong>Defensive observations</strong> (SOC patched our SQLi within 30 min — evidence of working detection) — Informational/positive</li><li><strong>Sister-app pattern issues</strong> (same code template across 7 apps) — Medium (multiplied blast radius)</li></ul><p>Bug bounty would reject most of these. Red-team deliverables embrace them — the client paid for the assessment to know.</p><hr><h4>Mid-engagement events to document</h4><p>Beyond findings themselves, the deliverable should include:</p><ul><li>Detected SOC responses (timestamps when defenses kicked in)</li><li>Concurrent external attacker activity (if any was observed)</li><li>Findings the client patched during the engagement (with PoC pre-patch as evidence)</li><li>Tooling failures (e.g., MCP timeout, CAPTCHA not solvable) — these affect what was/wasn&#x27;t testable</li></ul><p>Each gives the client context about their real-world detection capability, which often matters more than the findings themselves.</p><hr><h4>Template library (where to put canned text)</h4><p>Maintain reusable boilerplate in a directory you control, e.g.:</p><pre><code>${REPORT_TEMPLATES_DIR:-./templates}/
+    executive_summary.md      # Reusable exec summary skeleton
+    methodology.md            # Standard methodology section
+    cleanup_statement.md      # Standard cleanup language
+    reference.docx            # Pandoc style template (fonts, headings, colors)
+    cover.docx                # Cover page template</code></pre><p>Don&#x27;t write these from scratch each engagement; clone and customize.</p><hr><h4>Quality checks before delivery</h4><p>Pre-delivery checklist:</p><ul><li><input type="checkbox" disabled> Every finding has all 6 sections populated (no &quot;TBD&quot;)</li><li><input type="checkbox" disabled> Every finding has at least one screenshot or HTTP-level evidence</li><li><input type="checkbox" disabled> Every PoC includes redactions for client PII (mask emails, phone numbers, IDs)</li><li><input type="checkbox" disabled> Every screenshot is referenced in the MD with a relative path that resolves</li><li><input type="checkbox" disabled> DOCX render check — image count matches MD reference count</li><li><input type="checkbox" disabled> Severity ordering: Critical findings first, then High, etc.</li><li><input type="checkbox" disabled> Executive summary is updated to match final findings (count, themes)</li><li><input type="checkbox" disabled> Cleanup statement explicitly says what was created and what was removed</li><li><input type="checkbox" disabled> IoC section enables the SOC to reconstruct what they saw</li><li><input type="checkbox" disabled> Spell-check (especially client company name, product names)</li><li><input type="checkbox" disabled> All command-line versions noted in methodology</li><li><input type="checkbox" disabled> Status field set correctly on every finding (especially patched-mid-engagement)</li></ul><hr><h4>Bridge to neighboring skills</h4><ul><li><code>report-writing</code> — bug-bounty platform reports (different format, different audience)</li><li><code>redteam-mindset</code> — informs what counts as a finding worth shipping</li><li><code>mid-engagement-ir-detection</code> — informs the &quot;patched mid-engagement&quot; status pattern</li><li><code>evidence-hygiene</code> — informs screenshot redaction discipline</li><li><code>m365-entra-attack</code>, <code>enterprise-vpn-attack</code>, etc. — each provides finding-templates specific to its attack surface</li></ul><hr><h4>Anti-patterns</h4><ul><li><strong>DO NOT</strong> write a 50-page report for 3 findings — pad-by-page erodes credibility</li><li><strong>DO NOT</strong> use the same severity for everything — calibrate</li><li><strong>DO NOT</strong> copy-paste OWASP top-10 boilerplate into Description sections</li><li><strong>DO NOT</strong> include findings without PoCs — they read as speculative</li><li><strong>DO NOT</strong> skip the Recommendation section&#x27;s specificity — &quot;patch and review&quot; doesn&#x27;t help</li><li><strong>DO NOT</strong> mix bug-bounty CVSS scoring with red-team severity unthinkingly — context differs (e.g., a Medium on a CVSS basis can be Critical for the client if it touches a regulated dataset)</li></ul><hr><h4>Real engagement metric (authorized-engagement)</h4><p>For calibration:</p><ul><li>14 findings shipped (2 Critical, 4 High, 5 Medium, 3 Low/Info)</li><li>18 screenshots embedded</li><li>52,737 bytes markdown / 2,262,484 bytes DOCX</li><li>414 paragraphs, 123 headings in DOCX</li><li>16 inline images (2 were inline in MD-only edge cases)</li><li>Time-to-deliverable: ~6 hours after engagement close for first draft</li></ul><p>These numbers are typical for a 1-week external red-team engagement on a mid-size enterprise. Scale down for short tests, up for full purple-team exercises.</p><hr><h4>Pitfalls</h4><ul><li><strong>Over-technical language</strong> — executives read the executive summary. Make the first paragraph impact-focused: &quot;An attacker can steal all customer PII by...&quot;</li><li><strong>Missing CVSS score</strong> — red-team reports without CVSS scores are dismissed by compliance teams. Always include CVSS 3.1 with vector string.</li><li><strong>No remediation timeline</strong> — findings without &quot;fix within X days&quot; are ignored. Map severity to SLA: Critical=48h, High=7d, Medium=30d, Low=90d.</li><li><strong>One finding per vulnerability instance</strong> — multiple instances of the same vuln class across different hosts should be one finding with scope noted.</li><li><strong>Redacted screenshots without unredacted availability</strong> — offer the unredacted version privately. Triagers need it for verification.</li><li><strong>No CVE cross-references</strong> — if the finding matches a CVE, cite it. It adds credibility and helps the client understand the risk.</li></ul><hr><h4>Verification</h4><ul><li>Every finding follows Subject / Observations / Description / Impact / Recommendation / PoC and the PoC reproduces in under five minutes.</li><li>The CVSS score matches the demonstrated impact and the DOCX embeds every referenced image.</li><li>The rendered document and source markdown are stored beneath <code>${OUTPUT_DIR:-./output}</code>.</li></ul><hr><h4>Related Skills &amp; Chains</h4><ul><li><strong><code>triage-validation</code></strong> — This template ingests findings that have ALREADY passed the 7-Question Gate. Engagement flow: every finding through <code>triage-validation</code> first → only validated findings → <code>redteam-report-template</code> packaging. Skipping triage produces a deliverable padded with informational noise that erodes client trust.</li><li><strong><code>evidence-hygiene</code></strong> — The DOCX with 16 embedded screenshots only works if evidence was captured systematically throughout the engagement. Engagement flow: <code>evidence-hygiene</code> discipline at session start → timestamped, organized screenshot folder → <code>redteam-report-template</code> consumes that folder to populate Evidence blocks.</li><li><strong><code>redteam-mindset</code></strong> — The Subject / Observations / Description / Impact / Recommendation / PoC structure assumes the operator already thinks like a red-teamer (impact-first, blast-radius framing). Engagement flow: <code>redteam-mindset</code> loaded at engagement start → findings collected with red-team framing baked in → <code>redteam-report-template</code> produces deliverable without rewriting every Impact section.</li><li><strong><code>mid-engagement-ir-detection</code></strong> — Defensive-action findings (SOC patches mid-test, new IPS rules deployed, account lockouts triggered by external attacker) are first-class findings in red-team deliverables. Engagement flow: <code>mid-engagement-ir-detection</code> captures behavior-change events → each becomes its own Subject in the deliverable, framed as &quot;client capability observation&quot; not as &quot;bug we missed.&quot;</li><li><strong><code>report-writing</code></strong> + <strong><code>bugcrowd-reporting</code></strong> — Bug-bounty platform reports use DIFFERENT structure (one finding per submission, platform-specific severity scoring, OOS-clause counters). Engagement flow: if engagement mode is <code>bug-bounty</code> per project memory → use <code>report-writing</code> / <code>bugcrowd-reporting</code> instead. This template is ONLY for external red-team / enterprise client deliverables.</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/redteam-report-template">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>redteam-report-template</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 9db7ac0ff8f0b32c073130c9d75a90091126cfd53563fb31c760a446d2e80ba2</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

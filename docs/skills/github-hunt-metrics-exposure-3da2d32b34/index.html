@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Hunt public /metrics, /health, and actuator endpoints leaking AI usage, DB pools, and operational intelligence.">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>Common observability paths · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>Common observability paths</h1>
+<p class="lede">Hunt public /metrics, /health, and actuator endpoints leaking AI usage, DB pools, and operational intelligence.</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-hunt-metrics-exposure-3da2d32b34/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-hunt-metrics-exposure-3da2d32b34-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/hunt-metrics-exposure/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/hunt-metrics-exposure/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><h4>When to Use</h4><p>The target uses modern observability tooling (Go, .NET, Java, Node.js). These frameworks often expose <code>/metrics</code>, <code>/health</code>, and <code>/status</code> endpoints that are forgotten behind auth. Unlike application data leaks, metrics leaks reveal the ENTIRE operational profile: which AI models are used, how many users are active, database connection exhaustion, and third-party service dependencies.</p><hr><h4>Prerequisites</h4><ul><li>Explicit authorization, target boundaries, and rate limits for the target.</li><li>Tooling: <code>curl</code>, <code>python3</code>.</li><li>A writable evidence directory: <code>export OUTPUT_DIR=&quot;${OUTPUT_DIR:-./output}&quot; &amp;&amp; mkdir -p &quot;$OUTPUT_DIR&quot;</code>.</li><li>For any state-changing step (writes, uploads, credential attempts), obtain explicit confirmation immediately before the command.</li></ul><h4>How to Run</h4><pre><code class="language-bash">TARGET=&quot;https://target.com&quot;
+
+# Common observability paths
+for ep in metrics health status ready live readyz healthz \
+  actuator/health actuator/metrics actuator/prometheus \
+  Telescope telescope horizon debug; do
+  code=$(curl --max-time 30 --connect-timeout 10 -sk -o /tmp/metrics_${ep}.txt -w &quot;%{http_code}&quot; \
+    &quot;${TARGET}/${ep}&quot; 2&gt;/dev/null)
+  if [ &quot;$code&quot; = &quot;200&quot; ]; then
+    size=$(wc -c &lt; /tmp/metrics_${ep}.txt)
+    echo &quot;  /${ep}: HTTP 200 (${size} bytes)&quot;
+  fi
+done</code></pre><h4>Procedure</h4><p>The phases below are the procedure. Keep each probe bounded (<code>--max-time</code>), record evidence beneath <code>OUTPUT_DIR</code>, and stop at the stop-conditions listed in Pitfalls.</p><h4>Phase 1 — Discover Metrics Endpoints</h4><pre><code class="language-bash">TARGET=&quot;https://target.com&quot;
+
+# Common observability paths
+for ep in metrics health status ready live readyz healthz \
+  actuator/health actuator/metrics actuator/prometheus \
+  Telescope telescope horizon debug; do
+  code=$(curl --max-time 30 --connect-timeout 10 -sk -o /tmp/metrics_${ep}.txt -w &quot;%{http_code}&quot; \
+    &quot;${TARGET}/${ep}&quot; 2&gt;/dev/null)
+  if [ &quot;$code&quot; = &quot;200&quot; ]; then
+    size=$(wc -c &lt; /tmp/metrics_${ep}.txt)
+    echo &quot;  /${ep}: HTTP 200 (${size} bytes)&quot;
+  fi
+done</code></pre><hr><h4>Phase 2 — Analyze Prometheus Metrics</h4><pre><code class="language-bash"># Count unique metric families (each reveals a subsystem)
+grep -c &#x27;^# HELP&#x27; /tmp/metrics_metrics.txt
+
+# Extract AI/ML model usage
+grep -i &#x27;ai_\|model\|llm\|openai\|gemini\|copilot&#x27; /tmp/metrics_metrics.txt
+
+# Extract database pool states
+grep -i &#x27;db_pool\|database\|connection&#x27; /tmp/metrics_metrics.txt
+
+# Extract third-party dependencies
+grep -i &#x27;stripe\|openai\|sendgrid\|twilio\|email&#x27; /tmp/metrics_metrics.txt
+
+# Extract request volumes (user activity)
+grep -i &#x27;http_request\|api_request\|grpc_request&#x27; /tmp/metrics_metrics.txt
+
+# Extract circuit breaker states (service health)
+grep -i &#x27;circuit_breaker&#x27; /tmp/metrics_metrics.txt</code></pre><hr><h4>Phase 3 — Analyze Health/Status Endpoints</h4><pre><code class="language-bash"># Spring Boot Actuator
+curl --max-time 30 --connect-timeout 10 -sk &quot;${TARGET}/actuator/health&quot; | python3 -m json.tool
+curl --max-time 30 --connect-timeout 10 -sk &quot;${TARGET}/actuator/metrics&quot; | python3 -m json.tool
+curl --max-time 30 --connect-timeout 10 -sk &quot;${TARGET}/actuator/env&quot; | python3 -m json.tool  # May leak env vars
+
+# Custom health endpoints
+curl --max-time 30 --connect-timeout 10 -sk &quot;${TARGET}/health&quot; | python3 -m json.tool
+curl --max-time 30 --connect-timeout 10 -sk &quot;${TARGET}/api/health&quot; | python3 -m json.tool
+
+# Laravel Telescope (if exposed)
+curl --max-time 30 --connect-timeout 10 -sk &quot;${TARGET}/telescope/requests&quot; | head -c 500</code></pre><hr><h4>What Metrics Reveal</h4><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Metric</th><th scope="col" style="text-align:left">Intelligence Gained</th></tr></thead><tbody><tr><td style="text-align:left"><code>ai_analyzer_output_total{model=&quot;gpt-5-mini&quot;}</code></td><td style="text-align:left">Which AI models are used, usage volume</td></tr><tr><td style="text-align:left"><code>db_pool_idle_connections{pool=&quot;api&quot;}</code></td><td style="text-align:left">Database pool sizing, connection exhaustion risk</td></tr><tr><td style="text-align:left"><code>circuit_breaker_state{client=&quot;stripe&quot;}</code></td><td style="text-align:left">Third-party dependencies and their health</td></tr><tr><td style="text-align:left"><code>clinical_copilot_sse_active</code></td><td style="text-align:left">Real-time user count for specific features</td></tr><tr><td style="text-align:left"><code>http_requests_total</code></td><td style="text-align:left">Request volume, peak hours, user activity</td></tr><tr><td style="text-align:left"><code>app_version</code> / <code>build_info</code></td><td style="text-align:left">Deployed version, build timestamps</td></tr></tbody></table></div><hr><h4>Pitfalls</h4><ul><li><strong>Prometheus /metrics without secrets</strong> — metrics endpoints exposing request counts are informational. Need labels containing PII, internal hostnames, or credentials.</li><li><strong>Spring Boot Actuator /actuator/metrics</strong> — metrics are intentionally exposed for monitoring. Only report if they leak sensitive data (usernames in labels, internal IPs).</li><li><strong>JMX without auth</strong> — JMX exposure without authentication is critical only if write operations (MBean invocation) are possible. Read-only JMX is informational.</li><li><strong>Health endpoint without sensitive data</strong> — <code>/health</code>, <code>/status</code>, <code>/ready</code> endpoints are designed to be public. Need leaked internal data.</li></ul><hr><h4>Verification</h4><ul><li><strong>Confirmed exposure</strong>: <code>/metrics</code> returns Prometheus text format (lines starting with <code># HELP</code> or <code># TYPE</code>)</li><li><strong>Actuator exposure</strong>: <code>/actuator/health</code> returns JSON with component statuses</li><li><strong>False positive</strong>: Endpoint returns <code>{&quot;status&quot;:&quot;ok&quot;}</code> only (minimal health check, not a metrics leak)</li><li><strong>Severity upgrade</strong>: <code>/actuator/env</code> or <code>/actuator/configprops</code> exposed → HIGH/CRITICAL only if the response contains unredacted secrets (Spring Boot 2.2+ redacts <code>password</code>/<code>secret</code>/<code>key</code> values by default — check the body before scoring)</li></ul><hr><h4>What Next</h4><ul><li>AI model usage metrics → pivot to <code>hunt-llm-ai</code> (prompt injection on discovered models)</li><li>DB pool metrics showing overload → DoS attack surface identified</li><li>Circuit breaker states for Stripe/email → infrastructure dependency map for chained attacks</li><li>Combine with <code>hunt-schema-enumeration</code> for full target profile</li></ul><hr></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/hunt-metrics-exposure">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>hunt-metrics-exposure</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 4e14e633cc514cd8341c0f89989cb6c6c04ef0def905617236c4e71436ad1bdc</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

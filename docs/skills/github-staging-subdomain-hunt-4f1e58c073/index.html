@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Hunt staging via crt.sh when production is WAF-hardened.">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>Staging &amp; Subdomain Hunt Skill · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>Staging &amp; Subdomain Hunt Skill</h1>
+<p class="lede">Hunt staging via crt.sh when production is WAF-hardened.</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-staging-subdomain-hunt-4f1e58c073/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-staging-subdomain-hunt-4f1e58c073-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/staging-subdomain-hunt/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/staging-subdomain-hunt/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Discover staging, development, and internal subdomains through certificate transparency (crt.sh), DNS brute force, and web probing. Exploit the staging security gap — staging environments consistently have weaker security than production (no WAF, debug enabled, install pages accessible). Proven on 7 US targets where staging subdomains exposed phpinfo, WordPress install pages, and internal APIs not visible on production.</p><h4>When to Use</h4><ul><li>Running <code>deep-invade</code> Phase 5 on a high-value target.</li><li>Production target is well-secured (WAF, no leaks) — pivot to staging.</li><li>Target has a large attack surface (e-commerce, SaaS, franchise model).</li><li>You need additional entry points when the main site is hardened.</li><li>After <code>subdomain-enumeration</code> produces a list of subdomains.</li></ul><h4>Prerequisites</h4><ul><li><code>terminal</code> with curl, httpx, jq.</li><li>Target domain (e.g., <code>example.com</code>).</li><li>For DNS brute force: wordlist at <code>./tools/subdomains.txt</code>.</li></ul><h4>How to Run</h4><pre><code class="language-bash">DOMAIN=&quot;example.com&quot;
+
+# crt.sh discovery
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://crt.sh/?q=%25.$DOMAIN&amp;output=json&quot; | jq -r &#x27;.[].name_value&#x27; | sed &#x27;s/\*\.//g&#x27; | sort -u &gt; subs.txt
+
+# Probe for live hosts
+httpx -silent -l subs.txt -threads 50 -status-code -tech-detect -o alive_subs.txt
+
+# Check for staging indicators
+grep -iE &#x27;staging|stage|dev|test|uat|beta&#x27; alive_subs.txt</code></pre><h4>Quick Reference</h4><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Indicator</th><th scope="col" style="text-align:left">What It Means</th><th scope="col" style="text-align:left">Action</th></tr></thead><tbody><tr><td style="text-align:left"><code>/wp-admin/install.php</code> returns 200</td><td style="text-align:left">Fresh WordPress — no site configured</td><td style="text-align:left">Install takeover</td></tr><tr><td style="text-align:left"><code>/wp-admin/upgrade.php</code> returns 200</td><td style="text-align:left">WP needs DB upgrade</td><td style="text-align:left">DB info disclosure</td></tr><tr><td style="text-align:left"><code>info.php</code> / <code>phpinfo.php</code> on staging</td><td style="text-align:left">Debug enabled</td><td style="text-align:left">PHPInfo analysis (see phpinfo-to-rce)</td></tr><tr><td style="text-align:left">Staging has no Cloudflare/WAF</td><td style="text-align:left">Direct origin access</td><td style="text-align:left">Run full deep-invade on origin IP</td></tr><tr><td style="text-align:left">CORS on staging but not production</td><td style="text-align:left">Staging has weaker CORS policy</td><td style="text-align:left">CORS attack from staging context</td></tr><tr><td style="text-align:left"><code>.env</code> on staging</td><td style="text-align:left">Dev credentials exposed</td><td style="text-align:left">Credential theft, pivot to production</td></tr></tbody></table></div><h4>Procedure</h4><h5>Step 1 — Certificate Transparency Enumeration</h5><pre><code class="language-bash">DOMAIN=&quot;$1&quot;
+OUTDIR=&quot;$OUTDIR/staging/$DOMAIN&quot;
+mkdir -p &quot;$OUTDIR&quot;
+
+echo &quot;[*] crt.sh enumeration for *.$DOMAIN&quot;
+
+# Primary crt.sh query
+curl -sk --max-time 30 --connect-timeout 10 &quot;https://crt.sh/?q=%25.$DOMAIN&amp;output=json&quot; 2&gt;/dev/null | \
+  jq -r &#x27;.[].name_value&#x27; 2&gt;/dev/null | sed &#x27;s/\*\.//g&#x27; | sed &#x27;s/^www\.//&#x27; | sort -u &gt; &quot;$OUTDIR/crtsh_subs.txt&quot;
+
+# Also try without wildcard prefix
+curl -sk --max-time 30 --connect-timeout 10 &quot;https://crt.sh/?q=$DOMAIN&amp;output=json&quot; 2&gt;/dev/null | \
+  jq -r &#x27;.[].name_value&#x27; 2&gt;/dev/null | sed &#x27;s/\*\.//g&#x27; | sed &#x27;s/^www\.//&#x27; | sort -u &gt;&gt; &quot;$OUTDIR/crtsh_subs.txt&quot;
+
+sort -u &quot;$OUTDIR/crtsh_subs.txt&quot; -o &quot;$OUTDIR/crtsh_subs.txt&quot;
+
+sub_count=$(wc -l &lt; &quot;$OUTDIR/crtsh_subs.txt&quot;)
+echo &quot;[+] crt.sh: $sub_count unique subdomains&quot;
+
+# Categorize by pattern
+echo &quot;&quot;
+echo &quot;[*] Staging/dev subdomains:&quot;
+grep -iE &#x27;staging|stage|dev\.|development|test|uat|beta|sandbox|demo|preview|qa&#x27; &quot;$OUTDIR/crtsh_subs.txt&quot;
+
+echo &quot;&quot;
+echo &quot;[*] Admin/internal subdomains:&quot;
+grep -iE &#x27;admin|portal|internal|dashboard|manage|cp\.|control|panel|cpanel|webmail|mail\.&#x27; &quot;$OUTDIR/crtsh_subs.txt&quot;
+
+echo &quot;&quot;
+echo &quot;[*] API subdomains:&quot;
+grep -iE &#x27;api|rest|graphql|ws\.|websocket&#x27; &quot;$OUTDIR/crtsh_subs.txt&quot;
+
+echo &quot;&quot;
+echo &quot;[*] Infrastructure subdomains:&quot;
+grep -iE &#x27;cdn|static|assets|media|img|images|files|download|origin|proxy&#x27; &quot;$OUTDIR/crtsh_subs.txt&quot;
+
+echo &quot;&quot;
+echo &quot;[*] Franchise/location subdomains:&quot;
+grep -iE &#x27;franchise|location|store|shop|branch|office&#x27; &quot;$OUTDIR/crtsh_subs.txt&quot;</code></pre><h5>Step 2 — Live Host Discovery</h5><pre><code class="language-bash">DOMAIN=&quot;$1&quot;
+OUTDIR=&quot;$OUTDIR/staging/$DOMAIN&quot;
+
+echo &quot;[*] Probing $(wc -l &lt; &quot;$OUTDIR/crtsh_subs.txt&quot;) subdomains...&quot;
+
+httpx -silent -l &quot;$OUTDIR/crtsh_subs.txt&quot; -threads 50 -status-code -tech-detect -title \
+  -o &quot;$OUTDIR/alive_subs.txt&quot;
+
+alive=$(wc -l &lt; &quot;$OUTDIR/alive_subs.txt&quot;)
+echo &quot;[+] $alive live hosts&quot;
+
+# Prioritize staging/dev
+echo &quot;&quot;
+echo &quot;[*] Staging/dev LIVE:&quot;
+grep -iE &#x27;staging|stage|dev\.|development|test|uat&#x27; &quot;$OUTDIR/alive_subs.txt&quot; | head -20</code></pre><h5>Step 3 — WordPress Install Page Check (Staging Takeover)</h5><p>Staging sites frequently have WordPress installed but not configured:</p><pre><code class="language-bash">DOMAIN=&quot;$1&quot;
+OUTDIR=&quot;$OUTDIR/staging/$DOMAIN&quot;
+
+echo &quot;[*] Checking for WordPress install pages on staging...&quot;
+
+for sub in $(grep -iE &#x27;staging|stage|dev&#x27; &quot;$OUTDIR/alive_subs.txt&quot; | awk &#x27;{print $1}&#x27; | head -10); do
+  echo &quot;--- $sub ---&quot;
+
+  # Check install.php (fresh WP, no config)
+  install_code=$(curl -sk -o /dev/null -w &quot;%{http_code}&quot; --max-time 10 --connect-timeout 10 &quot;$sub/wp-admin/install.php&quot;)
+  if [[ &quot;$install_code&quot; == &quot;200&quot; ]]; then
+    echo &quot;  [TAKEOVER] /wp-admin/install.php — fresh WP install, can configure site!&quot;
+    # Extract form fields
+    curl -sk --max-time 10 --connect-timeout 10 &quot;$sub/wp-admin/install.php&quot; | grep -Eo &#x27;name=&quot;[^&quot;]+&quot;&#x27; | sort -u
+  fi
+
+  # Check upgrade.php (needs DB upgrade)
+  upgrade_code=$(curl -sk -o /dev/null -w &quot;%{http_code}&quot; --max-time 10 --connect-timeout 10 &quot;$sub/wp-admin/upgrade.php&quot;)
+  if [[ &quot;$upgrade_code&quot; == &quot;200&quot; ]]; then
+    echo &quot;  [INFO] /wp-admin/upgrade.php — DB upgrade page accessible&quot;
+  fi
+
+  # Check setup-config.php (no wp-config)
+  config_code=$(curl -sk -o /dev/null -w &quot;%{http_code}&quot; --max-time 10 --connect-timeout 10 &quot;$sub/wp-admin/setup-config.php&quot;)
+  if [[ &quot;$config_code&quot; == &quot;200&quot; || &quot;$config_code&quot; == &quot;409&quot; ]]; then
+    echo &quot;  [INFO] /wp-admin/setup-config.php — wp-config missing or accessible&quot;
+  fi
+
+  # Check for exposed info.php
+  info_code=$(curl -sk -o /dev/null -w &quot;%{http_code}&quot; --max-time 5 --connect-timeout 5 &quot;$sub/info.php&quot;)
+  [[ &quot;$info_code&quot; == &quot;200&quot; ]] &amp;&amp; echo &quot;  [CRITICAL] /info.php exposed on staging!&quot;
+
+  # Check for .env on staging
+  env_code=$(curl -sk -o /dev/null -w &quot;%{http_code}&quot; --max-time 5 --connect-timeout 5 &quot;$sub/.env&quot;)
+  [[ &quot;$env_code&quot; == &quot;200&quot; ]] &amp;&amp; echo &quot;  [CRITICAL] /.env exposed on staging!&quot;
+done</code></pre><h5>Step 4 — Production vs Staging Security Gap Analysis</h5><pre><code class="language-bash">DOMAIN=&quot;$1&quot;
+PROD=&quot;https://$DOMAIN&quot;
+STAGING=$(grep -iE &#x27;staging|stage&#x27; &quot;$OUTDIR/staging/$DOMAIN/alive_subs.txt&quot; | head -1 | awk &#x27;{print $1}&#x27;)
+
+if [[ -n &quot;$STAGING&quot; ]]; then
+  echo &quot;[*] Comparing $PROD vs $STAGING&quot;
+
+  # Compare HTTP headers
+  echo &quot;=== Production Headers ===&quot;
+  curl --max-time 30 --connect-timeout 10 -skI &quot;$PROD&quot; 2&gt;/dev/null | head -20
+
+  echo &quot;&quot;
+  echo &quot;=== Staging Headers ===&quot;
+  curl --max-time 30 --connect-timeout 10 -skI &quot;$STAGING&quot; 2&gt;/dev/null | head -20
+
+  # Check for common staging weaknesses
+  echo &quot;&quot;
+  echo &quot;[*] Staging-specific checks:&quot;
+
+  # Directory listing
+  listing=$(curl -sk --max-time 5 --connect-timeout 5 &quot;$STAGING/wp-content/uploads/&quot; | grep -i &quot;Index of&quot;)
+  [[ -n &quot;$listing&quot; ]] &amp;&amp; echo &quot;  [WEAK] Directory listing enabled on uploads&quot;
+
+  # Debug mode
+  debug=$(curl -sk --max-time 5 --connect-timeout 5 &quot;$STAGING/&quot; | grep -i &quot;wp_debug\|debug mode\|error_reporting&quot;)
+  [[ -n &quot;$debug&quot; ]] &amp;&amp; echo &quot;  [WEAK] Debug output visible&quot;
+
+  # CORS on staging
+  cors=$(curl -skI --max-time 5 --connect-timeout 5 &quot;$STAGING/wp-json/wp/v2/users&quot; -H &quot;Origin: https://evil.com&quot; | grep -i &quot;access-control-allow-credentials: true&quot;)
+  [[ -n &quot;$cors&quot; ]] &amp;&amp; echo &quot;  [WEAK] CORS credential reflection on staging&quot;
+
+  # XMLRPC on staging
+  xmlrpc=$(curl -sk -o /dev/null -w &quot;%{http_code}&quot; --max-time 5 --connect-timeout 5 -X POST &quot;$STAGING/xmlrpc.php&quot; \
+    -d &#x27;&lt;?xml version=&quot;1.0&quot;?&gt;&lt;methodCall&gt;&lt;methodName&gt;demo.sayHello&lt;/methodName&gt;&lt;/methodCall&gt;&#x27;)
+  [[ &quot;$xmlrpc&quot; == &quot;200&quot; ]] &amp;&amp; echo &quot;  [WEAK] XMLRPC open on staging&quot;
+fi</code></pre><h5>Step 5 — Franchise/Multi-Location Subdomain Enumeration</h5><p>For franchise or multi-location businesses:</p><pre><code class="language-bash">DOMAIN=&quot;$1&quot;
+OUTDIR=&quot;$OUTDIR/staging/$DOMAIN&quot;
+
+echo &quot;[*] Franchise/location subdomains:&quot;
+
+# Extract location-based subdomains
+grep -iE &#x27;franchise|location|store|shop|branch|office|city|state&#x27; &quot;$OUTDIR/alive_subs.txt&quot; | while read -r line; do
+  sub=$(echo &quot;$line&quot; | awk &#x27;{print $1}&#x27;)
+  echo &quot;--- $sub ---&quot;
+
+  # Check if it&#x27;s a WordPress site
+  wp=$(curl -sk -o /dev/null -w &quot;%{http_code}&quot; --max-time 5 --connect-timeout 5 &quot;$sub/wp-login.php&quot;)
+  [[ &quot;$wp&quot; =~ ^(200|301|302)$ ]] &amp;&amp; echo &quot;  WordPress detected&quot;
+
+  # Check for WPSL (WP Store Locator) data
+  wpsl=$(curl --max-time 30 --connect-timeout 10 -sk &quot;$sub/wp-json/wpsl/v1/&quot; 2&gt;/dev/null | python3 -c &quot;import sys,json; d=json.load(sys.stdin); print(len(d) if isinstance(d,list) else &#x27;no&#x27;)&quot; 2&gt;/dev/null)
+  [[ &quot;$wpsl&quot; != &quot;no&quot; &amp;&amp; &quot;$wpsl&quot; != &quot;0&quot; ]] &amp;&amp; echo &quot;  WPSL: $wpsl locations&quot;
+
+  # Check for store-specific data
+  users=$(curl --max-time 30 --connect-timeout 10 -sk &quot;$sub/wp-json/wp/v2/users&quot; 2&gt;/dev/null | python3 -c &quot;import sys,json; d=json.load(sys.stdin); print(len(d) if isinstance(d,list) else 0)&quot; 2&gt;/dev/null)
+  [[ &quot;$users&quot; -gt 0 ]] &amp;&amp; echo &quot;  Users: $users&quot;
+done</code></pre><h4>Pitfalls</h4><ul><li><strong>crt.sh rate limiting.</strong> crt.sh may return empty JSON if rate-limited. Use 2-3s delays between queries or query the PostgreSQL dump directly at <code>crt.sh/?d=</code>.</li><li><strong>Wildcard certs hide subdomains.</strong> If <code>*.example.com</code> is the only cert, individual subdomains won&#x27;t appear in crt.sh. Use subfinder DNS brute force as fallback.</li><li><strong>Staging may require VPN.</strong> Some staging environments are IP-restricted.<br>Test only from source addresses approved by the engagement.</li><li><strong>WordPress install.php on production.</strong> Some poorly maintained production sites also have this accessible. It&#x27;s not always staging-specific. Check for &quot;Welcome to WordPress&quot; title text to confirm it&#x27;s a fresh install.</li><li><strong>CORS can differ between production and staging.</strong> Test the same bounded<br>endpoint matrix in both environments before claiming a security-control gap.</li></ul><h4>Verification</h4><ul><li>Every staging subdomain MUST be probed with httpx to confirm it&#x27;s live.</li><li>WordPress install.php MUST return HTTP 200 with &quot;WordPress&quot; + &quot;installation&quot; in body (not a redirect or SPA).</li><li>Staging weakness MUST be compared against production to confirm a security gap (e.g., production has WAF but staging doesn&#x27;t).</li><li>Internal subdomain leaks from crt.sh must be verified to be the target&#x27;s infrastructure (not unrelated domains in the same cert).</li><li>Discovered credentials or configuration values must be handled as sensitive<br>evidence. Test credentials only with explicit authorization and approved<br>identities; never assume staging credentials may be tried in production.</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/staging-subdomain-hunt">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>staging-subdomain-hunt</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 8c153c2d7d13dfd1ecd01a42f9329a75aae976e7110f300d5564a35c954a1a58</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Parameterized sector recon using sector database.">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>RECON-SECTOR — Parameterized Sector Reconnaissance · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>RECON-SECTOR — Parameterized Sector Reconnaissance</h1>
+<p class="lede">Parameterized sector recon using sector database.</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-recon-sector-30b7a34a45/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-recon-sector-30b7a34a45-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/recon-sector/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/recon-sector/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Unified sector-specific reconnaissance. Takes a sector name (e.g., <code>plumbing</code>, <code>dentists</code>, <code>hvac</code>), loads sector-specific platform and path data from <code>references/sectors.yaml</code>, and runs the standard recon probe suite: WordPress detection, CORS credential reflection, XMLRPC exposure, debug log mining, source leak checks, and directory listing detection.</p><p>Replaces 25 individual <code>recon-*</code> skills that were identical template copies with only sector name and platform names changed.</p><h4>When to Use</h4><ul><li>Starting recon on a target in a known SMB sector.</li><li>After <code>sector-recon-methodology</code> produces a target list and you need to probe.</li><li>When you want sector-aware path lists (financing pages, booking portals, etc.) tailored to the target&#x27;s industry.</li></ul><h4>Prerequisites</h4><ul><li><code>references/sectors.yaml</code> in the same directory as this SKILL.md.</li><li>Target domain list file (one domain per line).</li></ul><h4>How to Run</h4><pre><code class="language-bash">SECTOR=&quot;plumbing&quot;
+TARGETS_FILE=&quot;targets.txt&quot;
+python3 references/probe_sector.py &quot;$SECTOR&quot; &quot;$TARGETS_FILE&quot; output/</code></pre><h4>Quick Reference</h4><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Check</th><th scope="col" style="text-align:left">Paths</th><th scope="col" style="text-align:left">Severity if exposed</th></tr></thead><tbody><tr><td style="text-align:left">WP detection</td><td style="text-align:left"><code>/wp-login.php</code>, <code>/wp-content/</code></td><td style="text-align:left">Info</td></tr><tr><td style="text-align:left">REST API users</td><td style="text-align:left"><code>/wp-json/wp/v2/users</code></td><td style="text-align:left">Medium (user enum)</td></tr><tr><td style="text-align:left">CORS + REST API</td><td style="text-align:left"><code>/wp-json/wp/v2/users</code> with <code>Origin: https://evil.com</code></td><td style="text-align:left">High (if ACAC: true)</td></tr><tr><td style="text-align:left">XMLRPC</td><td style="text-align:left"><code>/xmlrpc.php</code></td><td style="text-align:left">Medium (open), High (multicall)</td></tr><tr><td style="text-align:left">Debug log</td><td style="text-align:left"><code>/wp-content/debug.log</code></td><td style="text-align:left">High (PII/SQL leakage)</td></tr><tr><td style="text-align:left">Directory listing</td><td style="text-align:left"><code>/wp-content/uploads/</code></td><td style="text-align:left">Medium-High (file exposure)</td></tr><tr><td style="text-align:left">Source leaks</td><td style="text-align:left"><code>/.env</code>, <code>/.git/config</code>, <code>/info.php</code></td><td style="text-align:left">Critical (creds in env)</td></tr><tr><td style="text-align:left">Sector-specific paths</td><td style="text-align:left">From <code>sectors.yaml</code> per sector</td><td style="text-align:left">Varies</td></tr></tbody></table></div><h4>Procedure</h4><h5>Step 1 — Load sector data</h5><pre><code class="language-bash">SECTOR=&quot;$1&quot;
+TARGETS_FILE=&quot;$2&quot;
+OUTDIR=&quot;${3:-output}&quot;
+
+python3 -c &quot;
+import yaml, sys
+with open(&#x27;references/sectors.yaml&#x27;) as f:
+    data = yaml.safe_load(f)
+sector = data[&#x27;sectors&#x27;].get(sys.argv[1], {})
+print(&#x27;\n&#x27;.join(sector.get(&#x27;high_value_paths&#x27;, [])))
+&quot; &quot;$SECTOR&quot;</code></pre><h5>Step 2 — WordPress presence check</h5><pre><code class="language-bash">while IFS= read -r target; do
+  [ -z &quot;$target&quot; ] &amp;&amp; continue
+  code=$(curl -sk --max-time 10 --connect-timeout 10 -o /dev/null -w &#x27;%{http_code}&#x27; &quot;https://$target/wp-login.php&quot;)
+  [ &quot;$code&quot; != &quot;404&quot; ] &amp;&amp; echo &quot;[WP] $target (HTTP $code)&quot;
+  sleep 1
+done &lt; &quot;$TARGETS_FILE&quot;</code></pre><h5>Step 3 — CORS credential reflection</h5><pre><code class="language-bash">while IFS= read -r target; do
+  [ -z &quot;$target&quot; ] &amp;&amp; continue
+  headers=$(curl -sk --max-time 10 --connect-timeout 10 -I &quot;https://$target/wp-json/wp/v2/users&quot; \
+    -H &quot;Origin: https://evil.com&quot; 2&gt;/dev/null)
+  if echo &quot;$headers&quot; | grep -qi &quot;access-control-allow-origin: https://evil.com&quot; &amp;&amp; \
+     echo &quot;$headers&quot; | grep -qi &quot;access-control-allow-credentials: true&quot;; then
+    echo &quot;[CORS] $target — credential reflection confirmed&quot;
+  fi
+  sleep 2
+done &lt; &quot;$TARGETS_FILE&quot;</code></pre><h5>Step 4 — XMLRPC exposure</h5><pre><code class="language-bash">while IFS= read -r target; do
+  [ -z &quot;$target&quot; ] &amp;&amp; continue
+  body=$(curl -sk --max-time 10 --connect-timeout 10 -X POST &quot;https://$target/xmlrpc.php&quot; \
+    -d &#x27;&lt;?xml version=&quot;1.0&quot;?&gt;&lt;methodCall&gt;&lt;methodName&gt;system.listMethods&lt;/methodName&gt;&lt;/methodCall&gt;&#x27; 2&gt;/dev/null)
+  if echo &quot;$body&quot; | grep -q &quot;methodResponse&quot;; then
+    has_multicall=$(echo &quot;$body&quot; | grep -c &quot;system.multicall&quot; || true)
+    echo &quot;[XMLRPC] $target — active (multicall: $([ &quot;$has_multicall&quot; -gt 0 ] &amp;&amp; echo YES || echo no))&quot;
+  fi
+  sleep 1
+done &lt; &quot;$TARGETS_FILE&quot;</code></pre><h5>Step 5 — Debug log mining</h5><pre><code class="language-bash">while IFS= read -r target; do
+  [ -z &quot;$target&quot; ] &amp;&amp; continue
+  body=$(curl -sk --max-time 15 --connect-timeout 10 &quot;https://$target/wp-content/debug.log&quot; 2&gt;/dev/null)
+  if [ -n &quot;$body&quot; ] &amp;&amp; [ ${#body} -gt 200 ]; then
+    emails=$(echo &quot;$body&quot; | grep -Eo &#x27;[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}&#x27; | sort -u | head -10)
+    pii=$(echo &quot;$body&quot; | grep -Eo &#x27;(address|phone|street|zip|SSN|card|CC|credit).{0,80}&#x27; | head -10)
+    echo &quot;[DEBUGLOG] $target — $(echo &quot;$body&quot; | wc -c) bytes&quot;
+    [ -n &quot;$emails&quot; ] &amp;&amp; echo &quot;  Emails: $emails&quot;
+    [ -n &quot;$pii&quot; ] &amp;&amp; echo &quot;  PII hints: $(echo &quot;$pii&quot; | wc -l) lines&quot;
+  fi
+  sleep 2
+done &lt; &quot;$TARGETS_FILE&quot;</code></pre><h5>Step 6 — Sector-specific paths</h5><pre><code class="language-bash">while IFS= read -r target; do
+  [ -z &quot;$target&quot; ] &amp;&amp; continue
+  for path in $(python3 -c &quot;
+import yaml, sys
+with open(&#x27;references/sectors.yaml&#x27;) as f:
+    data = yaml.safe_load(f)
+sector = data[&#x27;sectors&#x27;].get(&#x27;$SECTOR&#x27;, {})
+print(&#x27; &#x27;.join(sector.get(&#x27;high_value_paths&#x27;, [])))
+&quot;); do
+    code=$(curl -sk --max-time 10 --connect-timeout 10 -o /dev/null -w &#x27;%{http_code}&#x27; &quot;https://$target$path&quot;)
+    [ &quot;$code&quot; != &quot;404&quot; ] &amp;&amp; echo &quot;[SECTOR:$SECTOR] $target$path (HTTP $code)&quot;
+    sleep 1
+  done
+done &lt; &quot;$TARGETS_FILE&quot;</code></pre><h4>Pitfalls</h4><ul><li><strong>Parked/for-sale domains return HTTP 200 for every path.</strong> Cross-check: if <code>/robots.txt</code> and <code>/.env</code> both return 200 with near-identical HTML body, mark domain as parked and skip.</li><li><strong>Wildcard DNS.</strong> Resolve a random string first: <code>dig RANDOMSTRING.target.com +short</code>. If it resolves to the same IP as the domain, all subdomains appear live.</li><li><strong>crt.sh rate limiting.</strong> Use <code>--max-time</code> and expect occasional empty JSON. Retry with delay.</li><li><strong>Debug log content verification.</strong> A 200 status on <code>/wp-content/debug.log</code> without sensitive content is NOT a finding. Check for actual PII patterns (emails, phone numbers, SQL queries).</li><li><strong>CORS false positives.</strong> <code>ACAO: *</code> without <code>ACAC: true</code> is NOT exploitable. Only <code>ACAO: &lt;reflected origin&gt;</code> + <code>ACAC: true</code> qualifies.</li></ul><h4>Verification</h4><ul><li>Every CORS finding MUST have both <code>Access-Control-Allow-Origin: &lt;reflected&gt;</code> AND <code>Access-Control-Allow-Credentials: true</code> confirmed.</li><li>Debug log findings MUST contain actual PII patterns (emails, phone numbers, addresses, SQL queries) — not just a 200 status.</li><li>XMLRPC findings MUST confirm <code>methodResponse</code> in body — not just a 200 status.</li><li>Directory listing MUST show actual <code>Index of</code> header — not assume from 200 status alone.</li><li>All findings should be saved to per-target markdown files under <code>$OUTDIR/</code>.</li></ul><hr><h4>Related Skills</h4><ul><li><code>wp-mass-recon</code> — batch scanner for high-volume WordPress probing.</li><li><code>sector-recon-methodology</code> — sector selection and target generation.</li><li><code>deep-invade</code> — deep pentest for high-value targets (score &gt;= 6).</li><li><code>cors-credential-wordpress</code> — detailed CORS exploitation methodology.</li><li><code>xmlrpc-exploitation</code> — XMLRPC attack vectors (multicall, pingback SSRF, brute force).</li><li><code>source-leak-hunt</code> — sensitive file detection (.env, .git, backups).</li><li><code>error-log-mining</code> — error log credential and PII mining.</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/recon-sector">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>recon-sector</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 a7105800be7eb0ed057173f5a27987de3a0776cbb465924b53a8393f52384b8f</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

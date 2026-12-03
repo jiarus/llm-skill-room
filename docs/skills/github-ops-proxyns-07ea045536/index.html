@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Kernel-level proxy protection via proxy-ns — forces ALL traffic (TCP/UDP/DNS) through Tor using Linux network namespaces. Unlike proxychains, this works with Go/Rust/static binaries, prevents DNS leaks, and is impossible">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>OPS-PROXYNS — Kernel-Level Proxy / OPSEC Protection · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>OPS-PROXYNS — Kernel-Level Proxy / OPSEC Protection</h1>
+<p class="lede">Kernel-level proxy protection via proxy-ns — forces ALL traffic (TCP/UDP/DNS) through Tor using Linux network namespaces. Unlike proxychains, this works with Go/Rust/static binaries, prevents DNS leaks, and is impossible</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-ops-proxyns-07ea045536/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-ops-proxyns-07ea045536-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/ops-proxyns/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/ops-proxyns/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><h4>When to Use</h4><ul><li>Probes must egress through Tor and the toolchain includes Go/Rust/static binaries that ignore <code>LD_PRELOAD</code>.</li><li>You need DNS-leak-free, kernel-level routing before an engagement or mass scan.</li></ul><h4>Prerequisites</h4><ul><li>Explicit authorization, target boundaries, and rate limits for the target.</li><li>Tooling: <code>curl</code>, <code>dig</code>, <code>httpx</code>, <code>masscan</code>, <code>nmap</code>, <code>nuclei</code>, <code>proxychains</code>, <code>python3</code>, <code>subfinder</code>.</li><li>A writable evidence directory: <code>export OUTPUT_DIR=&quot;${OUTPUT_DIR:-./output}&quot; &amp;&amp; mkdir -p &quot;$OUTPUT_DIR&quot;</code>.</li><li>For any state-changing step (writes, uploads, credential attempts), obtain explicit confirmation immediately before the command.</li></ul><h4>How to Run</h4><pre><code class="language-bash"># Prerequisites
+sudo apt update &amp;&amp; sudo apt install -y tor proxychains4 git make gcc curl
+
+# Clone and build proxy-ns
+git clone https://github.com/OkamiW/proxy-ns.git /tmp/proxy-ns
+cd /tmp/proxy-ns
+CGO_ENABLED=0 make
+sudo cp proxy-ns /usr/local/bin/
+
+# Configure Tor
+sudo tee /etc/tor/torrc &lt;&lt; &#x27;EOF&#x27;
+SOCKSPort 9050
+ControlPort 9051
+CookieAuthentication 0
+EOF</code></pre><h4>Procedure</h4><p>The phases below are the procedure. Keep each probe bounded (<code>--max-time</code>), record evidence beneath <code>OUTPUT_DIR</code>, and stop at the stop-conditions listed in Pitfalls.</p><h4>Why proxy-ns Over proxychains</h4><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Feature</th><th scope="col" style="text-align:left">proxychains</th><th scope="col" style="text-align:left">proxy-ns</th></tr></thead><tbody><tr><td style="text-align:left">Covers Go/Rust static binaries</td><td style="text-align:left">NO (LD_PRELOAD fails)</td><td style="text-align:left">YES (kernel namespace)</td></tr><tr><td style="text-align:left">DNS leak protection</td><td style="text-align:left">Partial</td><td style="text-align:left">Complete</td></tr><tr><td style="text-align:left">UDP isolation</td><td style="text-align:left">NO</td><td style="text-align:left">YES</td></tr><tr><td style="text-align:left">Bypassable by app</td><td style="text-align:left">YES (direct socket)</td><td style="text-align:left">NO</td></tr><tr><td style="text-align:left">IPv6 leak</td><td style="text-align:left">Common</td><td style="text-align:left">Blocked</td></tr><tr><td style="text-align:left">All traffic types</td><td style="text-align:left">TCP only</td><td style="text-align:left">TCP+UDP+DNS+ICMP</td></tr></tbody></table></div><p>proxy-ns uses Linux <strong>network namespaces</strong> to route ALL traffic from a process through a Tor proxy. The application has no way to detect or bypass it — it sees only the Tor exit node&#x27;s IP.</p><hr><h4>Installation</h4><pre><code class="language-bash"># Prerequisites
+sudo apt update &amp;&amp; sudo apt install -y tor proxychains4 git make gcc curl
+
+# Clone and build proxy-ns
+git clone https://github.com/OkamiW/proxy-ns.git /tmp/proxy-ns
+cd /tmp/proxy-ns
+CGO_ENABLED=0 make
+sudo cp proxy-ns /usr/local/bin/
+
+# Configure Tor
+sudo tee /etc/tor/torrc &lt;&lt; &#x27;EOF&#x27;
+SOCKSPort 9050
+ControlPort 9051
+CookieAuthentication 0
+DataDirectory /var/lib/tor
+EOF
+
+# Restart Tor
+sudo systemctl restart tor 2&gt;/dev/null || sudo tor &amp;
+sleep 3</code></pre><hr><h4>Basic Usage</h4><pre><code class="language-bash"># Run a single command through Tor
+sudo proxy-ns curl --max-time 30 --connect-timeout 10 -s ifconfig.me
+# Output: [Tor exit node IP]
+
+# Run a full shell through Tor (ALL commands go through Tor)
+sudo proxy-ns $SHELL
+
+# Inside the proxy-ns shell:
+curl --max-time 30 --connect-timeout 10 -s ifconfig.me   # Tor IP
+nmap -sT target.com   # Works (Go binary)
+masscan 10.0.0.0/24 -p80 --rate 100  # Works
+python3 -c &quot;import requests; print(requests.get(&#x27;https://ifconfig.me&#x27;).text)&quot;  # Works
+whois target.com      # Works (DNS queries also routed through Tor)</code></pre><hr><h4>Tor Circuit Rotation</h4><pre><code class="language-bash"># Rotate to a new exit node IP
+echo -e &quot;AUTHENTICATE\r\nSIGNAL NEWNYM\r&quot; | nc -w1 127.0.0.1 9051
+sleep 2
+
+# Verify new IP
+sudo proxy-ns curl --max-time 30 --connect-timeout 10 -s ifconfig.me</code></pre><h5>Automated Rotation Script</h5><pre><code class="language-bash">#!/bin/bash
+# rotate-tor.sh — Rotate Tor circuit and wait for new IP
+rotate() {
+    echo -e &quot;AUTHENTICATE\r\nSIGNAL NEWNYM\r&quot; | nc -w1 127.0.0.1 9051
+    sleep $(awk -v min=3 -v max=8 &#x27;BEGIN{srand(); print int(min+rand()*(max-min+1))}&#x27;)
+}
+NEW_IP=$(sudo proxy-ns curl --max-time 30 --connect-timeout 10 -s ifconfig.me 2&gt;/dev/null)
+echo &quot;[+] New Tor IP: $NEW_IP&quot;
+
+# Usage: rotate between every N requests</code></pre><hr><h4>IPv6 Leak Prevention</h4><p>proxy-ns automatically blocks IPv6. Verify:</p><pre><code class="language-bash"># Inside proxy-ns shell, test for leaks:
+sudo proxy-ns bash -c &#x27;
+  echo &quot;=== IPv4 check ===&quot;
+  curl --max-time 30 --connect-timeout 10 -s ifconfig.me
+  echo &quot;&quot;
+  echo &quot;=== IPv6 check (should fail) ===&quot;
+  curl --max-time 30 --connect-timeout 10 -6 -s ifconfig.me 2&gt;&amp;1 || echo &quot;[OK] No IPv6&quot;
+  echo &quot;=== DNS leak check ===&quot;
+  dig +short myip.opendns.com @resolver1.opendns.com
+&#x27;</code></pre><hr><h4>Stealth Headers and Jitter</h4><p>Always use rotating User-Agent and jitter between requests:</p><pre><code class="language-python"># stealth_headers.py — Use inside proxy-ns shell
+import requests, random, time
+
+USER_AGENTS = [
+    &quot;Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/142.0.7444.176&quot;,
+    &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Safari/605.1.15&quot;,
+    &quot;Mozilla/5.0 (X11; Linux x86_64; rv:121.0) Gecko/20100101 Firefox/121.0&quot;,
+    &quot;Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15&quot;,
+]
+
+ACCEPT_LANGS = [&quot;en-US,en;q=0.9&quot;, &quot;en-GB,en;q=0.8&quot;, &quot;en-CA,en;q=0.7&quot;]
+
+def stealth_session():
+    s = requests.Session()
+    s.headers.update({
+        &quot;User-Agent&quot;: random.choice(USER_AGENTS),
+        &quot;Accept&quot;: &quot;text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8&quot;,
+        &quot;Accept-Language&quot;: random.choice(ACCEPT_LANGS),
+        &quot;Accept-Encoding&quot;: &quot;gzip, deflate&quot;,
+        &quot;Connection&quot;: &quot;keep-alive&quot;,
+        &quot;Upgrade-Insecure-Requests&quot;: &quot;1&quot;,
+    })
+    return s
+
+def stealth_get(url, session=None, min_delay=2, max_delay=6):
+    &quot;&quot;&quot;Make a stealth GET with jitter&quot;&quot;&quot;
+    s = session or stealth_session()
+    time.sleep(random.uniform(min_delay, max_delay))
+    return s.get(url, timeout=30)
+
+# Usage:
+# session = stealth_session()
+# r = stealth_get(&quot;https://target.com/.env&quot;, session=session)</code></pre><hr><h4>Real Exposure Risks</h4><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Risk</th><th scope="col" style="text-align:left">How It Happens</th><th scope="col" style="text-align:left">Consequence</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Leaked IP</strong></td><td style="text-align:left">Server logs, WebRTC, DNS leaks</td><td style="text-align:left">Blocking, tracking</td></tr><tr><td style="text-align:left"><strong>Fingerprinting</strong></td><td style="text-align:left">User-Agent, TLS fingerprint (JA3), headers</td><td style="text-align:left">Identified as bot</td></tr><tr><td style="text-align:left"><strong>Rate Limit</strong></td><td style="text-align:left">Too many requests in a short period</td><td style="text-align:left">IP permanently blocked</td></tr><tr><td style="text-align:left"><strong>Honeypot</strong></td><td style="text-align:left">Fake endpoint that alerts the security team</td><td style="text-align:left">Legal action</td></tr><tr><td style="text-align:left"><strong>SIEM/Splunk</strong></td><td style="text-align:left">Centralized logs detect patterns</td><td style="text-align:left">Security team alerted</td></tr><tr><td style="text-align:left"><strong>Cloudflare WAF</strong></td><td style="text-align:left">Many sequential 403/503</td><td style="text-align:left">IP added to blacklist</td></tr><tr><td style="text-align:left"><strong>Tracked SA Key</strong></td><td style="text-align:left">Excessive service account usage</td><td style="text-align:left">Key revoked</td></tr><tr><td style="text-align:left"><strong>GitHub API</strong></td><td style="text-align:left">Too many queries on the search API</td><td style="text-align:left">Rate limit, token revoked</td></tr></tbody></table></div><h4>Pre-Test OPSEC Checklist</h4><p>Before making ANY request to a target:</p><pre><code>[ ] VPN/Tor active and verified (ifconfig.me shows non-originating IP)
+[ ] IP not leaking? (check https://ipleak.net)
+[ ] DNS not leaking (dig myip.opendns.com @resolver1.opendns.com)
+[ ] WebRTC disabled?
+[ ] IPv6 disabled/blocked (curl -6 ifconfig.me should fail)
+[ ] Generic and rotating User-Agent?
+[ ] Random delay (2-6s jitter between requests)?
+[ ] GitHub credentials NOT logged in (or use dedicated burner account)
+[ ] Nmap using -sT (SYN scan -sS is unsupported via proxy)
+[ ] proxy-ns shell active for ALL commands (not just curl)
+[ ] GitHub credentials logged in only when needed?</code></pre><hr><h4>Rate Limiting Protection</h4><pre><code class="language-bash"># Rotate IP between every N requests automatically
+for i in $(seq 1 10); do
+  echo &quot;Request $i&quot;
+  sudo proxy-ns curl --max-time 30 --connect-timeout 10 -s &quot;https://target.com/.env&quot; &gt; /dev/null
+  sleep 3
+done
+
+# After 10 requests, rotate Tor circuit
+echo -e &quot;AUTHENTICATE\r\nSIGNAL NEWNYM\r&quot; | nc -w1 127.0.0.1 9051
+sleep 3
+NEW_IP=$(sudo proxy-ns curl --max-time 30 --connect-timeout 10 -s ifconfig.me)
+echo &quot;[+] Rotated to IP: $NEW_IP&quot;</code></pre><hr><h4>Recon Under proxy-ns</h4><p>Run the entire recon toolchain inside proxy-ns:</p><pre><code class="language-bash"># Start proxy-ns shell
+sudo proxy-ns $SHELL
+
+# Inside the protected shell:
+TARGET=&quot;target.com&quot;
+
+# subfinder works (Go binary)
+subfinder -d &quot;$TARGET&quot; -silent &gt; subs.txt
+
+# httpx works
+cat subs.txt | httpx -silent -status-code &gt; live.txt
+
+# curl works
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://$TARGET/.env&quot; | grep -i &quot;DB_PASSWORD&quot;
+
+# nuclei works
+nuclei -l live.txt -t ~/nuclei-templates/ -severity critical,high
+
+# Python requests work
+python3 -c &quot;
+import requests
+r = requests.get(&#x27;https://target.com/wp-json/wp/v2/users&#x27;)
+print(r.status_code, len(r.text))
+&quot;</code></pre><hr><h4>Common Pitfalls</h4><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Issue</th><th scope="col" style="text-align:left">Solution</th></tr></thead><tbody><tr><td style="text-align:left"><code>sudo: proxy-ns: command not found</code></td><td style="text-align:left">Rebuild: <code>cd /tmp/proxy-ns &amp;&amp; sudo make install</code></td></tr><tr><td style="text-align:left">Tor not running</td><td style="text-align:left"><code>sudo systemctl start tor</code> or <code>sudo tor &amp;</code></td></tr><tr><td style="text-align:left"><code>Connection refused</code> on port 9050</td><td style="text-align:left">Check `sudo netstat -tlnp</td></tr><tr><td style="text-align:left">Nmap SYN scan fails</td><td style="text-align:left">Use <code>nmap -sT</code> (TCP connect scan) instead of <code>-sS</code></td></tr><tr><td style="text-align:left">Masscan banner grabbing</td><td style="text-align:left">Use <code>--source-ip</code> with an interface IP on the host</td></tr><tr><td style="text-align:left">Go binaries still show real IP</td><td style="text-align:left">Ensure proxy-ns is installed correctly: <code>CGO_ENABLED=0 make</code></td></tr><tr><td style="text-align:left">Too slow (Tor latency)</td><td style="text-align:left">Tor is naturally slow. Increase jitter or use a premium VPN as alternative.</td></tr></tbody></table></div><hr><h4>Alternatives</h4><p>If proxy-ns doesn&#x27;t work on your kernel:</p><pre><code class="language-bash"># Level 1: proxychains (works for Python/curl, NOT for Go/static binaries)
+sudo apt install proxychains4
+proxychains4 curl ifconfig.me
+
+# Level 2: Full VPN (best performance, worst OPSEC — VPN logs)
+# Level 3: Tails OS / Whonix (entire OS is Tor-routed)
+# Level 4: Dedicated pentest VPS (separate jurisdiction)</code></pre><hr><h4>Pitfalls</h4><ul><li><strong>Proxy not rotating</strong> — if the same IP is used for all requests, rate limiting and IP bans are inevitable. Verify rotation is actually working.</li><li><strong>Proxy logs containing credentials</strong> — HTTP proxies log full request URLs. Ensure proxy logs are sanitized before sharing.</li><li><strong>DNS leaks through proxy</strong> — some proxy configurations leak DNS. Test with <code>dnsleaktest.com</code>-equivalent before running sensitive operations.</li><li><strong>Proxy chain latency</strong> — multi-hop proxy chains add latency that breaks timing-based attacks. Test throughput before running time-sensitive probes.</li><li><strong>SOCKS vs HTTP proxy confusion</strong> — SOCKS5 proxies tunnel TCP; HTTP proxies only tunnel HTTP. Use the right proxy for the protocol.</li></ul><hr><h4>Verification</h4><ol><li><strong>Proxy test</strong> — confirm proxy connectivity:<br>```bash<br>curl --max-time 30 --connect-timeout 10 -s --proxy &quot;http://127.0.0.1:8080&quot; &quot;https://httpbin.org/ip&quot; 2&gt;/dev/null | python3 -m json.tool 2&gt;/dev/null || echo &quot;NOTE: no proxy configured locally&quot;<br>```</li><li><strong>DNS leak test</strong> — verify DNS resolution path:<br>```bash<br>dig +short example.com 2&gt;/dev/null | head -1 &amp;&amp; echo &quot;PASS: DNS resolution works&quot; || echo &quot;FAIL: dig not available&quot;<br>```</li></ol><p>All tests verify proxy readiness.</p><hr></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/ops-proxyns">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>ops-proxyns</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 881b6b03b14f9722ba8a956c16c331f559dbd211f80e5f84f57ca2b07bd021f0</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

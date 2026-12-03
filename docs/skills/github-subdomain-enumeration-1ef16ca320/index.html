@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Map subdomains via crt.sh and subfinder at recon kickoff.">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>Subdomain Enumeration Skill · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>Subdomain Enumeration Skill</h1>
+<p class="lede">Map subdomains via crt.sh and subfinder at recon kickoff.</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-subdomain-enumeration-1ef16ca320/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-subdomain-enumeration-1ef16ca320-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/subdomain-enumeration/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/subdomain-enumeration/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Comprehensive subdomain discovery using certificate transparency logs (crt.sh), DNS brute force, and passive sources. The first step in any recon pipeline — you can&#x27;t attack what you don&#x27;t know exists. Subdomain enumeration consistently reveals staging environments, internal admin panels, API gateways, and forgotten WordPress installs that are softer targets than the production site.</p><h4>When to Use</h4><ul><li>Starting recon on any target domain.</li><li>Production site is well-secured — find softer entry points.</li><li>After <code>skill_view(name=&#x27;wp-mass-recon&#x27;)</code> — enumerate subdomains for each WordPress target.</li><li>Building a complete asset inventory for a target organization.</li></ul><h4>Prerequisites</h4><ul><li><code>curl</code>, <code>httpx</code>, <code>dig</code>, <code>jq</code>, <code>dnsx</code>, and <code>subfinder</code>.</li><li>A DNS brute-force wordlist, supplied by the operator.</li><li>Approval to disclose the domain to third-party passive sources such as crt.sh, crt.name, and subfinder providers.</li></ul><h4>How to Run</h4><pre><code class="language-bash">DOMAIN=&quot;${1:-example.com}&quot;
+OUTPUT_ROOT=&quot;${OUTPUT_DIR:-./output}&quot;
+OUTDIR=&quot;$OUTPUT_ROOT/subdomains/$DOMAIN&quot;
+
+if [[ ! &quot;$DOMAIN&quot; =~ ^[A-Za-z0-9.-]+$ ]]; then
+  echo &quot;Invalid domain: $DOMAIN&quot; &gt;&amp;2
+  exit 2
+fi
+
+mkdir -p &quot;$OUTDIR&quot;
+
+# Passive: crt.sh (retry: it frequently returns 502 while its database refreshes)
+for attempt in 1 2 3; do
+  curl -fsS --max-time 30 --connect-timeout 10 \
+    &quot;https://crt.sh/?q=%25.$DOMAIN&amp;output=json&quot; -o &quot;$OUTDIR/crtsh_raw.json&quot; &amp;&amp; break
+  sleep 15
+done
+jq -r &#x27;.[].name_value&#x27; &quot;$OUTDIR/crtsh_raw.json&quot; 2&gt;/dev/null \
+  | sed &#x27;s/\*\.//g&#x27; \
+  | sort -u &gt; &quot;$OUTDIR/crtsh.txt&quot;
+# If crt.sh stays down, crtsh.txt ends up empty: keep going with crt.name/subfinder.
+
+# crt.name (historical CT data; resolve names before probing)
+curl -fsS --max-time 30 --connect-timeout 10 &quot;https://crt.name/v1/search?apex=$DOMAIN&quot; \
+  | sed &#x27;s/\r$//&#x27; \
+  | sed &#x27;s/^\*\.//&#x27; \
+  | sort -u &gt; &quot;$OUTDIR/crtname.txt&quot;
+
+# Passive: subfinder
+subfinder -d &quot;$DOMAIN&quot; -silent -timeout 30 &gt; &quot;$OUTDIR/subfinder.txt&quot;
+
+# Merge and deduplicate
+cat &quot;$OUTDIR/crtsh.txt&quot; &quot;$OUTDIR/crtname.txt&quot; &quot;$OUTDIR/subfinder.txt&quot; \
+  | grep -E &#x27;^[A-Za-z0-9.-]+\.[A-Za-z]{2,}$&#x27; \
+  | sort -u &gt; &quot;$OUTDIR/all_subs.txt&quot;
+
+# Probe live hosts
+httpx -silent -l &quot;$OUTDIR/all_subs.txt&quot; -threads 50 -rate-limit 2 \
+  -status-code -tech-detect -title -o &quot;$OUTDIR/alive.txt&quot;</code></pre><h4>Quick Reference</h4><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Source</th><th scope="col" style="text-align:left">Method</th><th scope="col" style="text-align:left">Coverage</th><th scope="col" style="text-align:left">Speed</th></tr></thead><tbody><tr><td style="text-align:left">crt.sh</td><td style="text-align:left">Certificate transparency</td><td style="text-align:left">Excellent (most certs)</td><td style="text-align:left">Fast (1-5s)</td></tr><tr><td style="text-align:left">subfinder</td><td style="text-align:left">Passive APIs (VirusTotal, Shodan, DNSdumpster, etc.)</td><td style="text-align:left">Very good</td><td style="text-align:left">Fast (30-60s)</td></tr><tr><td style="text-align:left">dnsx</td><td style="text-align:left">Bulk DNS A/AAAA/CNAME resolution (100x faster than dig)</td><td style="text-align:left">Good (uncovers non-HTTP)</td><td style="text-align:left">Fast (10-30s)</td></tr><tr><td style="text-align:left">httpx probe</td><td style="text-align:left">Live HTTP/HTTPS check</td><td style="text-align:left">Best for web attack surface</td><td style="text-align:left">Fast (30-60s)</td></tr><tr><td style="text-align:left">Google dork</td><td style="text-align:left"><code>site:example.com</code></td><td style="text-align:left">Supplemental</td><td style="text-align:left">Manual</td></tr></tbody></table></div><h4>Procedure</h4><h5>Step 1 — Passive Enumeration (crt.sh + subfinder)</h5><pre><code class="language-bash">DOMAIN=&quot;$1&quot;
+OUTPUT_ROOT=&quot;${OUTPUT_DIR:-./output}&quot;
+OUTDIR=&quot;$OUTPUT_ROOT/subdomains/$DOMAIN&quot;
+
+if [[ ! &quot;$DOMAIN&quot; =~ ^[A-Za-z0-9.-]+$ ]]; then
+  echo &quot;Invalid domain: $DOMAIN&quot; &gt;&amp;2
+  exit 2
+fi
+
+mkdir -p &quot;$OUTDIR&quot;
+
+echo &quot;[*] Passive enumeration for $DOMAIN...&quot;
+
+# crt.sh — certificate transparency logs (retry: it frequently returns 502 while its database refreshes)
+echo &quot;[*] crt.sh query...&quot;
+for attempt in 1 2 3; do
+  curl -fsS --max-time 30 --connect-timeout 10 \
+    &quot;https://crt.sh/?q=%25.$DOMAIN&amp;output=json&quot; -o &quot;$OUTDIR/crtsh_raw.json&quot; 2&gt;/dev/null &amp;&amp; break
+  sleep 15
+done
+jq -r &#x27;.[].name_value&#x27; &quot;$OUTDIR/crtsh_raw.json&quot; 2&gt;/dev/null | \
+  sed &#x27;s/\*\.//g&#x27; | \
+  sed &#x27;s/^www\.//&#x27; | \
+  sort -u &gt; &quot;$OUTDIR/crtsh.txt&quot;
+
+crt_count=$(wc -l &lt; &quot;$OUTDIR/crtsh.txt&quot;)
+echo &quot;  crt.sh: $crt_count entries&quot;
+if [[ ! -s &quot;$OUTDIR/crtsh.txt&quot; ]]; then
+  echo &quot;  [!] crt.sh unavailable or empty after retries; results are incomplete&quot; &gt;&amp;2
+fi
+
+# crt.name — historical certificate-transparency data
+echo &quot;[*] crt.name query...&quot;
+curl -fsS --max-time 30 --connect-timeout 10 &quot;https://crt.name/v1/search?apex=$DOMAIN&quot; 2&gt;/dev/null | \
+  sed &#x27;s/\r$//&#x27; | \
+  sed &#x27;s/^\*\.//&#x27; | \
+  sort -u &gt; &quot;$OUTDIR/crtname.txt&quot;
+crtname_count=$(wc -l &lt; &quot;$OUTDIR/crtname.txt&quot;)
+echo &quot;  crt.name: $crtname_count entries (historical; resolve before probing)&quot;
+
+# Also query with %25. (wildcard)
+for attempt in 1 2 3; do
+  curl -fsS --max-time 30 --connect-timeout 10 \
+    &quot;https://crt.sh/?q=%25.%25.$DOMAIN&amp;output=json&quot; -o &quot;$OUTDIR/crtsh_wildcard_raw.json&quot; 2&gt;/dev/null &amp;&amp; break
+  sleep 15
+done
+jq -r &#x27;.[].name_value&#x27; &quot;$OUTDIR/crtsh_wildcard_raw.json&quot; 2&gt;/dev/null | \
+  sed &#x27;s/\*\.//g&#x27; | \
+  sort -u &gt; &quot;$OUTDIR/crtsh_wildcard.txt&quot;
+
+# subfinder — passive API aggregation
+echo &quot;[*] subfinder...&quot;
+subfinder -d &quot;$DOMAIN&quot; -silent -timeout 30 2&gt;/dev/null | sort -u &gt; &quot;$OUTDIR/subfinder.txt&quot;
+subf_count=$(wc -l &lt; &quot;$OUTDIR/subfinder.txt&quot;)
+echo &quot;  subfinder: $subf_count entries&quot;
+
+# Merge all passive sources
+cat &quot;$OUTDIR&quot;/crtsh.txt &quot;$OUTDIR&quot;/crtsh_wildcard.txt &quot;$OUTDIR&quot;/crtname.txt &quot;$OUTDIR&quot;/subfinder.txt 2&gt;/dev/null | \
+  sed &#x27;s/^www\.//&#x27; | \
+  grep -E &#x27;^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$&#x27; | \
+  sort -u &gt; &quot;$OUTDIR/all_passive.txt&quot;
+
+total=$(wc -l &lt; &quot;$OUTDIR/all_passive.txt&quot;)
+echo &quot;&quot;
+echo &quot;[+] Total unique subdomains (passive): $total&quot;</code></pre><h5>Step 2 — DNS Resolution</h5><pre><code class="language-bash">DOMAIN=&quot;$1&quot;
+OUTPUT_ROOT=&quot;${OUTPUT_DIR:-./output}&quot;
+OUTDIR=&quot;$OUTPUT_ROOT/subdomains/$DOMAIN&quot;
+
+echo &quot;[*] Resolving subdomains...&quot;
+
+# Batch resolve with dnsx (100x faster than dig loop)
+# -json keeps host-&gt;IP mapping (-resp-only would emit bare IPs and lose the hostname)
+dnsx -silent -l &quot;$OUTDIR/all_passive.txt&quot; -a -json -o &quot;$OUTDIR/resolved_raw.jsonl&quot; 2&gt;/dev/null
+# Format output: subdomain =&gt; IP
+while read -r line; do
+  sub=$(echo &quot;$line&quot; | jq -r &#x27;.host // empty&#x27;)
+  ip=$(echo &quot;$line&quot; | jq -r &#x27;.a[0] // empty&#x27;)
+  [ -n &quot;$sub&quot; ] &amp;&amp; [ -n &quot;$ip&quot; ] &amp;&amp; echo &quot;$sub =&gt; $ip&quot;
+done &lt; &quot;$OUTDIR/resolved_raw.jsonl&quot; &gt; &quot;$OUTDIR/resolved.txt&quot;
+
+resolved=$(wc -l &lt; &quot;$OUTDIR/resolved.txt&quot;)
+echo &quot;[+] $resolved subdomains resolved to IPs&quot;
+
+# Count unique IPs
+unique_ips=$(awk &#x27;{print $3}&#x27; &quot;$OUTDIR/resolved.txt&quot; | sort -u | wc -l)
+echo &quot;[+] $unique_ips unique IPs&quot;
+
+# Identify shared hosting (many subdomains → same IP)
+echo &quot;&quot;
+echo &quot;[*] Shared hosting clusters:&quot;
+awk &#x27;{print $3}&#x27; &quot;$OUTDIR/resolved.txt&quot; | sort | uniq -c | sort -rn | head -10 | while read -r count ip; do
+  [[ &quot;$count&quot; -gt 1 ]] &amp;&amp; echo &quot;  $ip: $count subdomains&quot;
+done</code></pre><h5>Step 3 — Live Host Discovery</h5><pre><code class="language-bash">DOMAIN=&quot;$1&quot;
+OUTPUT_ROOT=&quot;${OUTPUT_DIR:-./output}&quot;
+OUTDIR=&quot;$OUTPUT_ROOT/subdomains/$DOMAIN&quot;
+
+echo &quot;[*] Probing live hosts...&quot;
+
+# httpx with tech detection
+httpx -silent -l &quot;$OUTDIR/all_passive.txt&quot; -threads 50 \
+  -status-code -tech-detect -title -location \
+  -o &quot;$OUTDIR/alive.txt&quot; 2&gt;/dev/null
+
+alive=$(wc -l &lt; &quot;$OUTDIR/alive.txt&quot;)
+echo &quot;[+] $alive live hosts&quot;
+
+# Categorize by status code
+echo &quot;&quot;
+echo &quot;[*] By HTTP status:&quot;
+echo &quot;  200: $(grep -c &#x27;\[200\]&#x27; &quot;$OUTDIR/alive.txt&quot;)&quot;
+echo &quot;  301/302: $(grep -cE &#x27;\[301\]|\[302\]&#x27; &quot;$OUTDIR/alive.txt&quot;)&quot;
+echo &quot;  403: $(grep -c &#x27;\[403\]&#x27; &quot;$OUTDIR/alive.txt&quot;)&quot;
+echo &quot;  404: $(grep -c &#x27;\[404\]&#x27; &quot;$OUTDIR/alive.txt&quot;)&quot;
+
+# Categorize by technology
+echo &quot;&quot;
+echo &quot;[*] By technology:&quot;
+grep -Eo &#x27;\[[a-z-]+\]&#x27; &quot;$OUTDIR/alive.txt&quot; | tr -d &#x27;[]&#x27; | sort | uniq -c | sort -rn | head -15
+
+# WordPress subdomains
+echo &quot;&quot;
+echo &quot;[*] WordPress subdomains:&quot;
+grep -i &#x27;wordpress&#x27; &quot;$OUTDIR/alive.txt&quot; | awk &#x27;{print $1}&#x27; | head -10
+
+# Non-HTTP services (from DNS resolution)
+echo &quot;&quot;
+echo &quot;[*] Interesting non-standard ports from DNS (MX, NS, etc.):&quot;
+dig +short &quot;$DOMAIN&quot; MX 2&gt;/dev/null | head -5
+dig +short &quot;$DOMAIN&quot; NS 2&gt;/dev/null | head -5
+dig +short &quot;$DOMAIN&quot; TXT 2&gt;/dev/null | grep -i &#x27;spf\|v=spf&#x27; | head -3</code></pre><h5>Step 4 — Subdomain Categorization</h5><pre><code class="language-bash">DOMAIN=&quot;$1&quot;
+OUTPUT_ROOT=&quot;${OUTPUT_DIR:-./output}&quot;
+OUTDIR=&quot;$OUTPUT_ROOT/subdomains/$DOMAIN&quot;
+
+echo &quot;[*] Categorizing subdomains...&quot;
+
+# Staging/Dev
+echo &quot;&quot;
+echo &quot;=== STAGING / DEV ===&quot;
+grep -iE &#x27;staging|stage|dev\.|development|test|uat|beta|sandbox|preview|qa&#x27; &quot;$OUTDIR/all_passive.txt&quot;
+
+# Admin/Internal
+echo &quot;&quot;
+echo &quot;=== ADMIN / INTERNAL ===&quot;
+grep -iE &#x27;admin|portal|internal|dashboard|manage|cp\.|control|panel|cpanel|webmail|mail\.&#x27; &quot;$OUTDIR/all_passive.txt&quot;
+
+# API
+echo &quot;&quot;
+echo &quot;=== API ===&quot;
+grep -iE &#x27;api|rest|graphql|ws\.|websocket&#x27; &quot;$OUTDIR/all_passive.txt&quot;
+
+# Infrastructure
+echo &quot;&quot;
+echo &quot;=== CDN / STATIC ===&quot;
+grep -iE &#x27;cdn|static|assets|media|img|images|files|download|origin|proxy&#x27; &quot;$OUTDIR/all_passive.txt&quot;
+
+# Email
+echo &quot;&quot;
+echo &quot;=== EMAIL ===&quot;
+grep -iE &#x27;mail\.|smtp|imap|pop|email|webmail|autodiscover&#x27; &quot;$OUTDIR/all_passive.txt&quot;
+
+# Cloud
+echo &quot;&quot;
+echo &quot;=== CLOUD ===&quot;
+grep -iE &#x27;aws|azure|gcp|cloud|s3|bucket|firebase&#x27; &quot;$OUTDIR/all_passive.txt&quot;
+
+# Legacy
+echo &quot;&quot;
+echo &quot;=== LEGACY / OLD ===&quot;
+grep -iE &#x27;old|old\.|v1|v2|legacy|archive|backup|bak&#x27; &quot;$OUTDIR/all_passive.txt&quot;</code></pre><h5>Step 5 — Subdomain Takeover Check</h5><pre><code class="language-bash">DOMAIN=&quot;$1&quot;
+OUTPUT_ROOT=&quot;${OUTPUT_DIR:-./output}&quot;
+OUTDIR=&quot;$OUTPUT_ROOT/subdomains/$DOMAIN&quot;
+
+echo &quot;[*] Checking for subdomain takeover opportunities...&quot;
+
+# Check for dangling CNAMEs (subdomains pointing to non-existent services)
+# For bulk CNAME check: dnsx -silent -l all_passive.txt -cname -resp-only
+while read -r sub; do
+  cname=$(dig +short &quot;$sub&quot; CNAME 2&gt;/dev/null)
+  if [[ -n &quot;$cname&quot; ]]; then
+    # Check if the CNAME target resolves
+    cname_ip=$(dig +short &quot;$cname&quot; A 2&gt;/dev/null)
+    if [[ -z &quot;$cname_ip&quot; ]]; then
+      echo &quot;[TAKEOVER?] $sub =&gt; $cname (NOT RESOLVING)&quot;
+
+      # Identify provider from CNAME
+      if echo &quot;$cname&quot; | grep -qi &#x27;amazonaws.com&#x27;; then
+        echo &quot;  Provider: AWS (S3/CloudFront) — check if bucket/domain is claimable&quot;
+      elif echo &quot;$cname&quot; | grep -qi &#x27;azure&#x27;; then
+        echo &quot;  Provider: Azure — check if resource is claimable&quot;
+      elif echo &quot;$cname&quot; | grep -qi &#x27;github.io&#x27;; then
+        echo &quot;  Provider: GitHub Pages — check if repo name is available&quot;
+      elif echo &quot;$cname&quot; | grep -qi &#x27;herokuapp.com&#x27;; then
+        echo &quot;  Provider: Heroku — check if app name is available&quot;
+      elif echo &quot;$cname&quot; | grep -qi &#x27;vercel-dns.com&#x27;; then
+        echo &quot;  Provider: Vercel — check if project is claimable&quot;
+      elif echo &quot;$cname&quot; | grep -qi &#x27;zendesk.com&#x27;; then
+        echo &quot;  Provider: Zendesk — check if help desk is claimable&quot;
+      fi
+    fi
+  fi
+  sleep 0.5
+done &lt; &quot;$OUTDIR/all_passive.txt&quot;</code></pre><h4>Pitfalls</h4><ul><li><strong>crt.sh rate limiting.</strong> crt.sh may return empty JSON if rate-limited. Use delays or query the PostgreSQL dump directly.</li><li><strong>subfinder requires API keys.</strong> Some sources (VirusTotal, Shodan) require API keys in <code>~/.config/subfinder/provider-config.yaml</code>. Without them, results are limited.</li><li><strong>Wildcard DNS.</strong> If <code>*.example.com</code> resolves to the same IP, all subdomains will appear &quot;live&quot; in httpx. Check for wildcard by resolving a random string: <code>dig RANDOMSTRING.example.com</code>.</li><li><strong>Cloudflare proxying.</strong> Subdomains behind Cloudflare will show Cloudflare IPs, not origin IPs. Use SecurityTrails or DNSDumpster for historical DNS records.</li></ul><h4>Verification</h4><ul><li>Every subdomain MUST be probed with httpx to confirm it serves HTTP/HTTPS.</li><li>Resolved IPs MUST be cross-referenced with known CDN IPs (Cloudflare, CloudFront, Fastly) to avoid mistaking CDN IPs for origin.</li><li>Subdomain takeover candidates MUST have their CNAME target manually verified as unclaimed.</li><li>All live subdomains should be documented with: URL, HTTP status, technology stack, and page title.</li></ul><h5>Phase 7 — Permutation &amp; Prediction</h5><p>Generate smart mutations from already-discovered subdomains to find hidden services:</p><pre><code class="language-bash"># gotator — generates permutations
+gotator -sub all_subs.txt -perm permutations.txt -depth 1 -numbers 3 -md | sort -u &gt; subs_permuted.txt
+
+# Resolve permutations
+puredns resolve subs_permuted.txt -r resolvers.txt -o subs_permuted_alive.txt
+
+# Common permutation patterns for the wordlist
+# %s-dev, dev-%s, %s-staging, staging-%s, %s-prod, %s-internal
+# %s-admin, admin-%s, %s-api, api-%s, %s-test, test-%s
+# %s-stg, stg-%s, %s-uat, uat-%s, %s-www, www-%s</code></pre><h5>Phase 8 — TLD Expansion</h5><p>A company that owns <code>target.com</code> often neglects <code>target.io</code>, <code>target.net</code>, <code>target.xyz</code>:</p><pre><code class="language-bash"># tldbrute — discovers registered TLD variants
+tldbrute -d target.com
+
+# Manual IANA TLD list approach
+wget -q https://data.iana.org/TLD/tlds-alpha-by-domain.txt
+ROOT=$(echo &quot;target.com&quot; | cut -d. -f1)
+cat tlds-alpha-by-domain.txt | tr &#x27;[:upper:]&#x27; &#x27;[:lower:]&#x27; \
+  | while read tld; do echo &quot;$ROOT.$tld&quot;; sleep 0.2; done \
+  | httpx -silent -mc 200 &gt; tlds_alive.txt
+
+# Expand existing subdomains across TLDs
+cat all_subs.txt | while read sub; do
+  cat tlds-alpha-by-domain.txt | tr &#x27;[:upper:]&#x27; &#x27;[:lower:]&#x27; \
+    | sed &quot;s/^/$sub./&quot;
+done | dnsx -silent &gt; subs_tld_expanded.txt</code></pre><h5>Phase 9 — Live Certificate Monitoring</h5><p>Catch new subdomains the moment they&#x27;re issued:</p><pre><code class="language-bash"># gungnir — real-time certificate transparency monitoring
+gungnir -d target.com
+
+# certwatcher — alternative CT log monitor
+certwatcher -d target.com --webhook https://hooks.slack.com/xxx</code></pre></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/subdomain-enumeration">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>subdomain-enumeration</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 5c6ae40d89fa54c9cf972ce2eeeda82a5dc0e476f9b81ef7df3e90840ddb8644</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

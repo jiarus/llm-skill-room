@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Multi-sector batch domain expansion — identify untested/under-tested sectors, generate candidate company domains (national chains, franchises, regionals), filter against existing test coverage, probe alive domains, and r">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>RECON-SECTOR-EXPANSION — Batch Discovery Across Untapped Sectors · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>RECON-SECTOR-EXPANSION — Batch Discovery Across Untapped Sectors</h1>
+<p class="lede">Multi-sector batch domain expansion — identify untested/under-tested sectors, generate candidate company domains (national chains, franchises, regionals), filter against existing test coverage, probe alive domains, and r</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-recon-sector-expansion-649ebb3121/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-recon-sector-expansion-649ebb3121-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/recon-sector-expansion/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/recon-sector-expansion/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><h4>When to Use</h4><p>Use within authorized engagements to <strong>expand coverage into fresh sectors</strong> — not dig deeper into a single known target, but find and test 20+ new company domains across 5-10 different sectors. Target list must be from authorized scope. Batch expansion is for scoped programs, not indiscriminate scraping.</p><p><strong>Signals:</strong></p><ul><li>&quot;Discover 20 more domains in non-regulated sectors&quot;</li><li>&quot;We need to expand coverage; what haven&#x27;t we tested?&quot;</li><li>&quot;Find fresh targets outside the usual sectors&quot;</li></ul><h4>Prerequisites</h4><ul><li>Explicit authorization, target boundaries, and rate limits for the target.</li><li>Tooling: <code>curl</code>, <code>dig</code>, <code>httpx</code>, <code>mysql</code>, <code>nmap</code>, <code>python3</code>.</li><li>A writable evidence directory: <code>export OUTPUT_DIR=&quot;${OUTPUT_DIR:-./output}&quot; &amp;&amp; mkdir -p &quot;$OUTPUT_DIR&quot;</code>.</li><li>For any state-changing step (writes, uploads, credential attempts), obtain explicit confirmation immediately before the command.</li></ul><h4>How to Run</h4><pre><code class="language-bash">QUERY=&quot;roofing&quot;
+curl -s --max-time 40 --connect-timeout 10 \
+  &quot;https://crt.sh/?q=${QUERY}&amp;excluded=expired&amp;dedup=Y&quot; \
+  -H &#x27;User-Agent: Mozilla/5.0&#x27; 2&gt;/dev/null | \
+  grep -oE &#x27;&gt;[A-Za-z0-9][A-Za-z0-9.-]*\.com&lt;&#x27; | \
+  sed &#x27;s/^&gt;//;s/&lt;$//&#x27; | \
+  sort -u &gt;&gt; /tmp/all_crt_domains.txt</code></pre><h4>Procedure</h4><p>The phases below are the procedure. Keep each probe bounded (<code>--max-time</code>), record evidence beneath <code>OUTPUT_DIR</code>, and stop at the stop-conditions listed in Pitfalls.</p><h4>The Sector Expansion Workflow</h4><h5>Phase 1 — Coverage Audit</h5><p>Before discovering new targets, know what&#x27;s already been tested:</p><pre><code class="language-bash"># 1. Check existing target list
+ALL_TARGETS=&quot;${OUTPUT_DIR:-./output}/sector-expansion/all_targets.txt&quot;
+ALL_MASSIVE=&quot;${OUTPUT_DIR:-./output}/sector-expansion/all_massive.txt&quot;
+
+# Extract all domains from both files
+grep -ohE &#x27;[a-zA-Z0-9][a-zA-Z0-9.-]*\.[a-z]{2,}&#x27; &quot;$ALL_TARGETS&quot; &quot;$ALL_MASSIVE&quot; | sort -u &gt; /tmp/targets_deduped.txt
+echo &quot;Already tested: $(wc -l &lt; /tmp/targets_deduped.txt) domains&quot;
+
+# 2. Check what findings files exist
+ls &quot;${OUTPUT_DIR:-./output}&quot;/sector-expansion/*_findings.md 2&gt;/dev/null | wc -l
+
+# 3. Identify which sectors have been covered by inspecting findings files
+# Check for sector-specific keywords
+for sector in &quot;dentist&quot; &quot;dental&quot; &quot;gym&quot; &quot;fitness&quot; &quot;baker&quot; &quot;auto_body&quot; &quot;carpet&quot; &quot;laundry&quot; &quot;daycare&quot; &quot;pest&quot; &quot;tree&quot; &quot;pet&quot;; do
+  count=$(grep -l &quot;$sector&quot; &quot;${OUTPUT_DIR:-./output}&quot;/sector-expansion/*_findings*.md 2&gt;/dev/null | wc -l)
+  echo &quot;Sector &#x27;$sector&#x27;: $count findings files&quot;
+done</code></pre><h5>Phase 2a — Source 1: crt.sh Certificate Transparency (Preferred for Local Business Sectors)</h5><p>For <strong>local service sectors</strong> (roofing, landscaping, plumbing, pool services, HVAC) where no national chains exist, <strong>crt.sh is the primary discovery source</strong>. These businesses often have descriptive domain names like <code>[name][SECTOR_EXAMPLE]</code> or <code>[city][SECTOR_EXAMPLE]</code>.</p><h6>crt.sh Query Pattern</h6><p>Use simple sector keywords with the HTML output mode (JSON API returns 502/503 on broad queries):</p><pre><code class="language-bash">QUERY=&quot;roofing&quot;
+curl -s --max-time 40 --connect-timeout 10 \
+  &quot;https://crt.sh/?q=${QUERY}&amp;excluded=expired&amp;dedup=Y&quot; \
+  -H &#x27;User-Agent: Mozilla/5.0&#x27; 2&gt;/dev/null | \
+  grep -oE &#x27;&gt;[A-Za-z0-9][A-Za-z0-9.-]*\.com&lt;&#x27; | \
+  sed &#x27;s/^&gt;//;s/&lt;$//&#x27; | \
+  sort -u &gt;&gt; /tmp/all_crt_domains.txt</code></pre><p><strong>Parameters explained:</strong></p><ul><li><code>&amp;excluded=expired</code> — only current certificates</li><li><code>&amp;dedup=Y</code> — deduplicate certificates</li><li><code>-oE</code> regex — BusyBox-compatible (no <code>-P</code> flag available)</li><li>No <code>&amp;output=json</code> — JSON API is unreliable for broad queries</li></ul><h6>Sector Keyword Catalog</h6><p>Query ALL these sectors to gather candidates:</p><pre><code class="language-bash">SECTORS=&quot;roofing landscaping pestcontrol dentist dentist fitness \
+cleaningservice movingcompany photography vetclinic realtor hvac \
+treeservice lawncare plumbing poolcleaning windowcleaning petsalon \
+barbershop daycare carpetcleaning handyman lawfirm concrete \
+autorepair petgrooming autobody remodeling&quot;
+for sector in $SECTORS; do
+  curl -s --max-time 40 --connect-timeout 10 &quot;https://crt.sh/?q=${sector}&amp;excluded=expired&amp;dedup=Y&quot; \
+    -H &#x27;User-Agent: Mozilla/5.0&#x27; 2&gt;/dev/null | \
+    grep -oE &#x27;&gt;[A-Za-z0-9][A-Za-z0-9.-]*\.com&lt;&#x27; | \
+    sed &#x27;s/^&gt;//;s/&lt;$//&#x27; &gt;&gt; /tmp/all_crt_domains.txt
+  sleep 2  # avoid rate limiting
+done</code></pre><h6>Filtering Noise from crt.sh Results</h6><p>crt.sh returns many subdomains and infrastructure hosts. Strip these patterns:</p><pre><code class="language-python">import re
+
+# Common noise patterns from crt.sh
+skip_patterns = [
+    &#x27;^autodiscover\\.&#x27;, &#x27;^vpn\\.&#x27;, &#x27;^api\\.&#x27;, &#x27;^mail\\.&#x27;, &#x27;^remote\\.&#x27;,
+    &#x27;^webmail\\.&#x27;, &#x27;^crm\\.&#x27;, &#x27;^ftp\\.&#x27;, &#x27;^test\\.&#x27;, &#x27;^dev\\.&#x27;,
+    &#x27;^exchange&#x27;, &#x27;^hostmaster&#x27;, &#x27;^owa\\.&#x27;, &#x27;^smtp\\.&#x27;,
+    # Generic placeholder domains
+    &#x27;roofingcompany\\.com$&#x27;, &#x27;landscapingcompany\\.com$&#x27;, &#x27;vetclinic\\.com$&#x27;,
+]</code></pre><p>Then associate domains with sectors by matching their name:</p><pre><code class="language-python">SECTOR_KEYWORDS = {
+    &#x27;roofing&#x27;: [&#x27;roofing&#x27;, &#x27;roof&#x27;, &#x27;roofer&#x27;],
+    &#x27;landscaping&#x27;: [&#x27;landscaping&#x27;, &#x27;landscape&#x27;, &#x27;lawn&#x27;],
+    &#x27;hvac&#x27;: [&#x27;hvac&#x27;, &#x27;heating&#x27;, &#x27;cooling&#x27;, &#x27;air&#x27;],
+    &#x27;dental&#x27;: [&#x27;dentist&#x27;, &#x27;dental&#x27;],
+    &#x27;pest-control&#x27;: [&#x27;pest&#x27;, &#x27;mosquito&#x27;],
+    &#x27;daycare&#x27;: [&#x27;daycare&#x27;],
+    &#x27;legal&#x27;: [&#x27;lawfirm&#x27;, &#x27;lawfirm&#x27;],
+    &#x27;fitness&#x27;: [&#x27;gym&#x27;, &#x27;fitness&#x27;],
+    &#x27;auto-repair&#x27;: [&#x27;autorepair&#x27;, &#x27;auto&#x27;, &#x27;collision&#x27;],
+    &#x27;cleaning&#x27;: [&#x27;cleaning&#x27;, &#x27;maid&#x27;],
+    &#x27;veterinary&#x27;: [&#x27;vet&#x27;, &#x27;pet&#x27;],
+    &#x27;pool-services&#x27;: [&#x27;pool&#x27;, &#x27;spa&#x27;],
+}</code></pre><h6>Noise Subdomain Filtering</h6><p>When using grep on crt.sh HTML output, you&#x27;ll get entries from large hosting providers. Exclude:</p><ul><li><code>autodiscover.*</code>, <code>vpn.*</code>, <code>api.*</code>, <code>mail.*</code>, <code>remote.*</code> — infrastructure</li><li><code>.*\.hvacrightnow\.com</code>, <code>.*\.hvacbrain\.com</code> — SaaS platforms (not actual targets)</li><li><code>.*\.theroofingprofessor\.com</code>, <code>.*\.bakerroofing\.com</code> — large org subdomains</li><li><code>.*\.singaporepools\.com</code>, <code>.*\.devsingaporepools\.com</code> — non-US</li></ul><p>Piping through <code>grep -v</code> with exclusion patterns before dedup saves time.</p><h5>Phase 2b — Source 2: Google / Manual (Preferred for National Chains)</h5><p>For sectors dominated by <strong>national/regional chains</strong> (dental, gyms, bakeries, auto body), use Google searches because chain domain names rarely contain sector keywords:</p><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Sector</th><th scope="col" style="text-align:left">How to Find Candidates</th><th scope="col" style="text-align:left">Example Chains</th></tr></thead><tbody><tr><td style="text-align:left">Dental chains</td><td style="text-align:left">Google &quot;top dental chains USA&quot;</td><td style="text-align:left">Aspen Dental, Gentle Dental, Coast Dental, DentalWorks, Heartland Dental, Pacific Dental</td></tr><tr><td style="text-align:left">Gym/fitness</td><td style="text-align:left">Google &quot;largest fitness chains USA&quot;</td><td style="text-align:left">F45, Barry&#x27;s, CrossFit, Gold&#x27;s Gym, 24 Hour Fitness, LA Fitness, OrangeTheory</td></tr><tr><td style="text-align:left">Bakery chains</td><td style="text-align:left">Google &quot;largest bakery chains USA&quot;</td><td style="text-align:left">Cinnabon, Crumbl, Insomnia Cookies, Sprinkles, Nothing Bundt Cakes</td></tr><tr><td style="text-align:left">Auto body/collision</td><td style="text-align:left">Google &quot;auto body repair chains USA&quot;</td><td style="text-align:left">ABRA, Caliber, Gerber, Service King, Fix Auto, Sterling, Crash Champions</td></tr><tr><td style="text-align:left">Carpet cleaning</td><td style="text-align:left">Google &quot;carpet cleaning companies USA&quot;</td><td style="text-align:left">Chem-Dry, ServPro, Stanley Steemer, Rainbow International, Heaven&#x27;s Best</td></tr><tr><td style="text-align:left">Laundry services</td><td style="text-align:left">Google &quot;laundry delivery service USA&quot;</td><td style="text-align:left">Poplin, Rinse, Washlava, LaundryHeap</td></tr><tr><td style="text-align:left">Daycare/childcare</td><td style="text-align:left">Google &quot;largest daycare chains USA&quot;</td><td style="text-align:left">Bright Horizons, KinderCare, Goddard, Primrose, Children of America</td></tr><tr><td style="text-align:left">Pet grooming</td><td style="text-align:left">Google &quot;pet grooming chains USA&quot;</td><td style="text-align:left">Petco, PetSmart, Camp Bow Wow, Dogtopia</td></tr><tr><td style="text-align:left">Pest control</td><td style="text-align:left">Google &quot;pest control companies USA&quot;</td><td style="text-align:left">Terminix, Orkin, Ehrlich, Bulwark, Arrow</td></tr><tr><td style="text-align:left">Tree services</td><td style="text-align:left">Google &quot;tree service companies USA&quot;</td><td style="text-align:left">Davey, SavATree, Arbor Care, Bartlett</td></tr></tbody></table></div><h5>Phase 3 — Batch Alive-Check (Curl Probe)</h5><p>Once you have 50-60 candidate domains, filter against already-tested domains, then quick-check HTTP:</p><pre><code class="language-bash"># Filter against known targets
+grep -v -f /tmp/targets_deduped.txt /tmp/candidates.txt | sort -u &gt; /tmp/fresh_candidates.txt
+
+# Quick alive check with curl (serial, ~2.5 min for 60 targets)
+echo &quot;=== Checking all candidates with curl ===&quot;
+for domain in $(cat /tmp/fresh_candidates.txt); do
+  code=$(curl -sk -o /dev/null -w &#x27;%{http_code}&#x27; --connect-timeout 5 --max-time 8 &quot;https://${domain}&quot; 2&gt;/dev/null)
+  echo &quot;$domain =&gt; $code&quot;
+done &gt; /tmp/curl_alive.txt
+
+# Extract alive domains (anything not 000/timeout)
+grep -v &quot;=&gt; 000&quot; /tmp/curl_alive.txt | grep -v &quot;^$&quot; | cut -d&#x27; &#x27; -f1 &gt; /tmp/alive_domains.txt
+echo &quot;Alive: $(wc -l &lt; /tmp/alive_domains.txt) / $(wc -l &lt; /tmp/fresh_candidates.txt) candidates&quot;</code></pre><h5>Phase 4 — Full Testing Pipeline</h5><p>Then run the full 6-step pipeline on alive domains. The most efficient approach at scale (20+ targets) is a Python batch script:</p><pre><code class="language-python">#!/usr/bin/env python3
+&quot;&quot;&quot;Batch test targets: httpx → WP REST → CORS → XMLRPC → ports&quot;&quot;&quot;
+import subprocess, json, sys, os, re, time
+
+OUTPUT_DIR = os.environ.get(&quot;OUTPUT_DIR&quot;, &quot;./output&quot;) + &quot;/sector-expansion&quot;
+
+def run(cmd, timeout=15):
+    try:
+        r = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=timeout)
+        return r.stdout + r.stderr
+    except subprocess.TimeoutExpired:
+        return f&quot;TIMEOUT ({timeout}s)&quot;
+    except Exception as ex:
+        return f&quot;ERROR: {ex}&quot;
+
+def test_domain(domain, sector):
+    findings = {&quot;domain&quot;: domain, &quot;sector&quot;: sector, &quot;wp&quot;: False, &quot;wp_users&quot;: 0,
+                &quot;cors_reflected&quot;: False, &quot;xmlrpc_open&quot;: False}
+
+    # STEP 1: httpx probe
+    r = run(f&quot;httpx -sc -title -tech-detect -server -no-color -u https://{domain} -timeout 10&quot;)
+    findings[&quot;http&quot;] = r.strip()
+
+    # STEP 2: WordPress REST API check (3 paths)
+    for path in [&quot;/wp-json/wp/v2/users&quot;, &quot;/wp-json/&quot;, &quot;/?rest_route=/wp/v2/users&quot;]:
+        r = run(f&#x27;curl -sk -o /dev/null -w &quot;%{{http_code}}&quot; --max-time 10 --connect-timeout 10 &quot;https://{domain}{path}&quot;&#x27;)
+        if r in [&quot;200&quot;]:
+            findings[&quot;wp_rest_status&quot;] = f&quot;{path} =&gt; HTTP {r}&quot;
+            findings[&quot;wp&quot;] = True
+            # Enumerate users
+            user_resp = run(f&#x27;curl -sk --max-time 10 --connect-timeout 10 &quot;https://{domain}{path}&quot;&#x27;, timeout=12)
+            try:
+                users = json.loads(user_resp)
+                if isinstance(users, list):
+                    findings[&quot;wp_users&quot;] = len(users)
+                    findings[&quot;wp_users_list&quot;] = [u.get(&quot;name&quot;,&quot;&quot;) for u in users]
+            except:
+                pass
+            break
+
+    # Fallback: check page source for WP markers
+    if not findings[&quot;wp&quot;]:
+        r = run(f&#x27;curl -sk --max-time 10 --connect-timeout 10 &quot;https://{domain}&quot;&#x27;, timeout=12)
+        if &quot;/wp-content/&quot; in r or &quot;/wp-includes/&quot; in r:
+            findings[&quot;wp&quot;] = True
+
+    # STEP 3: CORS test
+    target_url = f&quot;https://{domain}/wp-json/wp/v2/users&quot; if findings[&quot;wp&quot;] else f&quot;https://{domain}/&quot;
+    r = run(f&#x27;curl -sk -H &quot;Origin: https://evil.com&quot; -D- --max-time 10 --connect-timeout 10 &quot;{target_url}&quot; | grep -i access-control&#x27;, timeout=12)
+    if &quot;Access-Control-Allow-Origin&quot; in r:
+        findings[&quot;cors_reflected&quot;] = True
+        findings[&quot;cors_credentialed&quot;] = &quot;Access-Control-Allow-Credentials&quot; in r
+
+    # STEP 4: XMLRPC check
+    r = run(f&#x27;curl -sk -o /dev/null -w &quot;%{{http_code}}&quot; --max-time 10 --connect-timeout 10 -X POST &quot;https://{domain}/xmlrpc.php&quot;&#x27;, timeout=12)
+    findings[&quot;xmlrpc_open&quot;] = (r.strip() == &quot;200&quot;)
+
+    # STEP 5: Port scan (top 20)
+    r = run(f&#x27;nmap --top-ports 20 -T4 --open -n {domain}&#x27;, timeout=120)
+    ports = [line.split(&#x27;/&#x27;)[0] for line in r.split(&#x27;\n&#x27;) if re.search(r&#x27;^\d+/tcp\s+open&#x27;, line)]
+    findings[&quot;ports&quot;] = ports
+
+    # Severity calculation
+    score = sum([findings[&quot;wp&quot;], bool(findings[&quot;wp_users&quot;] &gt; 0), findings[&quot;cors_reflected&quot;], findings[&quot;xmlrpc_open&quot;]])
+    findings[&quot;vuln&quot;] = &quot;HIGH&quot; if score &gt;= 3 else (&quot;MEDIUM&quot; if score &gt;= 2 else (&quot;LOW&quot; if score &gt;= 1 else &quot;NONE&quot;))
+
+    return findings
+
+# Usage
+domains = {&quot;[TARGET_1]&quot;: &quot;dental&quot;, &quot;[TARGET_2]&quot;: &quot;gym_fitness&quot;, ...}
+for domain, sector in domains.items():
+    f = test_domain(domain, sector)
+    # Write findings.md
+    content = f&quot;&quot;&quot;## {domain}
+| Field | Value |
+|-------|-------|
+| HTTP | {f[&#x27;http&#x27;][:200]} |
+| WordPress | {&#x27;Yes&#x27; if f[&#x27;wp&#x27;] else &#x27;No&#x27;}, users: {f[&#x27;wp_users&#x27;]} |
+| CORS | {&#x27;Reflected&#x27; + (&#x27; WITH CREDENTIALS&#x27; if f.get(&#x27;cors_credentialed&#x27;) else &#x27;&#x27;) if f[&#x27;cors_reflected&#x27;] else &#x27;Not reflected&#x27;} |
+| XMLRPC | {&#x27;Open&#x27; if f[&#x27;xmlrpc_open&#x27;] else &#x27;Closed&#x27;} |
+| Ports | {&#x27;, &#x27;.join(f[&#x27;ports&#x27;]) if f[&#x27;ports&#x27;] else &#x27;none found&#x27;} |
+| Sector | {sector} |
+| Vuln | {f[&#x27;vuln&#x27;]} |
+&quot;&quot;&quot;
+    with open(f&quot;{OUTPUT_DIR}/{domain}_findings.md&quot;, &#x27;w&#x27;) as out:
+        out.write(content)</code></pre><h5>Phase 5 — Results Analysis</h5><p>Review findings for these high-signal patterns:</p><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Pattern</th><th scope="col" style="text-align:left">How to Spot</th><th scope="col" style="text-align:left">Severity</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Credentialled CORS</strong></td><td style="text-align:left"><code>Access-Control-Allow-Origin: http://evil.com</code> + <code>Access-Control-Allow-Credentials: true</code> on <code>/wp-json/wp/v2/users</code></td><td style="text-align:left">HIGH</td></tr><tr><td style="text-align:left"><strong>WordPress users exposed</strong></td><td style="text-align:left">REST API at <code>/wp-json/wp/v2/users</code> returns array of user objects with names, slugs, avatars</td><td style="text-align:left">MEDIUM</td></tr><tr><td style="text-align:left"><strong>Wildcard CORS</strong></td><td style="text-align:left"><code>Access-Control-Allow-Origin: *</code> (no credentials)</td><td style="text-align:left">MEDIUM</td></tr><tr><td style="text-align:left"><strong>XMLRPC open</strong></td><td style="text-align:left"><code>/xmlrpc.php</code> returns HTTP 200 (may be blocked at method-list level by WAF)</td><td style="text-align:left">LOW-MEDIUM</td></tr><tr><td style="text-align:left"><strong>Open ports on non-standard services</strong></td><td style="text-align:left">21 (FTP), 3306 (MySQL), 3389 (RDP), 5900 (VNC), 6379 (Redis)</td><td style="text-align:left">VARIES</td></tr><tr><td style="text-align:left"><strong>PHPInfo exposed</strong></td><td style="text-align:left"><code>/info.php</code>, <code>/test.php</code>, etc reveal 400+ config entries</td><td style="text-align:left">LOW</td></tr></tbody></table></div><h4>Sector-Specific Chains Domain List</h4><p>Curated list of US national/regional chain domains (verified alive as of 2026-06):</p><h5>Dental</h5><pre><code>aspendental.com  gentledental.com  dentalworks.com  coastdental.com
+brightnow.com    sagedental.com    western-dental.com  castledental.com
+heartlanddental.com  pacificdental.com  dentalcarealliance.com</code></pre><h5>Gym / Fitness</h5><pre><code>[FITNESS_CHAIN]  barrys.com  crossfit.com  goldsgym.com
+24hourfitness.com  lafitness.com  orangetheory.com  planetfitness.com
+anytimefitness.com  snapfitness.com  crunch.com</code></pre><h5>Bakery</h5><pre><code>cinnabon.com  crumbl.com  insomniacookies.com  sprinkles.com
+bakery.example.com  restaurant.example.com  donut.example.com</code></pre><h5>Auto Body / Collision Repair</h5><pre><code>abracollision.com  serviceking.com  sterlingautobody.com  crashchampions.com
+fixauto.com  true2form.com  auto-body-shop.com
+calibercollision.com  carstar.com  gerbercollision.com  maaco.com</code></pre><h5>Carpet Cleaning</h5><pre><code>chemdry.com  servpro.com  rainbowintl.com  heavenlycarpet.com
+stanleysteemer.com  zerorez.com  coit.com</code></pre><h5>Laundry</h5><pre><code>poplin.com  rinse.com  washlava.com  laundryheap.com
+speedqueen.com  spincyclelaundry.com</code></pre><h5>Daycare</h5><pre><code>brighthorizons.com  childrenofamerica.com  kindercare.com  goddardschool.com
+primroseschools.com  montessori.com  lajollamontessori.com  tutortime.com</code></pre><h5>Pest Control</h5><pre><code>terminix.com  orkin.com  echols.com  bulwarkpest.com
+arrowpest-control.example.com  dodsonbros.com  massey-services.com</code></pre><h5>Tree Services</h5><pre><code>treecare.com  arborcare.com  davey.com  savatree.com
+bartlett.com  allstatetree.com  firstchoicetree.com</code></pre><h5>Roofing (Local/Regional — crt.sh Discovered)</h5><pre><code>aastro[SECTOR_EXAMPLE]  abcarnes[SECTOR_EXAMPLE]  americaschoiceroofers.com  arvada[SECTOR_EXAMPLE]
+bacon[SECTOR_EXAMPLE]  baker[SECTOR_EXAMPLE]  bricor[SECTOR_EXAMPLE]  capitol[SECTOR_EXAMPLE]
+charlottepro[SECTOR_EXAMPLE]  coloradopro[SECTOR_EXAMPLE]  eh[SECTOR_EXAMPLE]  errdaddy[SECTOR_EXAMPLE]
+fifthwall[SECTOR_EXAMPLE]  freeman[SECTOR_EXAMPLE]  ghatley.com  hambro[SECTOR_EXAMPLE]
+hollis[SECTOR_EXAMPLE]  integrityrc.com  kbfamily[SECTOR_EXAMPLE]  mcas[SECTOR_EXAMPLE]
+na[SECTOR_EXAMPLE]  pabco[SECTOR_EXAMPLE]  roofon.com  roofwithfoster.com
+sandiegocounty[SECTOR_EXAMPLE]  springfield[SECTOR_EXAMPLE]  tomtheroofer.com
+universityroof.com  vanguardroofingltd.com  wallace[SECTOR_EXAMPLE]</code></pre><h5>Landscaping (Local/Regional — crt.sh Discovered)</h5><pre><code>delliquadrilandscape.com  dundeedig.com  guardyouryardpa.com
+landscapingsi.com  miles[SECTOR_EXAMPLE]  moss[SECTOR_EXAMPLE]
+mountainlandscapingkc.com  sarasota[SECTOR_EXAMPLE]  trinas[SECTOR_EXAMPLE]
+moss[SECTOR_EXAMPLE]  eo[SECTOR_EXAMPLE]  brucewilson[SECTOR_EXAMPLE]</code></pre><h5>HVAC (Local/Regional — crt.sh Discovered)</h5><pre><code>airzonahvac.com  bigfishhvac.com  dormarhvac.com  specializedhvac.com</code></pre><h5>General Contractors &amp; Other (crt.sh Discovered)</h5><pre><code>allysonsflowers.com  [INSURANCE_CO]  canopyroofers.com
+gelinc.com  rvroofrepairflorida.com  spartanroofingbc.com</code></pre><h4>Pitfalls</h4><ol><li><strong>Don&#x27;t rely on a single key file for &quot;tested&quot; domains.</strong> <code>all_targets.txt</code> and <code>all_massive.txt</code> may differ. Merge both and deduplicate with <code>sort -u</code>.</li><li><strong>CloudFlare blocks WP REST API for some sites.</strong> If you get HTTP 403 on <code>/wp-json/wp/v2/users</code>, try <code>/?rest_route=/wp/v2/users</code> or check page source for <code>/wp-content/</code> markers.</li><li><strong>XMLRPC may return 200 but block system.listMethods.</strong> CloudFlare and other WAFs block the method-listing XML body but leave the endpoint open for <code>system.multicall</code>. Test separately.</li><li><strong>Some 301/302 sites may still have CORS.</strong> Redirect responses can carry CORS headers (brighthorizons.com had wildcard CORS on its 301 response). Test the redirect target URL if the landing page differs.</li><li><strong>BusyBox grep limitation.</strong> Minimal environments may provide BusyBox,<br>which lacks <code>grep -P</code>. Use <code>grep -oE</code> with extended patterns. BusyBox <code>find</code><br>also lacks <code>-printf</code>; use <code>-exec echo {} \;</code> or shell loops instead.</li><li><strong>crt.sh rate limiting.</strong> Returns HTTP 502/503 when hammered. Spread queries <strong>3 seconds apart</strong> and if you get repeated errors, wait 15-30s. The JSON API (<code>&amp;output=json</code>) is especially unreliable for broad queries — use HTML output mode (<code>&amp;excluded=expired&amp;dedup=Y</code>) instead.</li><li><strong>Port scan timing.</strong> <code>nmap --top-ports 20 -T4</code> takes ~3-5s per target. Parallelize across 5-7 targets in background.</li><li><strong>CORS on non-WordPress sites.</strong> Generic static sites on CloudFront or S3 may also reflect CORS. Always test on both <code>/</code> and any known API endpoint.</li><li><strong>Python JSON parsing edge case.</strong> The WP REST API user endpoint may return an object instead of a list for protected endpoints (HTTP 401 vs 200 response codes). Always check <code>isinstance(users, list)</code>.</li></ol><h4>Verification</h4><ol><li><strong>Sector domain generation</strong> — confirm sector keywords produce candidate domains:<br>```bash<br>echo &#x27;roofing landscaping pestcontrol&#x27; | tr &#x27; &#x27; &#x27;</li></ol><p>&#x27; | wc -l</p><pre><code>2. **crt.sh accessibility** — confirm crt.sh CDX endpoint reachable:
+   ```bash
+   curl -s --max-time 10 --connect-timeout 10 -o /dev/null -w &#x27;%{http_code}&#x27; &#x27;https://crt.sh/?q=test&amp;excluded=expired&amp;dedup=Y&#x27;</code></pre><p>All tests verify sector expansion readiness.</p><hr><h4>Related Skills</h4><ul><li><code>web2-recon</code> — The per-target technical testing pipeline (httpx, WP enum, CORS, XMLRPC, port scan, JS analysis)</li><li><code>recon-sector</code> — Unified parameterized sector recon with 25 sectors in <code>sectors.yaml</code></li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/recon-sector-expansion">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>recon-sector-expansion</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 d37173a53212e612c8215d85b87918ea163866b1aae740b3c1b1ed3586d2a4ea</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

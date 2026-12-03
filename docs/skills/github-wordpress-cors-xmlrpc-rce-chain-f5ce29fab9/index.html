@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Use when verified WordPress CORS, XML-RPC, role, upload, and execution behaviors may form one authorized attack path.">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>WordPress CORS, XML-RPC, and Upload Chain · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>WordPress CORS, XML-RPC, and Upload Chain</h1>
+<p class="lede">Use when verified WordPress CORS, XML-RPC, role, upload, and execution behaviors may form one authorized attack path.</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-wordpress-cors-xmlrpc-rce-chain-f5ce29fab9/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-wordpress-cors-xmlrpc-rce-chain-f5ce29fab9-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/wordpress-cors-xmlrpc-rce-chain/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/wordpress-cors-xmlrpc-rce-chain/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>This skill evaluates whether independently verified WordPress behaviors can form a path to unauthorized file execution. It does not assume that CORS, XML-RPC, registration, or an upload method is exploitable merely because it is present.</p><h4>When to Use</h4><ul><li>Credentialed CORS exposes non-public WordPress data.</li><li>XML-RPC returns a protocol-valid method list.</li><li>An approved test identity has an upload-capable role.</li><li>A plugin or core upload operation may accept an executable file.</li><li>The assessment explicitly permits state-changing upload and execution tests.</li></ul><h4>Prerequisites</h4><ul><li>Explicit authorization for each state-changing step.</li><li>An approved synthetic account and test site or disposable content.</li><li>Browser evidence for the CORS primitive.</li><li>Protocol-valid XML-RPC evidence.</li><li>Confirmed role capabilities and upload path.</li><li>A benign test artifact and cleanup procedure.</li></ul><h4>How to Run</h4><p>Create an evidence matrix before sending a state-changing request:</p><pre><code class="language-text">Primitive                 State       Evidence
+Credentialed CORS         observed    browser reads approved non-public data
+XML-RPC method            observed    protocol-valid methodResponse
+Upload-capable identity   unverified  role and capability still required
+Executable storage path   unverified  handler and server behavior required
+Cleanup                   planned     test artifact and account removal</code></pre><p>Stop when any prerequisite remains inferred.</p><h4>Procedure</h4><h5>1. Validate Credentialed CORS</h5><p>Use <code>hunt-cors</code> to prove that an untrusted origin can read non-public data with an approved browser session. Header reflection or public REST content is not enough.</p><p>Record which information the primitive supplies to the next step. Usernames, nonces, or plugin metadata have different security value and may not enable authentication or upload.</p><h5>2. Classify XML-RPC</h5><pre><code class="language-bash">TARGET=&quot;https://www.example.test&quot;
+OUTPUT_DIR=&quot;${OUTPUT_DIR:-./output/wordpress-chain}&quot;
+mkdir -p &quot;$OUTPUT_DIR&quot;
+
+curl -sS --max-time 15 \
+  -X POST &quot;$TARGET/xmlrpc.php&quot; \
+  -H &#x27;Content-Type: text/xml&#x27; \
+  --data-binary \
+  &#x27;&lt;methodCall&gt;&lt;methodName&gt;system.listMethods&lt;/methodName&gt;&lt;/methodCall&gt;&#x27; \
+  -o &quot;$OUTPUT_DIR/xmlrpc-methods.xml&quot;</code></pre><p>Require a valid <code>methodResponse</code>. Method presence does not establish that the current identity may call it.</p><h5>3. Verify the Approved Identity and Role</h5><p>Use only the approved test identity. Confirm its current WordPress role and the specific <code>upload_files</code> or plugin capability needed by the candidate operation. Default subscriber registration usually does not provide upload capability.</p><p>Do not use password spraying or credentials obtained outside the assessment to bridge a missing prerequisite.</p><h5>4. Validate Upload Without Executing Code</h5><p>When upload testing is explicitly authorized:</p><ol><li>upload a uniquely named inert text or image file;</li><li>record the method, identity, response, media ID, and final URL;</li><li>verify the stored content and content type;</li><li>delete the artifact and record cleanup.</li></ol><p>This demonstrates the upload boundary without introducing executable code.</p><h5>5. Evaluate Execution Separately</h5><p>File execution is a distinct prerequisite. Establish whether the upload directory executes the relevant file type, whether extension or MIME validation can be bypassed, and whether a plugin-specific handler moves the artifact.</p><p>Use a benign marker approved for the test environment. Do not deploy a command shell. If execution cannot be demonstrated safely, report upload capability and execution as separate observed and inferred states.</p><h5>6. Assemble the Chain</h5><pre><code class="language-text">CORS read
+  -&gt; information required by approved test identity
+  -&gt; authorized XML-RPC or plugin operation
+  -&gt; inert upload accepted
+  -&gt; executable handling independently confirmed
+  -&gt; benign marker observed
+  -&gt; artifact removed</code></pre><p>For every arrow, record why the previous step enables the next. Use <code>cross-attack-chains</code> and <code>triage-validation</code> before assigning compound impact.</p><h4>Pitfalls</h4><ul><li>Public REST user data may not supply credentials or a privileged identity.</li><li>XML-RPC is a feature; method presence is not an authorization bypass.</li><li>Subscriber and customer roles normally cannot upload arbitrary files.</li><li>Upload acceptance does not prove executable storage.</li><li>A plugin version match does not prove the vulnerable route and prerequisite.</li><li>Combining several medium-confidence signals does not create a high-confidence<br>chain.</li></ul><h4>Verification</h4><ul><li>CORS impact is reproduced in a browser with approved non-public data.</li><li>XML-RPC evidence contains a protocol-valid response.</li><li>The exact test identity and required capability are recorded.</li><li>Upload validation uses an inert synthetic artifact and includes cleanup.</li><li>Execution, when authorized, uses a benign marker in a disposable environment.</li><li>Every chain step is confirmed independently; missing steps remain labeled<br>inferred or not tested.</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/wordpress-cors-xmlrpc-rce-chain">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>wordpress-cors-xmlrpc-rce-chain</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 ec56e91453e17d722289d1c6282d6d650ab7f913cb2cdf4b31552b253ac84d56</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

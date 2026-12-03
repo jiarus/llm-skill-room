@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Compare recon waves to find NEW, REGRESSED, PERSISTENT findings.">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>Cross-Wave Delta Analysis Skill · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>Cross-Wave Delta Analysis Skill</h1>
+<p class="lede">Compare recon waves to find NEW, REGRESSED, PERSISTENT findings.</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-cross-wave-delta-analysis-147f2a2d06/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-cross-wave-delta-analysis-147f2a2d06-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/meta/cross-wave-delta-analysis/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/meta/cross-wave-delta-analysis/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Methodology for comparing findings across multiple recon waves on the same target set. Detects NEW findings, REGRESSIONS (previously open now blocked), PERSISTENT vulnerabilities, and CHANGES over time. Distilled from 9 waves across 7 deep targets that revealed missed CORS findings, new port exposures, and infrastructure drift.</p><h4>When to Use</h4><ul><li>Running repeated recon on the same target set (Wave N+1 after Wave N).</li><li>You want to know if a vulnerability was PATCHED since last wave.</li><li>You want to know if a NEW surface appeared (new ports, new subdomains, new endpoints).</li><li>After completing a deep recon wave — produce the delta report before next wave.</li><li>Before reporting — confirm findings are still valid (not regressed).</li></ul><h4>Prerequisites</h4><ul><li>Prior assessment output beneath <code>${OUTPUT_DIR:-./output}/baseline/</code>.</li><li>Current assessment output beneath <code>${OUTPUT_DIR:-./output}/current/</code>.</li><li>Structured findings per target (at minimum: ports, CORS status, WP users, XMLRPC status, sensitive paths).</li></ul><h4>How to Run</h4><pre><code class="language-bash"># Produce a delta report comparing WaveN to WaveN+1
+# Read wave outputs, compare per-target, classify findings</code></pre><h4>Quick Reference</h4><h5>Delta Categories</h5><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Category</th><th scope="col" style="text-align:left">Label</th><th scope="col" style="text-align:left">Meaning</th><th scope="col" style="text-align:left">Example</th></tr></thead><tbody><tr><td style="text-align:left">NEW</td><td style="text-align:left">++</td><td style="text-align:left">Finding that didn&#x27;t exist in any prior wave</td><td style="text-align:left"><code>Port 3306 (MySQL) now OPEN</code></td></tr><tr><td style="text-align:left">REGRESSION</td><td style="text-align:left">--</td><td style="text-align:left">Service that was accessible but is now blocked</td><td style="text-align:left"><code>XMLRPC 200 -&gt; 405 (hardened)</code></td></tr><tr><td style="text-align:left">PERSISTENT</td><td style="text-align:left">==</td><td style="text-align:left">Vulnerability unchanged across all waves</td><td style="text-align:left"><code>CORS still reflecting since wave6</code></td></tr><tr><td style="text-align:left">CHANGE</td><td style="text-align:left">~</td><td style="text-align:left">Configuration changed but not a regression</td><td style="text-align:left"><code>WP users: 10 in wave7, 9 in wave9</code></td></tr><tr><td style="text-align:left">REVERSED</td><td style="text-align:left">-&gt;</td><td style="text-align:left">A regression that was later undone (mitigation removed)</td><td style="text-align:left"><code>XMLRPC 405 (W9) -&gt; 200 active (W10)</code></td></tr></tbody></table></div><h5>REVERSED — Special Category</h5><p>Reversed findings are regressions that later reverted to the original vulnerable state. This happens when:</p><ul><li>A WAF rule was applied temporarily then removed (common on GoDaddy/Cloudflare shared hosting)</li><li>A plugin security update was rolled back</li><li>Infrastructure was redeployed without the hardening</li></ul><p><strong>Treat REVERSED as actionable</strong>: the security team either doesn&#x27;t know or doesn&#x27;t care. These targets are high-priority because their protection is unreliable.</p><h5>Fields to Compare Per Target</h5><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Field</th><th scope="col" style="text-align:left">How to Check</th><th scope="col" style="text-align:left">What Delta Means</th></tr></thead><tbody><tr><td style="text-align:left">XMLRPC status</td><td style="text-align:left">HTTP status of POST /xmlrpc.php</td><td style="text-align:left">200 -&gt; 405 = REGRESSION (hardened)</td></tr><tr><td style="text-align:left">CORS headers</td><td style="text-align:left">ACAO + ACAC on /wp/v2/users</td><td style="text-align:left">Reflecting -&gt; No headers = REGRESSION</td></tr><tr><td style="text-align:left">WP Users</td><td style="text-align:left">Count from /wp/v2/users</td><td style="text-align:left">Count change = CHANGE</td></tr><tr><td style="text-align:left">Open ports</td><td style="text-align:left">nmap or naabu output</td><td style="text-align:left">New port = NEW (surface expanded)</td></tr><tr><td style="text-align:left">Subdomains</td><td style="text-align:left">subfinder output</td><td style="text-align:left">New subs = NEW</td></tr><tr><td style="text-align:left">Sensitive paths</td><td style="text-align:left">HTTP status for .env, info.php, etc</td><td style="text-align:left">Previously 200 -&gt; 403 = REGRESSION</td></tr></tbody></table></div><h4>Procedure</h4><h5>Step 1 — Gather Both Waves&#x27; Data</h5><pre><code class="language-bash">WAVE_OLD=&quot;${OUTPUT_DIR:-./output}/baseline&quot;
+WAVE_NEW=&quot;${OUTPUT_DIR:-./output}/current&quot;
+echo &quot;=== Comparing $WAVE_OLD vs $WAVE_NEW ===&quot;</code></pre><h5>Step 2 — Produce Per-Target Delta Table</h5><p>For each target present in both waves, compare XMLRPC status, CORS headers, open ports, WP users, and subdomains. Flag findings as NEW (not in prior wave), REGRESSION (previously working, now blocked), PERSISTENT (unchanged), or CHANGE (different but not blocked).</p><h5>Step 3 — Classify &amp; Flag Critical Deltas</h5><p>Signal critical deltas: new port 3306 (MySQL), new CORS credential reflections, new WP install pages, new subdomains with admin/staging patterns.</p><h4>Pitfalls</h4><ul><li><strong>False REGRESSION.</strong> A 403 may be rate limiting, not patching. Retry 3x with different IPs/delays.</li><li><strong>False PERSISTENT.</strong> A 200 endpoint may still be live but the underlying vulnerability (e.g., multicall) may be disabled.</li><li><strong>Timing matters.</strong> Waves must use the same methodology or deltas are meaningless.</li><li><strong>Don&#x27;t confuse &quot;not documented&quot; with &quot;not present.&quot;</strong> A finding may have existed but was simply missed.</li></ul><h4>Verification</h4><ul><li>Every delta must be reproducible with the exact same command on both waves&#x27; output.</li><li>NEW findings should be re-tested immediately — they may be transient.</li><li>PERSISTENT findings across 3+ waves are the most reliable (no security team, no patching cadence).</li></ul><hr><h4>Related Skills</h4><ul><li><code>attack-patterns-reference</code> — match findings to pattern IDs (P-01 to P-25)</li><li><code>recon-playbook</code> — the 4-phase pipeline that produces wave data</li><li><code>cross-attack-chains</code> — chain NEW findings into critical impact</li><li><code>cors-credential-wordpress</code> — verify CORS findings classification</li><li><code>xmlrpc-exploitation</code> — verify XMLRPC regression status</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/meta/cross-wave-delta-analysis">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>cross-wave-delta-analysis</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 73cb1928ac32b546d481a1439fff483b8639fb395553022c10f896d2dc2b3ce5</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

@@ -1389,6 +1389,1816 @@
         "",
         ""
       ]
+    },
+    "uphiago/recon-skills::chains/cross-attack-chains": {
+      "fingerprint": "08b81e5088fb802305d94414859cc97077b1d24d8cd97c5b2ae3b5b0fa9ce8d2",
+      "details_fingerprint": "d47008409c328dbba13009c493bbae2788c9fc3fb5fd75fe3fae29ba96b1786b",
+      "details_zh_chunks": [
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::chains/wordpress-full-compromise": {
+      "fingerprint": "4d44c5da44a88466f3a02968c89cac32b568fab6f417c3760b6311cd77411650",
+      "details_fingerprint": "26d5beb06e4e584bff9ceb44a00546770a0071deb426c18795d5ad6552d64d80",
+      "details_zh_chunks": [
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::infra/docker-privesc": {
+      "fingerprint": "797590edc6324da999b990654e3044030d27adb79b06ed931915d3959fb141d3",
+      "details_fingerprint": "dcb4b6b923af1541eee1c14ba1c800e171d841963a0b3a275e0f33133dde7338",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::meta/attack-patterns-reference": {
+      "fingerprint": "aec20978cdd8efb236a8dde4ffcc97a9bd8e41462e8926a66374478c133c2b52",
+      "details_fingerprint": "f282c64525061fa0a4056148b112aca1952f94587b19e11cf10a0a0a21bdd003",
+      "details_zh_chunks": [
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::meta/cross-wave-delta-analysis": {
+      "fingerprint": "943b475ba60663880f2456eb7da9fd11dfca6478823f2e846bd5034a96606e24",
+      "details_fingerprint": "f83a2e0bd30200107ce4dc8561a6351a9294f5da72cb66b43ca5acc29719987b",
+      "details_zh_chunks": [
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::meta/evasion-stack-guide": {
+      "fingerprint": "c8ede2145383ecf6ae9963fce2ac8514ab80cacf6f1216362ddbe9e8dd6af7ff",
+      "details_fingerprint": "04e3384ee8c47d676db7cd5a87c72483bbb5c6d86609e90f81b901a36b0c3ff4",
+      "details_zh_chunks": [
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::meta/google-dorks-catalog": {
+      "fingerprint": "e609f1880c603186dca9b2c3eabeb643ffc41eafc1e1634bec80081b97ce2d92",
+      "details_fingerprint": "87525def140180b882924d568b7544bae0345da775a4cbe3d51cf61fb2a3341b",
+      "details_zh_chunks": [
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::meta/pentest-playbook": {
+      "fingerprint": "9d4cfa6ec7ddad002fe8c2b6d2ec42b2190495f525da32c6a3ab8c5e658c854a",
+      "details_fingerprint": "06e514636d1b5741c70cb1ec1bdd0952f02d9df08da0ded5fe9e143c954d11f3",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::meta/recon-playbook": {
+      "fingerprint": "fe866cc76ed168cca95ef128b2d035f83c096ed4fdeebd27c6099af0af079b0b",
+      "details_fingerprint": "a4d03a8fd7068fcc1434e25d06a880a44058d9f686298b511dd2bf8ef184bff3",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::meta/sector-recon-methodology": {
+      "fingerprint": "4bedfa797581615ea3ab6670226638cd3f39c867b622732a1d36abbbd2aa5028",
+      "details_fingerprint": "aacb09a895d50842181fa37a70d73b6c2a14055eb18230fa82877ffe8ed3df9c",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/401-403-bypass": {
+      "fingerprint": "906857d9fd0b06d714ae273b8998e8e34cdf5a5b881478a90d2a1d982f3bc7f0",
+      "details_fingerprint": "2ea88c793ab9807c546570b04d1ec038996f44fb9cdb8938df09c02469cd4ff2",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/api-noauth-hunt": {
+      "fingerprint": "c834bb437cae8b685cc495c823ac7a0e99047d5c5f37ee932ccfdaa1cfa6d732",
+      "details_fingerprint": "eda97eecad41ccca9ebf8b9f217001a107278f1ca80cdf4c464bc43803e5cf98",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/asn-infrastructure-mapping": {
+      "fingerprint": "99853976bf74513e9107ee78d2f046d74c7162de66cc2444b4244886582147a0",
+      "details_fingerprint": "1c54ebd44dcbeff3e9d90dd5bd7a70672a0c1a1065e7dca81b7e8c8e3385c81a",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/cms-detection": {
+      "fingerprint": "98512210b1b98198ce1cba60e3405777024d88424e2c2462a03a5c9cb005324d",
+      "details_fingerprint": "ed4ccfbd6349f74e9726f359b728cdae4ee5a758afefd2a8ea66c3e2e6772279",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/cors-credential-wordpress": {
+      "fingerprint": "c6c762f241ea714945046874d0fbc9a0e7ba7380c225e00508bfd28a7ddd7ded",
+      "details_fingerprint": "57d3467360d333bfe1fd4915044cd69393de02720cd37a5ad63d9eaf7b2d0282",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/deep-invade": {
+      "fingerprint": "578efb87ee6fba4a468f6c3a680e6dacc21c5562e6765259b26e7b02033adf8c",
+      "details_fingerprint": "419bd13472dca316df5866e0139f1c70f5eb52495cc7ebef9f6f3cf8d9d9291f",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/email-security": {
+      "fingerprint": "c888f76ffbf4c3b21e14927646330405ce33493017915af40693997002c26493",
+      "details_fingerprint": "78447f06ac23ba9bdb2a9d2c7f50ee7496fd819e943dfa46b9cd448f67400fda",
+      "details_zh_chunks": [
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/error-log-mining": {
+      "fingerprint": "7306df4f661b86d82c2e13e2f21530e5a8459248f1681d42b65bfab90867cb4f",
+      "details_fingerprint": "0f13632da84651afcd625f06f00dd1ffbc4b0ac77cd8e0de1ef3a8f7f8bf28c0",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/exchange-owa-attack": {
+      "fingerprint": "242ba36a920a803b57831a4e92e8e81558020b01110f332623e8536a4b7f0528",
+      "details_fingerprint": "0d170564bb64a6a122b59109438ab08457c216b0a8d01d2cd47a4af0b70988be",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/flask-werkzeug-attack": {
+      "fingerprint": "fe4899023ac78c777d9aecc7f838bc13daa3d58785aa36e52b2b8a503444ac5b",
+      "details_fingerprint": "31dca76eb1a5d54138856b9a0b18113cb29ab3aaf244d3e52f00f5cec6284efb",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/github-secret-hunting": {
+      "fingerprint": "5c16222bcfc86d5d87af3d00734be1c11301a4c89d35cf68af6be3776bda4aed",
+      "details_fingerprint": "c7073050b00419d16807921cab7eae3f11ce37282738ed37f76a1079e1a4d6f3",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/gitlab-public-recon": {
+      "fingerprint": "eacc832308ca2e7929f2f2cadc2b8f86aa0637b8a262c53f09f905dead22904f",
+      "details_fingerprint": "2c062c4de7299623ce0854075a91690b05da7fe81669e3cbe7bbd7a22d493f50",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/hardcoded-credential-hunt": {
+      "fingerprint": "c5c68ee82bf3da33feafbb58109d2049ea288758eb0dee4f329063ecd47e9559",
+      "details_fingerprint": "955779f5ac99194a632f635bbf54cb3df759d4f16afe572ce952fc2ec827345f",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/http2-header-impersonation": {
+      "fingerprint": "1b54265db945d82ce65bad96c36660bda34b6c27a3908fd0d7b4001b7c02c9c0",
+      "details_fingerprint": "a2cc1a969134f2aa03712f401cb52ddcd51de0024ad158ae65b3ca03e5743ad3",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/humanize-automation": {
+      "fingerprint": "165ce538097381a70e8daee926325448c33d6c0ede10b9208b855873b230d54d",
+      "details_fingerprint": "67b2f00676be9f62d9523351f9b2df2c94246b8b9a9fad429cf0a8efeaf8d424",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/iot-camera-recon": {
+      "fingerprint": "828c9270a1191f60c9ae92f03d045afe0da6153ae709dd46bcb94435bde39163",
+      "details_fingerprint": "87fb9dae55904c2ef8ee76ed5f6925f6ebd9419dfaf97236cc9766a739dd5223",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/js-secrets-extraction": {
+      "fingerprint": "daab5437333cb3586a725f29a2b1d265c0e8d70bd012fd5ca4829c5e7615ae55",
+      "details_fingerprint": "e36bec2eba06df4265983d9ac7f555e22a7fa8d0cdcf1aec1e1b85636c82f525",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/jwt-attack": {
+      "fingerprint": "2a2e99b76e07b6210a6d02d6ce461ae83dc896337ac36d97a16abbfe0622856e",
+      "details_fingerprint": "53b0a8c07c57731d107244fe2eb46ccf5fb1939cb21cecf361405b55b800f78d",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/origin-ip-discovery": {
+      "fingerprint": "d88fa457f35867388efc9abbe666108760bd8be06406e64698e13f584ed2f207",
+      "details_fingerprint": "6412a055301bfb2c28004ed6a13958c72c22e9a3c4646c585c95b2ed99cdb229",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/phpinfo-to-rce": {
+      "fingerprint": "f47b5d30d8ee164c7c5ce1514128da52ad34eaae8c50807f64ee8adf01ca5d8d",
+      "details_fingerprint": "952a686651de86fb44fe3103f84ee7156a525b634ca5b617e618978f6a015657",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/port-mass-scan": {
+      "fingerprint": "f88a40bc5cd05c08bdd2ee085601f504e23261e83014a52bd4154138f2dcaf6d",
+      "details_fingerprint": "7a35e4e9a8a19a49544309e415ed96805b290117c423d99774e1daf206d031ea",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/port-service-discovery": {
+      "fingerprint": "0ce95689fc713bd6aa57df21a1d4a7570920ecdb6f739fccee3ced728c08cfcf",
+      "details_fingerprint": "8c16578f5c4429eac601e3fff422e442e5449d5f57817b9ae0b45b5f9c23c9a1",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/s3-minio-content-type-xss": {
+      "fingerprint": "8550b949eeda55fe5628952fd6572921c47e7b7e8e2d23e0cefdfe51bc555e3c",
+      "details_fingerprint": "6dfa361fa1ac6531603868d0e802d059daa63db595a8dbdab3dd842b4dda007f",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/scada-hikvision-isapi": {
+      "fingerprint": "2342368857298d1f988c2802fdb0af399ed3b1765ded86b9e2eb9501246a2086",
+      "details_fingerprint": "a40d57a444f21e40657d4e3dc143eead28e755c92ed258f01b16561d85a3fc36",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/source-leak-hunt": {
+      "fingerprint": "8470c3ba618798b4e5e5e72f8f5f66499e4d0bf480ac8006c1e5b6ab5ad288b6",
+      "details_fingerprint": "97b4ec5eb155cfbab5f83a680b08719e7d28b926d49feb08f75b9e19deb368b0",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/staging-subdomain-hunt": {
+      "fingerprint": "f668418112fce50877327cc03099ad5d8462cfe1d35d94952c96308cc009a7a0",
+      "details_fingerprint": "18508be476ca237cef77ed95c9cca03812e4629111745b99d73315c82c2d75c6",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/stealth-browser-launch": {
+      "fingerprint": "265cefa212b25e664379bb0c7b17f025345846939ec45a15a73f4fddbfc06cad",
+      "details_fingerprint": "9d99d48c4b4965ef0bf0f345e446906e460f431a610c74293720dbde9578035e",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/subdomain-enumeration": {
+      "fingerprint": "d5acc8da59199f4a50dc868e5741833a16a6e852b40abc98108161d7b58cb675",
+      "details_fingerprint": "afeba3b546ba6c9ac1560a999fc988fe643801be9291ed48fa26bb782d032d01",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/subdomain-takeover-hunt": {
+      "fingerprint": "94463bcfe2c69a7d1c844df0deff5d938813b1f1a1b98d4e0a5280c995fd6977",
+      "details_fingerprint": "584dccfe4e74c70e9b819f173d2c5ad2b43d664240d0c531ed0a7c802032a284",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/tls-fingerprint-impersonation": {
+      "fingerprint": "ef7b35fa17203b9cfb6d48678aa66aedaa71d97e6b33a9bb27f16186b69d1b22",
+      "details_fingerprint": "a7f4ecbb431d385e2a7264ae9bb0b6a8eccc2d7ae2dc5c4507fef3164e14d989",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/unauth-api-flow-hijack": {
+      "fingerprint": "345fbc39908fcbad1b751c769dbd96c0e01f34536aa83a7e668bd6a186062513",
+      "details_fingerprint": "9e3925428bf15a10690c348c5e60a9ce7f8bfd9569a2a1fbd61a379adb6cd0ed",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/vhost-enumeration": {
+      "fingerprint": "2a694f057cc5dd2f770f70b389ee2e2ba4d1ff023de123a32910d707f5587d88",
+      "details_fingerprint": "be2d0414b1cff62b0e8626680169081c87dc317bf942e02786d9ef88c8f24203",
+      "details_zh_chunks": [
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/visual-recon": {
+      "fingerprint": "e251f3c2ce3e13855136e34e5943ab47118a219576ac012c675c8f3283bf4904",
+      "details_fingerprint": "834165c8c1245c872697bf106d3aed1542e9100909c3f9b1da501b26303da1df",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/wordpress-plugin-hunt": {
+      "fingerprint": "5052f16b376659b27b44c3ab8fe325cb4f26e06e5d82cfe51811004f09156780",
+      "details_fingerprint": "ffd4bf516dbc710fbf2621bea84e7871b01a44078e5a44d15ace2e4f22916ac2",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/wp-mass-recon": {
+      "fingerprint": "4bf2e88b8b2fb7bd8143f389846339a7df2105359a3375b8fd1eea2d1709be58",
+      "details_fingerprint": "7f46c9e66f3d62c6cd39d0825ca58fb10f8934abc7544bb223a45d44c4428d38",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/wp-plugin-rest-auth-bypass": {
+      "fingerprint": "b44ff9bda14c3a74d3c1cf0e0894680a60393de4354cefd5821d0bff822b785d",
+      "details_fingerprint": "3e535b9381b5c03194a4afe164e509e47b78c709eade414ea5ec03290283e13d",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/xmlrpc-exploitation": {
+      "fingerprint": "74fa100c11158177eac970584e5a9588940fb031d2b4a5cd41583919b1faf1ec",
+      "details_fingerprint": "e54e8fb2fd3278c0a8bb991e55fa00cad9abd6865998151563b0fa2e36f5c765",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::recon/zimbra-attack": {
+      "fingerprint": "200a1564e5d359bb07eda12f92e81b75cc8d835afcb06af2990a711478529b72",
+      "details_fingerprint": "7edffe8026aa982b27b3772868d6aa3e3a124326f498e773a04ae5290685cf0f",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/apk-redteam-pipeline": {
+      "fingerprint": "1bfd837370aaf68fb4753c28429277064efcea3cd0c0bfb90360be6a82d3d1b1",
+      "details_fingerprint": "6327d26daf624132c9ba6515eb4f037e2f91d0b54cd866389844e585872c6c22",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/bb-methodology": {
+      "fingerprint": "78a38f1bce064e2433882e50da5bf62a190c2760633e3c884cf720157763f384",
+      "details_fingerprint": "d0f492e8de53bb45321085166e480975fdc53a28d2d143f044b1cbca46d53327",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/bug-bounty": {
+      "fingerprint": "4d06e8042229bec79100742a459c9ef60785d2e0ecfe5e3cd7f0a830f6433c24",
+      "details_fingerprint": "921f5662683fba0fc45718f562be14073aa191c0c1ca143af3d3c0819638e59a",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/bugcrowd-reporting": {
+      "fingerprint": "37315c69dd333635b6604345adf2bbdb53b7040d9508f76cf453e0c58dd530fa",
+      "details_fingerprint": "d10387162e169ed5350f934def1e1ae33b84dd6ad0d96b2ad49959541783b547",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/cloud-iam-deep": {
+      "fingerprint": "874724bf2a4e01a96b3563d3c17145736ade358d83cc94b16fea10d1d3b5f07a",
+      "details_fingerprint": "822ada82e3f25d30a61fc3468cc4eaabd8d3ff20764c74291cb330757a8eb0bf",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/cors-chain-automation": {
+      "fingerprint": "cbe31ab38c694e5f057f8962a86d628b540aa4ea06cf045504644c9d6d7f17ac",
+      "details_fingerprint": "7ac9e5628630843d68d17d11e605a313d7c747de8eec50d8b36f696383ff56fb",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/enterprise-vpn-attack": {
+      "fingerprint": "1d679c5d930fa59a2471967c66bbb782125bb26a415c87f5e6bc3bdb9cbe8a6f",
+      "details_fingerprint": "11b3e74baa6bfdc0bd97ec92884cbb61cd7eef6b03708e354ed21a115b2ea051",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/evidence-hygiene": {
+      "fingerprint": "ff49c3d95c7f3301d09e658ac5cea9953096ef9a4fef8dcd5fab0f8a2e9c7200",
+      "details_fingerprint": "bc67311575a0861892fd8bccaf21191f3321d7c1b8e2dc1d5e703a67e0a0cc58",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-api-misconfig": {
+      "fingerprint": "e73855521f0e1e345703a8b9bae2911de7d4f740fe836e7b1463bb6fccd58baa",
+      "details_fingerprint": "4ed01aae099ef40e0501220d20657df00229976d34a423e871cdee1445497b0a",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-aspnet": {
+      "fingerprint": "8cd59fe7227d4d665dccdcdf1637d9a994e2762333fde3a4bb6a69ac65034ae5",
+      "details_fingerprint": "e4ed3d34d86220f8ac5ec124b1743841ede5b65fc788b0df9e55dffd935ce514",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-ato": {
+      "fingerprint": "2a2b7aaa190d0d28e3747a24df494998eef6498a8c1506f27ed1b970612ab0f9",
+      "details_fingerprint": "26c0581572aed1e2464feaebd08f7b99485ac2f1f2da882ad682e7657720f87f",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-auth-bypass": {
+      "fingerprint": "2fdd5de58248c8063ff6a1c67a8937bd05d557301b278494500800dae63718f5",
+      "details_fingerprint": "e00c455be459af62b6bbe838fd215fada9f9bbb6b81cf8264c0928c5041cfb80",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-brute-force": {
+      "fingerprint": "fdeb13831af7504ec5bb6ff0e218a629667d3f2d6175ccdd9e71631637988909",
+      "details_fingerprint": "a500c3253633177396a571caf73e561a558de8750992c0894c394246cafc582d",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-business-logic": {
+      "fingerprint": "2605fbb2ff006676d251b119af495fb18441483625fa2ed6ff3ed31b3cb356dc",
+      "details_fingerprint": "54a216e38d72a1de699b7cfb5c009a885d8f3b6ff5c639bc62556e7256fa8541",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-cache-poison": {
+      "fingerprint": "74757ff1aeb2b47f64f91d2c627cc7d479a1a27ca110480d6451931ab7c3e533",
+      "details_fingerprint": "65742cbcd948840265dfdafb16a6bb016cbf5fcb3c2e9a63bc66f83e045252e9",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-cicd": {
+      "fingerprint": "73ea280271b5ce6c66061fbbb1b76736ec7c8bbe700db97d3a9d8e64d4a97783",
+      "details_fingerprint": "6004d74c77a1698916d92246a12d89d02e3f8e347b2c39d9187352030a442e7c",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-cloud-misconfig": {
+      "fingerprint": "c1e6a2717e22a1bad439608fe01d418c26c106d5f602c6fbab9aadb130d3f8b7",
+      "details_fingerprint": "0c1c64ee145e1acf2894dc349e60396768d7ea0009f34765267a80e4fdf4efde",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-cors": {
+      "fingerprint": "6b27dc57212992157a985f84d990d51c30ea73da149553f1dcc7e69323c1eb51",
+      "details_fingerprint": "3af980fd38d7fac336e09f12f5ffec7698de3d45dea2c89461c5ebd6d16a08ec",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-csrf": {
+      "fingerprint": "551ab697fe6de5b8d71e9dd4fa71c24fbe556b0526f7012e6f07747bf35c8ac8",
+      "details_fingerprint": "46838ed5feba8d64eb01ac7cff182b68b85772611677ce9321447aba8dc3f284",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-deserialization": {
+      "fingerprint": "fa6dae8ad0df1fea90a9439933a7ffbe23bdc594bbd6c4e3d6a95982a647c72b",
+      "details_fingerprint": "09cb0addea99739bd723bcd5188bc4f83b9c1f81a90cfd5d890f8c29211d861a",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-dispatch": {
+      "fingerprint": "fb3fa8fedec6c4e354b50a0c8c6ecbcc5213bf90000d1a62aaff377a3eb8526f",
+      "details_fingerprint": "b0abc96082e1c58419b281b05b2b41863aaf2403829196d707d7d3fbcbfc65a3",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-dom": {
+      "fingerprint": "e6ce54ae002b00a8796f01f720bfb6e88931b77d92cba4ed230fe2f33f9996df",
+      "details_fingerprint": "3f54e508440bdf56707c0072d73e1b78090c7f7831309db916449f73e2dad1ca",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-file-upload": {
+      "fingerprint": "f3fa78cbb0dcab111e8978d7ea8fd329f4a9780560b357555f91eb08b8a43fa0",
+      "details_fingerprint": "97fc4b4f9ec10f913392a0da3519c66d00cfb983a222bc3d6fa487505a37a57d",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-firebase": {
+      "fingerprint": "f589f4c8e1ad2e1b3876f3103d61dc9c05a772456dac6e0dd319a23704c590d6",
+      "details_fingerprint": "bc367501cc113beabaed4028d4d6cbb108f50998d5751d03511b05f31101b28e",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-frameworks": {
+      "fingerprint": "95d06b338faace9c330338d1eca5d9d1f280789b187398ea78333e05d4db4cc4",
+      "details_fingerprint": "ba9845c2c13b6df59010682de068e98898246498b5b1cc9cdc1eb38d79475abd",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-graphql": {
+      "fingerprint": "45338c4fc056f6d93f8959fc8523a1c9134037233f7fcf0428d1f2d4bf284edd",
+      "details_fingerprint": "bc3f9e42c3dbd8f1483d82f01e4172bdb4dc607cbfb9e6fe4a97295e02b8a731",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-grpc": {
+      "fingerprint": "c72a6099df57777ef02a32660bb3a17f9486e6af8126591b4e284b13d66265c6",
+      "details_fingerprint": "7c151339e2175cd1de88dd3b20f4788ef52f6a9307f449dea5c24243a7184f56",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-host-header": {
+      "fingerprint": "ed2e4866fad7e7b8f431599f4c90815168a25c24a3ac731c40160e2bbfe30627",
+      "details_fingerprint": "9f9425641302fd1454fb0e30579b6e89b3a9ecbbc7e8937e5a9043e4009285d0",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-http-smuggling": {
+      "fingerprint": "a19e21ee4cd4144e96b44d5d621d14267c2424a532277494918125efda50f2ff",
+      "details_fingerprint": "a3cec877afa01a46f35ad6d6bdbbe294c7f306d7fb039aea5122cce60c086585",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-idor": {
+      "fingerprint": "ae2c448bfa4033238877e98f8918ad7139a1c59584e534a1d24e1523758c6f88",
+      "details_fingerprint": "b9c983b1b450105c38faff0fd93c84fb387370135b0a4dfe6ffc66fd767b4794",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-information-disclosure": {
+      "fingerprint": "93a89d3e52f8e854811d476a4f7fd2a1cc968eb9f930f5f2c51fe25c06e4f39d",
+      "details_fingerprint": "7bae6f3137c552c77d0d425bba2a2532a0c67c4cbb306b65689f5ed5797a3829",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-k8s": {
+      "fingerprint": "778d25cf4caaef4ffb2e0c250a69d21d7e381ea646fc623eb3d97fceac0025b5",
+      "details_fingerprint": "1d2735a5a99c1ab88ad9c354211826933aeac35473666ac1ddb0a0eedcabf315",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-ldap": {
+      "fingerprint": "18cabd3901dac73a7bedc568995195f22fbbcc7ac93b9ddec0dd7261f0da13b0",
+      "details_fingerprint": "4dc1ca9722ce34baa637a8d3a75ef8811723f3b2894e183130e22d810e21b2fd",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-lfi": {
+      "fingerprint": "c891c5b64856f24d78d467915c231a4c2dcf32e7c8a96cc6300ff7722f450245",
+      "details_fingerprint": "eee98972ae923df62a67a873a3b23d3fdbfe1f66c9e68af1f49f4d1559dc0c71",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-llm-ai": {
+      "fingerprint": "40dcdf22a0389e680a75bcc61f1b76482129b752ce6396a442b44bde0130d55b",
+      "details_fingerprint": "ea05e9e19158f1dfb64343e97513e98ca477db34f50b5a85ba5abad5b2e7e9a5",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-mass-assignment": {
+      "fingerprint": "1fe5998b3869d3be6d824cd6dd57dd56e3a4e24c8d28d3da78b42402fb2099d5",
+      "details_fingerprint": "844629507b8560a4100562f0938e05e6094f29c7f4f444c090cce0ef27bd75f5",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-mcp-security": {
+      "fingerprint": "483693808ad9e4d412b78ff35815ea5e4eefaace827cbeb7b6206b5d05a611b7",
+      "details_fingerprint": "3cd1b50d509c8411f5a72565848c700432ac7ba7cd91d5dfdcd09f65068f530e",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-metrics-exposure": {
+      "fingerprint": "f2ba69bd87365442136bbf3df1999d95e0272febbc0afceb7cd2b151dd83c81f",
+      "details_fingerprint": "7c539f4fd6f12974d74bb74bd19956c4928908e0f97c6adcec34d4821b38e4bf",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-mfa-bypass": {
+      "fingerprint": "b9f573023ee7d09ba1167c7a1c768f68c2b410a004437bb549f97c13b27b0315",
+      "details_fingerprint": "4412ce9b0b9eac7a8dfb251faa8bc73f1d64fa0d15e57acaf4033b34b9e79784",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-misc": {
+      "fingerprint": "7685b81206625874c9362379450875855075c87887499480965d5298f0022bd2",
+      "details_fingerprint": "0a968c57d86a00993244ad78588df7f1365eb66134de457936263dcf9a9ce77b",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-nestjs": {
+      "fingerprint": "5e22886fc60e187532788631086d07d72d1c1d1935d06de433e9e0b3aed67b4f",
+      "details_fingerprint": "f077b4fb6dcc92e7fcd3cd2fed3c3ec79b67bb0c19177ffc03fe1871cc57965d",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-nextjs": {
+      "fingerprint": "be24f973794003a4eed4d608937397655955d44b621b49954d32d33c1f917179",
+      "details_fingerprint": "a103850ac9fc8213b7e165b8aa1b09a4978c0f6abd5f0ab5e3de76d4574003a8",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-nosqli": {
+      "fingerprint": "0360626811beb6ae0a4932d0e66c875511f1ee6926c8661e7256265d4fd18d57",
+      "details_fingerprint": "5ff86e8846353079594b322d326cc4dbf533993d0d0afe5308d3029238ea8fe3",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-ntlm-info": {
+      "fingerprint": "5144b0005107514e3b1c2a905420a75f53dfc08ac88b7ba09c9b47f488937a27",
+      "details_fingerprint": "111d2eb2e17b4dce3a20f0ee2ff7ead1314119bbf71b56a7b52eae8e5f7b286a",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-oauth": {
+      "fingerprint": "392da96738c974962cbd0a2734ee561ffa353a601b350691c7a7d2cffd766c0c",
+      "details_fingerprint": "aed0d126f1ab840f88b4b2241cae962d00204788a760bfa02271faad33fc9792",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-open-redirect": {
+      "fingerprint": "1ea637ecb6ce3f740c822e7fa31a54ff661511bfc5907231e139f1a693335fed",
+      "details_fingerprint": "1aa59aef86ce9f1afe00ca1fa1ab4cfb8dd657637d265874bfd4c7d01caf14f6",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-prototype-pollution": {
+      "fingerprint": "2895391ff2b5e05f4945a23ad6527334134d15dfdaed3e1bf90acb7191b91382",
+      "details_fingerprint": "5199bb1c19ebe1c0c47ca9ee9c8d01f708d4534be6c1f6207debf474145acbcc",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-race-condition": {
+      "fingerprint": "22117060dd40b3397bb974d3b4d535f2e96999ca05094d7ff7598521eaa21487",
+      "details_fingerprint": "84ff362af5996d5571283fa7b76771eca31cd55b671d322425ad2370d17440f4",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-rce": {
+      "fingerprint": "784a1cad7e9e47b9db868e25cdff7ba4df750410cd85357d75fc087182d380a0",
+      "details_fingerprint": "5854e447dfb417af6e02d01ccdac02f885814db6f117a5f9772ac73ceee03c01",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-saml": {
+      "fingerprint": "2f06099e57e4f25a1f1dcc8e7590ed386b39cab2577f64e9b01254fb6484a6cc",
+      "details_fingerprint": "4d4663cda0f7f1aadcf32a609c59da6572cf783f2a82491fe91dde9067ef8e6d",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-schema-enumeration": {
+      "fingerprint": "8f8f11036c9c299b90907a60c2e3e036b3542deb510c68fee71014a24dc5e2b1",
+      "details_fingerprint": "7e310e9d169e4bf3baf6d80b254d65185f9500656777c5b68b1e8b9d8e6064a4",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-session": {
+      "fingerprint": "48b3179c007e6c238e1d916ab8f62eecf7554191e7e1cebea59e7226053b2f3f",
+      "details_fingerprint": "ca17562fc77ed0a0f18f0d9959f768cf07e11442e5199b81176d8651a9d1aac1",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-sharepoint": {
+      "fingerprint": "609ac2bf00bae8aeaaa220e0dea4927c669d133d1e7a58cfd0eaa3c60f4a7f53",
+      "details_fingerprint": "477baaaf46dc3d7810c832283245474dc6639d045a30a9d28a16b59d85842512",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-source-leak": {
+      "fingerprint": "10725423cec83596bbbdcb61f81310a6c322a2c5f0f74669a1998ccc88924d41",
+      "details_fingerprint": "9d3480d142448f4be116bef2662d12cd663498a31beb1fd339e311f6c9fbb1d1",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-springboot": {
+      "fingerprint": "fe1181a3ba91471316078653c9480d63fcd66c28187062f7ad921e7441d567bb",
+      "details_fingerprint": "fcfc47646e46e1d350587aff465986dad133439a71e3e7ac29efd3156564b897",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-sqli": {
+      "fingerprint": "232cfe773cbde438d8799aef591ab55dd30054177d8cc754af9c67275ae69712",
+      "details_fingerprint": "335d418a7a132802660df8539fecc6933692fb7042658580cc9a598660f8f8ef",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-ssrf": {
+      "fingerprint": "9003f29e8d64860eb6e43c61ec28e5c404e72dd2ebbf967f5bedb8d00ef2bf91",
+      "details_fingerprint": "6b9a27e76130dc4c7fd0f319dcf5f5c555e11449438d3dd0b4f2ecd1969fca78",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-ssti": {
+      "fingerprint": "4e760bbb0ef9a156f26388326d6b428e99a71876dc212b937a2d420ecf1f54f9",
+      "details_fingerprint": "d9a531c1960f3b5993a457cffaa637314bb556bde1a1b9e5a954d49abb8a2bdc",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-subdomain": {
+      "fingerprint": "6595a59ef8d8d9af22423bf69add14f85c3fe065e92f6c1d9d6399d90d889a3e",
+      "details_fingerprint": "e4e4e46069fb979e2654dd5dced820ac34632142b036d0ac47918493dd202591",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-supabase": {
+      "fingerprint": "68c2a586900b6906a3b4aab200ec973285e08127ac90e894e182c9fcb188128c",
+      "details_fingerprint": "91b17072ae40f968a0011761768ec846775188ddf1c3887f94c7275dc5e4387a",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-tls-network": {
+      "fingerprint": "117e8890b491b5267534bbedff99343cd3078eef418164fb3247b5cd5e4279c1",
+      "details_fingerprint": "12f02fda517d0a894547e4b1a02b7cb7fd6bcc5c4344c6be791ac87b4e147fe2",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-websocket": {
+      "fingerprint": "e2cc9d5711966e77c9b0d29cd978d34326b1a83b44426e8a5862e87c7a696333",
+      "details_fingerprint": "29bc7afb1e92d31cda0a38d31db1bed60b5bd3bfa6300501e7f6bfb0218257e1",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-wordpress": {
+      "fingerprint": "d4ce46709efb7ef3b068a1065b5befc7f57c5e83130054f8b14601677fc4fa61",
+      "details_fingerprint": "2cb866a76e1a54a73eb33d722dbfb7722bf8a69d6101cecd183869bd81eea098",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-write-gap": {
+      "fingerprint": "a727bac4a7e32bb0d9e1571c1fe3f66c4df5e38ad40ea1bfd466bf78eb022209",
+      "details_fingerprint": "1519031cfe4f1d0ab7dbcb292d2faa05f163f9555346686be0bba3302317b9c7",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-xss": {
+      "fingerprint": "b10d0e470f922258e26d407e9133f27c9e00eae9ef856d2700ce9d3630ed6426",
+      "details_fingerprint": "c52084d00df4549ab917c64797a8cdb406e9f3c7800be48d4fa140b62c39ad8f",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/hunt-xxe": {
+      "fingerprint": "91e47ff538d4cbb554f57693a1d51176a413abf60966c229e93bc796c8289c91",
+      "details_fingerprint": "ad03abc0b6c71da3fb32c913b1e06e0602275b84c868d770e9a4c0c88b2607fd",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/llm-prompt-injection": {
+      "fingerprint": "1fbfb520cbde7c1795249f304419fcc39d884bb26e755c700c53c4482ea6802b",
+      "details_fingerprint": "4b72c9f9b08a5148b216569fc86030a10bfeae16d20b9fa79dc38ae6cf2cf098",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/m365-entra-attack": {
+      "fingerprint": "c89fed9eea70a394238fec6001ffd6bee36eb18c8ff57a8bdfc238ce1d3a935a",
+      "details_fingerprint": "567eb0ec7d7f18f3e9cbe34c3b101de246b9c6f3e02cb2fb0f43f48296b8119c",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/meme-coin-audit": {
+      "fingerprint": "6319d7fcf29cf147ac83750d0e722a152cb3a7b90317a1cdc804219de88113d8",
+      "details_fingerprint": "eda399ba80bb7e215b7aa584690403064b4d42de3575dd5c5680870bb66099f8",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/mid-engagement-ir-detection": {
+      "fingerprint": "4888546f05c9ca21e60fa600678bfc5fbaea5364ba9a23b38d3ccd6eff3b162a",
+      "details_fingerprint": "77001bf65bfa71085d0fac97dfded0b873c9a8089f4e759a70a7259b601e489e",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/offensive-osint": {
+      "fingerprint": "72479328a47fc9f7595a847c0e9ab06738da00a7e4d74927818f9b164ea5e858",
+      "details_fingerprint": "1d6b2118f5b8a4314a6b1ef6d872a2463f1c170255930f4659bb157d660885de",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/okta-attack": {
+      "fingerprint": "ca5b1f3b3e32a040ec6cda4d8a6e6ef54b0d4023f74f6e11d43adc8345b697ae",
+      "details_fingerprint": "e33c149932ec37d42a426e321a9e0593e0faaf09ab55f6a4e414fd359964e3b7",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/ops-proxyns": {
+      "fingerprint": "76ab4defe9012f8bd08217a79072c12d31cfd87ccd6af0d05dec0a0e0aee18c0",
+      "details_fingerprint": "2b346597a2633e05be41aa9915a8ab234a1313df2ecd48ead051b47114fa2907",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/osint-methodology": {
+      "fingerprint": "97087e073ed492eea2751bec806a4a4b22cd2658008140ef2f8a881436ecf42d",
+      "details_fingerprint": "8024422301f2240ee25c6ecaac5beff0b84be55465023f60e4e6ec325c19c427",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/password-spray-methodology": {
+      "fingerprint": "0394e3cf4773ebd6b2bbc9c2f52ba1a57d1870a2a65b79e67edd51a65c9b5c16",
+      "details_fingerprint": "09114ad84ecff4ec09fc6728e0d7affdc2e9f334157011f957f527b3d031e2ee",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/recon-sector-expansion": {
+      "fingerprint": "adcebe8bf4f7fb1c621d7e154d70b562490156d9b4786888594a976844a68c6e",
+      "details_fingerprint": "57e8f7a69797e56ef161eeebd06b4a24946e5300fad1b1135cf2d8f4020b39ab",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/recon-sector": {
+      "fingerprint": "3342260476570263bfaa830d8d66a7ac6a661d51821afc6866476dcef888e9fd",
+      "details_fingerprint": "8da63cb930619154df27eb574e97ca6e9ccf4502612625ec3744d3fee4935b19",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/redteam-mindset": {
+      "fingerprint": "6b7d8bdbdaa7e90402481f1b96f75b95ac388c94a093a83e25e08010bbb137d7",
+      "details_fingerprint": "977d755a9d4d3a43f307fb452d1c9643aa3600e0aad3d3b145234e57d23b7585",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/redteam-report-template": {
+      "fingerprint": "1cac6411740bd5bc00fc23d102e1052d9fa10a4841055207bf352ebe5cca538a",
+      "details_fingerprint": "d2518c507ca6263507f8cfd2cd263a8729b1b81e59a19d8d4c1eb8e2832bd60a",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/report-writing": {
+      "fingerprint": "fa47750faec3cf1c42991367efce512da3ccf6a70ba30182b76a1939f8c166d7",
+      "details_fingerprint": "85522ac83d251d1781c8d57a3292e7bae1b9cfcd2422311e281eecb8add2e849",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/security-arsenal": {
+      "fingerprint": "3700d703225377774314e75cbe0b98c1000b49660fac4b0b287d50790b91237e",
+      "details_fingerprint": "500a14578930481489a2a4913ae0a2ce44cddb6c2780573353a1f5081264fda2",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/supply-chain-attack-recon": {
+      "fingerprint": "cefedf0b28fb011c47d128222d4419af169a51a04c46b86474006691b1974c7c",
+      "details_fingerprint": "a2d16ecc0589f3b5353277be2bfcba1b08ab8c348f967be682ecbd747c23b6d2",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/triage-validation": {
+      "fingerprint": "ee67b96bd440e8d5b502cf762549d4bcd4d9cb853e1336d004ca1f9f7cb40cde",
+      "details_fingerprint": "9195a8cdcb253d4826d729190a170bd81c96e9736a49a5a04f6f8b0626026df6",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/vmware-vcenter-attack": {
+      "fingerprint": "e0a9f8f50975b7c3ce1e9d18dc7d2254904e9ce79fd9173b29f94f762c9edef6",
+      "details_fingerprint": "c587c5460e5e3f48511f3567e4d8b9709cfa6225429b5dbc9922cd789908c714",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/web2-recon": {
+      "fingerprint": "5b1638735d692030eb2afc04d205220f52e95ef819c96672676c32140ae18e23",
+      "details_fingerprint": "d51ee9a173ce1315532f0c8bd8a8807d141124d5213f8748687efe673b8dce3f",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/web3-audit": {
+      "fingerprint": "38340c25575d1888c0f25bed8156c55fed691dc23d6681631cc002376a2f2efe",
+      "details_fingerprint": "f664d7d146dc1e0df1285d97dc0ee835e56210a29b02da882f662707474cb60d",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/wordpress-cors-xmlrpc-rce-chain": {
+      "fingerprint": "06a4dbba867ab82edd79cc0df0bb4014285381e8c2a14652267db9d71ea3edf7",
+      "details_fingerprint": "bcdcf4169f4a707bb07b7f18dae3594d35a70288e3514bf49cf51835140e300e",
+      "details_zh_chunks": [
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/wp-plugin-cve-hunt": {
+      "fingerprint": "a97f3f549368e8789893e3d852093721893832eddb8fafae26905afdd1ca1470",
+      "details_fingerprint": "544bb0a6f8e06d72811b486dd5e8f29ecada3d5cdb56aa4465d262144c8fbb6b",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "uphiago/recon-skills::redteam/wstg-web-pentest": {
+      "fingerprint": "09704416791f4235e6df814c3485747323b16f52ca5ec7878145ce2e115f7833",
+      "details_fingerprint": "63740e0022d5dbfd114e710e6f29a40e253b956be57fedfc69402ff114007924",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     }
   }
 }

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="DMARC/SPF/DKIM check, email spoofing, SMTP test, and security header analysis">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>Email Security -- DMARC, SPF, DKIM · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>Email Security -- DMARC, SPF, DKIM</h1>
+<p class="lede">DMARC/SPF/DKIM check, email spoofing, SMTP test, and security header analysis</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-email-security-2423e0c128/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-email-security-2423e0c128-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/email-security/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/email-security/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><h4>When to Use</h4><ul><li>During passive reconnaissance (Phase 1)</li><li>After initial DNS enumeration</li><li>DMARC p=none means DMARC enforcement is off; actual spoofability still depends on SPF/DKIM and the receiver&#x27;s local policy</li><li>Critical for identifying phishing/business email compromise risks</li></ul><h4>Prerequisites</h4><ul><li>Explicit authorization, target boundaries, and rate limits for the target.</li><li>Tooling: <code>dig</code>, <code>swaks</code>.</li><li>A writable evidence directory: <code>export OUTPUT_DIR=&quot;${OUTPUT_DIR:-./output}&quot; &amp;&amp; mkdir -p &quot;$OUTPUT_DIR&quot;</code>.</li><li>For any state-changing step (writes, uploads, credential attempts), obtain explicit confirmation immediately before the command.</li></ul><h4>How to Run</h4><pre><code class="language-bash"># SPF
+dig +short TXT $target | grep &quot;v=spf1&quot;
+
+# DMARC
+dig +short TXT _dmarc.$target
+
+# DKIM (common selector: google)
+dig +short TXT google._domainkey.$target
+
+# MX
+dig +short MX $target</code></pre><h4>Procedure</h4><p>The phases below are the procedure. Keep each probe bounded (<code>--max-time</code>), record evidence beneath <code>OUTPUT_DIR</code>, and stop at the stop-conditions listed in Pitfalls.</p><h4>DMARC/SPF/DKIM Check Commands</h4><pre><code class="language-bash"># SPF
+dig +short TXT $target | grep &quot;v=spf1&quot;
+
+# DMARC
+dig +short TXT _dmarc.$target
+
+# DKIM (common selector: google)
+dig +short TXT google._domainkey.$target
+
+# MX
+dig +short MX $target</code></pre><h4>Interpreting Results</h4><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Config</th><th scope="col" style="text-align:left">Meaning</th><th scope="col" style="text-align:left">Risk</th></tr></thead><tbody><tr><td style="text-align:left">v=spf1 ~all (softfail)</td><td style="text-align:left">SPF suggests blocking but doesnt enforce</td><td style="text-align:left">Spoofed emails may pass</td></tr><tr><td style="text-align:left">v=spf1 ?all (neutral)</td><td style="text-align:left">SPF does nothing</td><td style="text-align:left">Totally permissive</td></tr><tr><td style="text-align:left">v=spf1 include:amazonses.com ~all</td><td style="text-align:left">SES can send as domain</td><td style="text-align:left">Any AWS SES account can spoof</td></tr><tr><td style="text-align:left">v=DMARC1; p=none</td><td style="text-align:left">DMARC disabled</td><td style="text-align:left">Zero spoofing protection</td></tr><tr><td style="text-align:left">v=DMARC1; p=quarantine</td><td style="text-align:left">Failed emails go to spam</td><td style="text-align:left">Partial protection</td></tr><tr><td style="text-align:left">v=DMARC1; p=reject</td><td style="text-align:left">Failed emails rejected</td><td style="text-align:left">Full protection</td></tr><tr><td style="text-align:left">DKIM missing</td><td style="text-align:left">No cryptographic signature</td><td style="text-align:left">Email can be forged</td></tr></tbody></table></div><h4>Email Spoofing via SMTP</h4><pre><code class="language-bash"># Test SMTP relay
+timeout 3 bash -c &#x27;exec 3&lt;&gt;/dev/tcp/TARGET/25; head -1 &lt;&amp;3&#x27;
+
+# Send spoofed email via open relay (swaks)
+swaks --to victim@target.com --from admin@target.com   --server TARGET --body &quot;Spoofed email&quot;</code></pre><h4>Headers That Indicate Security Level</h4><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Header</th><th scope="col" style="text-align:left">Value</th><th scope="col" style="text-align:left">Meaning</th></tr></thead><tbody><tr><td style="text-align:left">Authentication-Results</td><td style="text-align:left">spf=pass</td><td style="text-align:left">SPF passed</td></tr><tr><td style="text-align:left">Authentication-Results</td><td style="text-align:left">spf=fail</td><td style="text-align:left">SPF failed</td></tr><tr><td style="text-align:left">Authentication-Results</td><td style="text-align:left">dmarc=pass</td><td style="text-align:left">DMARC passed</td></tr><tr><td style="text-align:left">Authentication-Results</td><td style="text-align:left">dmarc=fail</td><td style="text-align:left">DMARC failed</td></tr><tr><td style="text-align:left">Authentication-Results</td><td style="text-align:left">dkim=pass</td><td style="text-align:left">DKIM passed</td></tr><tr><td style="text-align:left">Received-SPF</td><td style="text-align:left">Pass</td><td style="text-align:left">Sender authorized</td></tr><tr><td style="text-align:left">Received-SPF</td><td style="text-align:left">Softfail</td><td style="text-align:left">Sender not fully authorized</td></tr><tr><td style="text-align:left">Received-SPF</td><td style="text-align:left">Fail</td><td style="text-align:left">Sender not authorized</td></tr><tr><td style="text-align:left">ARC-Authentication-Results</td><td style="text-align:left"></td><td style="text-align:left">Authentication chain</td></tr></tbody></table></div><h4>AWS SES Spoofing (When SPF includes amazonses.com)</h4><p>With <code>v=spf1 include:amazonses.com ~all</code>:</p><ol><li>Create AWS account</li><li>Configure SES with your own domain (verified)</li><li>Send email with From: admin@target.com</li><li>SPF PASSES (because of include:amazonses.com)</li><li>DMARC p=none -- the receiver applies no DMARC policy; delivery then depends on SPF/DKIM and local filters</li></ol><h4>Real-World Cases</h4><p><strong>Field observation (reported as CRITICAL after delivery proof)</strong>: an organization with DMARC p=none on both domains and SPF <code>include:amazonses.com</code>, where a message spoofed via a separate SES account was delivered to a controlled inbox. The inbox-delivery evidence, not the p=none record alone, justified the severity.</p><h4>Pitfalls</h4><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Issue</th><th scope="col" style="text-align:left">Solution</th></tr></thead><tbody><tr><td style="text-align:left">SPF lookup limit</td><td style="text-align:left">DNS has 10 lookup limit for SPF includes</td></tr><tr><td style="text-align:left">DKIM selector unknown</td><td style="text-align:left">Try common selectors: google, selector1, selector2, 2022, 2023</td></tr><tr><td style="text-align:left">DMARC reporting</td><td style="text-align:left">rua=mailto: may leak authentication results to third party</td></tr></tbody></table></div><h4>Verification</h4><pre><code class="language-bash"># Check the DMARC policy first
+dig +short TXT _dmarc.target.com
+# p=none means no DMARC enforcement — it does NOT by itself prove spoofing.
+# Proof = a spoofed message actually delivered to an inbox you control:
+swaks --to you@your-inbox.example --from ceo@target.com \
+  --server &lt;an-smtp-relay-you-control-or-localhost&gt; --header-From &quot;ceo@target.com&quot;
+# Then inspect the delivered message&#x27;s Authentication-Results header:
+# dmarc=none or dmarc=pass with an attacker-controlled source = confirmed.
+# Reject/quarantine or spam-folder delivery = not demonstrated.</code></pre></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/email-security">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>email-security</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 fa6e76514deb78d1b98118e4677fb12d12847583b1a54a15ac60a382fe1fe3ae</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

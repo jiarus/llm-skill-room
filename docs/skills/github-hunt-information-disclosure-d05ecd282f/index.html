@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Hunt error leakage, DVCS exposure, source maps, config files, and differential oracles.">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>Information Disclosure Hunting · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>Information Disclosure Hunting</h1>
+<p class="lede">Hunt error leakage, DVCS exposure, source maps, config files, and differential oracles.</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-hunt-information-disclosure-d05ecd282f/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-hunt-information-disclosure-d05ecd282f-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/hunt-information-disclosure/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/hunt-information-disclosure/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>Hunt for information exposure through stack traces, debug endpoints, versioned path discovery, source maps, and differential oracles. Each disclosure amplifies other vulnerabilities — a version number enables CVE targeting, a server path enables LFI, a schema leak enables auth bypass, and an error message reveals internal infrastructure.</p><h4>When to Use</h4><ul><li>Applications return verbose error messages with stack traces, file paths, or SQL fragments.</li><li>Source maps (.js.map) are deployed to production.</li><li>Versioned static assets reveal framework/CMS versions.</li><li>API responses differ by object existence (user enumeration by status/length/time).</li><li>Debug endpoints, health checks, or status pages expose internal state.</li></ul><h4>Prerequisites</h4><ul><li>Explicit authorization, target boundaries, and rate limits for the target.</li><li>Tooling: <code>curl</code>, <code>jq</code>.</li><li>A writable evidence directory: <code>export OUTPUT_DIR=&quot;${OUTPUT_DIR:-./output}&quot; &amp;&amp; mkdir -p &quot;$OUTPUT_DIR&quot;</code>.</li><li>For any state-changing step (writes, uploads, credential attempts), obtain explicit confirmation immediately before the command.</li></ul><h4>How to Run</h4><pre><code class="language-bash"># Trigger errors on common paths
+for path in &quot;/nonexistent&quot; &quot;/%00&quot; &quot;/..&quot; &quot;/error&quot; &quot;/debug&quot;; do
+  curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com$path&quot; | grep -iE &quot;stack|trace|exception|error|warning|debug|line [0-9]+&quot; | head -5
+done</code></pre><h4>Quick Detection</h4><pre><code class="language-bash"># Trigger errors on common paths
+for path in &quot;/nonexistent&quot; &quot;/%00&quot; &quot;/..&quot; &quot;/error&quot; &quot;/debug&quot;; do
+  curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com$path&quot; | grep -iE &quot;stack|trace|exception|error|warning|debug|line [0-9]+&quot; | head -5
+done</code></pre><h4>Procedure</h4><h5>Phase 1 — Error &amp; Exception Leakage</h5><pre><code class="language-bash"># Trigger errors with malformed input
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com/api/users?id=&#x27;&quot;
+curl --max-time 30 --connect-timeout 10 -sk -X POST &quot;https://target.com/api/login&quot; -d &#x27;{&quot;username&quot;:null}&#x27;
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com/search?q=%00&quot;
+
+# Check response for sensitive data
+# Stack traces → file paths, line numbers, framework version
+# SQL errors → table names, column names, DB type
+# Deserialization errors → class names, serialization format
+# Template errors → template paths, engine type
+
+# Fuzz for debug endpoints
+for path in &quot;/debug&quot; &quot;/__debug__&quot; &quot;/debugbar&quot; &quot;/_debug_toolbar&quot; &quot;/.well-known/debug&quot; \
+            &quot;/actuator&quot; &quot;/actuator/info&quot; &quot;/actuator/env&quot; &quot;/actuator/health&quot;; do
+  curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com$path&quot; -w &quot;\n%{http_code} — $path\n&quot; -o /dev/null
+done</code></pre><h5>Phase 2 — DVCS &amp; Config File Discovery</h5><pre><code class="language-bash"># Git, SVN, Mercurial exposure
+for path in &quot;/.git/HEAD&quot; &quot;/.git/config&quot; &quot;/.svn/entries&quot; &quot;/.hg/store/&quot;; do
+  curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com$path&quot; -w &quot;%{http_code} — $path\n&quot; -o /dev/null
+done
+
+# Config and env files
+for pattern in &quot;.env&quot; &quot;.env.local&quot; &quot;.env.production&quot; &quot;.env.staging&quot; \
+               &quot;config.json&quot; &quot;config.yml&quot; &quot;settings.py&quot; &quot;settings.php&quot; \
+               &quot;wp-config.php&quot; &quot;web.config&quot; &quot;app.config&quot;; do
+  curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com/$pattern&quot; -w &quot;%{http_code} — $pattern\n&quot; -o /dev/null
+done
+
+# Backup files
+for pattern in &quot;backup.zip&quot; &quot;backup.sql&quot; &quot;dump.sql&quot; &quot;db.sql&quot; \
+               &quot;database.sql&quot; &quot;export.sql&quot; &quot;site.tar.gz&quot; &quot;backup.tar.gz&quot;; do
+  curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com/$pattern&quot; -w &quot;%{http_code} — $pattern\n&quot; -o /dev/null
+done</code></pre><h5>Phase 3 — Source Map Exploitation</h5><pre><code class="language-bash"># Find .js.map files
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com&quot; | grep -Po &#x27;[^&quot;\s]+\.js\.map&#x27; | sort -u
+
+# Download and extract
+wget &quot;https://target.com/static/app.js.map&quot;
+node -e &quot;
+const m=require(&#x27;./app.js.map&#x27;);
+m.sources.forEach((s,i)=&gt;require(&#x27;fs&#x27;).writeFileSync(s.split(&#x27;/&#x27;).pop(),m.sourcesContent[i]));
+console.log(&#x27;Extracted &#x27;+m.sources.length+&#x27; files&#x27;);
+&quot;
+
+# Look for NEXT_PUBLIC env vars in extracted source
+grep -r &quot;NEXT_PUBLIC_&quot; extracted_files/ | cut -d= -f1 | sort -u</code></pre><h5>Phase 4 — Differential Oracles</h5><pre><code class="language-bash"># User enumeration via status code
+for id in {1..50}; do
+  curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com/api/users/$id&quot; -w &quot;$id — %{http_code}\n&quot; -o /dev/null
+done
+
+# Object existence via response size
+for id in {1..100}; do
+  size=$(curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com/api/orders/$id&quot; -w &quot;%{size_download}&quot; -o /dev/null)
+  echo &quot;$id — $size bytes&quot;
+done | awk &#x27;$2 &gt; 100 {print &quot;EXISTS: &quot;$0}&#x27;
+
+# Timing oracle for blind enumeration
+for id in {1..50}; do
+  time curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com/api/users/$id&quot; -o /dev/null -w &quot;%{time_total}s $id\n&quot;
+done | sort -rn
+
+# ETag/304 oracle
+for id in {1..10}; do
+  etag=$(curl --max-time 30 --connect-timeout 10 -skI &quot;https://target.com/api/users/$id&quot; | grep -i etag)
+  echo &quot;$id: $etag&quot;
+done</code></pre><h5>Phase 5 — Version &amp; Technology Discovery</h5><pre><code class="language-bash"># Framework version from static assets
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com/static/admin/css/base.css&quot; | head -5
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com&quot; | grep -Po &#x27;(?:Django|Laravel|Rails|Express|Next\.js|Nuxt)[\s/]*v?[0-9.]+&#x27;
+
+# Package manager lock files
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com/composer.lock&quot; | jq -r &#x27;.packages[] | select(.version) | &quot;\(.name)@\(.version)&quot;&#x27; 2&gt;/dev/null
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com/package-lock.json&quot; | jq -r &#x27;.packages | to_entries[] | &quot;\(.key)@\(.value.version)&quot;&#x27; 2&gt;/dev/null
+curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com/yarn.lock&quot; | head -30</code></pre><h5>Phase 6 — Chaining Disclosures</h5><p>Each disclosure type provides inputs for other attack vectors:</p><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Disclosure</th><th scope="col" style="text-align:left">Chains to</th></tr></thead><tbody><tr><td style="text-align:left">Framework version</td><td style="text-align:left">CVE database lookup</td></tr><tr><td style="text-align:left">Server path</td><td style="text-align:left">LFI path traversal</td></tr><tr><td style="text-align:left">Internal IP</td><td style="text-align:left">SSRF target</td></tr><tr><td style="text-align:left">API schema</td><td style="text-align:left">Auth bypass via undocumented endpoint</td></tr><tr><td style="text-align:left">Dependency version</td><td style="text-align:left">Supply chain vulnerability</td></tr><tr><td style="text-align:left">NEXT_PUBLIC variables</td><td style="text-align:left">API key/Supabase/Firebase access</td></tr><tr><td style="text-align:left">SQL error</td><td style="text-align:left">SQL injection confirmation + DB type</td></tr></tbody></table></div><h4>Pitfalls</h4><ul><li><strong>Not every error message is exploitable.</strong> A generic &quot;An error occurred&quot; page with no details is not a finding.</li><li><strong>Source maps may be empty or stripped.</strong> Verify extracted content before reporting.</li><li><strong>Differential oracles are statistical.</strong> Confirm with at least 3 samples before reporting.</li><li><strong><code>.git</code> exposure must contain actual repo data, not just HTTP 200 on a path.</strong> A catch-all SPA may return 200 for <code>/.git/HEAD</code> without serving git data.</li><li><strong>Version disclosure alone is usually LOW severity.</strong> Chain it — version → CVE → exploit.</li></ul><h4>Verification</h4><ol><li>Error message contains actionable internal data (file path, SQL query, framework version).</li><li>Source map extraction produces real source files with identifiable code (not just webpack bootstrap).</li><li>Differential oracle consistently distinguishes between existing and non-existing resources.</li><li>Chain the disclosure to another vulnerability before reporting — standalone info disclosure is rarely critical.</li><li>For config files: the leaked data must contain credentials, API keys, or connection strings (not just generic config).</li></ol><hr><h4>Related Skills</h4><ul><li><strong><code>source-leak-hunt</code></strong> — Focused on <code>.env</code>, <code>.git</code>, and config file leakage.</li><li><strong><code>js-secrets-extraction</code></strong> — API keys and tokens in JavaScript bundles.</li><li><strong><code>error-log-mining</code></strong> — PHP error logs with credential and query leakage.</li><li><strong><code>source-leak-hunt</code></strong> — Path discovery that reveals sensitive endpoints.</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/hunt-information-disclosure">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>hunt-information-disclosure</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 ebe8a8464c1db29e790df2d3e6751bf05b1220ce46cacbda07072417f8db0c36</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="Skill-set loader for /hunt orchestrator. Fingerprints the target, picks the right platform attack skills, and loads the Red Team or WAPT skill set. Use when /hunt has just received a mode answer (redteam or wapt + blackb">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>hunt-dispatch · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=9c14ac647d46">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=c4c67a4ad2ea"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=uphiago%2Frecon-skills">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>hunt-dispatch</h1>
+<p class="lede">Skill-set loader for /hunt orchestrator. Fingerprints the target, picks the right platform attack skills, and loads the Red Team or WAPT skill set. Use when /hunt has just received a mode answer (redteam or wapt + blackb</p>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-hunt-dispatch-ea44ea7fdc/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-hunt-dispatch-ea44ea7fdc-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/hunt-dispatch/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1,414</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="uphiago/recon-skills GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-f171b433" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs" aria-labelledby="skill-docs-title">
+<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/hunt-dispatch/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>skill-set loader for <code>/hunt</code>. one concept (which skills to load), one place.</p><p>invocation contract:</p><pre><code>hunt-dispatch mode=redteam
+hunt-dispatch mode=wapt box=blackbox
+hunt-dispatch mode=wapt box=greybox</code></pre><h4>When to Use</h4><ul><li>/hunt has just received a mode answer (redteam or wapt + blackbox|greybox) and needs to load the appropriate skills and print the taxonomy.</li></ul><h4>Prerequisites</h4><ul><li>Explicit authorization, target boundaries, and rate limits for the target.</li><li>Tooling: <code>curl</code>, <code>kubectl</code>.</li><li>A writable evidence directory: <code>export OUTPUT_DIR=&quot;${OUTPUT_DIR:-./output}&quot; &amp;&amp; mkdir -p &quot;$OUTPUT_DIR&quot;</code>.</li><li>For any state-changing step (writes, uploads, credential attempts), obtain explicit confirmation immediately before the command.</li></ul><h4>How to Run</h4><pre><code class="language-bash"># Set once per engagement; every step below uses these.
+TARGET=&quot;example.com&quot;   # or the engagement target
+export OUTPUT_DIR=&quot;${OUTPUT_DIR:-./output}&quot;
+
+HOSTS=&quot;$TARGET&quot;
+if [ -f &quot;recon/$TARGET/live-hosts.txt&quot; ]; then
+  HOSTS=$(cat &quot;recon/$TARGET/live-hosts.txt&quot;)
+fi
+for H in $HOSTS; do
+  echo &quot;=== $H ===&quot;
+  # -L follow redirects, -D - dump headers, -o body; cap body to keep context small
+  curl --max-time 30 --connect-timeout 10 -sSL -D - -o /tmp/fp_body &quot;https://$H&quot; 2&gt;/dev/null | tr -d &#x27;\r&#x27;
+  # surface body-only platform markers
+  grep -aoE &#x27;__NEXT_DATA__|/_next/|VIEWSTATE|rO0[AB]|laravel_session|Ignition|Telescope|Whitelabel|/actuator|application/grpc|socket\.io|swagger|\.js\.map&#x27; \
+    /tmp/fp_body | sort -u
+done
+rm -f /tmp/fp_body</code></pre><h4>Procedure</h4><p>The phases below are the procedure. Keep each probe bounded (<code>--max-time</code>), record evidence beneath <code>OUTPUT_DIR</code>, and stop at the stop-conditions listed in Pitfalls.</p><h4>step 1 — fingerprint (red team only)</h4><p>fingerprint <strong>every</strong> live host, not just the apex. for multi-host / wildcard targets the platform-skill routing must be driven by all banners, not one host&#x27;s.</p><p>use <code>-L</code> (follow redirects) — identity-provider and CDN signals (<code>login.microsoftonline.com</code>, <code>okta</code>, <code>auth0</code>, CDN banners) routinely sit behind a 30x, so a no-redirect <code>curl -s --max-time 30 --connect-timeout 10I</code> silently misses those matches. pull both headers and the landing-page HTML (<code>__NEXT_DATA__</code>, <code>VIEWSTATE</code>, <code>laravel_session</code>, <code>Ignition</code>, framework markers live in the body, not headers).</p><pre><code class="language-bash">HOSTS=&quot;$TARGET&quot;
+if [ -f &quot;recon/$TARGET/live-hosts.txt&quot; ]; then
+  HOSTS=$(cat &quot;recon/$TARGET/live-hosts.txt&quot;)
+fi
+for H in $HOSTS; do
+  echo &quot;=== $H ===&quot;
+  # -L follow redirects, -D - dump headers, -o body; cap body to keep context small
+  curl --max-time 30 --connect-timeout 10 -sSL -D - -o /tmp/fp_body &quot;https://$H&quot; 2&gt;/dev/null | tr -d &#x27;\r&#x27;
+  # surface body-only platform markers
+  grep -aoE &#x27;__NEXT_DATA__|/_next/|VIEWSTATE|rO0[AB]|laravel_session|Ignition|Telescope|Whitelabel|/actuator|application/grpc|socket\.io|swagger|\.js\.map&#x27; \
+    /tmp/fp_body | sort -u
+done
+rm -f /tmp/fp_body</code></pre><p>if <code>live-hosts.txt</code> is absent, the loop still runs once against <code>$TARGET</code>. record which signal came from which host — a platform skill matched on host B does not imply host A runs that stack.</p><p>look for the following signals → platform skill mapping:</p><pre><code>okta.com | auth0.com | pingidentity         →  okta-attack
+login.microsoftonline.com | outlook | sts   →  m365-entra-attack
+pulse | fortinet | ivanti | citrix          →  enterprise-vpn-attack
+vsphere | vcenter | :9443                   →  vmware-vcenter-attack
+amazonaws | azure | googleapis | gcp        →  cloud-iam-deep
+github.com/&lt;org&gt;/                           →  supply-chain-attack-recon
+.apk | play.google.com                      →  apk-redteam-pipeline
+MongoDB | mongoose | CouchDB | Redis        →  hunt-nosqli
+?page= | ?file= | ?path= | php wrapper      →  hunt-lfi
+rO0A | VIEWSTATE | rememberMe cookie        →  hunt-deserialization
+Access-Control-Allow-Origin header          →  hunt-cors
+/forgot-password | /reset | X-Forwarded    →  hunt-host-header
+?redirect= | ?next= | ?return= | ?url=     →  hunt-open-redirect
+OTP | /verify | /2fa | no-rate-limit        →  hunt-brute-force
+Set-Cookie session | PHPSESSID              →  hunt-session
+Active Directory | LDAP | OpenLDAP | ADFS  →  hunt-ldap
+__NEXT_DATA__ | /_next/ | buildId           →  hunt-nextjs
+X-Powered-By: Express | Node.js | .js stack →  hunt-frameworks
+postMessage | dangerouslySetInnerHTML        →  hunt-dom
+WebSocket | ws:// | socket.io               →  hunt-websocket
+gRPC | :50051 | application/grpc            →  hunt-grpc
+laravel_session | Ignition | Telescope       →  hunt-frameworks
+X-Application-Context | Whitelabel | /actuator → hunt-springboot
+:6443 | :10250 | :2379 | kubectl            →  hunt-k8s
+.github/workflows | Jenkins | GitLab CI     →  hunt-cicd
+.js.map | swagger.json | /.env              →  hunt-source-leak
+HSTS missing | SPF | DMARC | AXFR           →  hunt-tls-network</code></pre><h5>conflict resolution &amp; load budget</h5><p>real targets almost always return multiple signals at once — e.g. a single host can show Cloudflare (CDN) + <code>login.microsoftonline.com</code> (redirect) + <code>__NEXT_DATA__</code> (Next.js front end) + <code>amazonaws</code> (origin) simultaneously. loading every match blindly can pull 20-plus skills and blow the context window, drowning the high-signal skill in noise. apply this precedence and cap:</p><p><strong>priority order (load highest tiers first, stop at the cap):</strong></p><pre><code>tier 1  identity / SSO fabric    okta-attack, m365-entra-attack
+        (own the auth boundary — highest blast radius if compromised)
+tier 2  perimeter appliances     enterprise-vpn-attack, vmware-vcenter-attack
+        (pre-auth RCE / direct internal foothold)
+tier 3  cloud / IAM              cloud-iam-deep, hunt-cloud-misconfig
+        (credential → lateral movement)
+tier 4  app framework / stack    hunt-nextjs, hunt-frameworks,
+        hunt-springboot, hunt-aspnet, hunt-sharepoint
+tier 5  protocol / class signals hunt-nosqli, hunt-lfi, hunt-deserialization,
+        hunt-cors, hunt-host-header, hunt-open-redirect, hunt-grpc,
+        hunt-websocket, hunt-dom, hunt-k8s, hunt-cicd, hunt-source-leak,
+        hunt-tls-network, hunt-ldap, hunt-brute-force, hunt-session</code></pre><p><strong>load budget: cap platform-skill loads at 8.</strong> if more than 8 match, keep the highest-tier 8 and drop the rest; print the dropped ones under <code>deferred:</code> in the taxonomy block so they can be loaded on demand later.</p><p><strong>de-dup rules (avoid loading two skills for the same evidence):</strong></p><ul><li>CDN banner alone (Cloudflare/Akamai/Fastly) is <strong>not</strong> a platform match — it<br>fingerprints the edge, not the app. do not load a skill for it; note it for<br><code>hunt-cache-poison</code> / <code>hunt-http-smuggling</code>, which the mode set already carries.</li><li><code>amazonaws</code> / <code>azure</code> / <code>googleapis</code> in a <strong>header/origin</strong> → <code>cloud-iam-deep</code>.<br>the same string found as a <strong>leaked key/JSON in a JS bundle or APK</strong> → still<br><code>cloud-iam-deep</code>, but flag it as a live-credential lead (higher priority, tier 3<br>becomes tier 1 for that host).</li><li>a framework marker (<code>__NEXT_DATA__</code>, <code>laravel_session</code>) and a generic class<br>signal (<code>?redirect=</code>, <code>Access-Control-Allow-Origin</code>) on the same host → load the<br>framework skill (tier 4) and keep the class skill <strong>only if budget remains</strong>;<br>the WAPT/redteam mode set already loads the common class skills unconditionally.</li></ul><h4>step 2 — load skill set</h4><p>invoke each skill in order via the Skill CLI.</p><h5>mode=redteam</h5><p>always-on (load first):</p><pre><code>redteam-mindset
+mid-engagement-ir-detection</code></pre><p>platform (load second, conditional on fingerprint matches from step 1):</p><pre><code>okta-attack
+m365-entra-attack
+enterprise-vpn-attack
+vmware-vcenter-attack
+cloud-iam-deep
+supply-chain-attack-recon
+apk-redteam-pipeline</code></pre><p>high-impact hunt-* set (load third):</p><pre><code>hunt-rce
+hunt-sqli
+hunt-ssrf
+hunt-ato
+hunt-auth-bypass
+hunt-saml
+hunt-oauth
+hunt-mfa-bypass
+hunt-file-upload
+hunt-http-smuggling
+hunt-cloud-misconfig
+hunt-sharepoint
+hunt-aspnet</code></pre><p>report format: <code>redteam-report-template</code> (subject / observations / description / impact / recommendation / poc).</p><h5>mode=wapt</h5><p>always-on:</p><pre><code>bb-methodology
+security-arsenal
+triage-validation</code></pre><p>full hunt-* set (all OWASP-relevant):</p><pre><code>hunt-xss             hunt-sqli            hunt-ssrf            hunt-idor
+hunt-csrf            hunt-xxe             hunt-rce             hunt-graphql
+hunt-oauth           hunt-saml            hunt-mfa-bypass      hunt-auth-bypass
+hunt-ato             hunt-file-upload     hunt-business-logic  hunt-race-condition
+hunt-llm-ai          hunt-api-misconfig   hunt-ssti            hunt-cache-poison
+hunt-http-smuggling  hunt-subdomain       hunt-cloud-misconfig hunt-misc
+hunt-aspnet          hunt-sharepoint      hunt-ntlm-info
+hunt-lfi             hunt-nosqli          hunt-deserialization
+hunt-cors            hunt-host-header     hunt-open-redirect
+hunt-brute-force     hunt-session         hunt-ldap
+hunt-nextjs          hunt-frameworks      hunt-dom
+hunt-websocket       hunt-grpc            hunt-frameworks
+hunt-springboot      hunt-k8s             hunt-cicd
+hunt-source-leak     hunt-tls-network</code></pre><p>report format: <code>report-writing</code> (<code>bugcrowd-reporting</code> if the target is on bugcrowd).</p><p>box=greybox: creds already captured by <code>/hunt</code>, available in session memory.</p><p><strong>do not fan out across the authenticated hunt-\* set until the creds are validated.</strong> <code>/hunt</code> only prompts for and stores creds (commands/hunt.md) — it does not confirm they work. firing every authenticated test with dead, MFA-gated, or wrong-role creds wastes the whole run and produces false &quot;no auth surface&quot; conclusions. run a single low-cost auth preflight first:</p><pre><code class="language-bash"># session-cookie creds: one authenticated GET against an identity echo endpoint
+curl -sS -m 12 -b &quot;$SESSION_COOKIE&quot; &quot;https://$TARGET/api/me&quot; -w &#x27;\n%{http_code}\n&#x27;
+#   200 + your username/email  → live session, role visible in body
+#   401/403                    → dead or insufficient — STOP, re-auth
+
+# bearer/JWT creds: same probe with Authorization
+curl --max-time 30 --connect-timeout 10 -sS -H &quot;Authorization: Bearer ***&quot; \
+  &quot;https://$TARGET/api/me&quot; -w &#x27;\n%{http_code}\n&#x27;
+
+# raw user/pass: drive the real login flow once, capture Set-Cookie, then echo
+#   watch for an MFA / step-up challenge in the response — if present, the creds
+#   alone do not yield an authenticated session (see memory: operator-capability)</code></pre><p>confirm three things from the preflight, and record them for the hunt-\* skills:</p><ol><li><strong>live</strong> — auth probe returns 200, not 401/403.</li><li><strong>role/privilege</strong> — the <code>/api/me</code> (or equivalent) body shows the expected<br>role/tenant/scopes. IDOR and authz tests need a known baseline identity; a<br>silently-admin or silently-readonly cred skews every authz finding.</li><li><strong>not MFA-gated</strong> — login did not stop at a 2fa/step-up challenge. if it did,<br>you hold creds but <strong>not</strong> a session — default to least capability and confirm<br>with the operator before claiming authenticated reach.</li></ol><p>if the preflight fails, do <strong>not</strong> silently continue as blackbox — surface &quot;greybox creds did not validate (HTTP {code} / MFA challenge)&quot; so the operator can re-supply. only after a clean preflight: apply the validated session to every authenticated test.</p><h4>step 3 — taxonomy print (once, at session start)</h4><p>emit a deterministic block. plain text, lowercase, colon-delimited, no decoration.</p><h5>mode=redteam</h5><pre><code>loaded for red team: {N} skills
+  mindset:    redteam-mindset
+  platform:   {fingerprint-matched skills (&lt;=8, tier order), or &quot;none detected&quot;}
+  deferred:   {platform skills past the 8-cap, or omit line if none}
+  auth:       hunt-ato, hunt-auth-bypass, hunt-saml, hunt-oauth, hunt-mfa-bypass
+  inj:        hunt-rce, hunt-sqli, hunt-ssrf, hunt-file-upload
+  infra:      hunt-http-smuggling, hunt-cloud-misconfig
+  stack:      hunt-sharepoint, hunt-aspnet
+  ir:         mid-engagement-ir-detection</code></pre><h5>mode=wapt</h5><pre><code>loaded for wapt ({blackbox|greybox}): {N} skills
+  inj:        hunt-xss, hunt-sqli, hunt-ssrf, hunt-rce, hunt-xxe, hunt-ssti, hunt-file-upload
+  authz:      hunt-idor, hunt-auth-bypass, hunt-ato
+  auth:       hunt-oauth, hunt-saml, hunt-mfa-bypass
+  api:        hunt-graphql, hunt-api-misconfig
+  logic:      hunt-business-logic, hunt-race-condition
+  infra:      hunt-http-smuggling, hunt-cache-poison
+  recon:      hunt-subdomain
+  cloud:      hunt-cloud-misconfig
+  ai:         hunt-llm-ai
+  stack:      hunt-aspnet, hunt-sharepoint, hunt-ntlm-info
+  misc:       hunt-misc, hunt-csrf
+  reporting:  bb-methodology, security-arsenal, triage-validation</code></pre><h4>step 4 — return control to /hunt</h4><p>after taxonomy print, hand control back to <code>/hunt</code> for step 3 (sibling delegation) and step 4 (active testing). do not run probes here — this skill only loads context.</p><h4>privacy</h4><p>never echo back, log, or persist:</p><ul><li>SOW / scope-of-work / engagement-letter content</li><li>grey box credentials (kept in session memory by <code>/hunt</code>, never written to disk)</li><li>client identifiers in user-level memory</li></ul><hr><h4>Pitfalls</h4><ul><li><strong>Wrong platform classification</strong> — misidentifying a React app as Next.js or a Django app as Flask leads to loading wrong hunt-* skills. Always verify with multiple fingerprint signals.</li><li><strong>Dispatch before scope confirmation</strong> — loading hunt-* skills before confirming the target is in scope wastes time on out-of-scope assets.</li><li><strong>Over-classification</strong> — some apps don&#x27;t fit neatly into one category. Multi-stack apps (React frontend + Django API) need both skill sets loaded.</li><li><strong>Assuming framework version from headers</strong> — <code>X-Powered-By</code> can be spoofed or removed. Cross-validate with JS bundle analysis, cookie names, and error page signatures.</li></ul><hr><h4>Verification</h4><ul><li>The dispatch record lists the observed fingerprints and the skills selected; dispatch alone never produces a finding.</li><li>Each routed skill&#x27;s own Verification section governs its findings.</li><li>The routing decision and observed fingerprints are recorded beneath <code>${OUTPUT_DIR:-./output}</code>.</li></ul><hr><h4>Related Skills &amp; Chains</h4><ul><li><strong><code>bb-methodology</code></strong> — When PART 0 mode confirmation completes. Workflow primitive: <code>bb-methodology</code> confirms engagement type (red team vs WAPT vs bug bounty); the answer feeds directly into this skill&#x27;s <code>mode=redteam</code> / <code>mode=wapt</code> invocation.</li><li><strong><code>redteam-mindset</code></strong> + <strong><code>mid-engagement-ir-detection</code></strong> — When <code>mode=redteam</code> is loaded. Workflow primitive: these are the always-on skills loaded first by step 2 of the redteam flow before any platform skill or hunt-* skill.</li><li><strong><code>okta-attack</code></strong> / <strong><code>m365-entra-attack</code></strong> / <strong><code>enterprise-vpn-attack</code></strong> / <strong><code>vmware-vcenter-attack</code></strong> / <strong><code>cloud-iam-deep</code></strong> / <strong><code>supply-chain-attack-recon</code></strong> / <strong><code>apk-redteam-pipeline</code></strong> — When fingerprint signals match. Workflow primitive: step 1&#x27;s curl fingerprint scan against <code>recon/&lt;target&gt;/live-hosts.txt</code> maps banner / domain signals to one or more of these platform skills.</li><li><strong><code>hunt-rce</code></strong> / <strong><code>hunt-sqli</code></strong> / <strong><code>hunt-ssrf</code></strong> / <strong><code>hunt-ato</code></strong> / **all other hunt-* skills<code>** — When the mode-specific skill set is being printed. Workflow primitive: this skill is the loader; it names the hunt-* skills but does not run probes — actual hunting happens after step 4 returns control to </code>/hunt`.</li><li><strong><code>report-writing</code></strong> vs <strong><code>redteam-report-template</code></strong> — When the taxonomy print specifies the report format. Workflow primitive: <code>mode=wapt</code> ends with <code>report-writing</code> as the deliverable format; <code>mode=redteam</code> ends with <code>redteam-report-template</code> instead.</li></ul></div>
+</section>
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/hunt-dispatch">uphiago/recon-skills</a></dd>
+<dt>技能名称</dt><dd><code>hunt-dispatch</code></dd>
+<dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 f9f6043604d0886f46f67780661bbff756ac73ef0e4bd7f425811e2de962bc12</code></details>
+</details></div></main>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>
