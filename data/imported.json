@@ -94,77 +94,75 @@
       "ids": [
         "github-artifacts-builder-41d318fe50"
       ],
-      "checked": "2026-12-02T09:41Z",
+      "checked": "2026-12-03T02:27Z",
       "pinned": false,
       "automatic": true,
-      "stars": 80830
+      "stars": 80877
     },
     "https://github.com/mvanhorn/last30days-skill/tree/main/skills/last30days": {
-      "commit": "d82c139d808e7bf707c77253cc3b90a040f3764a",
+      "commit": "f9dadcaf1797cf5ed38f2c1eb50841f37c2d46c7",
       "ids": [
         "github-last30days-09c614f017"
       ],
-      "checked": "2026-12-02T09:41Z",
+      "checked": "2026-12-03T02:27Z",
       "pinned": false,
-      "automatic": true,
-      "stars": 79200
+      "automatic": true
     },
     "https://github.com/cathrynlavery/diagram-design/tree/main/skills/diagram-design": {
       "commit": "8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6",
       "ids": [
         "github-diagram-design-7a5834a858"
       ],
-      "checked": "2026-12-02T09:41Z",
+      "checked": "2026-12-03T02:27Z",
       "pinned": false,
       "automatic": true,
-      "stars": 77454
+      "stars": 77941
     },
     "https://github.com/blader/humanizer/blob/main/SKILL.md": {
       "commit": "a32f24407364c74c812b43c15926d638bee1e072",
       "ids": [
         "github-humanizer-a7705ef11b"
       ],
-      "checked": "2026-12-02T09:41Z",
+      "checked": "2026-12-03T02:27Z",
       "pinned": false,
       "automatic": true,
-      "stars": 76068
+      "stars": 76325
     },
     "https://github.com/coreyhaines31/marketingskills/tree/main/skills/ab-testing": {
       "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
       "ids": [
         "github-ab-testing-a05e285848"
       ],
-      "checked": "2026-12-02T09:41Z",
+      "checked": "2026-12-03T02:27Z",
       "pinned": false,
       "automatic": true,
-      "stars": 63891
+      "stars": 64037
     },
     "https://github.com/ayghri/i-have-adhd/tree/main/skills/i-have-adhd": {
       "commit": "08ef2113990e2578f5f3097763211f0d53dc0f87",
       "ids": [
         "github-i-have-adhd-cc28808f56"
       ],
-      "checked": "2026-12-02T09:41Z",
+      "checked": "2026-12-03T02:27Z",
       "pinned": false,
       "automatic": true,
-      "stars": 63442
+      "stars": 63666
     },
     "https://github.com/emilkowalski/skills/tree/main/skills/animate-expo": {
-      "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "ids": [
         "github-animate-expo-479834838a"
       ],
-      "checked": "2026-12-02T09:41Z",
+      "checked": "2026-12-03T02:27Z",
       "pinned": false,
-      "automatic": true,
-      "stars": 62010
+      "automatic": true
     },
     "https://github.com/alibaba/open-code-review/tree/main/skills/open-code-review-delegate": {
-      "commit": "c445fb4e377d7ece749468c0c80870deb60fe473",
+      "commit": "5da9387b4418353db0cf99ea7e5302d310a37bef",
       "ids": [
         "github-open-code-review-delegate-11d4d7c647"
       ],
-      "checked": "2026-12-02T09:41Z",
+      "checked": "2026-12-03T02:27Z",
       "pinned": false,
       "automatic": true
     },
@@ -173,29 +171,30 @@
       "ids": [
         "github-defuddle-931480b504"
       ],
-      "checked": "2026-12-02T09:41Z",
+      "checked": "2026-12-03T02:27Z",
       "pinned": false,
       "automatic": true,
-      "stars": 55725
+      "stars": 55880
     },
     "https://github.com/zhayujie/cowagent/tree/master/skills/image-generation": {
       "commit": "00e089e6d39c9a8b492f4f4422e0467bbbade008",
       "ids": [
         "github-image-generation-67e564caea"
       ],
-      "checked": "2026-12-02T22:52Z",
+      "checked": "2026-12-03T02:27Z",
       "pinned": true,
-      "automatic": true
+      "automatic": true,
+      "stars": 48182
     },
     "https://github.com/librechat-ai/librechat/tree/main/.claude/skills/codebase-design": {
       "commit": "bb99552a252732dc4f50f37eff037982c0a7e0ba",
       "ids": [
         "github-codebase-design-b41ee653a6"
       ],
-      "checked": "2026-12-02T09:41Z",
+      "checked": "2026-12-03T02:27Z",
       "pinned": false,
       "automatic": true,
-      "stars": 47754
+      "stars": 47771
     },
     "https://github.com/wshobson/agents/tree/main/plugins/accessibility-compliance/skills/screen-reader-testing": {
       "commit": "c96b5f6552dba32e4492307493ee613581430715",
@@ -371,10 +370,10 @@
       "ids": [
         "github-baoyu-article-illustrator-f07e0ddc5d"
       ],
-      "checked": "2026-12-02T22:52Z",
+      "checked": "2026-12-03T02:27Z",
       "pinned": true,
       "automatic": true,
-      "stars": 28161
+      "stars": 28165
     },
     "https://github.com/titanwings/distilly/blob/dot-skill/SKILL.md": {
       "commit": "0afc45c29c360ba7bc8260f1bb0bf34e9155f4fa",
@@ -571,20 +570,20 @@
       "ids": [
         "github-cangjie-skill-ec854c467e"
       ],
-      "checked": "2026-12-02T09:34Z",
+      "checked": "2026-12-03T02:27Z",
       "pinned": false,
       "automatic": true,
-      "stars": 13501
+      "stars": 13514
     },
     "https://github.com/jakubkrehel/skills/tree/main/skills/afk": {
       "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
       "ids": [
         "github-afk-1c4a8ae569"
       ],
-      "checked": "2026-12-02T09:34Z",
+      "checked": "2026-12-03T02:27Z",
       "pinned": false,
       "automatic": true,
-      "stars": 13194
+      "stars": 13307
     },
     "https://github.com/janestreet/agent_skills/tree/master/socratic-tutor": {
       "commit": "45a7e47ad18b692e0df94df5619bc38b482f3d51",
@@ -630,7 +629,7 @@
       "ids": [
         "github-odyssey-skill-2193abb110"
       ],
-      "checked": "2026-12-02T22:52Z",
+      "checked": "2026-12-03T02:27Z",
       "pinned": true,
       "automatic": false,
       "stars": 45
@@ -640,17 +639,17 @@
       "ids": [
         "github-humanizer-zh-0869d4eb32"
       ],
-      "checked": "2026-12-02T22:52Z",
+      "checked": "2026-12-03T02:27Z",
       "pinned": true,
       "automatic": false,
-      "stars": 24240
+      "stars": 24245
     },
     "https://github.com/kangarooking/cangjie-skill": {
       "commit": "a28de55ba881b9928956a55048f743f7a9e3b23e",
       "ids": [
         "github-cangjie-skill-ec854c467e"
       ],
-      "checked": "2026-12-02T22:52Z",
+      "checked": "2026-12-03T02:27Z",
       "pinned": true,
       "automatic": false,
       "stars": 13514
@@ -660,10 +659,10 @@
       "ids": [
         "github-guizang-ppt-skill-b843ea430f"
       ],
-      "checked": "2026-12-02T22:52Z",
+      "checked": "2026-12-03T02:27Z",
       "pinned": true,
       "automatic": false,
-      "stars": 30769
+      "stars": 30780
     },
     "https://github.com/garrytan/gstack/blob/main/SKILL.md": {
       "commit": "63000abdb9250abc5d489c5cc578514bf15088cb",
@@ -844,26 +843,24 @@
       "url": "https://github.com/composiohq/awesome-claude-skills/tree/be2a406907dbc61b73e6827ded415c96139d13a2/artifacts-builder",
       "default_branch": "master",
       "archive": "github-artifacts-builder-41d318fe50-be2a406907db.zip",
-      "stars": 80830,
+      "stars": 80877,
       "title_zh": "前端构建工具",
       "summary_zh": "用于创建复杂的前端HTML工件的工具套件"
     },
     "github-last30days-09c614f017": {
       "id": "github-last30days-09c614f017",
       "name": "last30days",
-      "title": "last30days v4.8.1: Research Any Topic from the Last 30 Days",
+      "title": "last30days v4.9.0: Research Any Topic from the Last 30 Days",
       "summary": "Research the last 30 days; doctor diagnoses broken sources.",
       "repo": "mvanhorn/last30days-skill",
       "path": "skills/last30days",
       "ref": "",
-      "commit": "d82c139d808e7bf707c77253cc3b90a040f3764a",
+      "commit": "f9dadcaf1797cf5ed38f2c1eb50841f37c2d46c7",
       "license": "MIT",
-      "url": "https://github.com/mvanhorn/last30days-skill/tree/d82c139d808e7bf707c77253cc3b90a040f3764a/skills/last30days",
+      "url": "https://github.com/mvanhorn/last30days-skill/tree/f9dadcaf1797cf5ed38f2c1eb50841f37c2d46c7/skills/last30days",
       "default_branch": "main",
-      "link_reason": "这个技能包的文件结构或大小超出镜像范围。",
-      "stars": 79200,
-      "title_zh": "最近30天研究工具",
-      "summary_zh": "用于研究最近30天的各种话题和事件"
+      "stars": 79633,
+      "link_reason": "这个技能包的文件结构或大小超出镜像范围。"
     },
     "github-diagram-design-7a5834a858": {
       "id": "github-diagram-design-7a5834a858",
@@ -878,7 +875,7 @@
       "url": "https://github.com/cathrynlavery/diagram-design/tree/8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6/skills/diagram-design",
       "default_branch": "main",
       "link_reason": "这个技能包的文件结构或大小超出镜像范围。",
-      "stars": 77454,
+      "stars": 77941,
       "title_zh": "图表设计",
       "summary_zh": "创建自包含的HTML图表文件，支持54种视觉类型和编辑设计系统"
     },
@@ -895,7 +892,7 @@
       "url": "https://github.com/blader/humanizer/tree/a32f24407364c74c812b43c15926d638bee1e072",
       "default_branch": "main",
       "archive": "github-humanizer-a7705ef11b-a32f24407364.zip",
-      "stars": 76068,
+      "stars": 76325,
       "title_zh": "去除AI写作模式",
       "summary_zh": "重写AI风格的文本，使其听起来像人类写的"
     },
@@ -912,7 +909,7 @@
       "url": "https://github.com/coreyhaines31/marketingskills/tree/68882ca594fc09dccb6385118df4b06ded66a26e/skills/ab-testing",
       "default_branch": "main",
       "archive": "github-ab-testing-a05e285848-68882ca594fc.zip",
-      "stars": 63891,
+      "stars": 64037,
       "title_zh": "A/B 测试设置",
       "summary_zh": "帮助设计产生统计有效、可行结果的测试"
     },
@@ -929,7 +926,7 @@
       "url": "https://github.com/ayghri/i-have-adhd/tree/08ef2113990e2578f5f3097763211f0d53dc0f87/skills/i-have-adhd",
       "default_branch": "main",
       "archive": "github-i-have-adhd-cc28808f56-08ef2113990e.zip",
-      "stars": 63442,
+      "stars": 63666,
       "title_zh": "ADHD 友好输出",
       "summary_zh": "根据 ADHD 特点调整输出格式，方便读者快速理解和执行"
     },
@@ -941,12 +938,12 @@
       "repo": "emilkowalski/skills",
       "path": "skills/animate-expo",
       "ref": "",
-      "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "license": "MIT",
-      "url": "https://github.com/emilkowalski/skills/tree/cdc447ac47ade70daa931b5134a56f9ba0b26e95/skills/animate-expo",
+      "url": "https://github.com/emilkowalski/skills/tree/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills/animate-expo",
       "default_branch": "main",
-      "archive": "github-animate-expo-479834838a-cdc447ac47ad.zip",
-      "stars": 62010,
+      "stars": 62217,
+      "archive": "github-animate-expo-479834838a-f2a50de0df80.zip",
       "title_zh": "Expo动画构建",
       "summary_zh": "构建适用于Expo和React Native的动画，根据实际需求决定动画的必要性和实现方式"
     },
@@ -958,12 +955,12 @@
       "repo": "alibaba/open-code-review",
       "path": "skills/open-code-review-delegate",
       "ref": "",
-      "commit": "c445fb4e377d7ece749468c0c80870deb60fe473",
+      "commit": "5da9387b4418353db0cf99ea7e5302d310a37bef",
       "license": "Apache-2.0",
-      "url": "https://github.com/alibaba/open-code-review/tree/c445fb4e377d7ece749468c0c80870deb60fe473/skills/open-code-review-delegate",
+      "url": "https://github.com/alibaba/open-code-review/tree/5da9387b4418353db0cf99ea7e5302d310a37bef/skills/open-code-review-delegate",
       "default_branch": "main",
-      "stars": 57814,
-      "archive": "github-open-code-review-delegate-11d4d7c647-c445fb4e377d.zip"
+      "stars": 57916,
+      "archive": "github-open-code-review-delegate-11d4d7c647-5da9387b4418.zip"
     },
     "github-defuddle-931480b504": {
       "id": "github-defuddle-931480b504",
@@ -978,7 +975,7 @@
       "url": "https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/defuddle",
       "default_branch": "main",
       "archive": "github-defuddle-931480b504-9c9560a870fd.zip",
-      "stars": 55725
+      "stars": 55880
     },
     "github-image-generation-67e564caea": {
       "id": "github-image-generation-67e564caea",
@@ -992,7 +989,7 @@
       "license": "MIT",
       "url": "https://github.com/zhayujie/cowagent/tree/00e089e6d39c9a8b492f4f4422e0467bbbade008/skills/image-generation",
       "default_branch": "master",
-      "stars": 48179,
+      "stars": 48182,
       "archive": "github-image-generation-67e564caea-00e089e6d39c.zip",
       "title_zh": "图像生成",
       "summary_zh": "使用AI模型生成或编辑图像，支持多种模型和参数"
@@ -1010,7 +1007,7 @@
       "url": "https://github.com/librechat-ai/librechat/tree/bb99552a252732dc4f50f37eff037982c0a7e0ba/.claude/skills/codebase-design",
       "default_branch": "main",
       "archive": "github-codebase-design-b41ee653a6-bb99552a2527.zip",
-      "stars": 47754,
+      "stars": 47771,
       "title_zh": "代码库设计",
       "summary_zh": "设计深度模块，优化代码接口和测试"
     },
@@ -1224,7 +1221,7 @@
       "license": null,
       "url": "https://github.com/op7418/guizang-ppt-skill/tree/93d21bf4a73a851907a6eb00acbf30618236667a",
       "default_branch": "main",
-      "stars": 30769,
+      "stars": 30780,
       "link_reason": "这里提供源地址，许可条款以作者原仓库为准。",
       "title_zh": "网页PPT生成",
       "summary_zh": "生成单文件HTML的横向翻页PPT，提供两种风格：电子杂志和瑞士国际主义"
@@ -1310,7 +1307,7 @@
       "url": "https://github.com/jimliu/baoyu-skills/tree/bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c/skills/baoyu-article-illustrator",
       "default_branch": "main",
       "archive": "github-baoyu-article-illustrator-f07e0ddc5d-bf1ff076e25f.zip",
-      "stars": 28161,
+      "stars": 28165,
       "title_zh": "文章插图生成",
       "summary_zh": "分析文章结构，生成插图，适合需要为文章添加视觉辅助的用户"
     },
@@ -1659,7 +1656,7 @@
       "url": "https://github.com/jakubkrehel/skills/tree/672ae44ace6aaed65b86cbb1e2fd6fbea0e79578/skills/afk",
       "default_branch": "main",
       "archive": "github-afk-1c4a8ae569-672ae44ace6a.zip",
-      "stars": 13194,
+      "stars": 13307,
       "title_zh": "自动项目改进",
       "summary_zh": "自动探索和改进项目，生成新想法并构建在本地分支，留下报告"
     },
@@ -1759,7 +1756,7 @@
       "url": "https://github.com/op7418/humanizer-zh/tree/f4518a8eab97b8bfebc66a89d34320a89bef6930",
       "default_branch": "main",
       "archive": "github-humanizer-zh-0869d4eb32-f4518a8eab97.zip",
-      "stars": 24240
+      "stars": 24245
     },
     "github-gstack-866116d917": {
       "id": "github-gstack-866116d917",
