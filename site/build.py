@@ -103,7 +103,7 @@ WEEKLY_ZH = {
     "shubhamsaboo/awesome-llm-apps": {"title": "AI 应用案例集", "audience": "AI 学习", "summary": "收集 AI 应用、智能体和知识库问答的开源示例。"},
     "garrytan/gstack": {"title": "编程交付流程", "audience": "开发者", "summary": "协助编程 AI 规划、审查、测试并发布代码。"},
     "juliusbrussee/caveman": {"title": "更省话的编程助手", "audience": "开发者", "summary": "让编程 AI 回答更精简，减少重复内容、节省对话成本。"},
-    "leonxlnx/taste-skill": {"title": "网页视觉设计", "audience": "设计", "summary": "帮 AI 先确定页面视觉方向，再设计并检查页面效果。"},
+    "leonxlnx/taste-skill": {"title": "网页视觉设计", "audience": "设计", "summary": "为编程 AI 提供艺术指导、参考图片和浏览器验收方法。"},
     "addyosmani/agent-skills": {"title": "工程技能合集", "audience": "开发者", "summary": "面向编程 AI 的工程技能，覆盖设计、测试和代码质量。"},
     "pbakaus/impeccable": {"title": "界面设计改进", "audience": "设计", "summary": "用清楚的设计建议，帮助 AI 把界面做得更易读、耐看。"},
     "yaosiyuuu6/odyssey-skill": {"title": "奥德赛决策助手", "audience": "人生决策", "summary": "面对人生重大选择时，帮你找到相似经历和可参考的播客、视频。"},
@@ -113,6 +113,12 @@ WEEKLY_ZH = {
     "jimliu/baoyu-skills": {"title": "文章配图", "audience": "内容创作", "summary": "根据文章内容规划并生成配图与插画。"},
     "op7418/guizang-ppt-skill": {"title": "归藏 PPT", "audience": "演示文稿", "summary": "把内容整理成适合分享和演讲的演示文稿。"},
     "zhayujie/cowagent": {"title": "AI 图片创作", "audience": "视觉创作", "summary": "用文字生成或编辑图片，探索不同的视觉表达。"},
+}
+PROJECT_ABOUT_ZH = {
+    "leonxlnx/taste-skill": (
+        "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+        "给编程 AI 增加设计审美：结合艺术指导、参考图片和浏览器检查，避免生成千篇一律的 AI 页面。",
+    ),
 }
 
 
@@ -388,14 +394,13 @@ def skill_doc_url(skill):
 
 
 def project_readme_section(skill):
-    """Show the author's Chinese project README, or a concise Chinese introduction."""
+    """Show the author's Chinese README, or the repository's actual GitHub About."""
     repo = skill.get("repo", "")
     readme_path = skill.get("repo_readme_zh", "")
     local_path = skill.get("repo_readme_local", "")
     revision = skill.get("commit") or skill.get("default_branch") or skill.get("ref") or "main"
     project_url = f"https://github.com/{repo}"
     source_url = f"{project_url}/blob/{quote(revision, safe='')}/{quote(readme_path, safe='/')}" if readme_path else project_url
-    source_link = f'<a href="{escape(source_url, quote=True)}" target="_blank" rel="noopener noreferrer">查看作者原文 ↗</a>'
     markdown = ""
     if local_path and readme_path:
         try:
@@ -408,13 +413,23 @@ def project_readme_section(skill):
         label = "作者提供 · 中文 README"
         heading = "项目介绍"
         body = render_skill_details(markdown)
+        link_label = "查看作者原文 ↗"
     else:
-        label = "中文简介"
-        heading = "了解这个项目"
-        intro = chinese_summary(repo, skill.get("repo_intro_zh"), skill.get("summary_zh"), skill.get("summary"), skill.get("repo_description"))
-        if not any("\u3400" <= char <= "\u9fff" for char in intro):
-            intro = "作者暂未提供中文项目简介，可查看原文了解用途和使用方法。"
+        about = " ".join(str(skill.get("repo_description") or "").split())
+        translated = PROJECT_ABOUT_ZH.get(repo.casefold())
+        if skill.get("repo_intro_zh") and readme_path:
+            label = "作者提供 · 中文 README 摘要"
+            intro = skill["repo_intro_zh"]
+        elif about:
+            label = "GitHub About · 项目简介"
+            intro = translated[1] if translated and about == translated[0] else about
+        else:
+            label = "项目简介"
+            intro = skill.get("summary_zh") or "作者尚未填写项目简介，可查看来源仓库了解用途。"
+        heading = "项目介绍"
         body = f'<p>{escape(intro)}</p>'
+        link_label = "查看项目来源 ↗"
+    source_link = f'<a href="{escape(source_url, quote=True)}" target="_blank" rel="noopener noreferrer">{link_label}</a>'
     return f'''<section class="panel skill-docs project-readme" aria-labelledby="project-readme-title">
 <header><div><p class="eyebrow">{label}</p><h2 id="project-readme-title">{heading}</h2></div>{source_link}</header>
 <div class="skill-doc-body">{body}</div>
