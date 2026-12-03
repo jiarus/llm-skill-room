@@ -290,7 +290,7 @@ def card(skill):
         download = f'<a class="download-link" href="../skills/{slug}/">查看来源</a>'
     site_url = f"{PUBLIC_SITE_URL}skills/{slug}/"
     send_button = ai_copy_button(site_url, "发给 AI", "card-copy-ai")
-    return f"""<article class="skill-card" data-category="{category}" data-repo="{repo}" data-search="{escape(keywords, quote=True)}">
+    return f"""<article class="skill-card" data-category="{category}" data-repo="{repo}" data-added-at="{escape(skill.get('added_at', ''), quote=True)}" data-updated-at="{escape(skill.get('repo_updated_at', ''), quote=True)}" data-search="{escape(keywords, quote=True)}">
 <div class="card-top">
 <span class="card-category">{label}</span>
 </div>
@@ -504,7 +504,7 @@ def random_skill_data(skills):
     payload = json.dumps(items, ensure_ascii=False, separators=(",", ":"))
     return payload.replace("<", "\\\\u003c").replace(">", "\\\\u003e").replace("&", "\\\\u0026")
 
-def home_recommendations(skills, imported_state):
+def home_recommendations(skills, imported_state, featured_ids):
     by_id = {skill.get("id"): skill for skill in skills if skill.get("id")}
     by_repo = {skill.get("repo", "").casefold(): skill for skill in skills if skill.get("repo")}
     editorial = {item["repo"].casefold(): item for item in HOME_RECOMMENDATIONS}
@@ -529,11 +529,11 @@ def home_recommendations(skills, imported_state):
         if source.get("pinned")
         for skill_id in source.get("ids", [])
     }
-    # Keep the requested Odyssey skill visible, then show other high-interest Chinese skills.
-    for item in HOME_RECOMMENDATIONS:
-        add(by_repo.get(item["repo"].casefold()), item)
-        if len(selected) >= 4:
-            return selected
+    for skill_id in featured_ids[:4]:
+        skill = by_id.get(skill_id)
+        add(skill, editorial.get(skill.get("repo", "").casefold()) if skill else None)
+    if selected:
+        return selected
 
     pinned_skills = sorted(
         (by_id[skill_id] for skill_id in pinned_ids if skill_id in by_id),
@@ -551,7 +551,7 @@ def home_recommendations(skills, imported_state):
             break
     return selected
 
-def homepage(skills, trending_data, imported_state):
+def homepage(skills, trending_data, imported_state, featured_ids):
     updated = trending_data.get("updated", "")
     published = updated[:10].replace("-", ".") if updated else ""
     ranking = trending_data.get("ranking", [])
@@ -566,7 +566,7 @@ def homepage(skills, trending_data, imported_state):
     else:
         note = "近 7 天数据正在积累，本周先展示社区近期发现的技能。"
     recommendations = []
-    for index, item in enumerate(home_recommendations(skills, imported_state), 1):
+    for index, item in enumerate(home_recommendations(skills, imported_state, featured_ids), 1):
         destination = f'skills/{item["id"]}/'
         recommendations.append(
             f'<li class="featured-row"><span class="featured-index">{index:02}</span>'
@@ -576,8 +576,8 @@ def homepage(skills, trending_data, imported_state):
         )
     feature_panel = (
         '<aside class="featured-panel" aria-labelledby="featured-heading">'
-        '<div class="featured-panel-head"><h2 id="featured-heading">近期热门</h2>'
-        '<a href="catalog/?import=1">添加技能 <span aria-hidden="true">↗</span></a></div>'
+        '<div class="featured-panel-head"><h2 id="featured-heading">小屋精选</h2>'
+        '<a href="catalog/">逛技能库 <span aria-hidden="true">↗</span></a></div>'
         f'<ol class="featured-list">{"".join(recommendations)}</ol></aside>'
     )
     categories = available_weekly_categories(trending_data, skills)
@@ -667,7 +667,8 @@ def catalog(skills):
 <p class="eyebrow catalog-use-label">按用途分类</p>
 <div class="filters" role="group" aria-label="按技能用途筛选"><button type="button" class="filter" data-filter="" aria-pressed="true">全部技能</button>{filters}</div>
 <div id="repo-filter" class="repo-filter" hidden><p></p><button class="button button-outline" type="button" data-clear-repo>清除仓库筛选</button></div>
-<p id="result-count" tabindex="-1" aria-live="polite">共 {len(skills)} 个技能</p>
+<div class="catalog-list-tools"><p id="result-count" tabindex="-1" aria-live="polite">共 {len(skills)} 个技能</p>
+<label class="catalog-sort-label" for="catalog-sort">排序 <select id="catalog-sort" aria-label="技能排序"><option value="default">默认排序</option><option value="newest">最新收录</option><option value="updated">最近更新</option></select></label></div>
 <div class="grid" id="skill-grid">{''.join(card(skill) for skill in skills)}</div>
 <div class="catalog-more"><button class="button button-outline" id="show-more" type="button" hidden>显示更多技能</button></div>
 <div class="empty" id="search-empty" hidden><h3>没找到这个技能</h3><p>可以搜索 GitHub 上的技能，也可以浏览全部技能。</p><div class="empty-actions"><button class="button button-primary" type="button" data-open-links>搜索 GitHub 技能</button><button class="button button-outline" type="button" data-reset>查看全部技能</button></div></div>
@@ -792,7 +793,7 @@ def trending(data):
 </div>"""
 
 
-def catalog_skills(trend, imported_state):
+def catalog_skills(trend, imported_state, featured_ids=()):
     """Build the public library from the current top 100 plus pinned imports."""
     imported = imported_state.get("skills", {})
     by_source = {
@@ -834,6 +835,7 @@ def catalog_skills(trend, imported_state):
             if source.get(field):
                 skill[field] = source[field]
         skill["stars"] = source.get("stars")
+        skill["repo_updated_at"] = source.get("repo_updated_at") or skill.get("repo_updated_at", "")
         skills.append(skill)
         included_ids.add(skill["id"])
 
@@ -843,6 +845,7 @@ def catalog_skills(trend, imported_state):
         if source.get("pinned")
         for skill_id in source.get("ids", [])
     }
+    pinned_ids.update(featured_ids)
     for item in imported.values():
         if item["id"] in included_ids or item["id"] not in pinned_ids:
             continue
@@ -856,7 +859,8 @@ def catalog_skills(trend, imported_state):
 def main():
     trend = load("data/trending.json")
     imported_state = load("data/imported.json")
-    skills = catalog_skills(trend, imported_state)
+    featured_ids = load("data/featured.json").get("ids", [])
+    skills = catalog_skills(trend, imported_state, featured_ids)
     for skill in skills:
         if skill.get("archive"):
             content = (OUT / "downloads" / skill["archive"]).read_bytes()
@@ -875,7 +879,7 @@ def main():
             except OSError:
                 pass
     write(".nojekyll", "")
-    write("index.html", page(BRAND, "./", homepage(skills, trend, imported_state), "home"))
+    write("index.html", page(BRAND, "./", homepage(skills, trend, imported_state, featured_ids), "home"))
     write("catalog/index.html", page(f"技能库 · {BRAND}", "../", catalog(skills), "catalog"))
     matches = []
     for skill in skills:

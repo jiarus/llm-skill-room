@@ -23,7 +23,7 @@ permissions: {}
 
 jobs:
   update:
-    if: github.event_name != 'issues' || github.event.issue.title == '自动收录技能' || github.event.issue.title == '技能收录建议'
+    if: github.event_name != 'issues' || github.event.issue.title == '自动收录技能' || github.event.issue.title == '技能收录建议' || (github.event.issue.title == '更新首页精选' && github.event.issue.user.login == github.repository_owner)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -40,13 +40,20 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 site/update_trending.py
       - name: Synchronize submitted GitHub skills
+        if: github.event_name != 'issues' || github.event.issue.title != '更新首页精选'
         id: sync
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
           SKILL_IMPORT_URL: ${{ inputs.skill_url }}
         run: python3 site/import_skills.py "$RUNNER_TEMP/skill-sync-results.json"
+      - name: Update homepage picks
+        if: github.event_name == 'issues' && github.event.issue.title == '更新首页精选'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 site/update_featured.py "$RUNNER_TEMP/featured-results.json"
       - name: Translate new and updated skill summaries
+        if: github.event_name != 'issues' || github.event.issue.title != '更新首页精选'
         continue-on-error: true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -72,6 +79,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 site/import_skills.py --report "$RUNNER_TEMP/skill-sync-results.json"
+      - name: Report homepage pick request
+        if: github.event_name == 'issues' && github.event.issue.title == '更新首页精选'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 site/update_featured.py --report "$RUNNER_TEMP/featured-results.json"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs

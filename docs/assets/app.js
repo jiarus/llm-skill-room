@@ -8,7 +8,10 @@ if (document.body.dataset.page === "home" && (currentUrl.hash === "#catalog" || 
   destination.search = currentUrl.search;
   location.replace(destination);
 }
-const skillCards = [...document.querySelectorAll("[data-category]")];
+const skillCards = [...document.querySelectorAll(".skill-card[data-category]")];
+const sortSelect = document.querySelector("#catalog-sort");
+const skillGrid = document.querySelector("#skill-grid");
+const originalPositions = new Map(skillCards.map((card, index) => [card, index]));
 const input = document.querySelector("#search-input");
 const categoryButtons = [...document.querySelectorAll("[data-filter]")];
 const batchSize = 12;
@@ -40,6 +43,16 @@ function applyFilters(category) {
   repoFilter.querySelector("p").textContent = selectedRepo ? `仓库：${selectedRepo}` : "";
 }
 
+function sortCards() {
+  const field = sortSelect.value === "newest" ? "addedAt" : "updatedAt";
+  skillCards.sort((a, b) => {
+    if (sortSelect.value === "default") return originalPositions.get(a) - originalPositions.get(b);
+    return (b.dataset[field] || "").localeCompare(a.dataset[field] || "")
+      || originalPositions.get(a) - originalPositions.get(b);
+  });
+  skillGrid.append(...skillCards);
+}
+
 function resetLimit(category) {
   visibleLimit = batchSize;
   applyFilters(category);
@@ -57,6 +70,8 @@ function updateSearchUrl() {
   else url.searchParams.delete("repo");
   if (query) url.searchParams.set("q", query);
   else url.searchParams.delete("q");
+  if (sortSelect?.value && sortSelect.value !== "default") url.searchParams.set("sort", sortSelect.value);
+  else url.searchParams.delete("sort");
   history.replaceState(null, "", url);
 }
 
@@ -66,6 +81,14 @@ function focusResults() {
 
 if (input) {
   input.value = currentUrl.searchParams.get("q") || "";
+  const initialSort = currentUrl.searchParams.get("sort");
+  if (["newest", "updated"].includes(initialSort)) sortSelect.value = initialSort;
+  sortCards();
+  sortSelect.addEventListener("change", () => {
+    sortCards();
+    updateSearchUrl();
+    resetLimit(activeCategory());
+  });
   const activeCategory = () => document.querySelector('[data-filter][aria-pressed="true"]').dataset.filter;
   input.addEventListener("input", () => resetLimit(activeCategory()));
   document.querySelector("#show-more").addEventListener("click", () => {

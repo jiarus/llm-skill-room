@@ -160,6 +160,7 @@ def candidate(repo):
         "ref": branch,
         "license": license_info.get("spdx_id", ""),
         "stars": repo["stargazers_count"],
+        "repo_updated_at": repo.get("pushed_at", ""),
     }
 
 

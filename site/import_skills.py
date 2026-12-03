@@ -268,7 +268,7 @@ def import_source(url, previous, existing, curated, budget):
     if commit == previous.get("commit") and set(previous["ids"]) <= (existing.keys() | curated.keys()):
         stars = data["stargazers_count"]
         refreshed = {
-            skill_id: {**existing[skill_id], "stars": stars}
+            skill_id: {**existing[skill_id], "stars": stars, "repo_updated_at": data.get("pushed_at", "")}
             for skill_id in previous["ids"] if skill_id in existing
         }
         return {**previous, "stars": stars}, refreshed, {}
@@ -311,6 +311,7 @@ def import_source(url, previous, existing, curated, budget):
                 "repo": data["full_name"], "path": folder, "ref": selected_ref,
                 "commit": commit, "license": license_name, "url": url_at_commit,
                 "default_branch": data["default_branch"], "stars": data["stargazers_count"],
+                "repo_updated_at": data.get("pushed_at", ""),
             }
             if license_name:
                 package = mirror_bytes(archive, entries, folder, name, included, url_at_commit)
@@ -442,6 +443,9 @@ def sync(report_path, submitted):
         for filename, content in packages.items():
             safe_write(ARCHIVES / filename, content)
             budget -= len(content)
+        for skill_id, item in items.items():
+            old = state["skills"].get(skill_id, {})
+            item["added_at"] = old.get("added_at") or checked
         state["skills"].update(items)
         previous_source = state["sources"].get(canonical, {})
         state["sources"][canonical] = {
