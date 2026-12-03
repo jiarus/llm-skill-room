@@ -17,7 +17,7 @@ def update(results):
     if issue["user"]["login"].casefold() != owner.casefold():
         raise ValueError("Only the repository owner can update featured skills.")
     ids = SITE_LINK.findall(issue.get("body") or "")
-    available = {item["id"] for item in json.loads((ROOT / "docs/skills-index.json").read_text(encoding="utf-8"))}
+    available = set(json.loads((ROOT / "data/imported.json").read_text(encoding="utf-8"))["skills"])
     if not 1 <= len(ids) <= 4:
         message = "请按展示顺序粘贴 1～4 条本站技能详情页链接，每行一条。"
         accepted = False
@@ -25,7 +25,7 @@ def update(results):
         message = "有重复的技能链接，请每个技能只填一次。"
         accepted = False
     elif any(skill_id not in available for skill_id in ids):
-        message = "有链接尚未收录在技能库。请先打开详情页确认，或者先提交技能收录。"
+        message = "有链接尚未同步为可长期保留的技能。请先在技能库提交收录，成功后再加入精选。"
         accepted = False
     else:
         target = ROOT / "data/featured.json"

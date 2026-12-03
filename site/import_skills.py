@@ -393,6 +393,7 @@ def sync(report_path, submitted):
     for number, url in incoming_issues(os.environ["GITHUB_REPOSITORY"]):
         requests.setdefault(url, []).append(number)
     trending = read("data/trending.json")
+    featured_ids = set(read("data/featured.json").get("ids", []))
     top_skills = {
         (item.get("repo", "").casefold(), item.get("path", ""))
         for item in trending.get("candidates", [])[:100]
@@ -406,7 +407,7 @@ def sync(report_path, submitted):
              state["skills"].get(skill_id, {}).get("path", "")) in top_skills
             for skill_id in ids
         )
-        if not still_trending:
+        if not still_trending and not featured_ids.intersection(ids):
             del state["sources"][url]
     active_ids = {skill_id for source in state["sources"].values() for skill_id in source.get("ids", [])}
     state["skills"] = {key: value for key, value in state["skills"].items() if key in active_ids}

@@ -33,7 +33,7 @@ python3 -m http.server 8000 --directory docs
 
 ## 管理首页精选
 
-首页“小屋精选”由站长手动挑选，与自动计算的近 7 天 Star 增长榜分开。仓库所有者打开 [更新首页精选](https://github.com/jiarus/llm-skill-room/issues/new?template=featured.yml)，从技能详情页复制 1～4 个本站链接，每行一个并按展示顺序填写，提交 Issue 后工作流会自动更新、发布并回复结果。每次提交会整体替换当前精选，无须后台或修改代码。其他人的同名请求不会改动精选。
+首页“小屋精选”由站长手动挑选，与自动计算的近 7 天 Star 增长榜分开。仓库所有者打开 [更新首页精选](https://github.com/jiarus/llm-skill-room/issues/new?template=featured.yml)，从已收录技能的详情页复制 1～4 个本站链接，每行一个并按展示顺序填写，提交 Issue 后工作流会自动更新、发布并回复结果。每次提交会整体替换当前精选，无须后台或修改代码。其他人的同名请求不会改动精选。
 
 本站尚未采集可核实的下载计数，因此不使用“下载最多”作为排行。
 
