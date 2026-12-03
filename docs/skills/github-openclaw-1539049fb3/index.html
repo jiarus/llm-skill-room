@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>Claude-Mem OpenClaw 插件设置指南 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=44c6a412b45d">
+<link rel="stylesheet" href="../../assets/styles.css?v=3ad5c45205a0">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=53f54987d2b2"></script>
+<script defer src="../../assets/app.js?v=9f97cc1240fa"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -26,16 +26,16 @@
 <p class="lede">实现会话间的上下文持久化，捕获并压缩会话数据，注入相关上下文到未来会话</p>
 <div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>Persistent Context Across Sessions for Every Agent – Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More</p><a href="https://github.com/thedotmack/claude-mem" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
 
-<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-openclaw-1539049fb3/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/thedotmack/claude-mem/blob/main/openclaw/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-openclaw-1539049fb3/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/thedotmack/claude-mem/blob/main/openclaw/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
-<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="thedotmack/claude-mem" data-star-count="121455" data-chart-mode="detail">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="thedotmack/claude-mem" data-star-count="121457" data-chart-mode="detail">
 <header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>12.1万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="thedotmack/claude-mem GitHub 星标增长曲线">
 <defs><linearGradient id="star-area-1ffc8f4b" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/thedotmack/claude-mem/blob/main/openclaw/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/thedotmack/claude-mem/blob/main/openclaw/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
 <div class="skill-doc-body"><p>This guide walks through setting up the claude-mem plugin on an OpenClaw gateway. By the end, your agents will have persistent memory across sessions via system prompt context injection, and optionally a real-time observation feed streaming to a messaging channel.</p><h4>Quick Install (Recommended)</h4><p>Run this one-liner to install everything automatically:</p><pre><code class="language-bash">curl -fsSL https://install.cmem.ai/openclaw.sh | bash</code></pre><p>The installer handles dependency checks (Bun, uv), plugin installation, memory slot configuration, AI provider setup, worker startup, and optional observation feed configuration — all interactively.</p><h5>Install with options</h5><p>Pre-select your AI provider and API key to skip interactive prompts:</p><pre><code class="language-bash">curl -fsSL https://install.cmem.ai/openclaw.sh | bash -s -- --provider=gemini --api-key=YOUR_KEY</code></pre><p>For fully unattended installation (defaults to Claude Max Plan, skips observation feed):</p><pre><code class="language-bash">curl -fsSL https://install.cmem.ai/openclaw.sh | bash -s -- --non-interactive</code></pre><p>To upgrade an existing installation (preserves settings, updates plugin):</p><pre><code class="language-bash">curl -fsSL https://install.cmem.ai/openclaw.sh | bash -s -- --upgrade</code></pre><p>After installation, skip to [Step 4: Restart the Gateway and Verify](#step-4-restart-the-gateway-and-verify) to confirm everything is working.</p><hr><h4>Manual Setup</h4><p>The steps below are for manual installation if you prefer not to use the automated installer, or need to troubleshoot individual steps.</p><h5>Step 1: Clone the Claude-Mem Repo</h5><p>First, clone the claude-mem repository to a location accessible by your OpenClaw gateway. This gives you the worker service source and the plugin code.</p><pre><code class="language-bash">cd /opt  # or wherever you want to keep it
 git clone https://github.com/thedotmack/claude-mem.git
 cd claude-mem
@@ -155,9 +155,11 @@ Observation feed: connected</code></pre><h5>/claude<em>mem</em>feed</h5><p>Shows
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/thedotmack/claude-mem/tree/main/openclaw">thedotmack/claude-mem</a></dd>
 <dt>技能名称</dt><dd><code>openclaw</code></dd>
 
+
 <dt>许可</dt><dd>Apache-2.0</dd></dl>
 
 </details></div></main>
+<div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能合集</span>
 <div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>

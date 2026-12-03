@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>In JS bundles — search for dangerous rendering patterns · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=44c6a412b45d">
+<link rel="stylesheet" href="../../assets/styles.css?v=3ad5c45205a0">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=53f54987d2b2"></script>
+<script defer src="../../assets/app.js?v=9f97cc1240fa"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -26,7 +26,7 @@
 <p class="lede">Hunting skill for xss vulnerabilities. Built from 174 public bug bounty reports. Use when hunting xss on any target.</p>
 
 
-<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-hunt-xss-242bb373c7/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-hunt-xss-242bb373c7-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/hunt-xss/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-hunt-xss-242bb373c7/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><a class="button button-outline" download href="../../downloads/github-hunt-xss-242bb373c7-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/hunt-xss/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
 <section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
@@ -35,7 +35,7 @@
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/hunt-xss/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/hunt-xss/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
 <div class="skill-doc-body"><h4>When to Use</h4><p>Use when the target has any endpoint where user input is reflected in HTML output, processed by a JavaScript framework, or stored for later display. XSS is the foundational client-side vulnerability class — it enables session hijacking, data theft, phishing, and account takeover. Every form, search field, URL parameter, file upload, and user-controlled field is a candidate. Highest-value targets: admin panels, OAuth sign-in pages, markdown/wiki renderers, email templates, file upload endpoints (SVG/HTML), and help/documentation sites with looser security posture.</p><h5>⚠️ CRITICAL: Presence ≠ Exploitation</h5><p><strong>Reflection of HTML tags does NOT mean XSS is exploitable.</strong> Modern frameworks escape text by default. Before calling a finding XSS, you MUST verify the sink:</p><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Framework</th><th scope="col" style="text-align:left">Default Behavior</th><th scope="col" style="text-align:left">XSS Possible Only With</th></tr></thead><tbody><tr><td style="text-align:left">React/JSX</td><td style="text-align:left">Escapes all text</td><td style="text-align:left"><code>dangerouslySetInnerHTML</code>, <code>innerHTML</code> on refs</td></tr><tr><td style="text-align:left">Vue</td><td style="text-align:left">Escapes <code>{{ }}</code></td><td style="text-align:left"><code>v-html</code> directive</td></tr><tr><td style="text-align:left">Angular</td><td style="text-align:left">Escapes <code>{{ }}</code></td><td style="text-align:left"><code>[innerHTML]</code> binding</td></tr><tr><td style="text-align:left">Svelte</td><td style="text-align:left">Escapes <code>{ }</code></td><td style="text-align:left"><code>{@html}</code> tag</td></tr><tr><td style="text-align:left">Next.js RSC</td><td style="text-align:left">Escapes JSX text</td><td style="text-align:left"><code>dangerouslySetInnerHTML</code> in components</td></tr><tr><td style="text-align:left">Plain HTML/JS</td><td style="text-align:left">Does NOT escape</td><td style="text-align:left"><code>innerHTML</code>, <code>document.write()</code>, <code>eval()</code></td></tr></tbody></table></div><p><strong>XSS verification checklist:</strong></p><ol><li>✅ Payload is REFLECTED/STORED in response (presence)</li><li>✅ Payload appears in a RENDERABLE context (sink check)</li><li>✅ Payload EXECUTES in browser (proof of exploitation)</li></ol><p>If step 1 passes but step 2 fails → <strong>LOW: HTML storage without exploitable sink</strong>. The React ecosystem alone prevents ~90% of apparent XSS because JSX auto-escapes.</p><p><strong>How to Check for Sinks:</strong></p><pre><code class="language-bash"># In JS bundles — search for dangerous rendering patterns
 grep -rEn &#x27;dangerouslySetInnerHTML|innerHTML|outerHTML|v-html|\[innerHTML\]|\{@html\}|insertAdjacentHTML|document\.write\(|eval\(&#x27; /tmp/target_js/
 
@@ -116,10 +116,12 @@ curl --max-time 30 --connect-timeout 10 -sk &quot;https://target.com/page&quot; 
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/hunt-xss">uphiago/recon-skills</a></dd>
 <dt>技能名称</dt><dd><code>hunt-xss</code></dd>
+
 <dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
 <dt>许可</dt><dd>MIT</dd></dl>
 <details><summary>查看文件校验值</summary><code class="checksum">SHA-256 1fb94035324f11644029942b226e5c939a08985a08e37763055755def366f24e</code></details>
 </details></div></main>
+<div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能合集</span>
 <div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>

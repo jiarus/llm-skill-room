@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>代码库设计 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=44c6a412b45d">
+<link rel="stylesheet" href="../../assets/styles.css?v=3ad5c45205a0">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=53f54987d2b2"></script>
+<script defer src="../../assets/app.js?v=9f97cc1240fa"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -24,18 +24,18 @@
 <section class="detail-head">
 <h1>代码库设计</h1>
 <p class="lede">设计深度模块，优化代码接口和测试</p>
-<div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>The open-source, self-hosted AI platform. Unified access to OpenAI, Claude, Gemini, DeepSeek, local models &amp; more. Features Agents, Subagents, MCP, Skills, Artifacts, Code Interpreter, Web Search, Memory, Projects, Scheduled Chats, Agent Channels, multimodal chat, Voice &amp; Image Generation, and secur</p><a href="https://github.com/LibreChat-AI/LibreChat/tree/bb99552a252732dc4f50f37eff037982c0a7e0ba" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
+<div class="project-about"><p class="eyebrow">作者的中文项目说明 · README.zh.md</p><p>LibreChat 是一个自托管的 AI 聊天平台，将所有主流 AI 提供商整合到一个注重隐私的统一界面中。</p><a href="https://github.com/LibreChat-AI/LibreChat/blob/bb99552a252732dc4f50f37eff037982c0a7e0ba/README.zh.md" target="_blank" rel="noopener">阅读完整中文说明 ↗</a></div>
 
-<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-codebase-design-b41ee653a6/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-codebase-design-b41ee653a6-bb99552a2527.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/LibreChat-AI/LibreChat/blob/bb99552a252732dc4f50f37eff037982c0a7e0ba/.claude/skills/codebase-design/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-codebase-design-b41ee653a6/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><a class="button button-outline" download href="../../downloads/github-codebase-design-b41ee653a6-bb99552a2527.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/LibreChat-AI/LibreChat/blob/bb99552a252732dc4f50f37eff037982c0a7e0ba/.claude/skills/codebase-design/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
-<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="LibreChat-AI/LibreChat" data-star-count="47776" data-chart-mode="detail">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="LibreChat-AI/LibreChat" data-star-count="47777" data-chart-mode="detail">
 <header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>4.8万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="LibreChat-AI/LibreChat GitHub 星标增长曲线">
 <defs><linearGradient id="star-area-00479df4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/LibreChat-AI/LibreChat/blob/bb99552a252732dc4f50f37eff037982c0a7e0ba/.claude/skills/codebase-design/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/LibreChat-AI/LibreChat/blob/bb99552a252732dc4f50f37eff037982c0a7e0ba/.claude/skills/codebase-design/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
 <div class="skill-doc-body"><p>Design <strong>deep modules</strong>: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface. Use this language and these principles wherever code is being designed or restructured. The aim is leverage for callers, locality for maintainers, and testability for everyone.</p><h4>Glossary</h4><p>Use these terms exactly — don&#x27;t substitute &quot;component,&quot; &quot;service,&quot; &quot;API,&quot; or &quot;boundary.&quot; Consistent language is the whole point.</p><p><strong>Module</strong> — anything with an interface and an implementation. Deliberately scale-agnostic: a function, class, package, or tier-spanning slice. <em>Avoid</em>: unit, component, service.</p><p><strong>Interface</strong> — everything a caller must know to use the module correctly: the type signature, but also invariants, ordering constraints, error modes, required configuration, and performance characteristics. <em>Avoid</em>: API, signature (too narrow — they refer only to the type-level surface).</p><p><strong>Implementation</strong> — what&#x27;s inside a module, its body of code. Distinct from <strong>Adapter</strong>: a thing can be a small adapter with a large implementation (a Postgres repo) or a large adapter with a small implementation (an in-memory fake). Reach for &quot;adapter&quot; when the seam is the topic; &quot;implementation&quot; otherwise.</p><p><strong>Depth</strong> — leverage at the interface: the amount of behaviour a caller (or test) can exercise per unit of interface they have to learn. A module is <strong>deep</strong> when a large amount of behaviour sits behind a small interface, <strong>shallow</strong> when the interface is nearly as complex as the implementation.</p><p><strong>Seam</strong> <em>(Michael Feathers)</em> — a place where you can alter behaviour without editing in that place; the <em>location</em> at which a module&#x27;s interface lives. Where to put the seam is its own design decision, distinct from what goes behind it. <em>Avoid</em>: boundary (overloaded with DDD&#x27;s bounded context).</p><p><strong>Adapter</strong> — a concrete thing that satisfies an interface at a seam. Describes <em>role</em> (what slot it fills), not substance (what&#x27;s inside).</p><p><strong>Leverage</strong> — what callers get from depth: more capability per unit of interface they learn. One implementation pays back across N call sites and M tests.</p><p><strong>Locality</strong> — what maintainers get from depth: change, bugs, knowledge, and verification concentrate in one place rather than spreading across callers. Fix once, fixed everywhere.</p><h4>Deep vs shallow</h4><p><strong>Deep module</strong> = small interface + lots of implementation:</p><pre><code>┌─────────────────────┐
 │   Small Interface   │  ← Few methods, simple params
 ├─────────────────────┤
@@ -65,10 +65,12 @@
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/librechat-ai/librechat/tree/bb99552a252732dc4f50f37eff037982c0a7e0ba/.claude/skills/codebase-design">LibreChat-AI/LibreChat</a></dd>
 <dt>技能名称</dt><dd><code>codebase-design</code></dd>
+<dt>GitHub About</dt><dd>The open-source, self-hosted AI platform. Unified access to OpenAI, Claude, Gemini, DeepSeek, local models &amp; more. Features Agents, Subagents, MCP, Skills, Artifacts, Code Interpreter, Web Search, Memory, Projects, Scheduled Chats, Agent Channels, multimodal chat, Voice &amp; Image Generation, and secur</dd>
 <dt>源版本</dt><dd><code>bb99552a2527</code></dd>
 <dt>许可</dt><dd>MIT</dd></dl>
 <details><summary>查看文件校验值</summary><code class="checksum">SHA-256 56402b1cb4ef01daea4b1919f36ba1b3312086d89323f4e7d520463599309ccb</code></details>
 </details></div></main>
+<div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能合集</span>
 <div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>

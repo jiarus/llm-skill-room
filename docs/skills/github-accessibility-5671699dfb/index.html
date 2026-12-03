@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>编程助手工具箱 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=44c6a412b45d">
+<link rel="stylesheet" href="../../assets/styles.css?v=3ad5c45205a0">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=53f54987d2b2"></script>
+<script defer src="../../assets/app.js?v=9f97cc1240fa"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -24,18 +24,18 @@
 <section class="detail-head">
 <h1>编程助手工具箱</h1>
 <p class="lede">为编程 AI 补上安全、测试、代码审查和项目记忆能力。</p>
-<div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.</p><a href="https://github.com/affaan-m/ECC" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
+<div class="project-about"><p class="eyebrow">作者的中文项目说明 · README.zh-CN.md</p><p>不止是配置文件，而是一整套完整系统：技能体系、本能行为、记忆优化、持续学习、安全扫描，以及研究优先的开发模式。 包含可直接用于生产环境的智能体、技能模块、钩子、规则、MCP 配置，以及兼容传统命令的适配层——所有内容均经过 10 个多月高强度日常使用与真实产品开发迭代打磨而成。</p><a href="https://github.com/affaan-m/ECC/blob/main/README.zh-CN.md" target="_blank" rel="noopener">阅读完整中文说明 ↗</a></div>
 
-<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-accessibility-5671699dfb/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/affaan-m/ECC/blob/main/skills/accessibility/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-accessibility-5671699dfb/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/affaan-m/ECC/blob/main/skills/accessibility/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
-<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="affaan-m/ECC" data-star-count="315481" data-chart-mode="detail">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="affaan-m/ECC" data-star-count="315489" data-chart-mode="detail">
 <header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>31.5万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="affaan-m/ECC GitHub 星标增长曲线">
 <defs><linearGradient id="star-area-c8b1425e" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/affaan-m/ECC/blob/main/skills/accessibility/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/affaan-m/ECC/blob/main/skills/accessibility/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
 <div class="skill-doc-body"><p>This skill ensures that digital interfaces are Perceivable, Operable, Understandable, and Robust (POUR) for all users, including those using screen readers, switch controls, or keyboard navigation. It focuses on the technical implementation of WCAG 2.2 success criteria.</p><h4>When to Use</h4><ul><li>Defining UI component specifications for Web, iOS, or Android.</li><li>Auditing existing code for accessibility barriers or compliance gaps.</li><li>Implementing new WCAG 2.2 standards like Target Size (Minimum) and Focus Appearance.</li><li>Mapping high-level design requirements to technical attributes (ARIA roles, traits, hints).</li></ul><h4>Core Concepts</h4><ul><li><strong>POUR Principles</strong>: The foundation of WCAG (Perceivable, Operable, Understandable, Robust).</li><li><strong>Semantic Mapping</strong>: Using native elements over generic containers to provide built-in accessibility.</li><li><strong>Accessibility Tree</strong>: The representation of the UI that assistive technologies actually &quot;read.&quot;</li><li><strong>Focus Management</strong>: Controlling the order and visibility of the keyboard/screen reader cursor.</li><li><strong>Labeling &amp; Hints</strong>: Providing context through <code>aria-label</code>, <code>accessibilityLabel</code>, and <code>contentDescription</code>.</li></ul><h4>How It Works</h4><h5>Step 1: Identify the Component Role</h5><p>Determine the functional purpose (e.g., Is this a button, a link, or a tab?). Use the most semantic native element available before resorting to custom roles.</p><h5>Step 2: Define Perceivable Attributes</h5><ul><li>Ensure text contrast meets <strong>4.5:1</strong> (normal) or <strong>3:1</strong> (large/UI).</li><li>Add text alternatives for non-text content (images, icons).</li><li>Implement responsive reflow (up to 400% zoom without loss of function).</li></ul><h5>Step 3: Implement Operable Controls</h5><ul><li>Ensure a minimum <strong>24x24 CSS pixel</strong> target size (WCAG 2.2 SC 2.5.8).</li><li>Verify all interactive elements are reachable via keyboard and have a visible focus indicator (SC 2.4.11).</li><li>Provide single-pointer alternatives for dragging movements.</li></ul><h5>Step 4: Ensure Understandable Logic</h5><ul><li>Use consistent navigation patterns.</li><li>Provide descriptive error messages and suggestions for correction (SC 3.3.3).</li><li>Implement &quot;Redundant Entry&quot; (SC 3.3.7) to prevent asking for the same data twice.</li></ul><h5>Step 5: Verify Robust Compatibility</h5><ul><li>Use correct <code>Name, Role, Value</code> patterns.</li><li>Implement <code>aria-live</code> or live regions for dynamic status updates.</li></ul><h4>Accessibility Architecture Diagram</h4><pre><code class="language-mermaid">flowchart TD
   UI[&quot;UI Component&quot;] --&gt; Platform{Platform?}
   Platform --&gt;|Web| ARIA[&quot;WAI-ARIA + HTML5&quot;]
@@ -76,10 +76,12 @@ func announceSaveCompleted() {
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/affaan-m/ECC/tree/main/skills/accessibility">affaan-m/ECC</a></dd>
 <dt>技能名称</dt><dd><code>accessibility</code></dd>
+<dt>GitHub About</dt><dd>The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.</dd>
 
 <dt>许可</dt><dd>MIT</dd></dl>
 
 </details></div></main>
+<div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能合集</span>
 <div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>

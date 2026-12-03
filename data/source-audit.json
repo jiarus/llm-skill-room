@@ -1,0 +1,103 @@
+{
+  "repositories": 103,
+  "skills": 257,
+  "missing_source_text": [],
+  "native_chinese_readmes": [
+    {
+      "repo": "affaan-m/ecc",
+      "path": "README.zh-CN.md"
+    },
+    {
+      "repo": "alchaincyf/huashu-design",
+      "path": "README.md"
+    },
+    {
+      "repo": "alchaincyf/nuwa-skill",
+      "path": "README.md"
+    },
+    {
+      "repo": "career-ops-hq/career-ops",
+      "path": "README.cn.md"
+    },
+    {
+      "repo": "citrolabs/ego-lite",
+      "path": "README.zh-CN.md"
+    },
+    {
+      "repo": "code-yeongyu/oh-my-openagent",
+      "path": "README.zh-cn.md"
+    },
+    {
+      "repo": "dreammis/social-auto-upload",
+      "path": "README.md"
+    },
+    {
+      "repo": "jimliu/baoyu-skills",
+      "path": "README.zh.md"
+    },
+    {
+      "repo": "kangarooking/cangjie-skill",
+      "path": "README.zh-CN.md"
+    },
+    {
+      "repo": "kkkkhazix/khazix-skills",
+      "path": "README.md"
+    },
+    {
+      "repo": "kubesphere/kubesphere",
+      "path": "README_zh.md"
+    },
+    {
+      "repo": "langfuse/langfuse",
+      "path": "README.cn.md"
+    },
+    {
+      "repo": "larksuite/cli",
+      "path": "README.zh.md"
+    },
+    {
+      "repo": "lemomo-ai/lemo-opuscar",
+      "path": "README.zh-CN.md"
+    },
+    {
+      "repo": "librechat-ai/librechat",
+      "path": "README.zh.md"
+    },
+    {
+      "repo": "mvanhorn/last30days-skill",
+      "path": "README.zh-CN.md"
+    },
+    {
+      "repo": "nanmicoder/cc-haha",
+      "path": "README.md"
+    },
+    {
+      "repo": "nanocoai/nanoclaw",
+      "path": "README_zh.md"
+    },
+    {
+      "repo": "nexu-io/openmotion",
+      "path": "README.zh-CN.md"
+    },
+    {
+      "repo": "op7418/guizang-ppt-skill",
+      "path": "README.md"
+    },
+    {
+      "repo": "tanweai/pua",
+      "path": "README.zh-CN.md"
+    },
+    {
+      "repo": "tt-a1i/archify",
+      "path": "README_ZH.md"
+    },
+    {
+      "repo": "virgiliojr94/book-to-skill",
+      "path": "README.zh-CN.md"
+    },
+    {
+      "repo": "yikart/aitoearn",
+      "path": "README.md"
+    }
+  ]
+}

@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>全面OWASP安全技能 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=44c6a412b45d">
+<link rel="stylesheet" href="../../assets/styles.css?v=3ad5c45205a0">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=53f54987d2b2"></script>
+<script defer src="../../assets/app.js?v=9f97cc1240fa"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -26,7 +26,7 @@
 <p class="lede">提供六项OWASP标准的安全指导，适合开发者学习Web应用、API、移动应用等安全知识</p>
 <div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>Open-source registry and CLI for Claude Code components: agents, commands, skills, hooks, MCPs, settings and mods</p><a href="https://github.com/davila7/claude-code-templates" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
 
-<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-owasp-security-4028a75627/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/davila7/claude-code-templates/blob/main/.claude-plugin/skills/owasp-security/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-owasp-security-4028a75627/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/davila7/claude-code-templates/blob/main/.claude-plugin/skills/owasp-security/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
 <section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="davila7/claude-code-templates" data-star-count="34734" data-chart-mode="detail">
@@ -35,7 +35,7 @@
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/davila7/claude-code-templates/blob/main/.claude-plugin/skills/owasp-security/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/davila7/claude-code-templates/blob/main/.claude-plugin/skills/owasp-security/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
 <div class="skill-doc-body"><p>A developer-focused security reference covering six OWASP standards for securing web applications, APIs, mobile apps, containers, and AI/LLM systems. Each section provides concise detection guidance, key requirements, and mitigation strategies.</p><h4>Quick Navigation</h4><ol><li>[OWASP Top 10 (2021)](#section-1-owasp-top-10-2021)</li><li>[OWASP ASVS 5.0](#section-2-owasp-asvs-50-application-security-verification-standard)</li><li>[OWASP MASVS v2.1.0](#section-3-owasp-masvs-v210-mobile-security)</li><li>[OWASP API Security Top 10](#section-4-owasp-api-security-top-10-2023)</li><li>[OWASP Kubernetes Top 10](#section-5-owasp-kubernetes-top-10-2022)</li><li>[OWASP Agentic Applications 2026](#section-6-owasp-agentic-applications-2026)</li></ol><hr><h4>Section 1: OWASP Top 10 (2021)</h4><p>The OWASP Top 10 represents the most critical security risks in web applications.</p><h5>A01: Broken Access Control</h5><p><strong>Detection:</strong> URLs with direct ID references (<code>/user/1234/orders</code>); client-side only enforcement; missing authorization checks. <strong>Mitigation:</strong> Enforce server-side authorization for every sensitive operation; verify user ownership of resources; implement default-deny principle. <strong>Example:</strong></p><pre><code class="language-javascript">// INSECURE: No authorization check
 app.get(&#x27;/users/:id/orders&#x27;, (req, res) =&gt; {
   const orders = db.query(&#x27;SELECT * FROM orders WHERE user_id = ?&#x27;, req.params.id);
@@ -481,9 +481,11 @@ def agent_query(user_input, user_id):
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/davila7/claude-code-templates/tree/main/.claude-plugin/skills/owasp-security">davila7/claude-code-templates</a></dd>
 <dt>技能名称</dt><dd><code>owasp-security</code></dd>
 
+
 <dt>许可</dt><dd>MIT</dd></dl>
 
 </details></div></main>
+<div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能合集</span>
 <div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>

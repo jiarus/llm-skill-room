@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>更新默认模型 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=44c6a412b45d">
+<link rel="stylesheet" href="../../assets/styles.css?v=3ad5c45205a0">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=53f54987d2b2"></script>
+<script defer src="../../assets/app.js?v=9f97cc1240fa"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -26,7 +26,7 @@
 <p class="lede">更新Theia语言模型的默认模型和能力表</p>
 <div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>Eclipse Theia is an open-source platform for building custom IDEs and tools for browser and desktop. It includes Theia AI, the vendor-neutral AI harness platform, and powers the AI-native Theia IDE.</p><a href="https://github.com/eclipse-theia/theia/tree/cc6b386dc4eeab2348ce11da5b82007460eb5918" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
 <p>这里提供源地址，许可条款以作者原仓库为准。</p>
-<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-update-default-models-6cd960e334/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/eclipse-theia/theia/blob/cc6b386dc4eeab2348ce11da5b82007460eb5918/.agents/skills/update-default-models/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-update-default-models-6cd960e334/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/eclipse-theia/theia/blob/cc6b386dc4eeab2348ce11da5b82007460eb5918/.agents/skills/update-default-models/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
 <section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="eclipse-theia/theia" data-star-count="21802" data-chart-mode="detail">
@@ -35,7 +35,7 @@
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/eclipse-theia/theia/blob/cc6b386dc4eeab2348ce11da5b82007460eb5918/.agents/skills/update-default-models/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/eclipse-theia/theia/blob/cc6b386dc4eeab2348ce11da5b82007460eb5918/.agents/skills/update-default-models/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
 <div class="skill-doc-body"><h4>1. Know what is auto-discovered (do not touch)</h4><ul><li>Anthropic, Google and OpenAI model lists are discovered from the provider <code>/models</code> endpoints; there are no curated list preferences anymore.</li><li>Anthropic reasoning and max tokens come from the API.</li><li>Google <code>inputTokenLimit</code> and the <code>thinking</code> flag come from <code>/v1beta/models</code>.</li><li>Leave the Hugging Face defaults (<code>packages/ai-hugging-face/src/common/huggingface-preferences.ts</code>) alone unless asked.</li></ul><h4>2. Research the current lineup</h4><p>Use web search for each provider (official docs first):</p><ul><li>Latest flagship, balanced and fast model per provider, and their exact API ids.</li><li>Reasoning/thinking levels each new model accepts (which levels it rejects, whether thinking can be turned off).</li><li>API constraints that break Theia&#x27;s defaults, e.g. OpenAI models that only support tool calling via the Responses API (check the current default of <code>ai-features.openAiOfficial.useResponseApi</code> in <code>packages/ai-openai/src/common/openai-preferences.ts</code>).</li></ul><p>Also check the previous model update PR (<code>gh pr list --search &quot;default models&quot; --state merged</code>) for scope and style.</p><h4>3. Update the aliases</h4><p><code>packages/ai-core/src/browser/frontend-language-model-alias-registry.ts</code>:</p><ul><li><code>default/code</code>, <code>default/universal</code>, <code>default/summarize</code>: flagship of each provider.</li><li><code>default/code-completion</code>: balanced model (e.g. Sonnet) for Anthropic.</li><li><code>default/fast</code>: fast/cheap tier of each provider.</li></ul><p>Order is Anthropic, OpenAI, Google. Never pick a model that cannot call tools with Theia&#x27;s default API settings.</p><h4>4. Update the capability tables that are inferred from the model id</h4><ul><li>OpenAI: <code>packages/ai-openai/src/node/openai-model-defaults.ts</code> (context window, reasoning levels per prefix; more specific prefixes first). Note <code>openai-reasoning.ts</code> maps <code>off</code> to omitting the effort, it does not send <code>none</code>.</li><li>Google: <code>packages/ai-google/src/node/google-language-models-manager-impl.ts</code> (<code>reasoningApiFromModelId</code>, <code>reasoningSupportFromModelId</code>). Offer only levels the model accepts; invalid levels return HTTP 400.</li><li>Anthropic: <code>deriveServerSideCompactionSupport</code> regex in <code>packages/ai-anthropic</code> must still match the new ids.</li></ul><p>Add or extend the matching <code>*.spec.ts</code> tests for every changed mapping.</p><h4>5. Validate and document</h4><ul><li>Run the <code>compile</code>, <code>lint</code> and <code>test</code> tasks for each changed package (<code>ai-core</code>, <code>ai-google</code>, <code>ai-openai</code>, <code>ai-anthropic</code>).</li><li>Do not add a <code>CHANGELOG.md</code> entry: model updates are not breaking (see <code>doc/pull-requests.md#changelog-entry</code>).</li><li>In the PR, list what was deliberately not changed and why (e.g. a model blocked by an API constraint) and ask the maintainers about follow-ups.</li></ul></div>
 </section>
 
@@ -43,10 +43,12 @@
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/eclipse-theia/theia/tree/cc6b386dc4eeab2348ce11da5b82007460eb5918/.agents/skills/update-default-models">eclipse-theia/theia</a></dd>
 <dt>技能名称</dt><dd><code>update-default-models</code></dd>
+
 <dt>源版本</dt><dd><code>cc6b386dc4ee</code></dd>
 <dt>许可</dt><dd>见作者原仓库</dd></dl>
 
 </details></div></main>
+<div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能合集</span>
 <div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>

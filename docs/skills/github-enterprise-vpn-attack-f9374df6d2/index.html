@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>Look for: Set-Cookie: webvpn=; X-Frame-Options: SAMEORIGIN; CSP: ... block-all-mixed-content · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=44c6a412b45d">
+<link rel="stylesheet" href="../../assets/styles.css?v=3ad5c45205a0">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=53f54987d2b2"></script>
+<script defer src="../../assets/app.js?v=9f97cc1240fa"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -26,7 +26,7 @@
 <p class="lede">External SSL VPN / remote-access appliance attack matrix — Cisco ASA/AnyConnect, Fortinet FortiGate/FortiOS, Citrix NetScaler/ADC, Palo Alto GlobalProtect, Pulse Secure / Ivanti Connect Secure, SonicWall, F5 Big-IP. Cove</p>
 
 
-<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-enterprise-vpn-attack-f9374df6d2/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-enterprise-vpn-attack-f9374df6d2-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/enterprise-vpn-attack/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-enterprise-vpn-attack-f9374df6d2/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><a class="button button-outline" download href="../../downloads/github-enterprise-vpn-attack-f9374df6d2-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/enterprise-vpn-attack/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
 <section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
@@ -35,7 +35,7 @@
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/enterprise-vpn-attack/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/enterprise-vpn-attack/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
 <div class="skill-doc-body"><h4>When to Use</h4><ul><li>The target exposes an SSL VPN or remote-access appliance (Cisco ASA/AnyConnect, Fortinet, Citrix ADC, Palo Alto GlobalProtect, Pulse/Ivanti, SonicWall, F5).</li><li>Recon shows <code>+CSCOE+</code> paths, VPN-style hosts (<code>vpn.*</code>, <code>connect.*</code>, <code>webvpn.*</code>, <code>remote.*</code>), appliance cookies (<code>webvpn=</code>, <code>SVPNCOOKIE=</code>, <code>NSC_AAA=</code>, <code>DSAuthSession=</code>, <code>BIGipServer*</code>), or management ports 443/4443/10443/8888.</li><li>Login pages return appliance banners such as &quot;AnyConnect&quot;, &quot;FortiGate&quot;, &quot;NetScaler&quot;, &quot;GlobalProtect&quot;, &quot;Pulse&quot;, or &quot;Ivanti&quot;.</li></ul><p>Do not use for internal lateral movement after a foothold, VPN client-side bugs, or IPsec/L2TP/OpenVPN (different protocols, not the SSL VPN web stack).</p><h4>Prerequisites</h4><ul><li>Explicit authorization, target boundaries, and rate limits for the target.</li><li>Tooling: <code>curl</code>, <code>nuclei</code>, <code>python3</code>.</li><li>A writable evidence directory: <code>export OUTPUT_DIR=&quot;${OUTPUT_DIR:-./output}&quot; &amp;&amp; mkdir -p &quot;$OUTPUT_DIR&quot;</code>.</li><li>For any state-changing step (writes, uploads, credential attempts), obtain explicit confirmation immediately before the command.</li></ul><h4>How to Run</h4><pre><code class="language-bash">curl --max-time 30 --connect-timeout 10 -skI &#x27;https://target/+CSCOE+/logon.html&#x27; | head -10
 # Look for: Set-Cookie: webvpn=; X-Frame-Options: SAMEORIGIN; CSP: ... block-all-mixed-content
 # Login page contains: &quot;AnyConnect&quot;, &quot;CSCOE&quot;, &quot;logon.html&quot;</code></pre><h4>Procedure</h4><p>The phases below are the procedure. Keep each probe bounded (<code>--max-time</code>), record evidence beneath <code>OUTPUT_DIR</code>, and stop at the stop-conditions listed in Pitfalls.</p><h4>Vendor identification (fingerprinting)</h4><h5>Cisco ASA / AnyConnect</h5><pre><code class="language-bash">curl --max-time 30 --connect-timeout 10 -skI &#x27;https://target/+CSCOE+/logon.html&#x27; | head -10
@@ -143,10 +143,12 @@ curl --max-time 30 --connect-timeout 10 -sk --path-as-is &quot;https://$TARGET/d
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/redteam/enterprise-vpn-attack">uphiago/recon-skills</a></dd>
 <dt>技能名称</dt><dd><code>enterprise-vpn-attack</code></dd>
+
 <dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
 <dt>许可</dt><dd>MIT</dd></dl>
 <details><summary>查看文件校验值</summary><code class="checksum">SHA-256 9b641d644b9320e5a62240c1b0482b69e69f86193a75f83e3925c4d770bc7dae</code></details>
 </details></div></main>
+<div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能合集</span>
 <div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>

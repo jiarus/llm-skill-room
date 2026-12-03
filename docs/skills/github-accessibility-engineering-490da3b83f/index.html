@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>工程技能合集 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=44c6a412b45d">
+<link rel="stylesheet" href="../../assets/styles.css?v=3ad5c45205a0">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=53f54987d2b2"></script>
+<script defer src="../../assets/app.js?v=9f97cc1240fa"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -26,16 +26,16 @@
 <p class="lede">面向编程 AI 的工程技能，覆盖设计、测试和代码质量。</p>
 <div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>Production-grade engineering skills for AI coding agents.</p><a href="https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
 
-<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-accessibility-engineering-490da3b83f/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-accessibility-engineering-490da3b83f-57d90c8b288b.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/accessibility-engineering/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-accessibility-engineering-490da3b83f/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><a class="button button-outline" download href="../../downloads/github-accessibility-engineering-490da3b83f-57d90c8b288b.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/accessibility-engineering/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
-<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="addyosmani/agent-skills" data-star-count="122242" data-chart-mode="detail">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="addyosmani/agent-skills" data-star-count="122248" data-chart-mode="detail">
 <header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>12.2万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="addyosmani/agent-skills GitHub 星标增长曲线">
 <defs><linearGradient id="star-area-35dedba6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">中文整理</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/accessibility-engineering/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<header><div><p class="eyebrow">技能译文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/accessibility-engineering/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
 <div class="skill-doc-body"><h4>概述</h4><p>可访问性不是一个抛光步骤 —— 它是许多司法管辖区的法律要求、工程质量标准和交付的先决条件。这个技能审计现有的接口，整理发现的内容，并修复已验证的违规。目标是通过自动化工具和手动测试支持的WCAG 2.2 AA合规性。</p><h4>何时使用</h4><ul><li>在需要可访问性审计的用户面向变化之前</li><li>当报告了a11y问题（例如“屏幕阅读器无法读取此内容”，“键盘导航破坏”）</li><li>当对现有接口进行合规性审计时</li><li>当整理axe-core或pa11y发现时</li><li>当修复已验证的可访问性违规时</li></ul><p><strong>不要</strong>用于从头开始构建新的UI组件；对于构造指导，请使用<code>frontend-ui-engineering</code>。不要用于后端更改、CLI或没有UI输出的库代码。</p><h4>工作流</h4><h5>阶段1：路由新UI工作</h5><p>对于组件构造、交互模式和焦点管理指导，请使用<code>../frontend-ui-engineering/SKILL.md</code>。不要在这里重申该技能。一旦接口存在并需要审计或修复，请返回到此工作流。</p><h5>阶段2：运行自动审计</h5><p>按照以下顺序执行可访问性检查：</p><pre><code class="language-bash"># 通过固定@axe-core/cli（axe-core包不带CLI）的axe-core规则
 npx --yes @axe-core/cli@4.13.0 http://localhost:3000 --exit
 
@@ -50,10 +50,12 @@ npx --yes pa11y@9.1.1 http://localhost:3000</code></pre><p>对于组合报告，
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/accessibility-engineering">addyosmani/agent-skills</a></dd>
 <dt>技能名称</dt><dd><code>accessibility-engineering</code></dd>
+
 <dt>源版本</dt><dd><code>57d90c8b288b</code></dd>
 <dt>许可</dt><dd>MIT</dd></dl>
 <details><summary>查看文件校验值</summary><code class="checksum">SHA-256 9cf5c47fdf12e4befacdb192c9517fb4d56f386ee2766fc0c3ec40f65f3d1805</code></details>
 </details></div></main>
+<div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能合集</span>
 <div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>

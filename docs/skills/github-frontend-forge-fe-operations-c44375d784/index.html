@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>前端Forge操作 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=44c6a412b45d">
+<link rel="stylesheet" href="../../assets/styles.css?v=3ad5c45205a0">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=53f54987d2b2"></script>
+<script defer src="../../assets/app.js?v=9f97cc1240fa"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -24,9 +24,9 @@
 <section class="detail-head">
 <h1>前端Forge操作</h1>
 <p class="lede">用于创建、更新、重建和管理前端扩展资源</p>
-<div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>The container platform tailored for Kubernetes multi-cloud, datacenter, and edge management ⎈ 🖥 ☁️</p><a href="https://github.com/kubesphere/kubesphere" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
+<div class="project-about"><p class="eyebrow">作者的中文项目说明 · README_zh.md</p><p>KubeSphere 愿景是打造一个以 Kubernetes 为内核的 云原生分布式操作系统，它的架构可以非常方便地使第三方应用与云原生生态组件进行即插即用（plug-and-play）的集成，支持云原生应用在多云与多集群的统一分发和运维管理。 KubeSphere 也是一个多租户容器平台，提供全栈的 IT 自动化运维的能力，简化企业的 DevOps 工作流。KubeSphere 提供了运维友好的向导式操作界面，帮助企业快速构建一个强大和功能丰富的容器云平台，详情请参阅 平台功能 。</p><a href="https://github.com/kubesphere/kubesphere/blob/master/README_zh.md" target="_blank" rel="noopener">阅读完整中文说明 ↗</a></div>
 
-<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-frontend-forge-fe-operations-c44375d784/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/kubesphere/kubesphere/blob/master/skills/frontend-forge-fe-operations/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-frontend-forge-fe-operations-c44375d784/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/kubesphere/kubesphere/blob/master/skills/frontend-forge-fe-operations/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
 <section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="kubesphere/kubesphere" data-star-count="17092" data-chart-mode="detail">
@@ -35,7 +35,7 @@
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/kubesphere/kubesphere/blob/master/skills/frontend-forge-fe-operations/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/kubesphere/kubesphere/blob/master/skills/frontend-forge-fe-operations/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
 <div class="skill-doc-body"><h4>When to use</h4><p>Use this skill for operational work around <code>FrontendExtension</code> resources:</p><ul><li>Create or update an FE manifest</li><li>Trigger or inspect package generation</li><li>Force a rebuild with the rebuild-token annotation</li><li>Download the generated package artifact</li><li>Publish, unpublish, or delete an extension</li><li>Inspect FE status, conditions, labels, Jobs, artifact ConfigMaps, and publish targets</li><li>Debug FE package phases such as <code>Packaging</code>, <code>Ready</code>, and <code>Failed</code>, plus publish/unpublish phases such as <code>Pending</code>, <code>Running</code>, <code>Succeeded</code>, and <code>Failed</code></li></ul><p>If the task is about <code>FrontendIntegration</code> runtime <code>JSBundle</code> creation, use the FI operations skill instead. FE package/publish does not create a runtime <code>JSBundle</code> in the current cluster.</p><h4>Quick Entry</h4><ul><li>Create or update FE -&gt; read <code>references/lifecycle.md</code></li><li>Rebuild package -&gt; read <code>references/lifecycle.md</code></li><li>Publish, unpublish, delete-with-unpublish, list through API, or download -&gt; read <code>references/api.md</code></li><li>Inspect package Job, artifact ConfigMap, publish Job, labels, or conditions -&gt; read <code>references/inspection.md</code></li><li>Debug stuck or failed state -&gt; read <code>references/inspection.md</code>, then check controller logs</li></ul><h4>Preconditions</h4><ul><li>The current Kubernetes context is pointed at the target cluster.</li><li>The FE CRD exists: <code>frontendextensions.frontend-forge.kubesphere.io</code>.</li><li>The FE controller is installed, usually as the <code>extension-controller</code> component.</li><li>The FE API is installed when using download, publish, unpublish, or delete-with-unpublish HTTP operations.</li><li>The build service configured by <code>BUILD_SERVICE_BASE_URL</code> is reachable from package Jobs.</li><li>Publish target data exists when publishing, normally <code>ConfigMap/ksbuilder-publish-config</code> in <code>extension-frontend-forge</code>.</li></ul><h4>Source of truth</h4><p>Prefer live cluster state for operations and repo docs for expected behavior:</p><ul><li><code>kubectl get fe &lt;name&gt; -o yaml</code></li><li><code>kubectl get jobs -n &lt;work-namespace&gt; -l frontend-forge.kubesphere.io/fe-name=&lt;name&gt;</code></li><li><code>spec/frontend-extension-design.md</code></li><li><code>spec/crds.md</code></li><li><code>spec/k8s-resources.md</code></li><li><code>config/samples/frontendextension-inspecttask.yaml</code></li><li><code>crates/api/src/fe.rs</code></li><li><code>crates/frontend-extension-controller</code></li><li><code>crates/frontend-forge-extension-api</code></li></ul><h4>Resource Model</h4><ul><li><code>FrontendExtension</code><ul><li>cluster-scoped</li><li>short name: <code>fe</code></li><li>source object for package, artifact, download, publish, and unpublish state</li></ul></li><li>Package Job<ul><li>namespaced</li><li>default namespace: <code>extension-frontend-forge</code></li><li>typical name: <code>fe-&lt;fe-name&gt;-package-&lt;artifact-key-12&gt;-a&lt;attempt&gt;</code></li></ul></li><li>Artifact ConfigMap<ul><li>namespaced</li><li>default namespace: <code>extension-frontend-forge</code></li><li>referenced by <code>status.artifact.storage.ref</code></li><li>contains <code>binaryData[&quot;package.tgz&quot;]</code>, <code>data[&quot;artifact.json&quot;]</code>, and <code>data[&quot;files.json&quot;]</code></li></ul></li><li>Publish or unpublish Job<ul><li>namespaced</li><li>default namespace: <code>extension-frontend-forge</code></li><li>typical names:<ul><li><code>fe-&lt;fe-name&gt;-publish-&lt;request-id-hash-short&gt;</code></li><li><code>fe-&lt;fe-name&gt;-unpublish-&lt;request-id-hash-short&gt;</code></li></ul></li></ul></li><li>Publish target<ul><li><code>ConfigMap</code> or <code>Secret</code></li><li>default chart target is usually <code>ConfigMap/ksbuilder-publish-config</code> in the release namespace</li></ul></li></ul><p>Default names and namespaces can change through Helm values and controller environment variables. Use FE status, Job labels, and controller deployment env vars before assuming defaults.</p><h4>Common Commands</h4><p>Inspect FE:</p><pre><code class="language-bash">kubectl get fe &lt;name&gt; -o yaml
 kubectl get fe &lt;name&gt; -o jsonpath=&#x27;{.status}{&quot;\n&quot;}&#x27;
 kubectl get fe &lt;name&gt; -o jsonpath=&#x27;{.status.phase}{&quot; &quot;}{.status.publish.phase}{&quot; &quot;}{.status.unpublish.phase}{&quot;\n&quot;}&#x27;
@@ -66,10 +66,12 @@ kubectl -n extension-frontend-forge get deploy -l app.kubernetes.io/component=ex
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/kubesphere/kubesphere/tree/master/skills/frontend-forge-fe-operations">kubesphere/kubesphere</a></dd>
 <dt>技能名称</dt><dd><code>frontend-forge-fe-operations</code></dd>
+<dt>GitHub About</dt><dd>The container platform tailored for Kubernetes multi-cloud, datacenter, and edge management ⎈ 🖥 ☁️</dd>
 
 <dt>许可</dt><dd>NOASSERTION</dd></dl>
 
 </details></div></main>
+<div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能合集</span>
 <div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>

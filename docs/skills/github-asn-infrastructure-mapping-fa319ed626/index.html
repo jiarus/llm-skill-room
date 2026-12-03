@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>ASN Infrastructure Mapping · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=44c6a412b45d">
+<link rel="stylesheet" href="../../assets/styles.css?v=3ad5c45205a0">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=53f54987d2b2"></script>
+<script defer src="../../assets/app.js?v=9f97cc1240fa"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -26,7 +26,7 @@
 <p class="lede">Map organization IP infrastructure via ASN, CIDR, TLD expansion, and reverse DNS.</p>
 
 
-<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-asn-infrastructure-mapping-fa319ed626/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-asn-infrastructure-mapping-fa319ed626-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/asn-infrastructure-mapping/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-asn-infrastructure-mapping-fa319ed626/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><a class="button button-outline" download href="../../downloads/github-asn-infrastructure-mapping-fa319ed626-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/asn-infrastructure-mapping/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
 <section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
@@ -35,7 +35,7 @@
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/asn-infrastructure-mapping/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/asn-infrastructure-mapping/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
 <div class="skill-doc-body"><p>Map an organization&#x27;s entire IP infrastructure by pivoting from domain to ASN (Autonomous System Number), extracting CIDR ranges, and discovering every hostname and service across all owned IP blocks. Includes TLD expansion to find sibling domains on different top-level domains with separate infrastructure.</p><h4>When to Use</h4><ul><li>You have a target domain and want to discover EVERY IP owned by the organization.</li><li>Passive subdomain enumeration found only a few hosts — the rest may be on sibling TLDs or different IP ranges.</li><li>The target has a known ASN that can be expanded to full CIDR blocks.</li><li>Services on non-standard ports are invisible to web-only recon.</li><li>Acquired subsidiaries or international domains may sit on different ASNs with weaker security.</li></ul><h4>Prerequisites</h4><ul><li><code>terminal</code> whois, dnsx, mapcidr, httpx, and asnmap.</li><li>The target domain and/or a known IP belonging to the organization.</li><li>Shodan API key (optional, for deeper OSINT).</li></ul><h4>How to Run</h4><pre><code class="language-bash"># Start: domain → IP → ASN → CIDR ranges
 IP=$(dig target.com +short | head -1)
 ASN=$(whois $IP | grep -i &quot;origin\|OriginAS&quot; | awk &#x27;{print $NF}&#x27; | head -1)
@@ -129,10 +129,12 @@ done</code></pre><h4>Pitfalls</h4><ul><li><strong>CIDR ranges can be massive (e.
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/asn-infrastructure-mapping">uphiago/recon-skills</a></dd>
 <dt>技能名称</dt><dd><code>asn-infrastructure-mapping</code></dd>
+
 <dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
 <dt>许可</dt><dd>MIT</dd></dl>
 <details><summary>查看文件校验值</summary><code class="checksum">SHA-256 a9b4f1f181cb985915b461a685499d4cb172362fbdfc69ef726988553bbcc031</code></details>
 </details></div></main>
+<div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能合集</span>
 <div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>

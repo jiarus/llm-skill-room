@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>Lemo-Opuscar短片制作 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=44c6a412b45d">
+<link rel="stylesheet" href="../../assets/styles.css?v=3ad5c45205a0">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=53f54987d2b2"></script>
+<script defer src="../../assets/app.js?v=9f97cc1240fa"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -24,18 +24,18 @@
 <section class="detail-head">
 <h1>Lemo-Opuscar短片制作</h1>
 <p class="lede">使用代码制作短片，支持多种风格，如油画、水彩、浮世绘等</p>
-<div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>A toolbox of film styles made in code for Claude Code: 99 ready to use, and your own. Each style is a style prompt plus a demo film made entirely in code by Claude Opus 5.5, with no video model. By Lemomo. · 一套用代码做片的风格工具箱：99 种现成风格，也能做出你自己的</p><a href="https://github.com/lemomo-ai/lemo-opuscar" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
+<div class="project-about"><p class="eyebrow">作者的中文项目说明 · README.zh-CN.md</p><p>1. 挑一个风格。 在画廊里按画面像什么去找，或者按你要做的东西搜：科普、发布、新闻、MV。 2. 看它的 demo。 每个风格都有一支用代码做的短片，风格页里还有静帧、适合做什么，以及 agent 会照着做的 STYLE.md。 3. 告诉你的 agent。 先装一次 skill，再用一句话说：</p><a href="https://github.com/lemomo-ai/lemo-opuscar/blob/main/README.zh-CN.md" target="_blank" rel="noopener">阅读完整中文说明 ↗</a></div>
 
-<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-lemo-opuscar-1f65938b69/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/lemomo-ai/lemo-opuscar/blob/main/tools/directory/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-lemo-opuscar-1f65938b69/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/lemomo-ai/lemo-opuscar/blob/main/tools/directory/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
-<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="lemomo-ai/lemo-opuscar" data-star-count="24461" data-chart-mode="detail">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="lemomo-ai/lemo-opuscar" data-star-count="24474" data-chart-mode="detail">
 <header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>2.4万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="lemomo-ai/lemo-opuscar GitHub 星标增长曲线">
 <defs><linearGradient id="star-area-5a18633b" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/lemomo-ai/lemo-opuscar/blob/main/tools/directory/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/lemomo-ai/lemo-opuscar/blob/main/tools/directory/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
 <div class="skill-doc-body"><p>The styles, guides and tools ship with this plugin, in <code>library/</code> next to this file. Nothing is downloaded to tell you what to do.</p><ol><li><strong>Get the library ready.</strong> Run <code>sh &quot;&lt;skill base directory&gt;/scripts/setup.sh&quot;</code>. It copies the bundled library to its working folder (default <code>~/.lemo-opuscar</code>, so installed packages survive plugin updates), lists any missing system tools (Node, ffmpeg, Python) and prints <code>LIB=&lt;path&gt;</code> on its last line.</li><li><strong>Install the core tools early.</strong> Start <code>sh &quot;&lt;skill base directory&gt;/scripts/setup.sh&quot; deps</code> right away, in the background if you can: it takes a few minutes the first time. Add <code>deps voice</code> or <code>deps music</code> later, only if the film needs them (<code>$LIB/TECHNIQUE.md</code> §1). Report missing system tools (Node, ffmpeg, Python) in your one round of questions; don&#x27;t install system software yourself. A style marked ✦ also needs an image generator the user provides (<code>$LIB/AGENTS.md</code>, Workflow, Brief). Packages a style needs (its <code>STYLE.md</code> lists them) you install yourself, into the project folder.</li><li><strong>Follow the library.</strong> Read <code>$LIB/AGENTS.md</code> and do what it says, starting with <strong>Start</strong> (the user&#x27;s own styles in <code>~/lemo-my-styles/</code>; when they started the skill without writing anything, the language question first, then the ways in): finding the style or making their own, the one round of questions, the treatment, production and delivery.</li></ol><p>What changes in skill mode:</p><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left"></th><th scope="col" style="text-align:left"></th></tr></thead><tbody><tr><td style="text-align:left">Project folder</td><td style="text-align:left"><code>&lt;name&gt;/</code> in the folder the user started from (lowercase letters, digits, hyphens; avoid <code>#</code> and <code>?</code> in the path). Wherever the guides say <code>films/&lt;name&gt;/</code>, read this folder</td></tr><tr><td style="text-align:left">Running tools</td><td style="text-align:left">from <code>$LIB</code>, with the project&#x27;s absolute path: <code>cd &quot;$LIB&quot; &amp;&amp; node core/render/still.mjs &quot;&lt;project&gt;&quot; 1.5 3</code>. <code>sh tools/setup.sh</code> and <code>sh tools/fetch.sh</code> also run from <code>$LIB</code></td></tr><tr><td style="text-align:left">Library files in pages</td><td style="text-align:left">absolute URLs: <code>/core/lib.js</code>, <code>/node_modules/three/…</code> (the project is served at <code>/@film/</code>)</td></tr><tr><td style="text-align:left">Library files in scripts and <code>build.sh</code></td><td style="text-align:left"><code>$LIB/…</code>, with <code>LIB=&lt;path&gt;</code> at the top of <code>build.sh</code>; never <code>../..</code></td></tr><tr><td style="text-align:left">Demo films</td><td style="text-align:left">not in this edition: no <code>demo/</code> source and no <code>poster.jpg</code>. Each style&#x27;s <code>DEMO.md</code> (how its demo was made) is there; read it only after your <code>TREATMENT.md</code> is written, as the guides say. An Edit &amp; Documentary style needs its material before the treatment: find and log it yourself, as its <code>STYLE.md</code> describes (the <code>demo/tools/</code> it names aren&#x27;t in this edition). The films are on the gallery, https://lemomo-ai.github.io/lemo-opuscar/, if the user wants to watch one</td></tr><tr><td style="text-align:left">Chinese narration</td><td style="text-align:left">Kokoro&#x27;s Chinese voices (offline) by default. edge-tts (<code>core/tts/tts_zh.py</code>) sounds better but sends the narration text to Microsoft&#x27;s speech service: offer it in your one round of questions and use it only if the user agrees</td></tr><tr><td style="text-align:left">Big downloads</td><td style="text-align:left">only what the film needs, from the sources <code>$LIB/TECHNIQUE.md</code> §1 lists (npm, PyPI, Playwright&#x27;s browser, this library&#x27;s GitHub Releases, Hugging Face for the speech check). Name them in your one round of questions the first time</td></tr></tbody></table></div><p>Deliver what <code>$LIB/DIRECTOR.md</code> §11 lists, in the project folder, and tell the user where it is.</p></div>
 </section>
 
@@ -43,10 +43,12 @@
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/lemomo-ai/lemo-opuscar/tree/main/tools/directory">lemomo-ai/lemo-opuscar</a></dd>
 <dt>技能名称</dt><dd><code>lemo-opuscar</code></dd>
+<dt>GitHub About</dt><dd>A toolbox of film styles made in code for Claude Code: 99 ready to use, and your own. Each style is a style prompt plus a demo film made entirely in code by Claude Opus 5.5, with no video model. By Lemomo. · 一套用代码做片的风格工具箱：99 种现成风格，也能做出你自己的</dd>
 
 <dt>许可</dt><dd>NOASSERTION</dd></dl>
 
 </details></div></main>
+<div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能合集</span>
 <div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>

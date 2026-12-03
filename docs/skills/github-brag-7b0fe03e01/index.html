@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>/brag · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=44c6a412b45d">
+<link rel="stylesheet" href="../../assets/styles.css?v=3ad5c45205a0">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=53f54987d2b2"></script>
+<script defer src="../../assets/app.js?v=9f97cc1240fa"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -26,16 +26,16 @@
 <p class="lede">Turn the current project website into a short, polished, shareable launch video using Hyperframes. Use when someone says &quot;/brag&quot;, &quot;let&#x27;s brag about this&quot;, &quot;make a launch video&quot;, &quot;turn this into a video&quot;, or wants to shar</p>
 <div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>You built it. Now brag. Turn the project you just created into a short, shareable launch video with one command.</p><a href="https://github.com/latent-spaces/brag" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
 
-<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-brag-7b0fe03e01/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/latent-spaces/brag/blob/main/skills/brag/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-brag-7b0fe03e01/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/latent-spaces/brag/blob/main/skills/brag/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
-<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="latent-spaces/brag" data-star-count="23204" data-chart-mode="detail">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="latent-spaces/brag" data-star-count="23206" data-chart-mode="detail">
 <header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>2.3万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="latent-spaces/brag GitHub 星标增长曲线">
 <defs><linearGradient id="star-area-37208dd7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/latent-spaces/brag/blob/main/skills/brag/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/latent-spaces/brag/blob/main/skills/brag/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
 <div class="skill-doc-body"><p>You built it. Now let&#x27;s brag about it.</p><h4>Invocation dispatch (must happen first)</h4><p><strong>Model check.</strong> If you are Claude Opus 5.5, Claude Sonnet 5.5 or Claude Fable 5.2 and the invocation doesn&#x27;t ask for the full workflow (<code>--full</code>, &quot;use the full brag&quot;) or for voiceover (<code>--voice</code>, which brag-slim doesn&#x27;t do), switch to brag-slim: read <code>&lt;skill-dir&gt;/slim.md</code> (the /brag-slim skill, bundled here) and follow it for the rest of this run instead of this file. Pass along the user&#x27;s input, and pass any other options (<code>--no-music</code>, <code>--title</code>, …) as plain-language direction. Tell the user in one line first, e.g. &quot;You&#x27;re on Sonnet 5.5, so I&#x27;m using /brag-slim: I build the whole video myself. Say &#x27;use the full brag&#x27; to switch back.&quot; If you are any other model, or can&#x27;t tell which model you are, skip this check.</p><p>Before inspecting the project, parse the complete <code>/brag</code> invocation. If the invocation contains <code>--voice</code>, set <code>voice.enabled = true</code>. Enable narration only for that run. Do not enable narration automatically and do not fall back to the normal no-voice workflow.</p><p><code>/brag</code> turns the current project website or app into a short, polished, shareable launch video using Hyperframes. It is narrow, opinionated, and fun.</p><h4>What this skill does</h4><ol><li>Reads the current project code to understand the app.</li><li>Plans a short brag concept specific to this project.</li><li>Scripts and storyboards the video.</li><li>Hands a focused composition brief to Hyperframes.</li><li>Validates, renders, and writes share copy.</li></ol><h4>Parsing the invocation</h4><p>The user may invoke with natural language or flags:</p><pre><code>/brag
 /brag --tone chaotic
 /brag --tone polished --format vertical
@@ -47,9 +47,11 @@
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/latent-spaces/brag/tree/main/skills/brag">latent-spaces/brag</a></dd>
 <dt>技能名称</dt><dd><code>brag</code></dd>
 
+
 <dt>许可</dt><dd>MIT</dd></dl>
 
 </details></div></main>
+<div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能合集</span>
 <div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>

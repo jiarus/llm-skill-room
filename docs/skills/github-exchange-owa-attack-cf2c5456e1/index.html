@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>Exchange/OWA Attack Skill · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=44c6a412b45d">
+<link rel="stylesheet" href="../../assets/styles.css?v=3ad5c45205a0">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=53f54987d2b2"></script>
+<script defer src="../../assets/app.js?v=9f97cc1240fa"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -26,7 +26,7 @@
 <p class="lede">Exchange/OWA NTLM AD leak, spray attack when mail subdomain.</p>
 
 
-<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-exchange-owa-attack-cf2c5456e1/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-exchange-owa-attack-cf2c5456e1-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/exchange-owa-attack/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-exchange-owa-attack-cf2c5456e1/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><a class="button button-outline" download href="../../downloads/github-exchange-owa-attack-cf2c5456e1-fd7e2e8105e8.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/exchange-owa-attack/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
 <section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="uphiago/recon-skills" data-star-count="1414" data-chart-mode="detail">
@@ -35,7 +35,7 @@
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/exchange-owa-attack/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/uphiago/recon-skills/blob/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/exchange-owa-attack/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
 <div class="skill-doc-body"><p>Exchange Outlook Web Access reconnaissance covering endpoint mapping, NTLM Type-2 metadata, authentication controls, and version evidence. Password or lockout testing requires explicit authorization and approved identities.</p><h4>When to Use</h4><ul><li>Target has <code>owa.</code>, <code>mail.</code>, <code>webmail.</code>, <code>exchange.</code>, or <code>autodiscover.</code> subdomains.</li><li>crt.sh reveals Exchange-related SAN names (<code>mail.domain.com</code>, <code>autodiscover.domain.com</code>).</li><li>Port 443 returns NTLM <code>WWW-Authenticate: Negotiate</code> or <code>WWW-Authenticate: NTLM</code>.</li><li>After <code>subdomain-enumeration</code> discovers mail-related hosts.</li><li>After <code>port-service-discovery</code> finds HTTPS on port 443 with Exchange fingerprints.</li></ul><h4>Prerequisites</h4><ul><li><code>terminal</code> with curl, python3.</li><li>Target Exchange/OWA URL.</li><li>For password spray: list of usernames (from recon) and password candidates.</li></ul><h4>How to Run</h4><pre><code class="language-bash"># Quick Exchange detection
 curl --max-time 30 --connect-timeout 10 -skI &quot;https://TARGET/owa/&quot; | grep -iE &quot;x-owa-version|x-feserver|exchange|microsoft&quot;
 
@@ -209,10 +209,12 @@ fi</code></pre><h4>Pitfalls</h4><ul><li><strong>NTLM relay requires specific net
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/uphiago/recon-skills/tree/fd7e2e8105e8c83c5a3820bfd67082a754a69ac0/recon/exchange-owa-attack">uphiago/recon-skills</a></dd>
 <dt>技能名称</dt><dd><code>exchange-owa-attack</code></dd>
+
 <dt>源版本</dt><dd><code>fd7e2e8105e8</code></dd>
 <dt>许可</dt><dd>MIT</dd></dl>
 <details><summary>查看文件校验值</summary><code class="checksum">SHA-256 aa04ff93befef6c00ac6f48874cc9d42eb96d1a70c8e13036ada50f7cfe37e9e</code></details>
 </details></div></main>
+<div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能合集</span>
 <div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>

@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>使用 Cognee CLI · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=44c6a412b45d">
+<link rel="stylesheet" href="../../assets/styles.css?v=3ad5c45205a0">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=53f54987d2b2"></script>
+<script defer src="../../assets/app.js?v=9f97cc1240fa"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -26,7 +26,7 @@
 <p class="lede">用于终端管理 Cognee，包括记忆、回忆、忘记和改进命令</p>
 <div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>Cognee is the open-source AI memory platform for agents. Give your AI agents persistent long-term memory with small models for free</p><a href="https://github.com/topoteretes/cognee" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
 
-<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-cognee-cli-6371c4a7ae/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/topoteretes/cognee/blob/main/.agents/skills/cognee-cli/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-cognee-cli-6371c4a7ae/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/topoteretes/cognee/blob/main/.agents/skills/cognee-cli/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
 <section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="topoteretes/cognee" data-star-count="33816" data-chart-mode="detail">
@@ -35,7 +35,7 @@
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/topoteretes/cognee/blob/main/.agents/skills/cognee-cli/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/topoteretes/cognee/blob/main/.agents/skills/cognee-cli/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
 <div class="skill-doc-body"><p><code>cognee-cli</code> ships with the package (entry point in <code>cognee/cli/_cognee.py</code>; each command lives in <code>cognee/cli/commands/</code>). Every command has <code>--help</code> for its flags, but only a few (<code>demo</code>, <code>eval</code>, <code>serve</code>, <code>push</code>, <code>upgrade</code>, <code>downgrade</code>, <code>stamp</code>, and <code>search</code> with one CODE example) include usage examples — for the memory commands use the examples in this file. Needs <code>LLM_API_KEY</code> configured, same as the SDK.</p><h4>Core flow</h4><p>The memory commands are the primary surface as of cognee 1.x:</p><pre><code class="language-bash">cognee-cli remember &quot;Your text here&quot;         # also accepts file paths / URLs
 cognee-cli remember ./docs --dataset-name my_project
 cognee-cli recall &quot;Your question&quot;            # query the graph
@@ -71,9 +71,11 @@ cognee-cli stamp &lt;head|base|slug&gt;     # set the stored revision WITHOUT ru
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/topoteretes/cognee/tree/main/.agents/skills/cognee-cli">topoteretes/cognee</a></dd>
 <dt>技能名称</dt><dd><code>cognee-cli</code></dd>
 
+
 <dt>许可</dt><dd>Apache-2.0</dd></dl>
 
 </details></div></main>
+<div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能合集</span>
 <div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>

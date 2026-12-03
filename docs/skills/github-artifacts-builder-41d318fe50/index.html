@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>前端构建工具 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=44c6a412b45d">
+<link rel="stylesheet" href="../../assets/styles.css?v=3ad5c45205a0">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=53f54987d2b2"></script>
+<script defer src="../../assets/app.js?v=9f97cc1240fa"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -26,16 +26,16 @@
 <p class="lede">用于创建复杂的前端HTML工件的工具套件</p>
 <div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows</p><a href="https://github.com/ComposioHQ/awesome-claude-skills/tree/be2a406907dbc61b73e6827ded415c96139d13a2" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
 
-<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-artifacts-builder-41d318fe50/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-artifacts-builder-41d318fe50-be2a406907db.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/ComposioHQ/awesome-claude-skills/blob/be2a406907dbc61b73e6827ded415c96139d13a2/artifacts-builder/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-artifacts-builder-41d318fe50/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><a class="button button-outline" download href="../../downloads/github-artifacts-builder-41d318fe50-be2a406907db.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/ComposioHQ/awesome-claude-skills/blob/be2a406907dbc61b73e6827ded415c96139d13a2/artifacts-builder/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
-<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="ComposioHQ/awesome-claude-skills" data-star-count="80890" data-chart-mode="detail">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="ComposioHQ/awesome-claude-skills" data-star-count="80891" data-chart-mode="detail">
 <header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>8.1万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="ComposioHQ/awesome-claude-skills GitHub 星标增长曲线">
 <defs><linearGradient id="star-area-3e9b5e6c" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/ComposioHQ/awesome-claude-skills/blob/be2a406907dbc61b73e6827ded415c96139d13a2/artifacts-builder/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/ComposioHQ/awesome-claude-skills/blob/be2a406907dbc61b73e6827ded415c96139d13a2/artifacts-builder/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
 <div class="skill-doc-body"><p>To build powerful frontend claude.ai artifacts, follow these steps:</p><ol><li>Initialize the frontend repo using <code>scripts/init-artifact.sh</code></li><li>Develop your artifact by editing the generated code</li><li>Bundle all code into a single HTML file using <code>scripts/bundle-artifact.sh</code></li><li>Display artifact to user</li><li>(Optional) Test the artifact</li></ol><p><strong>Stack</strong>: React 18 + TypeScript + Vite + Parcel (bundling) + Tailwind CSS + shadcn/ui</p><h4>Design &amp; Style Guidelines</h4><p>VERY IMPORTANT: To avoid what is often referred to as &quot;AI slop&quot;, avoid using excessive centered layouts, purple gradients, uniform rounded corners, and Inter font.</p><h4>Quick Start</h4><h5>Step 1: Initialize Project</h5><p>Run the initialization script to create a new React project:</p><pre><code class="language-bash">bash scripts/init-artifact.sh &lt;project-name&gt;
 cd &lt;project-name&gt;</code></pre><p>This creates a fully configured project with:</p><ul><li>✅ React + TypeScript (via Vite)</li><li>✅ Tailwind CSS 3.4.1 with shadcn/ui theming system</li><li>✅ Path aliases (<code>@/</code>) configured</li><li>✅ 40+ shadcn/ui components pre-installed</li><li>✅ All Radix UI dependencies included</li><li>✅ Parcel configured for bundling (via .parcelrc)</li><li>✅ Node 18+ compatibility (auto-detects and pins Vite version)</li></ul><h5>Step 2: Develop Your Artifact</h5><p>To build the artifact, edit the generated files. See <strong>Common Development Tasks</strong> below for guidance.</p><h5>Step 3: Bundle to Single HTML File</h5><p>To bundle the React app into a single HTML artifact:</p><pre><code class="language-bash">bash scripts/bundle-artifact.sh</code></pre><p>This creates <code>bundle.html</code> - a self-contained artifact with all JavaScript, CSS, and dependencies inlined. This file can be directly shared in Claude conversations as an artifact.</p><p><strong>Requirements</strong>: Your project must have an <code>index.html</code> in the root directory.</p><p><strong>What the script does</strong>:</p><ul><li>Installs bundling dependencies (parcel, @parcel/config-default, parcel-resolver-tspaths, html-inline)</li><li>Creates <code>.parcelrc</code> config with path alias support</li><li>Builds with Parcel (no source maps)</li><li>Inlines all assets into single HTML using html-inline</li></ul><h5>Step 4: Share Artifact with User</h5><p>Finally, share the bundled HTML file in conversation with the user so they can view it as an artifact.</p><h5>Step 5: Testing/Visualizing the Artifact (Optional)</h5><p>Note: This is a completely optional step. Only perform if necessary or requested.</p><p>To test/visualize the artifact, use available tools (including other Skills or built-in tools like Playwright or Puppeteer). In general, avoid testing the artifact upfront as it adds latency between the request and when the finished artifact can be seen. Test later, after presenting the artifact, if requested or if issues arise.</p><h4>Reference</h4><ul><li><strong>shadcn/ui components</strong>: https://ui.shadcn.com/docs/components</li></ul></div>
 </section>
@@ -44,10 +44,12 @@ cd &lt;project-name&gt;</code></pre><p>This creates a fully configured project w
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/composiohq/awesome-claude-skills/tree/be2a406907dbc61b73e6827ded415c96139d13a2/artifacts-builder">ComposioHQ/awesome-claude-skills</a></dd>
 <dt>技能名称</dt><dd><code>artifacts-builder</code></dd>
+
 <dt>源版本</dt><dd><code>be2a406907db</code></dd>
 <dt>许可</dt><dd>Apache-2.0</dd></dl>
 <details><summary>查看文件校验值</summary><code class="checksum">SHA-256 32afec42e7c2ea1e734a90158591c98a0cbc011c823dab29213bb0c2ffe3a1ef</code></details>
 </details></div></main>
+<div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能合集</span>
 <div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>

@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>React 组合模式 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=44c6a412b45d">
+<link rel="stylesheet" href="../../assets/styles.css?v=3ad5c45205a0">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=53f54987d2b2"></script>
+<script defer src="../../assets/app.js?v=9f97cc1240fa"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -26,7 +26,7 @@
 <p class="lede">提供灵活、可维护的 React 组件构建模式</p>
 <div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>Vercel&#x27;s official collection of agent skills</p><a href="https://github.com/vercel-labs/agent-skills/tree/5a37a6329fbad3666c3207392a6a7c0110e92efb" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
 <p>这里提供源地址，许可条款以作者原仓库为准。</p>
-<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-vercel-composition-patterns-732bc226fa/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/composition-patterns/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-vercel-composition-patterns-732bc226fa/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/composition-patterns/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
 <section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="vercel-labs/agent-skills" data-star-count="35379" data-chart-mode="detail">
@@ -35,7 +35,7 @@
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/composition-patterns/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/composition-patterns/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
 <div class="skill-doc-body"><p>Composition patterns for building flexible, maintainable React components. Avoid boolean prop proliferation by using compound components, lifting state, and composing internals. These patterns make codebases easier for both humans and AI agents to work with as they scale.</p><h4>When to Apply</h4><p>Reference these guidelines when:</p><ul><li>Refactoring components with many boolean props</li><li>Building reusable component libraries</li><li>Designing flexible component APIs</li><li>Reviewing component architecture</li><li>Working with compound components or context providers</li></ul><h4>Rule Categories by Priority</h4><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Priority</th><th scope="col" style="text-align:left">Category</th><th scope="col" style="text-align:left">Impact</th><th scope="col" style="text-align:left">Prefix</th></tr></thead><tbody><tr><td style="text-align:left">1</td><td style="text-align:left">Component Architecture</td><td style="text-align:left">HIGH</td><td style="text-align:left"><code>architecture-</code></td></tr><tr><td style="text-align:left">2</td><td style="text-align:left">State Management</td><td style="text-align:left">MEDIUM</td><td style="text-align:left"><code>state-</code></td></tr><tr><td style="text-align:left">3</td><td style="text-align:left">Implementation Patterns</td><td style="text-align:left">MEDIUM</td><td style="text-align:left"><code>patterns-</code></td></tr><tr><td style="text-align:left">4</td><td style="text-align:left">React 19 APIs</td><td style="text-align:left">MEDIUM</td><td style="text-align:left"><code>react19-</code></td></tr></tbody></table></div><h4>Quick Reference</h4><h5>1. Component Architecture (HIGH)</h5><ul><li><code>architecture-avoid-boolean-props</code> - Don&#x27;t add boolean props to customize<br>behavior; use composition</li><li><code>architecture-compound-components</code> - Structure complex components with shared<br>context</li></ul><h5>2. State Management (MEDIUM)</h5><ul><li><code>state-decouple-implementation</code> - Provider is the only place that knows how<br>state is managed</li><li><code>state-context-interface</code> - Define generic interface with state, actions, meta<br>for dependency injection</li><li><code>state-lift-state</code> - Move state into provider components for sibling access</li></ul><h5>3. Implementation Patterns (MEDIUM)</h5><ul><li><code>patterns-explicit-variants</code> - Create explicit variant components instead of<br>boolean modes</li><li><code>patterns-children-over-render-props</code> - Use children for composition instead<br>of renderX props</li></ul><h5>4. React 19 APIs (MEDIUM)</h5><blockquote><p><strong>⚠️ React 19+ only.</strong> Skip this section if using React 18 or earlier.</p></blockquote><ul><li><code>react19-no-forwardref</code> - Don&#x27;t use <code>forwardRef</code>; use <code>use()</code> instead of <code>useContext()</code></li></ul><h4>How to Use</h4><p>Read individual rule files for detailed explanations and code examples:</p><pre><code>rules/architecture-avoid-boolean-props.md
 rules/state-context-interface.md</code></pre><p>Each rule file contains:</p><ul><li>Brief explanation of why it matters</li><li>Incorrect code example with explanation</li><li>Correct code example with explanation</li><li>Additional context and references</li></ul><h4>Full Compiled Document</h4><p>For the complete guide with all rules expanded: <code>AGENTS.md</code></p></div>
 </section>
@@ -44,10 +44,12 @@ rules/state-context-interface.md</code></pre><p>Each rule file contains:</p><ul>
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/vercel-labs/agent-skills/tree/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/composition-patterns">vercel-labs/agent-skills</a></dd>
 <dt>技能名称</dt><dd><code>vercel-composition-patterns</code></dd>
+
 <dt>源版本</dt><dd><code>5a37a6329fba</code></dd>
 <dt>许可</dt><dd>见作者原仓库</dd></dl>
 
 </details></div></main>
+<div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能合集</span>
 <div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>

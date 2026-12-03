@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>Agent Notes · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=44c6a412b45d">
+<link rel="stylesheet" href="../../assets/styles.css?v=3ad5c45205a0">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=53f54987d2b2"></script>
+<script defer src="../../assets/app.js?v=9f97cc1240fa"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -26,16 +26,16 @@
 <p class="lede">Use when deciding whether a Cherry Studio change needs an Agent Note, authoring or reviewing a Spec, recording a durable bug-fix decision, moving a note between proposed/implemented/rejected, or checking supersession and</p>
 <div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>Your AI workspace for models, agents, and productivity.</p><a href="https://github.com/CherryHQ/cherry-studio" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
 
-<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-agent-notes-e3ffb14bc3/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/CherryHQ/cherry-studio/blob/main/.agents/skills/agent-notes/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-agent-notes-e3ffb14bc3/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/CherryHQ/cherry-studio/blob/main/.agents/skills/agent-notes/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
-<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="CherryHQ/cherry-studio" data-star-count="54075" data-chart-mode="detail">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="CherryHQ/cherry-studio" data-star-count="54077" data-chart-mode="detail">
 <header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>5.4万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="CherryHQ/cherry-studio GitHub 星标增长曲线">
 <defs><linearGradient id="star-area-28550501" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/CherryHQ/cherry-studio/blob/main/.agents/skills/agent-notes/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/CherryHQ/cherry-studio/blob/main/.agents/skills/agent-notes/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
 <div class="skill-doc-body"><p>Read [the Agent Note rules](../../notes/README.md) before acting. Agent Notes preserve revisitable decisions; they do not replace current code, reference docs, issues, or PR discussion.</p><h4>Classify the change</h4><p>Every human-authored PR declares an Agent Note or an explicit <code>N/A</code> reason. Automation-authored PRs (repository workflows and Dependabot) are exempt from this metadata requirement, not from normal validation.</p><p>The class names the decision&#x27;s subject; it does not force every note to start as proposed. Choose the initial lifecycle from whether the target needs a Spec and whether the decision has already shipped.</p><ul><li>Use <code>N/A</code> for a local or mechanical edit that restores an existing contract without a durable tradeoff.</li><li>Write an implemented <code>bug-fix</code> note in the same PR when the repair changes failure, compatibility, security, concurrency, atomicity, lifecycle, or another choice likely to be reversed without its root cause.</li><li>A small, completed testing or other durable decision that does not meet the Spec-first threshold may enter its owning class as implemented.</li><li>Start substantial feature, architecture, process, and simplification work with a proposed Spec.</li><li>Start any class as proposed when behavior, ownership, ACs, alternatives, or risks need review.</li></ul><h4>Check the active tree first</h4><p>Search by domain terms, mechanism names, paths, and rejected alternatives. Classify the result as new, same owner, partial supersession, or full supersession. Update the existing owner when possible. Partial supersessions stay active and cross-linked. Full supersession must preserve every unique rationale, alternative, consequence, and verification fact; deleting an old note requires explicit human approval.</p><p>There is no <code>archived/</code> lifecycle yet. Do not archive by age, merge status, moved code, or stale wording. Keep current owners factual; keep fully superseded notes active and cross-linked until a separately approved archive design provides active-first search, successor discovery, and matching gates.</p><h4>Spec-first stack</h4><ol><li>Create the bottom Spec branch and proposed bilingual note.</li><li>Give observable acceptance criteria contiguous <code>AC</code> IDs and a verification owner.</li><li>Create the Spec PR through <code>gh-create-pr</code>; <code>Spec PR</code> is <code>This PR</code>.</li><li>Implementation may begin once the Spec PR exists; no explicit human Approval or Spec merge is required to start.</li><li>Create implementation layers with <code>gh-stack</code>. Each PR links the Spec and lists its AC coverage.</li><li>A material behavior, ownership, AC, alternative, or risk change belongs on the Spec branch. Rebase upstack and rerun checks affected by the change; no renewed Approval is required to continue implementation.</li><li>The final layer moves all three pair artifacts to <code>implemented/</code>, rewrites shipped reality in present tense, and maps every AC to actual evidence.</li></ol><p>Before deciding step 7, run <code>gh stack view --json</code>. If it exits 2, follow the <code>gh-stack</code> skill&#x27;s remote-discovery procedure; missing local metadata does not prove the PR is standalone. For a stack, inspect the current layer and every downstack implementation PR, then aggregate only ACs backed by verification that was actually run. Intermediate layers keep the note proposed; only the final layer whose cumulative evidence covers every AC in the current Spec performs the transition. Do not infer finality from branch order alone.</p><p>After <code>gh stack sync</code>, rerun <code>pnpm change:scope</code> against every live PR base and rerun only checks invalidated by the rewritten scope. A successful sync is not validation.</p><h4>Rejection</h4><p>Only an explicit human decision moves a proposed note to rejected. Discussion, silence, and <code>CHANGES_REQUESTED</code> do not. Preserve a rejected note only when its evidence prevents a plausible repeated mistake; otherwise close the unmerged exploration without adding repository noise. Stop and close any implementation layers after rejection.</p><h4>Validation</h4><p>For a lifecycle move, run <code>pnpm agent-notes:check-transition --base &lt;verified-spec-ref&gt;</code> in addition to <code>pnpm docs:check-notes</code>, the scoped pairing write/check, <code>pnpm docs:check</code>, and <code>git diff --check</code>. The transition checker validates the declared direction and AC mapping; it never decides rejection or stack completion. Report only evidence actually run.</p></div>
 </section>
 
@@ -44,9 +44,11 @@
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/CherryHQ/cherry-studio/tree/main/.agents/skills/agent-notes">CherryHQ/cherry-studio</a></dd>
 <dt>技能名称</dt><dd><code>agent-notes</code></dd>
 
+
 <dt>许可</dt><dd>AGPL-3.0</dd></dl>
 
 </details></div></main>
+<div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能合集</span>
 <div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>

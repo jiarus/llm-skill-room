@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>小红书上传 Skill · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=44c6a412b45d">
+<link rel="stylesheet" href="../../assets/styles.css?v=3ad5c45205a0">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=53f54987d2b2"></script>
+<script defer src="../../assets/app.js?v=9f97cc1240fa"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -24,29 +24,31 @@
 <section class="detail-head">
 <h1>小红书上传 Skill</h1>
 <p class="lede">使用 sau 登录小红书并发布视频或图文。</p>
-<div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili</p><a href="https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
-<p>这里提供源地址，许可条款以作者原仓库为准。</p>
-<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-xiaohongshu-upload-c100b9d5e2/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/dreammis/social-auto-upload/blob/ea113097bd14956975129f0008ecccd221d02218/skills/xiaohongshu-upload/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+<div class="project-about"><p class="eyebrow">作者的中文项目说明 · README.md</p><p>social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。</p><a href="https://github.com/dreammis/social-auto-upload/blob/ea113097bd14956975129f0008ecccd221d02218/README.md" target="_blank" rel="noopener">阅读完整中文说明 ↗</a></div>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-xiaohongshu-upload-c100b9d5e2/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><a class="button button-outline" download href="../../downloads/github-xiaohongshu-upload-c100b9d5e2-ea113097bd14.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/dreammis/social-auto-upload/blob/ea113097bd14956975129f0008ecccd221d02218/skills/xiaohongshu-upload/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
-<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="dreammis/social-auto-upload" data-star-count="17217" data-chart-mode="detail">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="dreammis/social-auto-upload" data-star-count="17218" data-chart-mode="detail">
 <header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1.7万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="dreammis/social-auto-upload GitHub 星标增长曲线">
 <defs><linearGradient id="star-area-3d80a2ac" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/dreammis/social-auto-upload/blob/ea113097bd14956975129f0008ecccd221d02218/skills/xiaohongshu-upload/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
-<div class="skill-doc-body"><p class="skill-doc-empty">作者没有提供更长的技能说明，可查看 GitHub 原文。</p></div>
+<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/dreammis/social-auto-upload/blob/ea113097bd14956975129f0008ecccd221d02218/skills/xiaohongshu-upload/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>优先把 <code>sau</code> 作为主接口。</p><p>不要假设当前环境一定能读取仓库源码。 不要一开始就去读 <code>uploader/</code>。 只有在命令不可用或 CLI 执行失败时，才回退到故障排查说明。</p><h4>功能概览</h4><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">功能</th><th scope="col" style="text-align:left">命令入口</th><th scope="col" style="text-align:left">说明</th></tr></thead><tbody><tr><td style="text-align:left">小红书登录</td><td style="text-align:left"><code>sau xiaohongshu login --account &lt;name&gt;</code></td><td style="text-align:left">生成或刷新指定账号的 cookie</td></tr><tr><td style="text-align:left">cookie 校验</td><td style="text-align:left"><code>sau xiaohongshu check --account &lt;name&gt;</code></td><td style="text-align:left">检查指定账号 cookie 是否有效</td></tr><tr><td style="text-align:left">视频上传</td><td style="text-align:left"><code>sau xiaohongshu upload-video ...</code></td><td style="text-align:left">上传并发布小红书视频</td></tr><tr><td style="text-align:left">图文上传</td><td style="text-align:left"><code>sau xiaohongshu upload-note ...</code></td><td style="text-align:left">上传并发布小红书图文</td></tr></tbody></table></div><p>元数据约定：</p><ul><li>视频使用 <code>title + desc + tags</code></li><li>图文使用 <code>title + note + tags</code></li></ul><h4>默认工作流</h4><ol><li>先确认 <code>references/runtime-requirements.md</code> 里的运行前提。</li><li>再确认 <code>references/cli-contract.md</code> 里的命令契约。</li><li>执行匹配的 <code>sau xiaohongshu ...</code> 命令。</li><li>如果命令失败，再看 <code>references/troubleshooting.md</code>。</li></ol><h4>支持动作</h4><ul><li>使用 <code>sau xiaohongshu login --account &lt;name&gt;</code> 登录小红书</li><li>使用 <code>sau xiaohongshu check --account &lt;name&gt;</code> 校验 cookie 是否有效</li><li>使用 <code>sau xiaohongshu upload-video ...</code> 上传小红书视频</li><li>使用 <code>sau xiaohongshu upload-note ...</code> 上传小红书图文</li></ul><h4>命令选择建议</h4><ul><li>当用户需要新的 cookie，或现有 cookie 已失效时，使用 <code>login</code></li><li>当用户只需要确认 cookie 状态时，使用 <code>check</code></li><li>当用户要发布视频时，使用 <code>upload-video</code></li><li>当用户要发布图文时，使用 <code>upload-note</code></li></ul><h4>执行前检查</h4><ul><li>先确认当前 shell 里是否可以调用 <code>sau</code></li><li>如果 <code>sau</code> 不可用，按 <code>references/runtime-requirements.md</code> 里的回退方式处理</li><li>当用户明确指定无头或有头模式时，显式传 <code>--headless</code> 或 <code>--headed</code></li><li>只有用户明确要求定时发布时，才使用 <code>--schedule</code></li><li>如果登录流程生成了本地二维码图片，不要只把图片路径告诉用户</li><li>二维码图片本身就是给用户扫码的，优先直接把本地图片展示/发送给用户</li></ul><h4>参考文档</h4><ul><li>运行前提：<code>references/runtime-requirements.md</code></li><li>CLI 契约：<code>references/cli-contract.md</code></li><li>故障排查：<code>references/troubleshooting.md</code></li></ul></div>
 </section>
 <details class="panel related-skills"><summary>同仓库的其他技能 <span>18 个</span></summary><ul><li><a href="../github-alipay-upload-19a3901fb0/">支付宝生活号视频发布</a></li><li><a href="../github-baijiahao-upload-202473102c/">百家号视频发布</a></li><li><a href="../github-bilibili-upload-1cd26e6240/">Bilibili 上传 Skill</a></li><li><a href="../github-dayu-upload-4b288bf2f2/">大鱼号发布</a></li><li><a href="../github-douyin-upload-98efcc284d/">抖音上传 Skill</a></li><li><a href="../github-facebook-upload-136a1f1e42/">Facebook 个人主页发布与删除</a></li><li><a href="../github-hupu-upload-5822dbb061/">虎扑视频发布</a></li><li><a href="../github-instagram-upload-0d55202142/">Instagram 独立网页发布</a></li><li><a href="../github-kuaishou-upload-8de5289d85/">快手上传 Skill</a></li><li><a href="../github-meta-upload-013be8736a/">Facebook Page 发布与删除</a></li><li><a href="../github-social-auto-upload-7f802aef92/">social-auto-upload 总入口</a></li><li><a href="../github-tencent-upload-7332fc57e8/">视频号发布</a></li><li><a href="../github-tiktok-upload-dabbacc6d1/">TikTok 视频发布</a></li><li><a href="../github-wechat-upload-878a0dcd4c/">微信公众号图文</a></li><li><a href="../github-weibo-upload-a0830eb68f/">微博视频发布</a></li><li><a href="../github-xueqiu-upload-0a2fb15a1c/">雪球长文</a></li><li><a href="../github-youtube-upload-ac6cd7c368/">YouTube 视频发布</a></li><li><a href="../github-zhihu-upload-0a488ca4e3/">知乎文章与视频</a></li></ul></details>
 <details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/xiaohongshu-upload">dreammis/social-auto-upload</a></dd>
 <dt>技能名称</dt><dd><code>xiaohongshu-upload</code></dd>
+<dt>GitHub About</dt><dd>自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili</dd>
 <dt>源版本</dt><dd><code>ea113097bd14</code></dd>
-<dt>许可</dt><dd>见作者原仓库</dd></dl>
-
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 a48c2c3c494df829291d79b5df9db6cb336fedaf86f679a1af4d7e338f678b47</code></details>
 </details></div></main>
+<div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能合集</span>
 <div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>

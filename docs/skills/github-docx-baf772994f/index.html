@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>DOCX创建、编辑和分析 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=44c6a412b45d">
+<link rel="stylesheet" href="../../assets/styles.css?v=3ad5c45205a0">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=53f54987d2b2"></script>
+<script defer src="../../assets/app.js?v=9f97cc1240fa"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -26,16 +26,16 @@
 <p class="lede">用于创建、读取、编辑或操作Word文档（.docx文件）</p>
 <div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>Eigent: The Open Source Cowork Desktop - Local and Free Alternative to Claude Cowork and Codex</p><a href="https://github.com/eigent-ai/eigent/tree/aebffc0ef4d080232688876b1e6515646c049b05" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
 <p>这里提供源地址，许可条款以作者原仓库为准。</p>
-<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-docx-baf772994f/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/eigent-ai/eigent/blob/aebffc0ef4d080232688876b1e6515646c049b05/resources/example-skills/docx/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-docx-baf772994f/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/eigent-ai/eigent/blob/aebffc0ef4d080232688876b1e6515646c049b05/resources/example-skills/docx/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
-<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="eigent-ai/eigent" data-star-count="15958" data-chart-mode="detail">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="eigent-ai/eigent" data-star-count="15959" data-chart-mode="detail">
 <header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1.6万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="eigent-ai/eigent GitHub 星标增长曲线">
 <defs><linearGradient id="star-area-c336e2b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/eigent-ai/eigent/blob/aebffc0ef4d080232688876b1e6515646c049b05/resources/example-skills/docx/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/eigent-ai/eigent/blob/aebffc0ef4d080232688876b1e6515646c049b05/resources/example-skills/docx/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
 <div class="skill-doc-body"><h4>Overview</h4><p>A .docx file is a ZIP archive containing XML files.</p><h4>Quick Reference</h4><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Task</th><th scope="col" style="text-align:left">Approach</th></tr></thead><tbody><tr><td style="text-align:left">Read/analyze content</td><td style="text-align:left"><code>pandoc</code> or unpack for raw XML</td></tr><tr><td style="text-align:left">Create new document</td><td style="text-align:left">Use <code>docx-js</code> - see Creating New Documents below</td></tr><tr><td style="text-align:left">Edit existing document</td><td style="text-align:left">Unpack → edit XML → repack - see Editing Existing Documents below</td></tr></tbody></table></div><h5>Converting .doc to .docx</h5><p>Legacy <code>.doc</code> files must be converted before editing:</p><pre><code class="language-bash">python scripts/office/soffice.py --headless --convert-to docx document.doc</code></pre><h5>Reading Content</h5><pre><code class="language-bash"># Text extraction with tracked changes
 pandoc --track-changes=all document.docx -o output.md
 
@@ -229,10 +229,12 @@ python scripts/comment.py unpacked/ 0 &quot;Text&quot; --author &quot;Custom Aut
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/eigent-ai/eigent/tree/aebffc0ef4d080232688876b1e6515646c049b05/resources/example-skills/docx">eigent-ai/eigent</a></dd>
 <dt>技能名称</dt><dd><code>docx</code></dd>
+
 <dt>源版本</dt><dd><code>aebffc0ef4d0</code></dd>
 <dt>许可</dt><dd>见作者原仓库</dd></dl>
 
 </details></div></main>
+<div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能合集</span>
 <div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>

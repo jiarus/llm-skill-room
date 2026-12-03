@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>Facebook Page 发布与删除 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=44c6a412b45d">
+<link rel="stylesheet" href="../../assets/styles.css?v=3ad5c45205a0">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=53f54987d2b2"></script>
+<script defer src="../../assets/app.js?v=9f97cc1240fa"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -24,29 +24,35 @@
 <section class="detail-head">
 <h1>Facebook Page 发布与删除</h1>
 <p class="lede">发布 Facebook Page 视频或图文，并管理排期。</p>
-<div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili</p><a href="https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
-<p>这里提供源地址，许可条款以作者原仓库为准。</p>
-<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-meta-upload-013be8736a/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/dreammis/social-auto-upload/blob/ea113097bd14956975129f0008ecccd221d02218/skills/meta-upload/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+<div class="project-about"><p class="eyebrow">作者的中文项目说明 · README.md</p><p>social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。</p><a href="https://github.com/dreammis/social-auto-upload/blob/ea113097bd14956975129f0008ecccd221d02218/README.md" target="_blank" rel="noopener">阅读完整中文说明 ↗</a></div>
+
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-meta-upload-013be8736a/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><a class="button button-outline" download href="../../downloads/github-meta-upload-013be8736a-ea113097bd14.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/dreammis/social-auto-upload/blob/ea113097bd14956975129f0008ecccd221d02218/skills/meta-upload/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
-<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="dreammis/social-auto-upload" data-star-count="17217" data-chart-mode="detail">
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="dreammis/social-auto-upload" data-star-count="17218" data-chart-mode="detail">
 <header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1.7万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="dreammis/social-auto-upload GitHub 星标增长曲线">
 <defs><linearGradient id="star-area-3d80a2ac" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/dreammis/social-auto-upload/blob/ea113097bd14956975129f0008ecccd221d02218/skills/meta-upload/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
-<div class="skill-doc-body"><p class="skill-doc-empty">作者没有提供更长的技能说明，可查看 GitHub 原文。</p></div>
+<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/dreammis/social-auto-upload/blob/ea113097bd14956975129f0008ecccd221d02218/skills/meta-upload/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>本 Skill 调用现有 <code>sau facebook-page</code>，不重复实现浏览器逻辑。Instagram 当前暂停，后续使用独立网页方式；不使用 Business Suite 绑定 Instagram。</p><p>默认不配置代理，浏览器按系统网络直连；网络环境需要代理时显式传 <code>--proxy</code> 或设置 <code>SAU_FACEBOOK_PAGE_PROXY</code>。</p><p>先登录并保存账号别名：</p><pre><code class="language-powershell">sau facebook-page login --account creator
+sau facebook-page check --account creator
+sau facebook-page upload-note --account creator --page &quot;我的 Page&quot; --images images/1.jpg --title &quot;标题&quot; --note &quot;正文&quot; --result .local/page-result.json
+sau facebook-page upload-video --account creator --page &quot;我的 Page&quot; --file videos/demo.mp4 --title &quot;标题&quot; --desc &quot;正文&quot; --schedule &quot;2026-10-21 10:30&quot; --result .local/reel-result.json</code></pre><p>视频与图文均可传 <code>--schedule &quot;YYYY-MM-DD HH:MM&quot;</code>，使用北京时间、至少提前 2 小时，浏览器时区必须为 Asia/Shanghai；留空立即提交。<code>--page</code> 填准确 Page 名称。<code>--tags</code> 为英文逗号分隔标签。传 <code>--proxy &quot;&quot;</code> 可忽略环境变量并直连。</p><p>结果默认保存到 <code>.local/meta-results/</code>，建议显式传 <code>--result</code>，避免手工抄写编号。<code>scheduled</code> 表示平台确认排期并核对原记录；<code>published</code> 表示图文已发布；视频立即提交在创建响应无错误且完成弹窗出现后返回 <code>processing</code>，表示平台已受理并正在处理，尚不能证明已公开播放，<code>content_id</code> 可能暂时没有。<code>submission_unknown</code> 只表示提交证据不足，必须先查询原记录，不重发。</p><p>用结果中的 Page ID、Page 名、内容编号和正文查询或删除：</p><pre><code class="language-powershell">sau facebook-page verify --account creator --page &quot;我的 Page&quot; --page-id &quot;Page数字ID&quot; --content-id &quot;内容编号&quot; --expected-text &quot;原作品正文&quot; --scheduled
+sau facebook-page delete --account creator --page &quot;我的 Page&quot; --page-id &quot;Page数字ID&quot; --content-id &quot;内容编号&quot; --expected-text &quot;原作品正文&quot; --scheduled --result .local/delete-result.json</code></pre><p><code>--scheduled</code> 选择定时列表；删除会取消排期并永久移除，返回 <code>deleted</code>。管理已发布作品时不加它，当前平台会移至垃圾箱，返回 <code>trashed</code>，30 天后自动删除；未接入 Page 垃圾箱提前永久删除。已定时作品实际发布后编号可能变化，需使用已发布列表中的编号。</p><p>只覆盖已加载的近期列表，不保证自动查找全部历史作品。同文案不能唯一定位、Page 或编号不符时不删除。删除后超时或浏览器断开时先核对原记录，不自动重删；本地素材保留。完整参数以 <code>sau facebook-page upload-video --help</code>、<code>upload-note --help</code>、<code>verify --help</code> 和 <code>delete --help</code> 为准。</p><h4>示例脚本</h4><p><code>scripts/examples/</code> 下的文件是复制用示例，不是运行时依赖。执行前先查看当前 CLI 的 <code>--help</code>，替换账号、素材和正文；这些命令可能创建真实作品。</p><ul><li><code>meta_commands.ps1</code>：PowerShell</li><li><code>meta_commands.sh</code>：Bash</li><li><code>meta_cli_template.py</code>：Python subprocess</li></ul></div>
 </section>
 <details class="panel related-skills"><summary>同仓库的其他技能 <span>18 个</span></summary><ul><li><a href="../github-alipay-upload-19a3901fb0/">支付宝生活号视频发布</a></li><li><a href="../github-baijiahao-upload-202473102c/">百家号视频发布</a></li><li><a href="../github-bilibili-upload-1cd26e6240/">Bilibili 上传 Skill</a></li><li><a href="../github-dayu-upload-4b288bf2f2/">大鱼号发布</a></li><li><a href="../github-douyin-upload-98efcc284d/">抖音上传 Skill</a></li><li><a href="../github-facebook-upload-136a1f1e42/">Facebook 个人主页发布与删除</a></li><li><a href="../github-hupu-upload-5822dbb061/">虎扑视频发布</a></li><li><a href="../github-instagram-upload-0d55202142/">Instagram 独立网页发布</a></li><li><a href="../github-kuaishou-upload-8de5289d85/">快手上传 Skill</a></li><li><a href="../github-social-auto-upload-7f802aef92/">social-auto-upload 总入口</a></li><li><a href="../github-tencent-upload-7332fc57e8/">视频号发布</a></li><li><a href="../github-tiktok-upload-dabbacc6d1/">TikTok 视频发布</a></li><li><a href="../github-wechat-upload-878a0dcd4c/">微信公众号图文</a></li><li><a href="../github-weibo-upload-a0830eb68f/">微博视频发布</a></li><li><a href="../github-xiaohongshu-upload-c100b9d5e2/">小红书上传 Skill</a></li><li><a href="../github-xueqiu-upload-0a2fb15a1c/">雪球长文</a></li><li><a href="../github-youtube-upload-ac6cd7c368/">YouTube 视频发布</a></li><li><a href="../github-zhihu-upload-0a488ca4e3/">知乎文章与视频</a></li></ul></details>
 <details class="panel source-panel" id="skill-source">
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/meta-upload">dreammis/social-auto-upload</a></dd>
 <dt>技能名称</dt><dd><code>meta-upload</code></dd>
+<dt>GitHub About</dt><dd>自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili</dd>
 <dt>源版本</dt><dd><code>ea113097bd14</code></dd>
-<dt>许可</dt><dd>见作者原仓库</dd></dl>
-
+<dt>许可</dt><dd>MIT</dd></dl>
+<details><summary>查看文件校验值</summary><code class="checksum">SHA-256 f75c71a88a496f76197e27b05012caeb62fa3f7373bfcac0abbe9525575e1e1a</code></details>
 </details></div></main>
+<div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能合集</span>
 <div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>

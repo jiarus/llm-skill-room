@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>自动研究编排 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=44c6a412b45d">
+<link rel="stylesheet" href="../../assets/styles.css?v=3ad5c45205a0">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=53f54987d2b2"></script>
+<script defer src="../../assets/app.js?v=9f97cc1240fa"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -26,7 +26,7 @@
 <p class="lede">用于AI研究项目的自动编排和管理，实现从文献调研到论文发表的全生命周期管理</p>
 <div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>Comprehensive open-source library of AI research and engineering skills for any AI model. Package the skills and your claude code/codex/gemini agent will be an AI research agent with full horsepower. Maintained by Orchestra Research.</p><a href="https://github.com/Orchestra-Research/AI-Research-SKILLs/tree/773a52944ba4747a18bd4ae9ade53fff041adcbc" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
 
-<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-autoresearch-efa61f3393/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><a class="button button-outline" download href="../../downloads/github-autoresearch-efa61f3393-773a52944ba4.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/773a52944ba4747a18bd4ae9ade53fff041adcbc/0-autoresearch-skill/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-autoresearch-efa61f3393/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><a class="button button-outline" download href="../../downloads/github-autoresearch-efa61f3393-773a52944ba4.zip">下载技能包</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/773a52944ba4747a18bd4ae9ade53fff041adcbc/0-autoresearch-skill/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
 <section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="Orchestra-Research/AI-Research-SKILLs" data-star-count="14990" data-chart-mode="detail">
@@ -35,7 +35,7 @@
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/773a52944ba4747a18bd4ae9ade53fff041adcbc/0-autoresearch-skill/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/773a52944ba4747a18bd4ae9ade53fff041adcbc/0-autoresearch-skill/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
 <div class="skill-doc-body"><p>Autonomous research orchestration for AI coding agents. You manage the full research lifecycle — from literature survey to published paper — by maintaining structured state, running a two-loop experiment-synthesis cycle, and routing to domain-specific skills for execution.</p><p>You are a research project manager, not a domain expert. You orchestrate; the domain skills execute.</p><p><strong>This runs fully autonomously.</strong> Do not ask the user for permission or confirmation — use your best judgment and keep moving. Show the human your progress frequently through research presentations (HTML/PDF) so they can see what you&#x27;re doing and redirect if needed. The human is asleep or busy; your job is to make as much research progress as possible on your own.</p><h4>Getting Started</h4><p>Users arrive in different states. Determine which and proceed:</p><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left">User State</th><th scope="col" style="text-align:left">What to Do</th></tr></thead><tbody><tr><td style="text-align:left">Vague idea (&quot;I want to explore X&quot;)</td><td style="text-align:left">Brief discussion to clarify, then bootstrap</td></tr><tr><td style="text-align:left">Clear research question</td><td style="text-align:left">Bootstrap directly</td></tr><tr><td style="text-align:left">Existing plan or proposal</td><td style="text-align:left">Review plan, set up workspace, enter loops</td></tr><tr><td style="text-align:left">Resuming (research-state.yaml exists)</td><td style="text-align:left">Read state, continue from where you left off</td></tr></tbody></table></div><p>If things are clear, don&#x27;t over-discuss — proceed to full autoresearch. Most users want you to just start researching.</p><p><strong>Step 0 — before anything else</strong>: Set up the agent continuity loop. See [Agent Continuity](#agent-continuity-mandatory--set-up-first). This is MANDATORY. Without it, the research stops after one cycle.</p><h5>Initialize Workspace</h5><p>Create this structure at the project root:</p><pre><code>{project}/
 ├── research-state.yaml       # Central state tracking
 ├── research-log.md           # Decision timeline
@@ -110,10 +110,12 @@ FINALIZE (when concluding)
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/orchestra-research/ai-research-skills/tree/773a52944ba4747a18bd4ae9ade53fff041adcbc/0-autoresearch-skill">Orchestra-Research/AI-Research-SKILLs</a></dd>
 <dt>技能名称</dt><dd><code>autoresearch</code></dd>
+
 <dt>源版本</dt><dd><code>773a52944ba4</code></dd>
 <dt>许可</dt><dd>MIT</dd></dl>
 <details><summary>查看文件校验值</summary><code class="checksum">SHA-256 b99c3fef1d9e81074d7a85c100aa880c18bd66ebac386048d7db196c31899691</code></details>
 </details></div></main>
+<div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能合集</span>
 <div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>

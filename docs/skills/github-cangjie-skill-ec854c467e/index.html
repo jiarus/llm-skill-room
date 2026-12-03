@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>仓颉知识整理 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=44c6a412b45d">
+<link rel="stylesheet" href="../../assets/styles.css?v=3ad5c45205a0">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=53f54987d2b2"></script>
+<script defer src="../../assets/app.js?v=9f97cc1240fa"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -24,9 +24,9 @@
 <section class="detail-head">
 <h1>仓颉知识整理</h1>
 <p class="lede">把书籍和长视频整理成清晰、可执行的知识。</p>
-<div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>把书、长视频、播客等高价值内容蒸馏成可执行的 Agent Skills（Distill high-value content from books, long-form videos, podcasts, and more into executable Agent Skills）</p><a href="https://github.com/kangarooking/cangjie-skill/tree/a28de55ba881b9928956a55048f743f7a9e3b23e" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
+<div class="project-about"><p class="eyebrow">作者的中文项目说明 · README.zh-CN.md</p><p>官网提供 Skill Packs 可视化浏览、从零开始的使用教程、Skill 详情与生态共建提交入口。GitHub 仓库仍是 cangjie-skill 代码、方法论和模板的唯一来源，官网负责展示、导航与使用指引。</p><a href="https://github.com/kangarooking/cangjie-skill/blob/a28de55ba881b9928956a55048f743f7a9e3b23e/README.zh-CN.md" target="_blank" rel="noopener">阅读完整中文说明 ↗</a></div>
 <p>这个技能包的文件结构或大小超出镜像范围。</p>
-<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-cangjie-skill-ec854c467e/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/kangarooking/cangjie-skill/blob/a28de55ba881b9928956a55048f743f7a9e3b23e/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-cangjie-skill-ec854c467e/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/kangarooking/cangjie-skill/blob/a28de55ba881b9928956a55048f743f7a9e3b23e/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
 <section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="kangarooking/cangjie-skill" data-star-count="13520" data-chart-mode="detail">
@@ -35,7 +35,7 @@
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/kangarooking/cangjie-skill/blob/a28de55ba881b9928956a55048f743f7a9e3b23e/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/kangarooking/cangjie-skill/blob/a28de55ba881b9928956a55048f743f7a9e3b23e/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
 <div class="skill-doc-body"><h4>使命</h4><p>把一本书里沉淀的方法论,拆解成<strong>原子化、可被 agent 在真实场景下调用</strong>的能力,并按用户目的编译成合适数量的 skill,让读者真正用起来。</p><blockquote><p><strong>术语约定</strong>: 本文档及 <code>methodology/</code>、<code>extractors/</code> 中所有的&quot;书&quot;,泛指一切被蒸馏的长内容 — 书籍、长视频转写、播客文字稿、课程、访谈、长文、资料集。</p></blockquote><p><strong>边界</strong>:</p><ul><li>✅ 做: 方法论 / 决策框架 / 操作流程 / 计算规则 / 排障 / 清单 / 原则的蒸馏，概念体系作为参考支撑</li><li>❌ 不做: 书摘 / 读后感 / 作者人设角色扮演 (后者请用 nuwa-skill)</li></ul><h4>核心方法论: RIA-TV++（v2.5 Bundle 版）</h4><p>一个五阶段 + 并行提取 + 三重验证 + 晋级门 + darwin 兼容测试的流水线。详见 <code>methodology/00-overview.md</code>。</p><pre><code>阶段 0:   Adler 整书理解        → BOOK_OVERVIEW.md
 阶段 1:   5 个 agent 并行提取    → 候选方法论单元池
 阶段 1.5: 三重验证筛选（知识验证） → 通过的单元 (用户轻确认)
@@ -69,10 +69,12 @@
 <summary>技能来源</summary>
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/kangarooking/cangjie-skill/tree/a28de55ba881b9928956a55048f743f7a9e3b23e">kangarooking/cangjie-skill</a></dd>
 <dt>技能名称</dt><dd><code>cangjie-skill</code></dd>
+<dt>GitHub About</dt><dd>把书、长视频、播客等高价值内容蒸馏成可执行的 Agent Skills（Distill high-value content from books, long-form videos, podcasts, and more into executable Agent Skills）</dd>
 <dt>源版本</dt><dd><code>a28de55ba881</code></dd>
 <dt>许可</dt><dd>MIT</dd></dl>
 
 </details></div></main>
+<div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能合集</span>
 <div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>

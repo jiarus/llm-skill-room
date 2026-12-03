@@ -8,9 +8,9 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>OpenClaw记忆插件安装配置 · 大模型技能合集</title>
-<link rel="stylesheet" href="../../assets/styles.css?v=44c6a412b45d">
+<link rel="stylesheet" href="../../assets/styles.css?v=3ad5c45205a0">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
-<script defer src="../../assets/app.js?v=53f54987d2b2"></script>
+<script defer src="../../assets/app.js?v=9f97cc1240fa"></script>
 </head>
 <body data-page="">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -26,7 +26,7 @@
 <p class="lede">用于在OpenClaw环境中安装、配置并验证记忆插件，实现本地长期记忆能力</p>
 <div class="project-about"><p class="eyebrow">所在项目 · GitHub About</p><p>TencentDB Agent Memory is a team-level memory hub for AI Agents — turning conversations, docs, and code into four reusable memory assets (Chat Memory, Skill, LLM-Wiki, Code-Graph) that are governed, shared, and equipped across agents and frameworks.</p><a href="https://github.com/TencentCloud/TencentDB-Agent-Memory" target="_blank" rel="noopener">查看完整项目 ↗</a></div>
 
-<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-openclaw-memory-tencentdb-setup-424b69f1a7/" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制给 AI</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/feat%2Fserver_team/MemoryCore/SKILL.md" data-copy-success="已复制安装说明和技能地址，可粘贴给豆包或任意 AI。">复制 GitHub 原文指令</button></div>
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-openclaw-memory-tencentdb-setup-424b69f1a7/" data-copy-success="已复制安装说明和本站技能地址，粘贴给 AI 即可。">安装</button><button class="copy-link" type="button" data-copy-skill-url="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/feat%2Fserver_team/MemoryCore/SKILL.md" data-copy-success="已复制安装说明和 GitHub 原文地址，粘贴给 AI 即可。">复制 GitHub 地址</button></div>
 
 </section>
 <section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="TencentCloud/TencentDB-Agent-Memory" data-star-count="31326" data-chart-mode="detail">
@@ -35,7 +35,7 @@
 <path class="pick-chart-track" d="M78 238H742"/>
 </svg></div></section>
 <section class="panel skill-docs" aria-labelledby="skill-docs-title">
-<header><div><p class="eyebrow">原作者说明</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/feat%2Fserver_team/MemoryCore/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
+<header><div><p class="eyebrow">技能原文 · SKILL.md</p><h2 id="skill-docs-title">技能详细说明</h2></div><a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/feat%2Fserver_team/MemoryCore/SKILL.md" target="_blank" rel="noopener">查看作者原文 ↗</a></header>
 <div class="skill-doc-body"><h4>目的</h4><p>在不依赖外部托管记忆服务的前提下，为 OpenClaw 提供可持续的本地长期记忆能力（L0→L1→L2→L3），并完成从安装、配置到验收的一次性闭环。</p><h4>适用场景</h4><ul><li>用户要求在 OpenClaw 中安装或启用 <code>memory-tencentdb</code></li><li>用户需要配置召回、提取、画像、清理等参数</li><li>用户反馈&quot;插件已装但无记忆 / 无召回 / 无向量检索&quot;</li></ul><h4>不适用场景</h4><ul><li>用户只需要解释 memory 理念，不要求实际落地</li><li>用户要接入非 OpenClaw 宿主（先确认目标框架）</li></ul><h4>标准工作流</h4><h5>1) 环境预检</h5><p>先确认基础版本满足要求：</p><ul><li>OpenClaw: <code>&gt;= 2026.3.13</code></li><li>Node.js: <code>&gt;= 22.16.0</code></li></ul><p>执行：</p><pre><code class="language-bash">openclaw --version
 node -v</code></pre><p>若版本不满足，先升级再继续。</p><h5>2) 安装插件</h5><p>执行安装命令：</p><pre><code class="language-bash">openclaw plugins install @tencentdb-agent-memory/memory-tencentdb</code></pre><p>如已安装则执行更新：</p><pre><code class="language-bash">openclaw plugins update memory-tencentdb</code></pre><h5>3) 写入最小配置</h5><p>编辑 <code>~/.openclaw/openclaw.json</code>，确保存在：</p><pre><code class="language-json">{
   &quot;memory-tencentdb&quot;: {
@@ -95,9 +95,11 @@ node -v</code></pre><p>若版本不满足，先升级再继续。</p><h5>2) 安�
 <dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/tree/feat%2Fserver_team/MemoryCore">TencentCloud/TencentDB-Agent-Memory</a></dd>
 <dt>技能名称</dt><dd><code>openclaw-memory-tencentdb-setup</code></dd>
 
+
 <dt>许可</dt><dd>NOASSERTION</dd></dl>
 
 </details></div></main>
+<div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
 <footer class="footer"><div class="wrap footer-inner">
 <span>大模型技能合集</span>
 <div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
