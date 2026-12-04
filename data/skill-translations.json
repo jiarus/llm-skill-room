@@ -1165,8 +1165,8 @@
       "title_zh": "rea-video：视频制作方式逆向拆解",
       "summary_zh": "逆向拆解一条视频是怎么做出来的——逐镜头判断实拍 / 影视片段 / AI 生成 / 3D 渲染 / 2D 动画 / 定格动画 / 代码模板渲染 / 录屏截图 / 静态图推拉 / 静帧，以及实拍是否经过 AI 加工（换脸、对口型、风格化），标出后期叠加层（逐句字幕时间轴、花字、标题、贴纸 / GIF / 表情包、画中画）和用户真实素材，拆解人声、背景音乐、音效（卡在哪个画面事件上）与剪辑节奏，并给出可执行的复刻方案（可用 capsule-",
       "summary_fingerprint": "b20eec86d3557d4ad0d0e78acb5730c97bbc5f8bf544efea6371c41f6b79e534",
-      "fingerprint": "dc9006e3805332a99e1f06da51fc598d431d466596da97ca47b5f0f1473bd55a",
-      "details_fingerprint": "25693bcc95bbb776a8ae6575f22d1702284b2bc7cd1c77c63f08c713dcd033ae",
+      "fingerprint": "b0b2f680f2dae50c0f6522d5f2be6f8cba99a5f1bfa0e53538d2637245dd890c",
+      "details_fingerprint": "a523605b1acd98ef65c46f3854b1198d6eae274dea363e2392f1ebb5beaefa7e",
       "details_zh_chunks": [
         "",
         "",
@@ -2435,7 +2435,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "文件上传漏洞测试",
+      "summary_zh": "测试文件上传功能，检测RCE、XSS、SSRF等漏洞",
+      "summary_fingerprint": "df2474029991fe3532c14acdcdaf0b882ada2097bfeed38ee7890ba865276ad2"
     },
     "uphiago/recon-skills::redteam/hunt-firebase": {
       "fingerprint": "f589f4c8e1ad2e1b3876f3103d61dc9c05a772456dac6e0dd319a23704c590d6",
@@ -2448,7 +2451,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "Firebase/ Firestore/ GCP漏洞利用工具",
+      "summary_zh": "用于发现和利用Firebase、Firestore和GCP的安全漏洞，包括API密钥发现、匿名认证和数据读写",
+      "summary_fingerprint": "7a3c25ca3cf9204c8f85789c3e08effebdbe004defd3c0e4795e2e7eaf246195"
     },
     "uphiago/recon-skills::redteam/hunt-frameworks": {
       "fingerprint": "95d06b338faace9c330338d1eca5d9d1f280789b187398ea78333e05d4db4cc4",
@@ -2465,7 +2471,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "框架特定漏洞狩猎",
+      "summary_zh": "针对Django、FastAPI、Laravel和Node.js的框架特定漏洞狩猎，包括权限缺陷、 масс赋值、SSTI等",
+      "summary_fingerprint": "9e3a16f550884d6df53d8f95fa03e1a05153cbab933b22016af1bd3a2e06e66b"
     },
     "uphiago/recon-skills::redteam/hunt-graphql": {
       "fingerprint": "45338c4fc056f6d93f8959fc8523a1c9134037233f7fcf0428d1f2d4bf284edd",
@@ -2480,7 +2489,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "GraphQL 漏洞狩猎技能",
+      "summary_zh": "用于发现和利用 GraphQL API 中的漏洞，特别是 IDOR 和授权相关问题",
+      "summary_fingerprint": "bfb7cd832804289bc5dbdba63c46014f63cbca943c3c3bb1f931d0e59072ba38"
     },
     "uphiago/recon-skills::redteam/hunt-grpc": {
       "fingerprint": "c72a6099df57777ef02a32660bb3a17f9486e6af8126591b4e284b13d66265c6",
@@ -2496,7 +2508,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "HUNT-GRPC - gRPC安全测试",
+      "summary_zh": "用于检测gRPC服务的安全漏洞，如服务反射、缺失认证和明文传输",
+      "summary_fingerprint": "80ca7fa63738cb0f9e03e4074f3b35b4b6a46535e0476c1f5973ff8bd98a2d67"
     },
     "uphiago/recon-skills::redteam/hunt-host-header": {
       "fingerprint": "ed2e4866fad7e7b8f431599f4c90815168a25c24a3ac731c40160e2bbfe30627",
@@ -2509,7 +2524,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "主机头注入攻击",
+      "summary_zh": "用于检测和利用主机头注入漏洞，可能导致密码重置、缓存中毒、SSRF等安全问题",
+      "summary_fingerprint": "49297867e3f559943debbacba7b66d2e9a0c9561ff0e3dc58068d339f8eef742"
     },
     "uphiago/recon-skills::redteam/hunt-http-smuggling": {
       "fingerprint": "a19e21ee4cd4144e96b44d5d621d14267c2424a532277494918125efda50f2ff",
@@ -2526,7 +2544,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "HTTP 请求走私探测",
+      "summary_zh": "检测 HTTP 请求走私漏洞，适合渗透测试和安全研究人员",
+      "summary_fingerprint": "3ea460583632f8a198c287f8d664a1cb8a33d643bfb161960b78030e7c33464f"
     },
     "uphiago/recon-skills::redteam/hunt-idor": {
       "fingerprint": "ae2c448bfa4033238877e98f8918ad7139a1c59584e534a1d24e1523758c6f88",
@@ -2542,7 +2563,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "检测IDOR漏洞",
+      "summary_zh": "用于检测因缺乏适当授权导致的用户数据泄露漏洞",
+      "summary_fingerprint": "27881d3a6527a4d8a6fd47d8319462f560374aabfb018829d3e7a40aee33163a"
     },
     "uphiago/recon-skills::redteam/hunt-information-disclosure": {
       "fingerprint": "93a89d3e52f8e854811d476a4f7fd2a1cc968eb9f930f5f2c51fe25c06e4f39d",
@@ -2551,7 +2575,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "信息泄露狩猎",
+      "summary_zh": "通过错误信息、版本号、源码映射等方式发现应用程序的信息泄露漏洞",
+      "summary_fingerprint": "4944c64d2dbe1d66a6f108ecd76f27271357d2b217c961a478fd2df99dc4bf4e"
     },
     "uphiago/recon-skills::redteam/hunt-k8s": {
       "fingerprint": "778d25cf4caaef4ffb2e0c250a69d21d7e381ea646fc623eb3d97fceac0025b5",
@@ -2567,7 +2594,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "Kubernetes 和 Docker 安全扫描工具",
+      "summary_zh": "用于检测 Kubernetes 和 Docker 的安全漏洞，包括匿名访问、未授权访问和配置错误等问题",
+      "summary_fingerprint": "d0f2b4b413c75b7fd65c0ff4d557198e5bbf441ba632f573592057667db987fd"
     },
     "uphiago/recon-skills::redteam/hunt-ldap": {
       "fingerprint": "18cabd3901dac73a7bedc568995195f22fbbcc7ac93b9ddec0dd7261f0da13b0",
@@ -2580,7 +2610,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "LDAP 和 XPath 注入攻击",
+      "summary_zh": "用于检测和利用LDAP和XPath注入漏洞，绕过认证、枚举用户和群组等",
+      "summary_fingerprint": "a16a8fb799fd540d0215121ec63d9f4e1fda7db509aec8194b193348fd91fae1"
     },
     "uphiago/recon-skills::redteam/hunt-lfi": {
       "fingerprint": "c891c5b64856f24d78d467915c231a4c2dcf32e7c8a96cc6300ff7722f450245",
@@ -2594,7 +2627,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "本地/远程文件包含与路径遍历",
+      "summary_zh": "用于检测本地/远程文件包含和路径遍历漏洞，支持多种攻击方式",
+      "summary_fingerprint": "cb8d056d7402e57bda4d90ab1af0319266608e6de937df9fbc2cae703cfd7928"
     },
     "uphiago/recon-skills::redteam/hunt-llm-ai": {
       "fingerprint": "40dcdf22a0389e680a75bcc61f1b76482129b752ce6396a442b44bde0130d55b",
@@ -2611,7 +2647,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "生成带有隐藏注入指令的文档",
+      "summary_zh": "用于测试AI模型的安全性，特别是LLM和Agentic应用中的漏洞",
+      "summary_fingerprint": "11e72c549cd523c21a8f63403b9e55f2251f811fecc989655874eaf8c7793b16"
     },
     "uphiago/recon-skills::redteam/hunt-mass-assignment": {
       "fingerprint": "1fe5998b3869d3be6d824cd6dd57dd56e3a4e24c8d28d3da78b42402fb2099d5",
@@ -2620,7 +2659,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "批量赋值漏洞探测",
+      "summary_zh": "检测API端点是否存在批量赋值漏洞，可能导致权限升级、绕过支付或资源所有权转移",
+      "summary_fingerprint": "b0964692a53f674cf2451e0f7de95bb4ef723957a8d2674a2d6452d4c933ee2f"
     },
     "uphiago/recon-skills::redteam/hunt-mcp-security": {
       "fingerprint": "483693808ad9e4d412b78ff35815ea5e4eefaace827cbeb7b6206b5d05a611b7",
@@ -2631,7 +2673,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "MCP 安全漏洞检测",
+      "summary_zh": "检测 AI 应用中 Model Context Protocol 的安全漏洞",
+      "summary_fingerprint": "6c7596670784b75a0b9d09991157823e661422315f0e699b982fb934ed652452"
     },
     "uphiago/recon-skills::redteam/hunt-metrics-exposure": {
       "fingerprint": "f2ba69bd87365442136bbf3df1999d95e0272febbc0afceb7cd2b151dd83c81f",
@@ -2640,7 +2685,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "常见可观察性路径",
+      "summary_zh": "发现和分析目标系统的可观察性端点，获取AI使用、数据库连接和运营智能信息",
+      "summary_fingerprint": "8eec401fa12b7c790ad9bb5b0d68dd8da465c643b9539cbeb8e4aa95a3eef8e0"
     },
     "uphiago/recon-skills::redteam/hunt-mfa-bypass": {
       "fingerprint": "b9f573023ee7d09ba1167c7a1c768f68c2b410a004437bb549f97c13b27b0315",
