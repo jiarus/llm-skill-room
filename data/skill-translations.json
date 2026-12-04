@@ -691,7 +691,10 @@
       "details_fingerprint": "ea598b1a125229294eb12eecc10fcb031b9cc6fe7951825e6a9cb1dfa17dd8c2",
       "details_zh_chunks": [
         ""
-      ]
+      ],
+      "title_zh": "Google Workspace 管理报告",
+      "summary_zh": "用于获取Google Workspace的审计日志和使用报告",
+      "summary_fingerprint": "38c2fdb4e14350ad133951acb92dfc77efc4bc9703c7308182a1f52632eab5e2"
     },
     "elementalsouls/claude-bughunter::skills/apk-redteam-pipeline": {
       "fingerprint": "9ed2f0326a3db5b64c829f9a1f9be42bd80b8ee162a4da917524e21e86b49593",
@@ -2408,7 +2411,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "hunt-dispatch技能",
+      "summary_zh": "加载适合红队或WAPT的技能集，指纹识别目标，选择合适的平台攻击技能",
+      "summary_fingerprint": "40e22199bc399c6a942950a495b32672ff2c5ff9d08fd4ad72d672d83753a6ce"
     },
     "uphiago/recon-skills::redteam/hunt-dom": {
       "fingerprint": "e6ce54ae002b00a8796f01f720bfb6e88931b77d92cba4ed230fe2f33f9996df",
@@ -2700,7 +2706,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "测试MFA/2FA绕过",
+      "summary_zh": "用于检测7种MFA/2FA绕过模式，适合安全测试和漏洞挖掘",
+      "summary_fingerprint": "ad663e09495052706ead52f30f143360992c815fa4284d3a78d967fc673762ff"
     },
     "uphiago/recon-skills::redteam/hunt-misc": {
       "fingerprint": "7685b81206625874c9362379450875855075c87887499480965d5298f0022bd2",
@@ -2717,7 +2726,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "测试CRLF头部值",
+      "summary_zh": "用于发现misc漏洞，适合测试任何目标",
+      "summary_fingerprint": "d9470215fad90ef5dfe012840b5a7abf2f4ba819b1df31c2ec07b2f4e3db8e27"
     },
     "uphiago/recon-skills::redteam/hunt-nestjs": {
       "fingerprint": "5e22886fc60e187532788631086d07d72d1c1d1935d06de433e9e0b3aed67b4f",
@@ -2726,7 +2738,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "NestJS 安全漏洞检测",
+      "summary_zh": "检测NestJS特定漏洞，包括守卫绕过、装饰器间隙和微服务认证漂移。",
+      "summary_fingerprint": "6517666c07043f39a6bf24365fc0119b61e7f2bb902f7f0e64002577fb2dc054"
     },
     "uphiago/recon-skills::redteam/hunt-nextjs": {
       "fingerprint": "be24f973794003a4eed4d608937397655955d44b621b49954d32d33c1f917179",
@@ -2737,7 +2752,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "Next.js漏洞扫描工具",
+      "summary_zh": "用于扫描Next.js框架的安全漏洞，包括服务器操作、中间件绕过和SSRF等",
+      "summary_fingerprint": "7305d8ec9ead53a9599f47d4cdc93eff910d6f200b6c3aec19c4571b7cdb958d"
     },
     "uphiago/recon-skills::redteam/hunt-nosqli": {
       "fingerprint": "0360626811beb6ae0a4932d0e66c875511f1ee6926c8661e7256265d4fd18d57",
@@ -2747,7 +2765,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "NoSQL注入攻击工具",
+      "summary_zh": "用于检测和利用NoSQL数据库中的注入漏洞，支持MongoDB、CouchDB、Redis等",
+      "summary_fingerprint": "3f85a5a32210fc432c2f9003ed9f3698be48e7cb42d019605d038ede93e41029"
     },
     "uphiago/recon-skills::redteam/hunt-ntlm-info": {
       "fingerprint": "5144b0005107514e3b1c2a905420a75f53dfc08ac88b7ba09c9b47f488937a27",
@@ -2761,7 +2782,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "NTLM信息泄露检测",
+      "summary_zh": "检测互联网上可达的IIS/SharePoint/Exchange等服务器的NTLM信息泄露",
+      "summary_fingerprint": "7d6857e5afc8e6f4282c387dd08ea4044484bf4e8554fcd103cdb295d3438fba"
     },
     "uphiago/recon-skills::redteam/hunt-oauth": {
       "fingerprint": "392da96738c974962cbd0a2734ee561ffa353a601b350691c7a7d2cffd766c0c",
@@ -2779,7 +2803,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "OAuth 漏洞狩猎技能",
+      "summary_zh": "用于发现OAuth漏洞，适合Web安全测试和漏洞狩猎",
+      "summary_fingerprint": "86cb54a7d27a50eca9437d8698e47e1aa9a5714c1aa0a19c400167f9c106688a"
     },
     "uphiago/recon-skills::redteam/hunt-open-redirect": {
       "fingerprint": "1ea637ecb6ce3f740c822e7fa31a54ff661511bfc5907231e139f1a693335fed",
@@ -2790,7 +2817,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "开放重定向漏洞检测",
+      "summary_zh": "检测开放重定向漏洞，包括低影响和高影响的OAuth令牌盗窃、钓鱼和SSRF攻击",
+      "summary_fingerprint": "548b2bd24f2bf38addae456b101c0591fa2449904cb44db3c8cbf73618ed6fd4"
     },
     "uphiago/recon-skills::redteam/hunt-prototype-pollution": {
       "fingerprint": "2895391ff2b5e05f4945a23ad6527334134d15dfdaed3e1bf90acb7191b91382",
@@ -2799,7 +2829,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "原型污染检测",
+      "summary_zh": "检测JavaScript/Node.js应用中的原型污染漏洞，可能导致XSS、认证绕过和RCE",
+      "summary_fingerprint": "179e891afa631c310af937c9680ef62901a6a424d5d9d0d81bff33db9011acef"
     },
     "uphiago/recon-skills::redteam/hunt-race-condition": {
       "fingerprint": "22117060dd40b3397bb974d3b4d535f2e96999ca05094d7ff7598521eaa21487",
@@ -2823,7 +2856,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "并发请求工具",
+      "summary_zh": "用于测试并发请求，寻找竞态条件漏洞",
+      "summary_fingerprint": "703c095809ad870b4c377cea4e1c500630f27ae14dfc3bf64dca5438add05fa5"
     },
     "uphiago/recon-skills::redteam/hunt-rce": {
       "fingerprint": "784a1cad7e9e47b9db868e25cdff7ba4df750410cd85357d75fc087182d380a0",
@@ -2842,7 +2878,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "远程代码执行漏洞检测",
+      "summary_zh": "检测Apache和其他服务的远程代码执行漏洞，适合渗透测试和安全审计",
+      "summary_fingerprint": "fef39182fd606ed0d018fa56feac084e6c72b10e69b209c68e58d8342cee3dad"
     },
     "uphiago/recon-skills::redteam/hunt-saml": {
       "fingerprint": "2f06099e57e4f25a1f1dcc8e7590ed386b39cab2577f64e9b01254fb6484a6cc",
@@ -2855,7 +2894,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "SAML/SSO 攻击检测",
+      "summary_zh": "检测 SAML/SSO 攻击，包括 XML 签名包装、注释注入、签名剥离等",
+      "summary_fingerprint": "f2c5bb2100b47489a4538bc75e806865be90f134d25da223b34e3de561963664"
     },
     "uphiago/recon-skills::redteam/hunt-schema-enumeration": {
       "fingerprint": "8f8f11036c9c299b90907a60c2e3e036b3542deb510c68fee71014a24dc5e2b1",
@@ -2864,7 +2906,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "枚举隐藏表、字段和端点",
+      "summary_zh": "通过API错误提示枚举隐藏表、字段和端点，支持多种框架",
+      "summary_fingerprint": "ae68c5e934e2fbbb84732d1c941ae19cec8578767af8154b3ad856456237a1ee"
     },
     "uphiago/recon-skills::redteam/hunt-session": {
       "fingerprint": "48b3179c007e6c238e1d916ab8f62eecf7554191e7e1cebea59e7226053b2f3f",
@@ -2879,7 +2924,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "会话管理漏洞检测",
+      "summary_zh": "检测会话管理中的安全漏洞，如会话固定、失效、可预测的会话ID等",
+      "summary_fingerprint": "ebaf92048dc2973fab0ea5e945e230dd5737c1873073e6c7069db60f13edd13c"
     },
     "uphiago/recon-skills::redteam/hunt-sharepoint": {
       "fingerprint": "609ac2bf00bae8aeaaa220e0dea4927c669d133d1e7a58cfd0eaa3c60f4a7f53",
@@ -2899,7 +2947,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "SharePoint 服务器漏洞扫描",
+      "summary_zh": "扫描Microsoft SharePoint Server漏洞，包括版本披露、匿名端点枚举和SOAP登录绕过",
+      "summary_fingerprint": "1786fa0335de31e2b8777ea4c80bbe5c14a25e74ba247e09d57c33413fae838e"
     },
     "uphiago/recon-skills::redteam/hunt-source-leak": {
       "fingerprint": "10725423cec83596bbbdcb61f81310a6c322a2c5f0f74669a1998ccc88924d41",
@@ -2912,7 +2963,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "源代码和构建工件泄漏检测",
+      "summary_zh": "检测JavaScript源代码和构建工件泄漏，包括源映射、Swagger/OpenAPI JSON端点发现等",
+      "summary_fingerprint": "4dfae355c214e721f83fb0233e28bc876e0ecd017541f7d791f4bec181f38988"
     },
     "uphiago/recon-skills::redteam/hunt-springboot": {
       "fingerprint": "fe1181a3ba91471316078653c9480d63fcd66c28187062f7ad921e7441d567bb",
