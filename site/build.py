@@ -31,6 +31,9 @@ USE_CATEGORIES = (
     ("assistant", "个人助理"),
     ("knowledge", "知识整理"),
     ("thinking", "思考决策"),
+    ("security", "网络安全"),
+    ("ecommerce", "电商"),
+    ("workflow", "工作流"),
     ("other", "其他"),
 )
 USE_CATEGORY_LABELS = dict(USE_CATEGORIES)
@@ -408,12 +411,29 @@ def use_category(source, skill=None):
     override = USE_CATEGORY_OVERRIDES.get(repo)
     if override:
         return override
+    # Match distinct uses from the skill name/path first. Repository descriptions
+    # often mention unrelated capabilities (such as security in a coding toolkit).
+    identity = " ".join(str(value or "") for value in (
+        source.get("title"), source.get("path"),
+        (skill or {}).get("title"), (skill or {}).get("name"), (skill or {}).get("path"),
+    )).casefold()
+    focused = (
+        ("security", ("cyber", "pentest", "penetration", "vulnerability", "bug-bounty", "bug bounty", "threat-hunt", "malware", "red-team", "network-security", "网络安全", "渗透", "漏洞", "攻防", "红队", "安全审计")),
+        ("ecommerce", ("ecommerce", "e-commerce", "shopify", "woocommerce", "product-listing", "social-auto-upload", "电商", "小红书", "抖店", "淘宝", "带货", "商品上架", "店铺运营")),
+        ("workflow", ("workflow", "workflows", "n8n", "zapier", "make.com", "automation", "automate", "工作流", "自动化流程", "自动化工作")),
+    )
+    for category, terms in focused:
+        if any(term in identity for term in terms):
+            return category
     text = " ".join(str(value or "") for value in (
         source.get("title"), source.get("description"), source.get("path"),
         (skill or {}).get("title"), (skill or {}).get("name"), (skill or {}).get("summary"),
         (skill or {}).get("path"),
     )).casefold()
     keywords = (
+        ("security", ("网络安全", "漏洞扫描", "渗透测试", "威胁情报", "bug bounty", "pentest")),
+        ("ecommerce", ("电商", "店铺运营", "商品上架", "跨境电商", "shopify", "woocommerce")),
+        ("workflow", ("工作流", "n8n", "zapier", "自动化流程")),
         ("ppt", ("ppt", "powerpoint", "presentation", "slides", "演示文稿", "幻灯片")),
         ("video", ("video", "film", "ffmpeg", "reel", "shorts", "视频", "剪辑", "分镜", "字幕")),
         ("writing", ("writing", "copywriting", "writer", "blog", "article", "humanizer", "postext", "文案", "写作", "文章", "润色")),
@@ -442,6 +462,8 @@ def available_weekly_categories(trending_data, skills):
         present.add(use_category(source, skill))
     categories = [("all", "总榜")]
     categories.extend((key, label) for key, label in USE_CATEGORIES if key != "all" and key in present)
+    # Keep newly introduced uses discoverable even before a skill enters this week's ranking.
+    categories.extend((key, label) for key, label in USE_CATEGORIES if key in {"security", "ecommerce", "workflow"} and key not in present)
     return categories
 
 
@@ -626,13 +648,13 @@ def homepage(skills, trending_data, imported_state, featured_ids):
 <div class="wrap home-edition">
 <section class="edition-intro" aria-labelledby="home-heading">
 <div class="edition-copy">
-<p class="edition-label">技能手记{week_number} <span>{published}</span></p>
+<p class="edition-label">本周技能手记{week_number} <span>{published}</span></p>
 <h1 id="home-heading">实时更新<br>GitHub 热门技能</h1>
-<p>每日追踪 GitHub 热门 AI 技能，提供中文说明。复制一条消息，发给豆包或任意 AI 即可使用。</p>
-<a class="edition-guide" href="guide/"><span class="edition-guide-title">使用方法 <span aria-hidden="true">↗</span></span><small>复制技能地址，发送给豆包或任意 AI 即可</small></a>
+<p>看增长最快的技能，也看看适合自己的。中文简介、项目来源，都在这里。</p>
+<a class="edition-guide" href="guide/"><span class="edition-guide-title">怎么使用 <span aria-hidden="true">↗</span></span><small>复制地址，发给豆包或其他 AI</small></a>
 </div>
 <div class="edition-visual">
-<figure class="edition-art"><img src="assets/paper-flight.webp" width="1200" height="800" alt="" fetchpriority="high"></figure>
+<figure class="edition-art" aria-hidden="true"><img src="assets/paper-flight.webp" width="1200" height="800" alt="" fetchpriority="high"></figure>
 {feature_panel}
 </div>
 </section>
@@ -653,7 +675,7 @@ def homepage(skills, trending_data, imported_state, featured_ids):
 
 
 def catalog(skills):
-    present = {use_category(skill, skill) for skill in skills}
+    present = {use_category(skill, skill) for skill in skills} | {"security", "ecommerce", "workflow"}
     filters = "".join(
         f'<button type="button" class="filter" data-filter="{key}" aria-pressed="false">{escape(label)}</button>'
         for key, label in USE_CATEGORIES
