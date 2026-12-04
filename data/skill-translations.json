@@ -81,10 +81,7 @@
       ]
     },
     "garrytan/gstack::": {
-      "fingerprint": "b0671ebd8322e197a50eaaf5414981e83ebced5ddef5f853754264cb5de8bc59",
-      "title_zh": "Gstack 路由技能",
-      "summary_zh": "根据请求路由到相应的 Gstack 技能，如规划、审查、QA、发布、文档、安全或设计",
-      "summary_fingerprint": "0d26e5c2bb8b217477faf7079fd0f47712bd0e0ada477b0299b530177cf49fe5",
+      "fingerprint": "4a21224e627f48f717d083936fdaf2d4bec5b925df17a9fcf4e46a67229c263a",
       "details_fingerprint": "72eb34bfaeb73ced2a43f59060dfbfb929000c50a97a6c22d22c5902c5073df2",
       "details_zh_chunks": [
         "",
@@ -94,7 +91,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "Gstack 路由技能",
+      "summary_zh": "根据请求内容路由到合适的Gstack技能，如QA、浏览、设计等",
+      "summary_fingerprint": "a41df45e2da5238625ee09645b800449040e14647f93cff05e92e2e81c331624"
     },
     "leonxlnx/taste-skill::skills/taste-skill": {
       "fingerprint": "b17e2192a20a1c9cbbef2686d5790c7f39bb314fbc6eb2ca28e285172d62b928",
@@ -839,8 +839,9 @@
     },
     "othmanadi/planning-with-files::skills/planning-with-files": {
       "fingerprint": "c3a8d0220e9dccc10c719be0057eae3e7285f18a9149b2984ca5f4c4511ade62",
-      "details_fingerprint": "21718b7c88bdf05875d637c00a1ac6b41c5b4248585b0f463545f1b9439964f0",
+      "details_fingerprint": "bf44da09e29602b0fd9a435b62664aa4125c2a6cc5438ec36574a6e7d0d3f8e7",
       "details_zh_chunks": [
+        "",
         "",
         "",
         "",
@@ -917,9 +918,10 @@
       "summary_fingerprint": "b63c16034cc2d3b161cda3522974e042387568695c13a2549db17186b88a1676"
     },
     "google/elephant-goldfish-model::skills/egm-bootstrap": {
-      "fingerprint": "3983eb13a1738adf221c2f6bcd95c8e1da21dc1924c985afa7fa52355dbe6066",
-      "details_fingerprint": "c62b6dd2fa5fb0d9727bcd800bbd5cebd3a1a71f2eac3ed768b7ca3d1757858e",
+      "fingerprint": "daaa8d7bc353c893bb8a8459bf08f55f0edce2cfd4b0be949f294985cdafdbf2",
+      "details_fingerprint": "9e52ff0c69bb53c6a08b2920cf84496a9c72a2c6aa57d11798c00a6fc751189f",
       "details_zh_chunks": [
+        "",
         "",
         "",
         "",
@@ -1174,8 +1176,8 @@
       ]
     },
     "google-labs-code/stitch-skills::plugins/stitch-build/skills/react-components": {
-      "fingerprint": "68664984a37cb6f954c5937e3a7f7ad24ba79cf10e40fee522ab73bc4e0508e2",
-      "details_fingerprint": "1a15e54bc0e95cb149e3ca53253af229dd879f657905dea4ed8bab275e74d0eb",
+      "fingerprint": "47a869b76d789b3262f9c47b1de9402ebf43a505944e002a79e6b8a2b9e87583",
+      "details_fingerprint": "42269090332e0d1f2d5b8b5de10f9513c8b8d3cf8a10b33de660322ca94ae1a6",
       "details_zh_chunks": [
         "",
         "",
@@ -1397,583 +1399,2027 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "文本润色工具",
+      "summary_zh": "编辑中文文本，去除空话、重复和模板化表达，保留事实和作者声音",
+      "summary_fingerprint": "ce13b80a9c32d2c411964b44f4df31deed22be1f0c72de04e1fda4791b479ada"
     },
     "uphiago/recon-skills::chains/cross-attack-chains": {
-      "fingerprint": "18406c9c4c3bdc01329c459c36bda4d55f398e64ce25fbf920bd134661406101",
+      "fingerprint": "08b81e5088fb802305d94414859cc97077b1d24d8cd97c5b2ae3b5b0fa9ce8d2",
       "title_zh": "跨攻击链",
       "summary_zh": "用于两个或多个已验证的发现可能组合成更高影响的授权攻击路径",
-      "summary_fingerprint": "064ddb129efd99f2129fbac4c792603def7f46e592f9af2ddd459435ab3f3fd5"
+      "summary_fingerprint": "064ddb129efd99f2129fbac4c792603def7f46e592f9af2ddd459435ab3f3fd5",
+      "details_fingerprint": "d47008409c328dbba13009c493bbae2788c9fc3fb5fd75fe3fae29ba96b1786b",
+      "details_zh_chunks": [
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::chains/wordpress-full-compromise": {
-      "fingerprint": "53544d7560a7baf336a66c745920cf51c6b0fb12e3d0df2d8dce0f607ca3347c",
+      "fingerprint": "4d44c5da44a88466f3a02968c89cac32b568fab6f417c3760b6311cd77411650",
       "title_zh": "WordPress漏洞路径分析",
       "summary_zh": "分析WordPress漏洞是否可组合成控制管理员或服务器的路径",
-      "summary_fingerprint": "ca973822d0370d037e0ab6749b868b514e5e4d57fb41ac1a720c22a25d74a1dd"
+      "summary_fingerprint": "ca973822d0370d037e0ab6749b868b514e5e4d57fb41ac1a720c22a25d74a1dd",
+      "details_fingerprint": "26d5beb06e4e584bff9ceb44a00546770a0071deb426c18795d5ad6552d64d80",
+      "details_zh_chunks": [
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::infra/docker-privesc": {
-      "fingerprint": "051d10e683924974feb00cb017b9fd1a71c9d8373d789439be9d4b4f33a63d8c",
+      "fingerprint": "797590edc6324da999b990654e3044030d27adb79b06ed931915d3959fb141d3",
       "title_zh": "Docker 权限提升技能",
       "summary_zh": "利用5种技术从Docker容器逃逸到主机根目录",
-      "summary_fingerprint": "b557d5e81ef160d3a234ee997f6fead3b2e7c11b6ae23f153a82d7620cf11bb9"
+      "summary_fingerprint": "b557d5e81ef160d3a234ee997f6fead3b2e7c11b6ae23f153a82d7620cf11bb9",
+      "details_fingerprint": "dcb4b6b923af1541eee1c14ba1c800e171d841963a0b3a275e0f33133dde7338",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::meta/attack-patterns-reference": {
-      "fingerprint": "b2de7356e9d5fb35ea571800e3b5de310e3220c841b324a7134ef813f0b16907",
+      "fingerprint": "aec20978cdd8efb236a8dde4ffcc97a9bd8e41462e8926a66374478c133c2b52",
       "title_zh": "攻击模式参考",
       "summary_zh": "用于分类已验证的Web或WordPress行为并选择相关验证技能",
-      "summary_fingerprint": "4b61d3314e8950bb277e2f34bfa5d530383e92d4f3c1c49a511f204e6fa7b9b7"
+      "summary_fingerprint": "4b61d3314e8950bb277e2f34bfa5d530383e92d4f3c1c49a511f204e6fa7b9b7",
+      "details_fingerprint": "f282c64525061fa0a4056148b112aca1952f94587b19e11cf10a0a0a21bdd003",
+      "details_zh_chunks": [
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::meta/cross-wave-delta-analysis": {
-      "fingerprint": "c33f91615c8caa900afee1c5077c6b81173b1bbf509f5b7b24a2d0f75939de35",
+      "fingerprint": "943b475ba60663880f2456eb7da9fd11dfca6478823f2e846bd5034a96606e24",
       "title_zh": "交叉波delta分析技能",
       "summary_zh": "比较重构波以发现新、回归、持续的漏洞",
-      "summary_fingerprint": "d0d01391809bbc6156e693dfae802cec70f86f68e4a790563fd6fd9a88bcad84"
+      "summary_fingerprint": "d0d01391809bbc6156e693dfae802cec70f86f68e4a790563fd6fd9a88bcad84",
+      "details_fingerprint": "f83a2e0bd30200107ce4dc8561a6351a9294f5da72cb66b43ca5acc29719987b",
+      "details_zh_chunks": [
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::meta/evasion-stack-guide": {
-      "fingerprint": "8e6ea0c0b7575be61675bcae64e64bd1753c5658f916f8a70ec8a06a48fb32ea",
+      "fingerprint": "c8ede2145383ecf6ae9963fce2ac8514ab80cacf6f1216362ddbe9e8dd6af7ff",
       "title_zh": "绕过检测指南",
       "summary_zh": "帮助选择合适的浏览器、TLS、HTTP/2或行为模拟层来绕过被阻止的探测",
-      "summary_fingerprint": "f48201be0321aec922eaf0d46e2ad3588fd81b82ddc8bf9663e04e867addeb7a"
+      "summary_fingerprint": "f48201be0321aec922eaf0d46e2ad3588fd81b82ddc8bf9663e04e867addeb7a",
+      "details_fingerprint": "04e3384ee8c47d676db7cd5a87c72483bbb5c6d86609e90f81b901a36b0c3ff4",
+      "details_zh_chunks": [
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::meta/google-dorks-catalog": {
-      "fingerprint": "5fb1abcc090bc420dbd7182273f3ca720851ce5d74814349c2c87232a0e47ced",
+      "fingerprint": "e609f1880c603186dca9b2c3eabeb643ffc41eafc1e1634bec80081b97ce2d92",
       "title_zh": "谷歌高精度搜索引擎语法目录",
       "summary_zh": "用于发现暴露的配置、密钥和凭证的高精度谷歌搜索引擎语法",
-      "summary_fingerprint": "4a9a626ec0df8cf365f47034f3b99360d9da57099019cb8934d8783fe93e228c"
+      "summary_fingerprint": "4a9a626ec0df8cf365f47034f3b99360d9da57099019cb8934d8783fe93e228c",
+      "details_fingerprint": "87525def140180b882924d568b7544bae0345da775a4cbe3d51cf61fb2a3341b",
+      "details_zh_chunks": [
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::meta/pentest-playbook": {
-      "fingerprint": "f4416ae6f295b6c2aa315c0792fb0ad8fc2219b7cd9d4ed62bd42bddcc0b2a86",
+      "fingerprint": "9d4cfa6ec7ddad002fe8c2b6d2ec42b2190495f525da32c6a3ab8c5e658c854a",
       "title_zh": "渗透测试流程技能",
       "summary_zh": "提供7阶段渗透测试流程，从被动侦察到利用和报告",
-      "summary_fingerprint": "516a7c74aa1f0f99f32090257d8d4fbcd58ce2831b38a0c6f4508e8ce2325ce0"
+      "summary_fingerprint": "516a7c74aa1f0f99f32090257d8d4fbcd58ce2831b38a0c6f4508e8ce2325ce0",
+      "details_fingerprint": "06e514636d1b5741c70cb1ec1bdd0952f02d9df08da0ded5fe9e143c954d11f3",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::meta/recon-playbook": {
-      "fingerprint": "652d88e00ae03d90a51a7e2c4732d43b9fc2704846443d6e03628b45f6e5ebc9",
+      "fingerprint": "fe866cc76ed168cca95ef128b2d035f83c096ed4fdeebd27c6099af0af079b0b",
       "title_zh": "外部Web侦察剧本",
       "summary_zh": "用于外部Web和API安全评估，生成优先级映射和安全假设",
-      "summary_fingerprint": "6b7a675efa00feb825f4f368dcb8411f91e1be98dbc6932786831fdc59470d8e"
+      "summary_fingerprint": "6b7a675efa00feb825f4f368dcb8411f91e1be98dbc6932786831fdc59470d8e",
+      "details_fingerprint": "a4d03a8fd7068fcc1434e25d06a880a44058d9f686298b511dd2bf8ef184bff3",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::meta/sector-recon-methodology": {
-      "fingerprint": "6e2582f3ec9281d6b90243f0ed99f257d8b15de571f5844a5af7e824bd2b9e9b",
+      "fingerprint": "4bedfa797581615ea3ab6670226638cd3f39c867b622732a1d36abbbd2aa5028",
       "title_zh": "行业领域侦察方法技能",
       "summary_zh": "选择高漏洞率行业领域，编译目标列表，批量侦察",
-      "summary_fingerprint": "9cb66c171b747ed52e70e7a7d07ab8864f4e89d8113c111ecf568c19909e3c5b"
+      "summary_fingerprint": "9cb66c171b747ed52e70e7a7d07ab8864f4e89d8113c111ecf568c19909e3c5b",
+      "details_fingerprint": "aacb09a895d50842181fa37a70d73b6c2a14055eb18230fa82877ffe8ed3df9c",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/401-403-bypass": {
-      "fingerprint": "3453a7f565612e036b4f45539869e80b8b8b6d2ddd26c5d4f50a8630f0b8612a",
+      "fingerprint": "906857d9fd0b06d714ae273b8998e8e34cdf5a5b881478a90d2a1d982f3bc7f0",
       "title_zh": "HTTP 401/403 跳过技巧",
       "summary_zh": "用于绕过受保护的 HTTP 路由返回 401 或 403 状态码的技巧",
-      "summary_fingerprint": "cb7759c4808d65d0166fe498ff87aa2bbe9ff8af842d91566e533e43e0ef9b4e"
+      "summary_fingerprint": "cb7759c4808d65d0166fe498ff87aa2bbe9ff8af842d91566e533e43e0ef9b4e",
+      "details_fingerprint": "2ea88c793ab9807c546570b04d1ec038996f44fb9cdb8938df09c02469cd4ff2",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/api-noauth-hunt": {
-      "fingerprint": "326bbef1b0a3a06a50970a74575365d29794c7ceaea18e1be105731a0d913678",
+      "fingerprint": "c834bb437cae8b685cc495c823ac7a0e99047d5c5f37ee932ccfdaa1cfa6d732",
       "title_zh": "API 无鉴权验证",
       "summary_zh": "识别可能无需鉴权即可访问的API操作",
-      "summary_fingerprint": "1ee7f10616f10acd7487814f1995103d1afb0227e2095e06947edaf0fe29192c"
+      "summary_fingerprint": "1ee7f10616f10acd7487814f1995103d1afb0227e2095e06947edaf0fe29192c",
+      "details_fingerprint": "eda97eecad41ccca9ebf8b9f217001a107278f1ca80cdf4c464bc43803e5cf98",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/asn-infrastructure-mapping": {
-      "fingerprint": "86a459ded64a269bcb06d1f4d8a97421f0587e87f923a82cb1b3fece6f2978bf",
+      "fingerprint": "99853976bf74513e9107ee78d2f046d74c7162de66cc2444b4244886582147a0",
       "title_zh": "ASN基础设施映射",
       "summary_zh": "通过ASN、CIDR、TLD扩展和反向DNS映射组织的IP基础设施",
-      "summary_fingerprint": "b2141df4f1de85f81e114e6d4282bb65a2fc632c1d1a55795ec2c723b2d5d099"
+      "summary_fingerprint": "b2141df4f1de85f81e114e6d4282bb65a2fc632c1d1a55795ec2c723b2d5d099",
+      "details_fingerprint": "1c54ebd44dcbeff3e9d90dd5bd7a70672a0c1a1065e7dca81b7e8c8e3385c81a",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/cms-detection": {
-      "fingerprint": "e12cb2f64849749f2001a5e4936c468a2ec2e4f04331f8d6f5315f74f32e8a53",
+      "fingerprint": "98512210b1b98198ce1cba60e3405777024d88424e2c2462a03a5c9cb005324d",
       "title_zh": "CMS检测",
       "summary_zh": "识别网站的内容管理系统、框架和服务器技术栈",
-      "summary_fingerprint": "7c5fce2be87965a3f92a76b27af0a072bd511d66f6bffa4efcd3ddbc7991a530"
+      "summary_fingerprint": "7c5fce2be87965a3f92a76b27af0a072bd511d66f6bffa4efcd3ddbc7991a530",
+      "details_fingerprint": "ed4ccfbd6349f74e9726f359b728cdae4ee5a758afefd2a8ea66c3e2e6772279",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/cors-credential-wordpress": {
-      "fingerprint": "ce9a6a3fb51808056ba9cc16b13963f163da15cdef6a14e019b88aa1ef41f1a2",
+      "fingerprint": "c6c762f241ea714945046874d0fbc9a0e7ba7380c225e00508bfd28a7ddd7ded",
       "title_zh": "WordPress CORS漏洞检测",
       "summary_zh": "检测和利用WordPress REST API的CORS漏洞，可能导致数据泄露",
-      "summary_fingerprint": "9d7bd70b792fd1d417bc1a71858d1e24cc2a20e7e3dd079b83a66a45c353670d"
+      "summary_fingerprint": "9d7bd70b792fd1d417bc1a71858d1e24cc2a20e7e3dd079b83a66a45c353670d",
+      "details_fingerprint": "57d3467360d333bfe1fd4915044cd69393de02720cd37a5ad63d9eaf7b2d0282",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/deep-invade": {
-      "fingerprint": "0a40c91dec40ff615babbc98fadb3dca09193d59f8efe3e6c75963d35b03a0a5",
+      "fingerprint": "578efb87ee6fba4a468f6c3a680e6dacc21c5562e6765259b26e7b02033adf8c",
       "title_zh": "深度入侵技能",
       "summary_zh": "用于WordPress深度渗透测试，包括SSRF、插件CVE、JS挖矿、端口扫描等",
-      "summary_fingerprint": "e8bce65e3d7b51f07fa10003b0944542973c9858af9d31d278f16f26d672c212"
+      "summary_fingerprint": "e8bce65e3d7b51f07fa10003b0944542973c9858af9d31d278f16f26d672c212",
+      "details_fingerprint": "419bd13472dca316df5866e0139f1c70f5eb52495cc7ebef9f6f3cf8d9d9291f",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/email-security": {
-      "fingerprint": "cd1c814d1de17dbdfe339db6e5d3da1455705c63940ecbc2075520d11ccbf4d4",
+      "fingerprint": "c888f76ffbf4c3b21e14927646330405ce33493017915af40693997002c26493",
       "title_zh": "电子邮件安全检查",
       "summary_zh": "检查DMARC、SPF、DKIM配置，检测电子邮件欺骗风险",
-      "summary_fingerprint": "b1613275940e6a86cf8eb41a2efda4cf54dc445d40db31e2f0181fcb5f094bc3"
+      "summary_fingerprint": "b1613275940e6a86cf8eb41a2efda4cf54dc445d40db31e2f0181fcb5f094bc3",
+      "details_fingerprint": "78447f06ac23ba9bdb2a9d2c7f50ee7496fd819e943dfa46b9cd448f67400fda",
+      "details_zh_chunks": [
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/error-log-mining": {
-      "fingerprint": "44a448fa110f0995b942ba4916b4a2f5ecf8303954438d6ac810d9de29027d65",
+      "fingerprint": "7306df4f661b86d82c2e13e2f21530e5a8459248f1681d42b65bfab90867cb4f",
       "title_zh": "错误日志挖掘技能",
       "summary_zh": "发现和分析暴露的PHP错误日志文件，提取服务器路径、数据库错误、SQL片段等信息",
-      "summary_fingerprint": "19cb575075550b3af4cbc07efd47ad8572ba2596bb665a775ae6da3114d1bd3b"
+      "summary_fingerprint": "19cb575075550b3af4cbc07efd47ad8572ba2596bb665a775ae6da3114d1bd3b",
+      "details_fingerprint": "0f13632da84651afcd625f06f00dd1ffbc4b0ac77cd8e0de1ef3a8f7f8bf28c0",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/exchange-owa-attack": {
-      "fingerprint": "2ec3b14224e82088f9d2b2daccd613bd1fb8c761ff25a4a97a6af8a62a9dce7c",
+      "fingerprint": "242ba36a920a803b57831a4e92e8e81558020b01110f332623e8536a4b7f0528",
       "title_zh": "Exchange/OWA 攻击技能",
       "summary_zh": "用于检测和指纹 Exchange/OWA 服务器，包括版本、端点和 NTLM 身份验证",
-      "summary_fingerprint": "905eec0f495dd2396882246840d301fa8ecae5f3166bdf8b7f1ea36c673e03fb"
+      "summary_fingerprint": "905eec0f495dd2396882246840d301fa8ecae5f3166bdf8b7f1ea36c673e03fb",
+      "details_fingerprint": "0d170564bb64a6a122b59109438ab08457c216b0a8d01d2cd47a4af0b70988be",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/flask-werkzeug-attack": {
-      "fingerprint": "33208136ab176e10ac78f56ff95a946ad5d8b3206a2d2f3d608bbf850e63b3f7",
+      "fingerprint": "fe4899023ac78c777d9aecc7f838bc13daa3d58785aa36e52b2b8a503444ac5b",
       "title_zh": "Flask/Werkzeug调试器漏洞利用",
       "summary_zh": "利用Flask/Werkzeug调试器暴露的信息，获取服务器路径、SECRET和代码执行权限",
-      "summary_fingerprint": "c26f12541ac89a775399b124c52fdae54ba4290673a9877107077639908409c0"
+      "summary_fingerprint": "c26f12541ac89a775399b124c52fdae54ba4290673a9877107077639908409c0",
+      "details_fingerprint": "31dca76eb1a5d54138856b9a0b18113cb29ab3aaf244d3e52f00f5cec6284efb",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/github-secret-hunting": {
-      "fingerprint": "24358defbc139adabae6703d4a9c93565093fe2df4fc83426b652bb1483149c5",
+      "fingerprint": "5c16222bcfc86d5d87af3d00734be1c11301a4c89d35cf68af6be3776bda4aed",
       "title_zh": "GitHub 密钥搜索",
       "summary_zh": "在 GitHub 公共仓库中搜索泄露的 API 密钥、令牌和凭据",
-      "summary_fingerprint": "e9e9c092813c56235dac84d4f6bb951d376bfd2452ba76a580246d5bf7583b8a"
+      "summary_fingerprint": "e9e9c092813c56235dac84d4f6bb951d376bfd2452ba76a580246d5bf7583b8a",
+      "details_fingerprint": "c7073050b00419d16807921cab7eae3f11ce37282738ed37f76a1079e1a4d6f3",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/gitlab-public-recon": {
-      "fingerprint": "a56db38332a7d2fbc9e6678cbf69cffaa6639dd60c23f3d58ff512b3f26f4b7b",
+      "fingerprint": "eacc832308ca2e7929f2f2cadc2b8f86aa0637b8a262c53f09f905dead22904f",
       "title_zh": "GitLab 公共重构技能",
       "summary_zh": "枚举公共GitLab仓库以提取源代码、凭证和内部IP等信息",
-      "summary_fingerprint": "5cdb7d319a9f9155f1a72a07001a47a30f92de42e40af2997d0f14a24d462793"
+      "summary_fingerprint": "5cdb7d319a9f9155f1a72a07001a47a30f92de42e40af2997d0f14a24d462793",
+      "details_fingerprint": "2c062c4de7299623ce0854075a91690b05da7fe81669e3cbe7bbd7a22d493f50",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/hardcoded-credential-hunt": {
-      "fingerprint": "3d87200ea0310301c8f384aac0262d670808d91a8b7010b1769097dc0c13335f",
+      "fingerprint": "c5c68ee82bf3da33feafbb58109d2049ea288758eb0dee4f329063ecd47e9559",
       "title_zh": "硬编码凭证检测",
       "summary_zh": "检测HTML表单、JavaScript和API响应中的硬编码密码",
-      "summary_fingerprint": "8457185b6b0b5fe4c2e2ec50a4b0d42fffb9ff79b9ed162d990f35001088511c"
+      "summary_fingerprint": "8457185b6b0b5fe4c2e2ec50a4b0d42fffb9ff79b9ed162d990f35001088511c",
+      "details_fingerprint": "955779f5ac99194a632f635bbf54cb3df759d4f16afe572ce952fc2ec827345f",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/http2-header-impersonation": {
-      "fingerprint": "60c7a682409932839298530db69a735e8751769fa3db46773b171221fe3e6897",
+      "fingerprint": "1b54265db945d82ce65bad96c36660bda34b6c27a3908fd0d7b4001b7c02c9c0",
       "title_zh": "HTTP/2头部伪装",
       "summary_zh": "伪装HTTP/2头部以匹配真实浏览器",
-      "summary_fingerprint": "0ecab7d59011d34efc770d0d3596d21de50f42620f05bed05d57c0427f2257f4"
+      "summary_fingerprint": "0ecab7d59011d34efc770d0d3596d21de50f42620f05bed05d57c0427f2257f4",
+      "details_fingerprint": "a2cc1a969134f2aa03712f401cb52ddcd51de0024ad158ae65b3ca03e5743ad3",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/humanize-automation": {
-      "fingerprint": "fb09f2d271f96ded17a391c329c9f87c348fc830b17377281c38ae709781cedc",
+      "fingerprint": "165ce538097381a70e8daee926325448c33d6c0ede10b9208b855873b230d54d",
       "title_zh": "模拟人类行为的自动化",
       "summary_zh": "使自动化交互更像人类行为，绕过行为检测",
-      "summary_fingerprint": "b59b326d720415ba4e81444601abb2b2f4a77cfc9709560e5af9edebfc74f710"
+      "summary_fingerprint": "b59b326d720415ba4e81444601abb2b2f4a77cfc9709560e5af9edebfc74f710",
+      "details_fingerprint": "67b2f00676be9f62d9523351f9b2df2c94246b8b9a9fad429cf0a8efeaf8d424",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/iot-camera-recon": {
-      "fingerprint": "9b26e2650845227675867bb90752cea654bb64e330abf7df89a0606139c05fc1",
+      "fingerprint": "828c9270a1191f60c9ae92f03d045afe0da6153ae709dd46bcb94435bde39163",
       "title_zh": "IoT 摄像头侦查技能",
       "summary_zh": "评估 IP 摄像头的 RTSP、ONVIF 和 Axis 配置漏洞",
-      "summary_fingerprint": "5ad3c55908a979678c5039f9d932114a590a083611aecc017bbe139b07abf996"
+      "summary_fingerprint": "5ad3c55908a979678c5039f9d932114a590a083611aecc017bbe139b07abf996",
+      "details_fingerprint": "87fb9dae55904c2ef8ee76ed5f6925f6ebd9419dfaf97236cc9766a739dd5223",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/js-secrets-extraction": {
-      "fingerprint": "c30aaa1a3589cd2f5612fcabd6d0a1db07724c56d9e21689e8f69c87572e4667",
+      "fingerprint": "daab5437333cb3586a725f29a2b1d265c0e8d70bd012fd5ca4829c5e7615ae55",
       "title_zh": "JS 包和源码映射分析",
       "summary_zh": "分析 JS 包和源码映射以提取硬编码的秘密、API 密钥和内部端点",
-      "summary_fingerprint": "b9b20cbd062ff9b47f2602c52d938c3d1251c11f5559e47ba60d79e4a0dc412c"
+      "summary_fingerprint": "b9b20cbd062ff9b47f2602c52d938c3d1251c11f5559e47ba60d79e4a0dc412c",
+      "details_fingerprint": "e36bec2eba06df4265983d9ac7f555e22a7fa8d0cdcf1aec1e1b85636c82f525",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/jwt-attack": {
-      "fingerprint": "f74f1cbacf41245e14ba96847de1869d3d4a70b82e10eeb4bfcf5d1e61d214dc",
+      "fingerprint": "2a2e99b76e07b6210a6d02d6ce461ae83dc896337ac36d97a16abbfe0622856e",
       "title_zh": "JWT攻击技能",
       "summary_zh": "用于解码、伪造和暴力破解JWT令牌，适用于Bearer认证头部可见的场景",
-      "summary_fingerprint": "a80338e4f8bdfcead642f5c0f345605c879040e670be803b972c2e9f9a836a6b"
+      "summary_fingerprint": "a80338e4f8bdfcead642f5c0f345605c879040e670be803b972c2e9f9a836a6b",
+      "details_fingerprint": "53b0a8c07c57731d107244fe2eb46ccf5fb1939cb21cecf361405b55b800f78d",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/origin-ip-discovery": {
-      "fingerprint": "78323addd0e58e5c65958b621aa36a20fca8e2eed419eba6ba00b2504db0d158",
+      "fingerprint": "d88fa457f35867388efc9abbe666108760bd8be06406e64698e13f584ed2f207",
       "title_zh": "发现原始IP",
       "summary_zh": "通过favicon哈希、DNS历史和SSL证书发现CDN/WAF后面的原始IP",
-      "summary_fingerprint": "f0138461bfd75d45586a177829d7d5ce998b2c9c38c1e96f94e48d0a53adcbd3"
+      "summary_fingerprint": "f0138461bfd75d45586a177829d7d5ce998b2c9c38c1e96f94e48d0a53adcbd3",
+      "details_fingerprint": "6412a055301bfb2c28004ed6a13958c72c22e9a3c4646c585c95b2ed99cdb229",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/phpinfo-to-rce": {
-      "fingerprint": "3f0d5b3c35675465016804bb8eba993af7613227b500964de485883b5492e46c",
+      "fingerprint": "f47b5d30d8ee164c7c5ce1514128da52ad34eaae8c50807f64ee8adf01ca5d8d",
       "title_zh": "PHPInfo 到 RCE 链",
       "summary_zh": "评估暴露的phpinfo页面以确定RCE可能性",
-      "summary_fingerprint": "e14d2a644565218b50d444ba59e24cfe1189e00486c477d737bed0e034f58f19"
+      "summary_fingerprint": "e14d2a644565218b50d444ba59e24cfe1189e00486c477d737bed0e034f58f19",
+      "details_fingerprint": "952a686651de86fb44fe3103f84ee7156a525b634ca5b617e618978f6a015657",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/port-mass-scan": {
-      "fingerprint": "fde5619f8d9838f492e00f82287123b47d3127930e255d7f39ff63eb26e1a6d2",
+      "fingerprint": "f88a40bc5cd05c08bdd2ee085601f504e23261e83014a52bd4154138f2dcaf6d",
       "title_zh": "端口扫描技能",
       "summary_zh": "快速扫描单个主机或大型IP范围的端口，支持Masscan和RustScan",
-      "summary_fingerprint": "17da9f8953403267560bf7eb8b9f6684352c1290f95fa45e3102dac8655c3369"
+      "summary_fingerprint": "17da9f8953403267560bf7eb8b9f6684352c1290f95fa45e3102dac8655c3369",
+      "details_fingerprint": "7a35e4e9a8a19a49544309e415ed96805b290117c423d99774e1daf206d031ea",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/port-service-discovery": {
-      "fingerprint": "dbadbc9f086e4a55cd1ebf638121f781201bff5a5db6570f971e6cd8c0844214",
+      "fingerprint": "0ce95689fc713bd6aa57df21a1d4a7570920ecdb6f739fccee3ced728c08cfcf",
       "title_zh": "端口与服务发现技能",
       "summary_zh": "使用Nmap扫描目标的MySQL、Redis、FTP、SSH等服务，发现开放端口和服务",
-      "summary_fingerprint": "a1e5dab4eb51128629f20d0f7115db8b7225a182e857bdfd64ba5a2c5dbb2d5d"
+      "summary_fingerprint": "a1e5dab4eb51128629f20d0f7115db8b7225a182e857bdfd64ba5a2c5dbb2d5d",
+      "details_fingerprint": "8c16578f5c4429eac601e3fff422e442e5449d5f57817b9ae0b45b5f9c23c9a1",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/s3-minio-content-type-xss": {
-      "fingerprint": "eb1924a39058b901ea41064898e16b281c2ee27bd7336a1ad747a37cea98042b",
+      "fingerprint": "8550b949eeda55fe5628952fd6572921c47e7b7e8e2d23e0cefdfe51bc555e3c",
       "title_zh": "S3/MinIO存储XSS漏洞利用",
       "summary_zh": "利用公有云存储桶的Content-Type覆盖，实现存储型XSS攻击",
-      "summary_fingerprint": "81587661dad633c622ea2ee593619b6c6aea29a30eccb1831a6b27dd9f0381ab"
+      "summary_fingerprint": "81587661dad633c622ea2ee593619b6c6aea29a30eccb1831a6b27dd9f0381ab",
+      "details_fingerprint": "6dfa361fa1ac6531603868d0e802d059daa63db595a8dbdab3dd842b4dda007f",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/scada-hikvision-isapi": {
-      "fingerprint": "f828c587bdccd530b379bb1047ba63e4c989c4fe34a17428acccdb7a7180e0e9",
+      "fingerprint": "2342368857298d1f988c2802fdb0af399ed3b1765ded86b9e2eb9501246a2086",
       "title_zh": "海康威视ISAPI枚举",
       "summary_zh": "枚举海康威视设备和HikCentral Professional部署中的ISAPI端点",
-      "summary_fingerprint": "1089e47136f61773fe3f85192983828c8f4e8c9c0ff37bf06d35f0cf11ceae47"
+      "summary_fingerprint": "1089e47136f61773fe3f85192983828c8f4e8c9c0ff37bf06d35f0cf11ceae47",
+      "details_fingerprint": "a40d57a444f21e40657d4e3dc143eead28e755c92ed258f01b16561d85a3fc36",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/source-leak-hunt": {
-      "fingerprint": "f2f422efa27f6aa8bc64fe8d689cfc5ce765a7a13bdb6f3ed9d52ecabdfddffe",
+      "fingerprint": "8470c3ba618798b4e5e5e72f8f5f66499e4d0bf480ac8006c1e5b6ab5ad288b6",
       "title_zh": "源码泄露扫描技能",
       "summary_zh": "批量扫描活跃主机中的敏感文件，验证内容以避免误报",
-      "summary_fingerprint": "3297e24d8dc1421c3f6bcf3556d0832dd3da743866ee8091c71f976114b1cce7"
+      "summary_fingerprint": "3297e24d8dc1421c3f6bcf3556d0832dd3da743866ee8091c71f976114b1cce7",
+      "details_fingerprint": "97b4ec5eb155cfbab5f83a680b08719e7d28b926d49feb08f75b9e19deb368b0",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/staging-subdomain-hunt": {
-      "fingerprint": "75a6a38fadaeb58b7afb14b1531966a267d4b94a8a5a32d1153a407bdad82fda",
+      "fingerprint": "f668418112fce50877327cc03099ad5d8462cfe1d35d94952c96308cc009a7a0",
       "title_zh": "发现弱安全的开发环境",
       "summary_zh": "通过证书透明度、DNS暴力破解和Web探测，发现目标的开发、测试环境和子域名",
-      "summary_fingerprint": "3c72b20cc6dcac7117487f48b60581165a5078f4aa5505ce4f6bbc8612f68404"
+      "summary_fingerprint": "3c72b20cc6dcac7117487f48b60581165a5078f4aa5505ce4f6bbc8612f68404",
+      "details_fingerprint": "18508be476ca237cef77ed95c9cca03812e4629111745b99d73315c82c2d75c6",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/stealth-browser-launch": {
-      "fingerprint": "05de24e5affa0900e2c99b9327bd5f1375a5285aa017bc462f9c3f964f564ae8",
+      "fingerprint": "265cefa212b25e664379bb0c7b17f025345846939ec45a15a73f4fddbfc06cad",
       "title_zh": "隐身浏览器启动",
       "summary_zh": "启动带有C++指纹修补的Chromium浏览器，用于绕过反爬虫检测",
-      "summary_fingerprint": "25a8f5d38ee67ce34de49e8400bbd0db4290ed30af1fc8cafcfccf6731fada94"
+      "summary_fingerprint": "25a8f5d38ee67ce34de49e8400bbd0db4290ed30af1fc8cafcfccf6731fada94",
+      "details_fingerprint": "9d99d48c4b4965ef0bf0f345e446906e460f431a610c74293720dbde9578035e",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/subdomain-enumeration": {
-      "fingerprint": "0377bda64ae27d928593f7c82d4b3691f08a9c7c3abf35737c3d3b31962c78bc",
+      "fingerprint": "d5acc8da59199f4a50dc868e5741833a16a6e852b40abc98108161d7b58cb675",
       "title_zh": "子域枚举技能",
       "summary_zh": "通过证书透明度日志和被动源枚举子域，发现潜在目标",
-      "summary_fingerprint": "b07162e853f670a75ff9da2a03e272e304d025e4b585610eee0378c065c1ab5b"
+      "summary_fingerprint": "b07162e853f670a75ff9da2a03e272e304d025e4b585610eee0378c065c1ab5b",
+      "details_fingerprint": "afeba3b546ba6c9ac1560a999fc988fe643801be9291ed48fa26bb782d032d01",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/subdomain-takeover-hunt": {
-      "fingerprint": "24ee542ecc7f500c2f29df1432760b7f7b1aa630bdad9043777cd1f5a6e382ab",
+      "fingerprint": "94463bcfe2c69a7d1c844df0deff5d938813b1f1a1b98d4e0a5280c995fd6977",
       "title_zh": "子域名接管检测",
       "summary_zh": "检测和验证子域名接管漏洞，防止钓鱼和cookie盗窃等攻击",
-      "summary_fingerprint": "ae074eeae5d01c0bbd83bb19faf3885f6dfadd7fa365e26ec3f1511147c6ac3a"
+      "summary_fingerprint": "ae074eeae5d01c0bbd83bb19faf3885f6dfadd7fa365e26ec3f1511147c6ac3a",
+      "details_fingerprint": "584dccfe4e74c70e9b819f173d2c5ad2b43d664240d0c531ed0a7c802032a284",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/tls-fingerprint-impersonation": {
-      "fingerprint": "6390390b361bf4e4c0e1c1887486d53a937f45da29952d7e611ae6ae9243fdd3",
+      "fingerprint": "ef7b35fa17203b9cfb6d48678aa66aedaa71d97e6b33a9bb27f16186b69d1b22",
       "title_zh": "TLS 指纹模拟",
       "summary_zh": "模拟浏览器的TLS ClientHello 和JA4指纹以实现浏览器模拟",
-      "summary_fingerprint": "e9d7378cb40f43f65c48a1ccf1b5b45806108966f8804b95575f2bffa99af243"
+      "summary_fingerprint": "e9d7378cb40f43f65c48a1ccf1b5b45806108966f8804b95575f2bffa99af243",
+      "details_fingerprint": "a7f4ecbb431d385e2a7264ae9bb0b6a8eccc2d7ae2dc5c4507fef3164e14d989",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/unauth-api-flow-hijack": {
-      "fingerprint": "2a3007a3f3020b0ba27135f445314722e5d367a3c488145f9a1111a7e0c1311d",
+      "fingerprint": "345fbc39908fcbad1b751c769dbd96c0e01f34536aa83a7e668bd6a186062513",
       "title_zh": "API 流劫持攻击",
       "summary_zh": "利用无需认证的多步 API 流进行攻击",
-      "summary_fingerprint": "46a3f524ff6044d6b3950a45a5445c74ba0f2df088e2aae887e1c42814bbb3fd"
+      "summary_fingerprint": "46a3f524ff6044d6b3950a45a5445c74ba0f2df088e2aae887e1c42814bbb3fd",
+      "details_fingerprint": "9e3925428bf15a10690c348c5e60a9ce7f8bfd9569a2a1fbd61a379adb6cd0ed",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/vhost-enumeration": {
-      "fingerprint": "2f108830f6588f1979d513094821d44d16adb24d5a473868a28861cdc1684a39",
+      "fingerprint": "2a694f057cc5dd2f770f70b389ee2e2ba4d1ff023de123a32910d707f5587d88",
       "title_zh": "虚拟主机枚举",
       "summary_zh": "通过Host头部模糊测试和SSL证书解析发现隐藏虚拟主机",
-      "summary_fingerprint": "a874cfeb4db61da2fc333584d972d9496bab1c671774b920914c4d807ac47595"
+      "summary_fingerprint": "a874cfeb4db61da2fc333584d972d9496bab1c671774b920914c4d807ac47595",
+      "details_fingerprint": "be2d0414b1cff62b0e8626680169081c87dc317bf942e02786d9ef88c8f24203",
+      "details_zh_chunks": [
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/visual-recon": {
-      "fingerprint": "cdb21deb1dad59200184800e3c79a93f3be6e8962adf51e5b177fcc8ecd07c32",
+      "fingerprint": "e251f3c2ce3e13855136e34e5943ab47118a219576ac012c675c8f3283bf4904",
       "title_zh": "视觉侦察",
       "summary_zh": "快速截取活跃主机的屏幕截图，进行视觉分析和技术指纹识别",
-      "summary_fingerprint": "53eb7dec99302073a2efe8d7494fd96ef7ef64b2a0fc3ec8012517fb527c63a6"
+      "summary_fingerprint": "53eb7dec99302073a2efe8d7494fd96ef7ef64b2a0fc3ec8012517fb527c63a6",
+      "details_fingerprint": "834165c8c1245c872697bf106d3aed1542e9100909c3f9b1da501b26303da1df",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/wordpress-plugin-hunt": {
-      "fingerprint": "8ac3e5009d8ebad16d033d5da5722f9084b0e84a44da27b83b9626604a0bfebf",
+      "fingerprint": "5052f16b376659b27b44c3ab8fe325cb4f26e06e5d82cfe51811004f09156780",
       "title_zh": "WordPress 插件扫描技能",
       "summary_zh": "扫描WordPress插件漏洞，利用已知版本的CVE进行攻击",
-      "summary_fingerprint": "104c674bef49a92ded15f0884f273c27fe5cad8daee0094eb0e334c7c86fc783"
+      "summary_fingerprint": "104c674bef49a92ded15f0884f273c27fe5cad8daee0094eb0e334c7c86fc783",
+      "details_fingerprint": "ffd4bf516dbc710fbf2621bea84e7871b01a44078e5a44d15ace2e4f22916ac2",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/wp-mass-recon": {
-      "fingerprint": "de5870c803a4c446299abe6942aa2f6f9a8e97649f842740baeb31de022e711b",
+      "fingerprint": "4bf2e88b8b2fb7bd8143f389846339a7df2105359a3375b8fd1eea2d1709be58",
       "title_zh": "WordPress 批量侦察技能",
       "summary_zh": "批量侦察WordPress网站的用户、CORS、XMLRPC和跨域泄漏",
-      "summary_fingerprint": "1cf1f2e770bce9f1bb17e8c10e7da73c5e60763962a212acc72078c3abc09b0f"
+      "summary_fingerprint": "1cf1f2e770bce9f1bb17e8c10e7da73c5e60763962a212acc72078c3abc09b0f",
+      "details_fingerprint": "7f46c9e66f3d62c6cd39d0825ca58fb10f8934abc7544bb223a45d44c4428d38",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/wp-plugin-rest-auth-bypass": {
-      "fingerprint": "8c393ffc36d99a0c8a865c8fd548fe9f58f1ccc9f1dc73394217c7f47f97d6c8",
+      "fingerprint": "b44ff9bda14c3a74d3c1cf0e0894680a60393de4354cefd5821d0bff822b785d",
       "title_zh": "WordPress REST API 身份验证绕过",
       "summary_zh": "扫描WordPress REST API插件端点，发现无需身份验证的写操作",
-      "summary_fingerprint": "ebcbc293fd126d919409d3d4ec15ea98c21a35c6448f71c8f45f895903480e85"
+      "summary_fingerprint": "ebcbc293fd126d919409d3d4ec15ea98c21a35c6448f71c8f45f895903480e85",
+      "details_fingerprint": "3e535b9381b5c03194a4afe164e509e47b78c709eade414ea5ec03290283e13d",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/xmlrpc-exploitation": {
-      "fingerprint": "aae7d4c8aee8b77483888b9852f35255d56db192d7d8b6f0b25bcfd8920c4b0e",
+      "fingerprint": "74fa100c11158177eac970584e5a9588940fb031d2b4a5cd41583919b1faf1ec",
       "title_zh": "XMLRPC漏洞利用",
       "summary_zh": "利用XMLRPC的multicall和pingback进行暴力破解和SSRF攻击",
-      "summary_fingerprint": "0025205f04dc5e04a8745217d2798fb85a865d72ad82eba5ab8d9bb2c357e71f"
+      "summary_fingerprint": "0025205f04dc5e04a8745217d2798fb85a865d72ad82eba5ab8d9bb2c357e71f",
+      "details_fingerprint": "e54e8fb2fd3278c0a8bb991e55fa00cad9abd6865998151563b0fa2e36f5c765",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::recon/zimbra-attack": {
-      "fingerprint": "264ddd1152e96565d1909eb89a89437aae52c9b9950c16d9bfa33e1610366b2f",
+      "fingerprint": "200a1564e5d359bb07eda12f92e81b75cc8d835afcb06af2990a711478529b72",
       "title_zh": "Zimbra攻击技能",
       "summary_zh": "用于Zimbra用户枚举和SSRF漏洞利用",
-      "summary_fingerprint": "85288c4244b1247ccafcda11c64df67a41d1f351639b22b6195d8016b381efa4"
+      "summary_fingerprint": "85288c4244b1247ccafcda11c64df67a41d1f351639b22b6195d8016b381efa4",
+      "details_fingerprint": "7edffe8026aa982b27b3772868d6aa3e3a124326f498e773a04ae5290685cf0f",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/apk-redteam-pipeline": {
-      "fingerprint": "dc4cd661c0928ae0f63539154c7c8fdace85d7c5f34e910231e85cdea8f4ae49",
+      "fingerprint": "1bfd837370aaf68fb4753c28429277064efcea3cd0c0bfb90360be6a82d3d1b1",
       "title_zh": "查找开发者页面",
       "summary_zh": "根据品牌名自动化查找开发者页面和分析Android APK",
-      "summary_fingerprint": "5e0e29e4ed6002a3271685218ebaf9f1a6801b1da926c61827b0b15bc13d9060"
+      "summary_fingerprint": "5e0e29e4ed6002a3271685218ebaf9f1a6801b1da926c61827b0b15bc13d9060",
+      "details_fingerprint": "6327d26daf624132c9ba6515eb4f037e2f91d0b54cd866389844e585872c6c22",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/bb-methodology": {
-      "fingerprint": "bfe78b02746fc3c7b3508ae1f8ac5f5c48f899507fd64a4aef835c7892290cd1",
+      "fingerprint": "78a38f1bce064e2433882e50da5bf62a190c2760633e3c884cf720157763f384",
       "title_zh": "漏洞赏金狩猎方法",
       "summary_zh": "帮助用户掌握漏洞赏金狩猎的工作流程和思维方式",
-      "summary_fingerprint": "4abe5b838fccee3c2a5da45a98914cfa42166194f8381db226c8369faf47fc5c"
+      "summary_fingerprint": "4abe5b838fccee3c2a5da45a98914cfa42166194f8381db226c8369faf47fc5c",
+      "details_fingerprint": "d0f492e8de53bb45321085166e480975fdc53a28d2d143f044b1cbca46d53327",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/bug-bounty": {
-      "fingerprint": "f33e4a66db9ffb0f10268699d415d6b1807e3caaa038353095d5bc653bb3319e",
+      "fingerprint": "4d06e8042229bec79100742a459c9ef60785d2e0ecfe5e3cd7f0a830f6433c24",
       "title_zh": "漏洞赏金工作流程",
       "summary_zh": "帮助用户自动化漏洞赏金工作流程，包括侦察、预测、漏洞狩猎和报告",
-      "summary_fingerprint": "e281337d45705fa06ba96d32613440aacbc85e9608a8f553a0cf0da8bb555670"
+      "summary_fingerprint": "e281337d45705fa06ba96d32613440aacbc85e9608a8f553a0cf0da8bb555670",
+      "details_fingerprint": "921f5662683fba0fc45718f562be14073aa191c0c1ca143af3d3c0819638e59a",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/bugcrowd-reporting": {
-      "fingerprint": "c708cb6bf4704a4375b6a673556fb9e4a055190705380fa014e602919f4f6ec0",
+      "fingerprint": "37315c69dd333635b6604345adf2bbdb53b7040d9508f76cf453e0c58dd530fa",
       "title_zh": "Bugcrowd 报告策略",
       "summary_zh": "辅助报告撰写的 Bugcrowd 报告策略，包括分类搜索和手动严重性覆盖",
-      "summary_fingerprint": "faf4e6b8e194bf3a64238566ee59cfec89888f3da73c9db0836c2305d9c4354f"
+      "summary_fingerprint": "faf4e6b8e194bf3a64238566ee59cfec89888f3da73c9db0836c2305d9c4354f",
+      "details_fingerprint": "d10387162e169ed5350f934def1e1ae33b84dd6ad0d96b2ad49959541783b547",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/cloud-iam-deep": {
-      "fingerprint": "24aff89dfbefd44074989da878daf1d280f29ed0b60fbddb899dbaf96314b9cf",
+      "fingerprint": "874724bf2a4e01a96b3563d3c17145736ade358d83cc94b16fea10d1d3b5f07a",
       "title_zh": "云安全漏洞利用",
       "summary_zh": "用于探测和利用云服务中的安全漏洞",
-      "summary_fingerprint": "484507f7df5100a4e5f24970128d5c6267ce74636d23087004aae45aae6a3d4f"
+      "summary_fingerprint": "484507f7df5100a4e5f24970128d5c6267ce74636d23087004aae45aae6a3d4f",
+      "details_fingerprint": "822ada82e3f25d30a61fc3468cc4eaabd8d3ff20764c74291cb330757a8eb0bf",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/cors-chain-automation": {
-      "fingerprint": "5af266ed21bdafe5a6af6fd09066277e4977b9039a22a8a7cdfdc9e858df77ed",
+      "fingerprint": "cbe31ab38c694e5f057f8962a86d628b540aa4ea06cf045504644c9d6d7f17ac",
       "title_zh": "多端点CORS故障诊断",
       "summary_zh": "为多个API端点提供统一的CORS处理，确保浏览器验证前的一致性",
-      "summary_fingerprint": "90a6f979ea428671e01af501668d9da8c6670f502103c244b1da1201aed5b0dc"
+      "summary_fingerprint": "90a6f979ea428671e01af501668d9da8c6670f502103c244b1da1201aed5b0dc",
+      "details_fingerprint": "7ac9e5628630843d68d17d11e605a313d7c747de8eec50d8b36f696383ff56fb",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/enterprise-vpn-attack": {
-      "fingerprint": "70f56d5ef085945499e93667f72ade3db5a7da0ca6786e160b432cd91895326c",
+      "fingerprint": "1d679c5d930fa59a2471967c66bbb782125bb26a415c87f5e6bc3bdb9cbe8a6f",
       "title_zh": "SSL VPN攻击矩阵",
       "summary_zh": "检测和分析SSL VPN设备的安全漏洞",
-      "summary_fingerprint": "e62318f106f0e6675ec44020c33560703492be8ca90c02b82a9a4c3148b6c27a"
+      "summary_fingerprint": "e62318f106f0e6675ec44020c33560703492be8ca90c02b82a9a4c3148b6c27a",
+      "details_fingerprint": "11b3e74baa6bfdc0bd97ec92884cbb61cd7eef6b03708e354ed21a115b2ea051",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/evidence-hygiene": {
-      "fingerprint": "3805d1f1e29e2d2b65b9a820142eda7a8fbbe87e619ff2794378e7239ad1efed"
+      "fingerprint": "ff49c3d95c7f3301d09e658ac5cea9953096ef9a4fef8dcd5fab0f8a2e9c7200",
+      "details_fingerprint": "bc67311575a0861892fd8bccaf21191f3321d7c1b8e2dc1d5e703a67e0a0cc58",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "title_zh": "证据隐私保护",
+      "summary_zh": "用于保护证据隐私的技能，帮助用户在提交bug报告时遵循证据隐私保护协议，防止敏感信息泄露",
+      "summary_fingerprint": "6d1cec6aac7912832d272614ae3f1f500eb9cf55be75c1793a04359bcab854a6"
     },
     "uphiago/recon-skills::redteam/hunt-api-misconfig": {
-      "fingerprint": "fbee89866acb1d716d8c9d421ba8de1d1ec7ce8478d0ec18d1a67df243c284e5"
+      "fingerprint": "e73855521f0e1e345703a8b9bae2911de7d4f740fe836e7b1463bb6fccd58baa",
+      "details_fingerprint": "4ed01aae099ef40e0501220d20657df00229976d34a423e871cdee1445497b0a",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "title_zh": "API 安全配置测试",
+      "summary_zh": "测试API安全配置，包括JWT攻击、Mass Assignment、Prototype Pollution等",
+      "summary_fingerprint": "d465fec4539591cfb05477a8137281af9f4fca98419b1fca5b5cec58e07a6fa4"
     },
     "uphiago/recon-skills::redteam/hunt-aspnet": {
-      "fingerprint": "aca014ab13a3065979fe263c31ee9824e9a056b627a1bfecde0ef1b08354b2fa"
+      "fingerprint": "8cd59fe7227d4d665dccdcdf1637d9a994e2762333fde3a4bb6a69ac65034ae5",
+      "details_fingerprint": "e4ed3d34d86220f8ac5ec124b1743841ede5b65fc788b0df9e55dffd935ce514",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "title_zh": "ASP.NET ViewState 安全检查",
+      "summary_zh": "检查ASP.NET应用的ViewState安全漏洞，包括ViewState反序列化、机器密钥恢复等",
+      "summary_fingerprint": "7d56aee17a0455d915d262bde1f07445b59b281490170805f31cc36c0bee0544"
     },
     "uphiago/recon-skills::redteam/hunt-ato": {
-      "fingerprint": "49fcd3f133694ac4788aec19ed2a27991e3e65edfd5f6cb83fe8c19b8705cd65"
+      "fingerprint": "2a2b7aaa190d0d28e3747a24df494998eef6498a8c1506f27ed1b970612ab0f9",
+      "details_fingerprint": "26c0581572aed1e2464feaebd08f7b99485ac2f1f2da882ad682e7657720f87f",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "title_zh": "账户接管漏洞检测",
+      "summary_zh": "检测账户接管漏洞，包括密码重置、邮箱修改等12种路径",
+      "summary_fingerprint": "c78ae2a10cd43ff7c892e1166a372294e2b3fd1b4e024ce013bbf441b2e8b6a8"
     },
     "uphiago/recon-skills::redteam/hunt-auth-bypass": {
-      "fingerprint": "23351593973d917626332aaa90ce9aa4caada9ff4611f995150335291613f699"
+      "fingerprint": "2fdd5de58248c8063ff6a1c67a8937bd05d557301b278494500800dae63718f5",
+      "details_fingerprint": "e00c455be459af62b6bbe838fd215fada9f9bbb6b81cf8264c0928c5041cfb80",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "title_zh": "检测XMLRPC和SAML认证绕过漏洞",
+      "summary_zh": "用于检测XMLRPC和SAML认证绕过漏洞的技能，适合安全测试和漏洞狩猎",
+      "summary_fingerprint": "d0be56e591df9d987de4ad48d36306fb607a17f5836ff0db4c0feca26fd351d1"
     },
     "uphiago/recon-skills::redteam/hunt-brute-force": {
-      "fingerprint": "3b7e92c86972c60d00a8feb35139d0a1bc35950d2902ccdebc74b826c3a7f046"
+      "fingerprint": "fdeb13831af7504ec5bb6ff0e218a629667d3f2d6175ccdd9e71631637988909",
+      "details_fingerprint": "a500c3253633177396a571caf73e561a558de8750992c0894c394246cafc582d",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "title_zh": "暴力破解和速率限制测试",
+      "summary_zh": "测试登录、OTP/2FA、密码重置令牌和枚举端点的速率限制和暴力破解防御",
+      "summary_fingerprint": "91ee0ec269155c5169d6e18f34df427ee6004b94a4892b4674f848c2c5727735"
     },
     "uphiago/recon-skills::redteam/hunt-business-logic": {
-      "fingerprint": "123636de10770ba6ba49d3f7a3d5c00da53359dbbb25aea0c21217b6d9bde317"
+      "fingerprint": "2605fbb2ff006676d251b119af495fb18441483625fa2ed6ff3ed31b3cb356dc",
+      "details_fingerprint": "54a216e38d72a1de699b7cfb5c009a885d8f3b6ff5c639bc62556e7256fa8541",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "title_zh": "绕过IP限速漏洞探测",
+      "summary_zh": "用于发现商业逻辑漏洞，特别是金融类应用中的IP限速绕过漏洞",
+      "summary_fingerprint": "a7d43ae7e99d3f32e7172b49a6c071242a00fa1a6a1e660d1aa09bfd814c3e2d"
     },
     "uphiago/recon-skills::redteam/hunt-cache-poison": {
-      "fingerprint": "9d37cc152e2c78d63972c71c1cc5bee1f7ba6a834f303eac079656bcbde5da2c"
+      "fingerprint": "74757ff1aeb2b47f64f91d2c627cc7d479a1a27ca110480d6451931ab7c3e533",
+      "details_fingerprint": "65742cbcd948840265dfdafb16a6bb016cbf5fcb3c2e9a63bc66f83e045252e9",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "title_zh": "缓存中毒检测技能",
+      "summary_zh": "用于检测Web缓存中毒和CDN前置应用程序的安全漏洞",
+      "summary_fingerprint": "4102ffe66ec01c57f5d630140e403f9fdddf583b767fd6c10bd3b30fbbc34e05"
     },
     "uphiago/recon-skills::redteam/hunt-cicd": {
-      "fingerprint": "bcce41a07b8a6bc75fe7df2458ec4a1f194ea6d3b2e6a3a2041d9371174c76db"
+      "fingerprint": "73ea280271b5ce6c66061fbbb1b76736ec7c8bbe700db97d3a9d8e64d4a97783",
+      "details_fingerprint": "6004d74c77a1698916d92246a12d89d02e3f8e347b2c39d9187352030a442e7c",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "title_zh": "CI/CD 流水线安全检测",
+      "summary_zh": "检测 GitHub 和 GitLab 仓库的 CI/CD 流水线漏洞，包括 Jenkins 脚本控制台、GitHub Actions 工作流注入等",
+      "summary_fingerprint": "cda655844e97d138e02b4b498bbaaad13defa35be1334ae5d0d4bb120667aa78"
     },
     "uphiago/recon-skills::redteam/hunt-cloud-misconfig": {
-      "fingerprint": "30b83a508d27309c6e03898cbdf9eff257eb7020bd92a200eacca3e01b4193ca"
+      "fingerprint": "c1e6a2717e22a1bad439608fe01d418c26c106d5f602c6fbab9aadb130d3f8b7",
+      "details_fingerprint": "0c1c64ee145e1acf2894dc349e60396768d7ea0009f34765267a80e4fdf4efde",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "title_zh": "云基础设施配置错误检测",
+      "summary_zh": "检测云存储和计算资源的配置错误，适合安全测试和云基础设施管理人员",
+      "summary_fingerprint": "32dc779f820f0d0b925bae12f4938756185b79909bb6b1adad462616c4493e72"
     },
     "uphiago/recon-skills::redteam/hunt-cors": {
-      "fingerprint": "170e18edb04739d707672a43c0aeeaf95a9089fb334632ca90ae23b8b93e3150"
+      "fingerprint": "6b27dc57212992157a985f84d990d51c30ea73da149553f1dcc7e69323c1eb51",
+      "details_fingerprint": "3af980fd38d7fac336e09f12f5ffec7698de3d45dea2c89461c5ebd6d16a08ec",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "title_zh": "跨源资源共享配置错误检测",
+      "summary_zh": "检测跨源资源共享配置错误，包括origin-reflection、null-origin trust、子域名正则表达式绕过等",
+      "summary_fingerprint": "9ed637b14f92de6a463ac1c2012a194506dcdedb5bc6a25e4e28ef69eba405fd"
     },
     "uphiago/recon-skills::redteam/hunt-csrf": {
-      "fingerprint": "f65ba68f5b098afdf8c375f0a0a1a38b5385bd57a3e3dac5d434382a8778cd9d"
+      "fingerprint": "551ab697fe6de5b8d71e9dd4fa71c24fbe556b0526f7012e6f07747bf35c8ac8",
+      "details_fingerprint": "46838ed5feba8d64eb01ac7cff182b68b85772611677ce9321447aba8dc3f284",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "title_zh": "CSRF漏洞检测",
+      "summary_zh": "检测跨站请求伪造漏洞，适用于发现可被利用的状态更改端点",
+      "summary_fingerprint": "e5cfb2ac5cf583784c34cd02331ea00d8f795751647334c9e1d36be6a71f4527"
     },
     "uphiago/recon-skills::redteam/hunt-deserialization": {
-      "fingerprint": "8014c870a335ce3eead324012f4becac46c87b4947ba7db538bbfe49ea352124"
+      "fingerprint": "fa6dae8ad0df1fea90a9439933a7ffbe23bdc594bbd6c4e3d6a95982a647c72b",
+      "details_fingerprint": "09cb0addea99739bd723bcd5188bc4f83b9c1f81a90cfd5d890f8c29211d861a",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "title_zh": "不安全的反序列化攻击",
+      "summary_zh": "检测和利用Java、PHP、Python、.NET、Ruby等语言的反序列化漏洞，可能导致远程代码执行",
+      "summary_fingerprint": "f98fe8cc9a3f8603dfc73c9065cea9a6425f278fd68f4701a7677d9b0581bfe7"
     },
     "uphiago/recon-skills::redteam/hunt-dispatch": {
-      "fingerprint": "37b5c3450a4217ce07b458be38bd8b93756d0e303b0854ec42e4363f8fe0f65a"
+      "fingerprint": "fb3fa8fedec6c4e354b50a0c8c6ecbcc5213bf90000d1a62aaff377a3eb8526f",
+      "details_fingerprint": "b0abc96082e1c58419b281b05b2b41863aaf2403829196d707d7d3fbcbfc65a3",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-dom": {
-      "fingerprint": "758f3b995b26c24600ffb7200a2717cddfd609fe376cfe8bb06c73d3cb74ee3e"
+      "fingerprint": "e6ce54ae002b00a8796f01f720bfb6e88931b77d92cba4ed230fe2f33f9996df",
+      "details_fingerprint": "3f54e508440bdf56707c0072d73e1b78090c7f7831309db916449f73e2dad1ca",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "title_zh": "HUNT-DOM 客户端 DOM 漏洞检测",
+      "summary_zh": "检测 DOM Clobbering、PostMessage 和 Service Worker 漏洞，适合 Web 应用安全测试",
+      "summary_fingerprint": "c5b080c212497d31c61bbeaf138b43745bae88bf9fd37da61cb9c8de3d9d7f99"
     },
     "uphiago/recon-skills::redteam/hunt-file-upload": {
-      "fingerprint": "888a4d734f7c0404b7b5680b2cf1741eaef0f68e059178b0c90d6218cf7eb7b2"
+      "fingerprint": "f3fa78cbb0dcab111e8978d7ea8fd329f4a9780560b357555f91eb08b8a43fa0",
+      "details_fingerprint": "97fc4b4f9ec10f913392a0da3519c66d00cfb983a222bc3d6fa487505a37a57d",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-firebase": {
-      "fingerprint": "83f20af58a8aa82f66dc52b2ec1ea72429d33e09fdd51a29bca91ad8fac50f60"
+      "fingerprint": "f589f4c8e1ad2e1b3876f3103d61dc9c05a772456dac6e0dd319a23704c590d6",
+      "details_fingerprint": "bc367501cc113beabaed4028d4d6cbb108f50998d5751d03511b05f31101b28e",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-frameworks": {
-      "fingerprint": "1fc1128bc2322875b661e04a37c71f7368d602e6e75ed776abb80e292fda49f1"
+      "fingerprint": "95d06b338faace9c330338d1eca5d9d1f280789b187398ea78333e05d4db4cc4",
+      "details_fingerprint": "ba9845c2c13b6df59010682de068e98898246498b5b1cc9cdc1eb38d79475abd",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-graphql": {
-      "fingerprint": "27f6a6f0cd953c9328a775bb7ad1ab3b1a9661fa407f3bb49eec00e5bce4a869"
+      "fingerprint": "45338c4fc056f6d93f8959fc8523a1c9134037233f7fcf0428d1f2d4bf284edd",
+      "details_fingerprint": "bc3f9e42c3dbd8f1483d82f01e4172bdb4dc607cbfb9e6fe4a97295e02b8a731",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-grpc": {
-      "fingerprint": "73cfae8118ebc755b66523c1629f974e09f61b2f2ed193ff251a8496e43b26cc"
+      "fingerprint": "c72a6099df57777ef02a32660bb3a17f9486e6af8126591b4e284b13d66265c6",
+      "details_fingerprint": "7c151339e2175cd1de88dd3b20f4788ef52f6a9307f449dea5c24243a7184f56",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-host-header": {
-      "fingerprint": "eb2d2a761bc3f227b55336b41f6a9239453e69d950f96d0233e9536b8e78e8e4"
+      "fingerprint": "ed2e4866fad7e7b8f431599f4c90815168a25c24a3ac731c40160e2bbfe30627",
+      "details_fingerprint": "9f9425641302fd1454fb0e30579b6e89b3a9ecbbc7e8937e5a9043e4009285d0",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-http-smuggling": {
-      "fingerprint": "3fd552a25a703df47f7f1617c88c796720a732d8c73fdbee4115ee88c2ee8adb"
+      "fingerprint": "a19e21ee4cd4144e96b44d5d621d14267c2424a532277494918125efda50f2ff",
+      "details_fingerprint": "a3cec877afa01a46f35ad6d6bdbbe294c7f306d7fb039aea5122cce60c086585",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-idor": {
-      "fingerprint": "388479e8eed7cfb6c4df6658caad8ebcd8a8b9666b65c3e6548093a77770d21f"
+      "fingerprint": "ae2c448bfa4033238877e98f8918ad7139a1c59584e534a1d24e1523758c6f88",
+      "details_fingerprint": "b9c983b1b450105c38faff0fd93c84fb387370135b0a4dfe6ffc66fd767b4794",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-information-disclosure": {
-      "fingerprint": "4be9cc39186674201896ac81de192449301fb0061b522c31bc2fee2456be97d6"
+      "fingerprint": "93a89d3e52f8e854811d476a4f7fd2a1cc968eb9f930f5f2c51fe25c06e4f39d",
+      "details_fingerprint": "7bae6f3137c552c77d0d425bba2a2532a0c67c4cbb306b65689f5ed5797a3829",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-k8s": {
-      "fingerprint": "77bb5dad41452f2b752f7f8d2b60c602a87cce5f70da38dc411cce98b0cf7047"
+      "fingerprint": "778d25cf4caaef4ffb2e0c250a69d21d7e381ea646fc623eb3d97fceac0025b5",
+      "details_fingerprint": "1d2735a5a99c1ab88ad9c354211826933aeac35473666ac1ddb0a0eedcabf315",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-ldap": {
-      "fingerprint": "b395cc836621a2cce68afaaa618e86bb62f1aaaef892b9eeebf27a6281746f8e"
+      "fingerprint": "18cabd3901dac73a7bedc568995195f22fbbcc7ac93b9ddec0dd7261f0da13b0",
+      "details_fingerprint": "4dc1ca9722ce34baa637a8d3a75ef8811723f3b2894e183130e22d810e21b2fd",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-lfi": {
-      "fingerprint": "bfc36b3417e92774db9b48292465794604ca9c807d56285cc0056d227e68c0c2"
+      "fingerprint": "c891c5b64856f24d78d467915c231a4c2dcf32e7c8a96cc6300ff7722f450245",
+      "details_fingerprint": "eee98972ae923df62a67a873a3b23d3fdbfe1f66c9e68af1f49f4d1559dc0c71",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-llm-ai": {
-      "fingerprint": "439a73c972d87e0b49e0d62a524ac31776f05280d7633a68e267f1fd28d2f7cb"
+      "fingerprint": "40dcdf22a0389e680a75bcc61f1b76482129b752ce6396a442b44bde0130d55b",
+      "details_fingerprint": "ea05e9e19158f1dfb64343e97513e98ca477db34f50b5a85ba5abad5b2e7e9a5",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-mass-assignment": {
-      "fingerprint": "680f0ff48f73d74bf3f64ecca9fbbc1d2bcc61c73e6bf5658dfab058e26be55e"
+      "fingerprint": "1fe5998b3869d3be6d824cd6dd57dd56e3a4e24c8d28d3da78b42402fb2099d5",
+      "details_fingerprint": "844629507b8560a4100562f0938e05e6094f29c7f4f444c090cce0ef27bd75f5",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-mcp-security": {
-      "fingerprint": "4c7520e9bc1af877d916ddfa0e4bbddee08e1a6a6dfc9bab6259b34cc9d77809"
+      "fingerprint": "483693808ad9e4d412b78ff35815ea5e4eefaace827cbeb7b6206b5d05a611b7",
+      "details_fingerprint": "3cd1b50d509c8411f5a72565848c700432ac7ba7cd91d5dfdcd09f65068f530e",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-metrics-exposure": {
-      "fingerprint": "62455c7ac749183874e75e1184792e000718b02bfa758d24b65622e98d5093a9"
+      "fingerprint": "f2ba69bd87365442136bbf3df1999d95e0272febbc0afceb7cd2b151dd83c81f",
+      "details_fingerprint": "7c539f4fd6f12974d74bb74bd19956c4928908e0f97c6adcec34d4821b38e4bf",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-mfa-bypass": {
-      "fingerprint": "85947a1bb198eb16fc8d10ef6b89e868f844c3fe4eea15fceaa89810a0b8a8e7"
+      "fingerprint": "b9f573023ee7d09ba1167c7a1c768f68c2b410a004437bb549f97c13b27b0315",
+      "details_fingerprint": "4412ce9b0b9eac7a8dfb251faa8bc73f1d64fa0d15e57acaf4033b34b9e79784",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-misc": {
-      "fingerprint": "ef74980f4a955b74099a0db76742d3a8adf5f34ef9c69e3493c90f488acbad66"
+      "fingerprint": "7685b81206625874c9362379450875855075c87887499480965d5298f0022bd2",
+      "details_fingerprint": "0a968c57d86a00993244ad78588df7f1365eb66134de457936263dcf9a9ce77b",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-nestjs": {
-      "fingerprint": "03653275878fbfe5804a6a46c7cf2c267cc6551f3e71053b2e87d57b98f1899c"
+      "fingerprint": "5e22886fc60e187532788631086d07d72d1c1d1935d06de433e9e0b3aed67b4f",
+      "details_fingerprint": "f077b4fb6dcc92e7fcd3cd2fed3c3ec79b67bb0c19177ffc03fe1871cc57965d",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-nextjs": {
-      "fingerprint": "0f9fa0fa39639d71b33a83052a4395cd7069273ba3e5abe8580e2bca0bc81d42"
+      "fingerprint": "be24f973794003a4eed4d608937397655955d44b621b49954d32d33c1f917179",
+      "details_fingerprint": "a103850ac9fc8213b7e165b8aa1b09a4978c0f6abd5f0ab5e3de76d4574003a8",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-nosqli": {
-      "fingerprint": "e1c86cc4ede893efc0306bd9dbf532cb798ec02ab1fae71694db1f3da6b17ce6"
+      "fingerprint": "0360626811beb6ae0a4932d0e66c875511f1ee6926c8661e7256265d4fd18d57",
+      "details_fingerprint": "5ff86e8846353079594b322d326cc4dbf533993d0d0afe5308d3029238ea8fe3",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-ntlm-info": {
-      "fingerprint": "88bc226f6c4bc35aa0a7d0f0c7e427a13abf61cb92141180a943a21b4453e467"
+      "fingerprint": "5144b0005107514e3b1c2a905420a75f53dfc08ac88b7ba09c9b47f488937a27",
+      "details_fingerprint": "111d2eb2e17b4dce3a20f0ee2ff7ead1314119bbf71b56a7b52eae8e5f7b286a",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-oauth": {
-      "fingerprint": "faaac28a85638516c43e36a56ad8444bd9dcafadb138c25f2d1b77ffb3b263c3"
+      "fingerprint": "392da96738c974962cbd0a2734ee561ffa353a601b350691c7a7d2cffd766c0c",
+      "details_fingerprint": "aed0d126f1ab840f88b4b2241cae962d00204788a760bfa02271faad33fc9792",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-open-redirect": {
-      "fingerprint": "d628ff975b0728f32fd186c8840f545b01abd8406e2e906a0e79dfd7315a7f57"
+      "fingerprint": "1ea637ecb6ce3f740c822e7fa31a54ff661511bfc5907231e139f1a693335fed",
+      "details_fingerprint": "1aa59aef86ce9f1afe00ca1fa1ab4cfb8dd657637d265874bfd4c7d01caf14f6",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-prototype-pollution": {
-      "fingerprint": "1dc3de1c0d08d317e070756a63f2b4eabd71f589d5fd69e9db516217405f7bb3"
+      "fingerprint": "2895391ff2b5e05f4945a23ad6527334134d15dfdaed3e1bf90acb7191b91382",
+      "details_fingerprint": "5199bb1c19ebe1c0c47ca9ee9c8d01f708d4534be6c1f6207debf474145acbcc",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-race-condition": {
-      "fingerprint": "2534057d7c873d0c86e62cfe3668e71490b72dfc81126a5304cca8d29ddaa364"
+      "fingerprint": "22117060dd40b3397bb974d3b4d535f2e96999ca05094d7ff7598521eaa21487",
+      "details_fingerprint": "84ff362af5996d5571283fa7b76771eca31cd55b671d322425ad2370d17440f4",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-rce": {
-      "fingerprint": "63bc2b7f042cef4b52c4150ede417d2b0db4876ae4f6f2894e9e41a7624dc83e"
+      "fingerprint": "784a1cad7e9e47b9db868e25cdff7ba4df750410cd85357d75fc087182d380a0",
+      "details_fingerprint": "5854e447dfb417af6e02d01ccdac02f885814db6f117a5f9772ac73ceee03c01",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-saml": {
-      "fingerprint": "9b4295b11f41b88a577d6bb285e97fb15e7533072bb7c82d89c7ca7ae49d39f4"
+      "fingerprint": "2f06099e57e4f25a1f1dcc8e7590ed386b39cab2577f64e9b01254fb6484a6cc",
+      "details_fingerprint": "4d4663cda0f7f1aadcf32a609c59da6572cf783f2a82491fe91dde9067ef8e6d",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-schema-enumeration": {
-      "fingerprint": "7ea1c96a0d313933b6591c24644be2e35922e25ea636343a97b3b605ceda87df"
+      "fingerprint": "8f8f11036c9c299b90907a60c2e3e036b3542deb510c68fee71014a24dc5e2b1",
+      "details_fingerprint": "7e310e9d169e4bf3baf6d80b254d65185f9500656777c5b68b1e8b9d8e6064a4",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-session": {
-      "fingerprint": "9fc1bab46e450e8903d34df3661834679fd08926c4338603cd8585a60a85491e"
+      "fingerprint": "48b3179c007e6c238e1d916ab8f62eecf7554191e7e1cebea59e7226053b2f3f",
+      "details_fingerprint": "ca17562fc77ed0a0f18f0d9959f768cf07e11442e5199b81176d8651a9d1aac1",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-sharepoint": {
-      "fingerprint": "a419ae41368b8253c00e07b5b9f131802c86ecfbe9d871686f35618cab6593de"
+      "fingerprint": "609ac2bf00bae8aeaaa220e0dea4927c669d133d1e7a58cfd0eaa3c60f4a7f53",
+      "details_fingerprint": "477baaaf46dc3d7810c832283245474dc6639d045a30a9d28a16b59d85842512",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-source-leak": {
-      "fingerprint": "7e95b348fe0e9bb81671a299996f68d3cbf6eef1547c3862bf61d9dda58c200e"
+      "fingerprint": "10725423cec83596bbbdcb61f81310a6c322a2c5f0f74669a1998ccc88924d41",
+      "details_fingerprint": "9d3480d142448f4be116bef2662d12cd663498a31beb1fd339e311f6c9fbb1d1",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-springboot": {
-      "fingerprint": "fc2eaba29895375b6d2f0576dbf3fdfbdbae676d87631a1617d85cee5bf48557"
+      "fingerprint": "fe1181a3ba91471316078653c9480d63fcd66c28187062f7ad921e7441d567bb",
+      "details_fingerprint": "fcfc47646e46e1d350587aff465986dad133439a71e3e7ac29efd3156564b897",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-sqli": {
-      "fingerprint": "909a30b92d2379ae0a83a2f232cfa4d634277f8528fdf6e5c24e769a6a8f99c5"
+      "fingerprint": "232cfe773cbde438d8799aef591ab55dd30054177d8cc754af9c67275ae69712",
+      "details_fingerprint": "335d418a7a132802660df8539fecc6933692fb7042658580cc9a598660f8f8ef",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-ssrf": {
-      "fingerprint": "617b771d18b299073430db5a793fe6f20d379b520ca5ca10f1c72e298a3ed864"
+      "fingerprint": "9003f29e8d64860eb6e43c61ec28e5c404e72dd2ebbf967f5bedb8d00ef2bf91",
+      "details_fingerprint": "6b9a27e76130dc4c7fd0f319dcf5f5c555e11449438d3dd0b4f2ecd1969fca78",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-ssti": {
-      "fingerprint": "ca5500a9b44f536bfadbf48a34b8bf57ae8771689a8f9af0355c00df37013858"
+      "fingerprint": "4e760bbb0ef9a156f26388326d6b428e99a71876dc212b937a2d420ecf1f54f9",
+      "details_fingerprint": "d9a531c1960f3b5993a457cffaa637314bb556bde1a1b9e5a954d49abb8a2bdc",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-subdomain": {
-      "fingerprint": "f93b3fb5def72aecfd764851e651033cdebdc9aebf01a08929464e1ce0b19676"
+      "fingerprint": "6595a59ef8d8d9af22423bf69add14f85c3fe065e92f6c1d9d6399d90d889a3e",
+      "details_fingerprint": "e4e4e46069fb979e2654dd5dced820ac34632142b036d0ac47918493dd202591",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-supabase": {
-      "fingerprint": "009df824deaaefea614333f9d22893b344d71ccdaeef49cb77b8ab2a2932daaf"
+      "fingerprint": "68c2a586900b6906a3b4aab200ec973285e08127ac90e894e182c9fcb188128c",
+      "details_fingerprint": "91b17072ae40f968a0011761768ec846775188ddf1c3887f94c7275dc5e4387a",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-tls-network": {
-      "fingerprint": "0d2d37e285986ffc67e878701a6aa7ca545cbff2e76e21f2853b64c24fc37071"
+      "fingerprint": "117e8890b491b5267534bbedff99343cd3078eef418164fb3247b5cd5e4279c1",
+      "details_fingerprint": "12f02fda517d0a894547e4b1a02b7cb7fd6bcc5c4344c6be791ac87b4e147fe2",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-websocket": {
-      "fingerprint": "f83045d835e6ef47112673614124000224f77eb8d8c95ca5175e7c4c0a52ca09"
+      "fingerprint": "e2cc9d5711966e77c9b0d29cd978d34326b1a83b44426e8a5862e87c7a696333",
+      "details_fingerprint": "29bc7afb1e92d31cda0a38d31db1bed60b5bd3bfa6300501e7f6bfb0218257e1",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-wordpress": {
-      "fingerprint": "7df5e35ebf274c546c0e4db23e872415f42de5a8750b0dddfc8c8699605d9325"
+      "fingerprint": "d4ce46709efb7ef3b068a1065b5befc7f57c5e83130054f8b14601677fc4fa61",
+      "details_fingerprint": "2cb866a76e1a54a73eb33d722dbfb7722bf8a69d6101cecd183869bd81eea098",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-write-gap": {
-      "fingerprint": "e4427f02cf8cc58122f36a170446d86a27efd8d9d26c5695874044dfe608d71c"
+      "fingerprint": "a727bac4a7e32bb0d9e1571c1fe3f66c4df5e38ad40ea1bfd466bf78eb022209",
+      "details_fingerprint": "1519031cfe4f1d0ab7dbcb292d2faa05f163f9555346686be0bba3302317b9c7",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-xss": {
-      "fingerprint": "057e2758f5b8af35d8c48176b898edeb1a58b3567d94fd355516017c552926c5"
+      "fingerprint": "b10d0e470f922258e26d407e9133f27c9e00eae9ef856d2700ce9d3630ed6426",
+      "details_fingerprint": "c52084d00df4549ab917c64797a8cdb406e9f3c7800be48d4fa140b62c39ad8f",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/hunt-xxe": {
-      "fingerprint": "85ae344daf2aaf05d7f575750b510a563b83aeb9775633b6c9c49172a9a9e6f2"
+      "fingerprint": "91e47ff538d4cbb554f57693a1d51176a413abf60966c229e93bc796c8289c91",
+      "details_fingerprint": "ad03abc0b6c71da3fb32c913b1e06e0602275b84c868d770e9a4c0c88b2607fd",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/llm-prompt-injection": {
-      "fingerprint": "7a2ff3c872addc70b29716e2a6251306a79773d086995913ed0381c3ed4a7c59"
+      "fingerprint": "1fbfb520cbde7c1795249f304419fcc39d884bb26e755c700c53c4482ea6802b",
+      "details_fingerprint": "4b72c9f9b08a5148b216569fc86030a10bfeae16d20b9fa79dc38ae6cf2cf098",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/m365-entra-attack": {
-      "fingerprint": "f486fcac365760cb966dc29e6b8a49fd6d2bcce3db7fd71bc2ce2d56af3e30dc"
+      "fingerprint": "c89fed9eea70a394238fec6001ffd6bee36eb18c8ff57a8bdfc238ce1d3a935a",
+      "details_fingerprint": "567eb0ec7d7f18f3e9cbe34c3b101de246b9c6f3e02cb2fb0f43f48296b8119c",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/meme-coin-audit": {
-      "fingerprint": "8fceae48a858aeee3fec6aa089572a5b56bde2455e2a6dcd9e04367f79af4704"
+      "fingerprint": "6319d7fcf29cf147ac83750d0e722a152cb3a7b90317a1cdc804219de88113d8",
+      "details_fingerprint": "eda399ba80bb7e215b7aa584690403064b4d42de3575dd5c5680870bb66099f8",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/mid-engagement-ir-detection": {
-      "fingerprint": "bce825b21422de3442696b150741ac50a8ad12a0837ed20f298a6e5281b7ab5f"
+      "fingerprint": "4888546f05c9ca21e60fa600678bfc5fbaea5364ba9a23b38d3ccd6eff3b162a",
+      "details_fingerprint": "77001bf65bfa71085d0fac97dfded0b873c9a8089f4e759a70a7259b601e489e",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/offensive-osint": {
-      "fingerprint": "54d30f7ca95591946cd6f3d938130d8a37b145c9d5c13b88e81787b20a3b2e78"
+      "fingerprint": "72479328a47fc9f7595a847c0e9ab06738da00a7e4d74927818f9b164ea5e858",
+      "details_fingerprint": "1d6b2118f5b8a4314a6b1ef6d872a2463f1c170255930f4659bb157d660885de",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/okta-attack": {
-      "fingerprint": "6e6ec3d1d27d4c8f5fd9768a362448c382ee7162641f0b9fe3e555c6e6ee38bb"
+      "fingerprint": "ca5b1f3b3e32a040ec6cda4d8a6e6ef54b0d4023f74f6e11d43adc8345b697ae",
+      "details_fingerprint": "e33c149932ec37d42a426e321a9e0593e0faaf09ab55f6a4e414fd359964e3b7",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/ops-proxyns": {
-      "fingerprint": "564048c22d4bdd0261844ab492e8a75b9beee0b3a1f53a28934f724213cfcae1"
+      "fingerprint": "76ab4defe9012f8bd08217a79072c12d31cfd87ccd6af0d05dec0a0e0aee18c0",
+      "details_fingerprint": "2b346597a2633e05be41aa9915a8ab234a1313df2ecd48ead051b47114fa2907",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/osint-methodology": {
-      "fingerprint": "f2d7d02898f1e41a7abea4be9c910fec4c87fcae628dacd08f134d2838e60255"
+      "fingerprint": "97087e073ed492eea2751bec806a4a4b22cd2658008140ef2f8a881436ecf42d",
+      "details_fingerprint": "8024422301f2240ee25c6ecaac5beff0b84be55465023f60e4e6ec325c19c427",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/password-spray-methodology": {
-      "fingerprint": "224e4e3e982407afec1c504d196dd41fe7e794d5f1492ae2bcf82fd193f590f1"
+      "fingerprint": "0394e3cf4773ebd6b2bbc9c2f52ba1a57d1870a2a65b79e67edd51a65c9b5c16",
+      "details_fingerprint": "09114ad84ecff4ec09fc6728e0d7affdc2e9f334157011f957f527b3d031e2ee",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/recon-sector-expansion": {
-      "fingerprint": "f736542cf8286b2ec4cda18a3d177a3b18c47caca47fc6882abe901990f94e83"
+      "fingerprint": "adcebe8bf4f7fb1c621d7e154d70b562490156d9b4786888594a976844a68c6e",
+      "details_fingerprint": "57e8f7a69797e56ef161eeebd06b4a24946e5300fad1b1135cf2d8f4020b39ab",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/recon-sector": {
-      "fingerprint": "e31a7e452fe22f8cc5dfd6dbccf556d3383f4506c4d440d19cb1eba01954de87"
+      "fingerprint": "3342260476570263bfaa830d8d66a7ac6a661d51821afc6866476dcef888e9fd",
+      "details_fingerprint": "8da63cb930619154df27eb574e97ca6e9ccf4502612625ec3744d3fee4935b19",
+      "details_zh_chunks": [
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/redteam-mindset": {
-      "fingerprint": "0124051753bf552e4dc8e9547987ccea6ae5c0c7b94758a4db48794e98f7c84e"
+      "fingerprint": "6b7d8bdbdaa7e90402481f1b96f75b95ac388c94a093a83e25e08010bbb137d7",
+      "details_fingerprint": "977d755a9d4d3a43f307fb452d1c9643aa3600e0aad3d3b145234e57d23b7585",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/redteam-report-template": {
-      "fingerprint": "4ecf14121df8c97e2035c738a17950c8462afaa2600820eca63df2788a0f0f4c"
+      "fingerprint": "1cac6411740bd5bc00fc23d102e1052d9fa10a4841055207bf352ebe5cca538a",
+      "details_fingerprint": "d2518c507ca6263507f8cfd2cd263a8729b1b81e59a19d8d4c1eb8e2832bd60a",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/report-writing": {
-      "fingerprint": "d3bcd60e9a6ef1b2e348931ac8c6eac251f079990ac524e0aa101b9eeed6e046"
+      "fingerprint": "fa47750faec3cf1c42991367efce512da3ccf6a70ba30182b76a1939f8c166d7",
+      "details_fingerprint": "85522ac83d251d1781c8d57a3292e7bae1b9cfcd2422311e281eecb8add2e849",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/security-arsenal": {
-      "fingerprint": "8ced47ab2a764726c229775f4c6d96d1dd9d09c09c4bb06987e3302c87cc146e"
+      "fingerprint": "3700d703225377774314e75cbe0b98c1000b49660fac4b0b287d50790b91237e",
+      "details_fingerprint": "500a14578930481489a2a4913ae0a2ce44cddb6c2780573353a1f5081264fda2",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/supply-chain-attack-recon": {
-      "fingerprint": "6bc7f3c6a5446e1e4453ec44677fbb0a8dffbafb4e009f46d1fe7ba6d25edc51"
+      "fingerprint": "cefedf0b28fb011c47d128222d4419af169a51a04c46b86474006691b1974c7c",
+      "details_fingerprint": "a2d16ecc0589f3b5353277be2bfcba1b08ab8c348f967be682ecbd747c23b6d2",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/triage-validation": {
-      "fingerprint": "dce2abd6328c40e362ad33ae49d651017b57ef160c8e40518083cefd18a3d147"
+      "fingerprint": "ee67b96bd440e8d5b502cf762549d4bcd4d9cb853e1336d004ca1f9f7cb40cde",
+      "details_fingerprint": "9195a8cdcb253d4826d729190a170bd81c96e9736a49a5a04f6f8b0626026df6",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/vmware-vcenter-attack": {
-      "fingerprint": "9548972d6ed53bf303b1dcf29587c00517895d4b538c2d48b5dd30b26b8e6deb"
+      "fingerprint": "e0a9f8f50975b7c3ce1e9d18dc7d2254904e9ce79fd9173b29f94f762c9edef6",
+      "details_fingerprint": "c587c5460e5e3f48511f3567e4d8b9709cfa6225429b5dbc9922cd789908c714",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/web2-recon": {
-      "fingerprint": "cbdae512b49e37d4c8e472bdaebece123f665bcd6a2278141024775c0ed8efbe"
+      "fingerprint": "5b1638735d692030eb2afc04d205220f52e95ef819c96672676c32140ae18e23",
+      "details_fingerprint": "d51ee9a173ce1315532f0c8bd8a8807d141124d5213f8748687efe673b8dce3f",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/web3-audit": {
-      "fingerprint": "8e63fe46693589ccc4c475271950b493db526bc943d931385dd84e610dbda0ae"
+      "fingerprint": "38340c25575d1888c0f25bed8156c55fed691dc23d6681631cc002376a2f2efe",
+      "details_fingerprint": "f664d7d146dc1e0df1285d97dc0ee835e56210a29b02da882f662707474cb60d",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/wordpress-cors-xmlrpc-rce-chain": {
-      "fingerprint": "56f2506af3a0ffd2633a19932cedf14d4083f493fe6276a17ef2207bf0514414"
+      "fingerprint": "06a4dbba867ab82edd79cc0df0bb4014285381e8c2a14652267db9d71ea3edf7",
+      "details_fingerprint": "bcdcf4169f4a707bb07b7f18dae3594d35a70288e3514bf49cf51835140e300e",
+      "details_zh_chunks": [
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/wp-plugin-cve-hunt": {
-      "fingerprint": "c87487e5f85db1416bf3f94a1fa8ef05d2efad55037c906d56ca171f22fe7403"
+      "fingerprint": "a97f3f549368e8789893e3d852093721893832eddb8fafae26905afdd1ca1470",
+      "details_fingerprint": "544bb0a6f8e06d72811b486dd5e8f29ecada3d5cdb56aa4465d262144c8fbb6b",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "uphiago/recon-skills::redteam/wstg-web-pentest": {
-      "fingerprint": "120bd55b93bf1ae5f2efe81aaada72029b0cdcfc6814ce0ba2e1c222d9e843d4"
+      "fingerprint": "09704416791f4235e6df814c3485747323b16f52ca5ec7878145ce2e115f7833",
+      "details_fingerprint": "63740e0022d5dbfd114e710e6f29a40e253b956be57fedfc69402ff114007924",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
     },
     "dietrichgebert/ponytail::skills/ponytail": {
       "fingerprint": "b06e694ee7bba6c21fcc51288b23f153a6fb5a11346a57cc41b7d4e6cf97ff68",
@@ -2119,7 +3565,7 @@
     },
     "kajisho5/ffmpeg-skill::skills/ffmpeg-skill": {
       "fingerprint": "6f5676ac1f6661cdc48b10459c059612788b2a75d9d0dc28826347f209165b4f",
-      "details_fingerprint": "bbf2dc8f92164920e479601aa8a7222123a7d86f07a31e9f8ba8ea6e13a02fdf",
+      "details_fingerprint": "ffed9dea33c10b7b9266be4ebe6274dae142c99d9dc7b6e709c7e248268ba318",
       "details_zh_chunks": [
         "",
         "",
