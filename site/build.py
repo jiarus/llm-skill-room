@@ -414,11 +414,11 @@ def use_category(source, skill=None):
     # Match distinct uses from the skill name/path first. Repository descriptions
     # often mention unrelated capabilities (such as security in a coding toolkit).
     identity = " ".join(str(value or "") for value in (
-        source.get("title"), source.get("path"),
+        repo, source.get("title"), source.get("path"),
         (skill or {}).get("title"), (skill or {}).get("name"), (skill or {}).get("path"),
     )).casefold()
     focused = (
-        ("security", ("cyber", "pentest", "penetration", "vulnerability", "bug-bounty", "bug bounty", "threat-hunt", "malware", "red-team", "network-security", "网络安全", "渗透", "漏洞", "攻防", "红队", "安全审计")),
+        ("security", ("cyber", "pentest", "penetration", "vulnerability", "bug-bounty", "bug bounty", "bughunter", "threat-hunt", "malware", "red-team", "redteam", "network-security", "网络安全", "渗透", "漏洞", "攻防", "红队", "安全审计")),
         ("ecommerce", ("ecommerce", "e-commerce", "shopify", "woocommerce", "product-listing", "social-auto-upload", "电商", "小红书", "抖店", "淘宝", "带货", "商品上架", "店铺运营")),
         ("workflow", ("workflow", "workflows", "n8n", "zapier", "make.com", "automation", "automate", "工作流", "自动化流程", "自动化工作")),
     )
@@ -460,10 +460,9 @@ def available_weekly_categories(trending_data, skills):
         matches = by_repo.get(repo, [])
         skill = next((item for item in matches if item.get("path", "") == source.get("path", "")), matches[0] if matches else None)
         present.add(use_category(source, skill))
-    categories = [("all", "总榜")]
-    categories.extend((key, label) for key, label in USE_CATEGORIES if key != "all" and key in present)
-    # Keep newly introduced uses discoverable even before a skill enters this week's ranking.
-    categories.extend((key, label) for key, label in USE_CATEGORIES if key in {"security", "ecommerce", "workflow"} and key not in present)
+    # Keep new uses discoverable before a skill enters this week's ranking.
+    categories = [(key, label) for key, label in USE_CATEGORIES
+                  if key == "all" or key in present or key in {"security", "ecommerce", "workflow"}]
     return categories
 
 
