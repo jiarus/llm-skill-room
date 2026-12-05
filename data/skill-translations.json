@@ -15,11 +15,11 @@
       ]
     },
     "mattpocock/skills::skills/engineering/ask-matt": {
-      "fingerprint": "7641d9e6974757b4a3add4d65617a954aa279a32e413d3867ddf04d3a0be0b8b",
+      "fingerprint": "bc6288610c0b9ef1a11e2c3ffbfe805e27cff06ee0c0ffab24408c6aeb4a5119",
       "title_zh": "Ask Matt技能导航",
       "summary_zh": "帮助用户选择合适的技能或流程",
       "summary_fingerprint": "2c37433567a4a38b5297da70a2c1c01a7e5b0d46069f0a4c52646c76b6e65531",
-      "details_fingerprint": "6926059a3cd7c6bb519fa07b9a8f48320b2db99896de41f1d14297817597bffa",
+      "details_fingerprint": "0e2c968afd436830137460bdd654404b263af4b72e9a72e2eac2a3493dec640a",
       "details_zh_chunks": [
         "",
         "",
@@ -806,8 +806,8 @@
       "summary_fingerprint": "43bc21d4c938079e97a181e668782acbc2959c57512ba9ce553ae5e6ae197ea0"
     },
     "yikart/aitoearn::skills/doubao-skill-aitoearn": {
-      "fingerprint": "ced8214683577dcd3a90434c0a9976d0bc3f628fa2fbb2e9d949d5f36aba1e7b",
-      "details_fingerprint": "4a89176aad96a058b62cf79cf177b0bdcf6eee5025ef0335fffd9c5b9f8716f8",
+      "fingerprint": "4fad37943e3e1122f8ac9c9a2ffeef61916da5b374a7397ced06a0117bdf5ead",
+      "details_fingerprint": "e6522d976284d34ef97ee92e6d0834fa41498f0c55732192fcbb8986da40e7af",
       "details_zh_chunks": [
         "",
         ""
@@ -1169,7 +1169,7 @@
       "summary_zh": "逆向拆解一条视频是怎么做出来的——逐镜头判断实拍 / 影视片段 / AI 生成 / 3D 渲染 / 2D 动画 / 定格动画 / 代码模板渲染 / 录屏截图 / 静态图推拉 / 静帧，以及实拍是否经过 AI 加工（换脸、对口型、风格化），标出后期叠加层（逐句字幕时间轴、花字、标题、贴纸 / GIF / 表情包、画中画）和用户真实素材，拆解人声、背景音乐、音效（卡在哪个画面事件上）与剪辑节奏，并给出可执行的复刻方案（可用 capsule-",
       "summary_fingerprint": "b20eec86d3557d4ad0d0e78acb5730c97bbc5f8bf544efea6371c41f6b79e534",
       "fingerprint": "b0b2f680f2dae50c0f6522d5f2be6f8cba99a5f1bfa0e53538d2637245dd890c",
-      "details_fingerprint": "a523605b1acd98ef65c46f3854b1198d6eae274dea363e2392f1ebb5beaefa7e",
+      "details_fingerprint": "090d93349dc1014edb8247fe720010dd2ea90a8dbbdd819a8212e5d6bb120839",
       "details_zh_chunks": [
         "",
         "",
@@ -2977,7 +2977,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "Spring Boot漏洞扫描工具",
+      "summary_zh": "用于扫描Spring Boot应用的安全漏洞，包括Actuator端点、SpEL注入和Spring4Shell等",
+      "summary_fingerprint": "ee486d0c48799f4e648b723052750cc62ed4e9e3b4f44577d37122d47e01b999"
     },
     "uphiago/recon-skills::redteam/hunt-sqli": {
       "fingerprint": "232cfe773cbde438d8799aef591ab55dd30054177d8cc754af9c67275ae69712",
@@ -2992,7 +2995,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "SQL注入漏洞检测技能",
+      "summary_zh": "用于检测SQL注入漏洞，适合有数据库交互的Web应用",
+      "summary_fingerprint": "493c8da96048dd9533728542d00fbcec37cb05d914b03f0f9105e032107e48cb"
     },
     "uphiago/recon-skills::redteam/hunt-ssrf": {
       "fingerprint": "9003f29e8d64860eb6e43c61ec28e5c404e72dd2ebbf967f5bedb8d00ef2bf91",
@@ -3009,7 +3015,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "SSRF 漏洞检测技能",
+      "summary_zh": "用于检测服务器端请求伪造（SSRF）漏洞，适合测试云端应用和内部网络",
+      "summary_fingerprint": "b836d8ce2f52895ed0059e31d7aa8d6283b371f44496932515975dd6c41c5548"
     },
     "uphiago/recon-skills::redteam/hunt-ssti": {
       "fingerprint": "4e760bbb0ef9a156f26388326d6b428e99a71876dc212b937a2d420ecf1f54f9",
@@ -3021,7 +3030,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "Jinja2 服务器模板注入检测",
+      "summary_zh": "检测Jinja2、Twig、Freemarker等服务器模板引擎的注入漏洞，支持多种模板引擎",
+      "summary_fingerprint": "7f4ef94987899f7d5a09fd764b4c5618d5acbc578d6c5c5ebe876e0f99fd22b4"
     },
     "uphiago/recon-skills::redteam/hunt-subdomain": {
       "fingerprint": "6595a59ef8d8d9af22423bf69add14f85c3fe065e92f6c1d9d6399d90d889a3e",
@@ -3038,7 +3050,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "子域名接管漏洞检测",
+      "summary_zh": "检测子域名接管漏洞，识别CNAME记录指向未认领的第三方服务",
+      "summary_fingerprint": "98f8fe5689646e89eae15179810bbc345a007caf58be9676e1ae5076d77668d7"
     },
     "uphiago/recon-skills::redteam/hunt-supabase": {
       "fingerprint": "68c2a586900b6906a3b4aab200ec973285e08127ac90e894e182c9fcb188128c",
@@ -3051,7 +3066,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "Supabase 安全漏洞利用工具",
+      "summary_zh": "用于发现和利用 Supabase 安全漏洞，包括匿名密钥发现、表枚举和 RLS 跳过等",
+      "summary_fingerprint": "a644b7c5c72e92008547e8cae136cc6d301fac0d1fe032d5f24109c56926f937"
     },
     "uphiago/recon-skills::redteam/hunt-tls-network": {
       "fingerprint": "117e8890b491b5267534bbedff99343cd3078eef418164fb3247b5cd5e4279c1",
@@ -3066,7 +3084,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "TLS/SSL和DNS安全审计",
+      "summary_zh": "用于发现TLS/SSL和DNS配置错误，例如弱密码套件、过期证书和DNS安全漏洞",
+      "summary_fingerprint": "7ce7af1cd28e9015ef75e31a4cffcb57d5f9a7b3269c727b1458beb9498eb2d5"
     },
     "uphiago/recon-skills::redteam/hunt-websocket": {
       "fingerprint": "e2cc9d5711966e77c9b0d29cd978d34326b1a83b44426e8a5862e87c7a696333",
@@ -3081,7 +3102,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "HUNT-WEBSOCKET 网络安全",
+      "summary_zh": "检测WebSocket漏洞，包括CSWSH、Origin验证和消息篡改等",
+      "summary_fingerprint": "c2fa80391b5858156de31fb1fc20d1e1c05b9876f5321bc62b9be8570e19c8c1"
     },
     "uphiago/recon-skills::redteam/hunt-wordpress": {
       "fingerprint": "d4ce46709efb7ef3b068a1065b5befc7f57c5e83130054f8b14601677fc4fa61",
@@ -3090,7 +3114,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "WordPress 安全评估",
+      "summary_zh": "评估 WordPress 安全，识别漏洞和配置风险",
+      "summary_fingerprint": "c4d676b059dac43b3f7926b383d3a8d079cd46ba595dc1f2f079f47f337b2fe5"
     },
     "uphiago/recon-skills::redteam/hunt-write-gap": {
       "fingerprint": "a727bac4a7e32bb0d9e1571c1fe3f66c4df5e38ad40ea1bfd466bf78eb022209",
@@ -3099,7 +3126,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "测试API写入权限",
+      "summary_zh": "测试API是否允许未经授权的写入操作",
+      "summary_fingerprint": "37d1d0dfe369a8cb558fc153214fe52d0daea8883f0000b1f4009d6b656a1286"
     },
     "uphiago/recon-skills::redteam/hunt-xss": {
       "fingerprint": "b10d0e470f922258e26d407e9133f27c9e00eae9ef856d2700ce9d3630ed6426",
@@ -3118,7 +3148,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "JS包中搜索危险渲染模式",
+      "summary_zh": "用于检测XSS漏洞，通过搜索JS包中的危险渲染模式，适合寻找XSS漏洞的用户",
+      "summary_fingerprint": "56b5736c82cf700a17747f951aa39a3a3a12f95ad29081e4f16603658ffa6ca9"
     },
     "uphiago/recon-skills::redteam/hunt-xxe": {
       "fingerprint": "91e47ff538d4cbb554f57693a1d51176a413abf60966c229e93bc796c8289c91",
@@ -3134,7 +3167,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "XXE漏洞检测技能",
+      "summary_zh": "用于检测XXE漏洞的技能，适合安全测试和漏洞挖掘",
+      "summary_fingerprint": "da6964e6e26b535f04e46e0814f5816b5bea1b82376bf1008f09d47618ee313a"
     },
     "uphiago/recon-skills::redteam/llm-prompt-injection": {
       "fingerprint": "1fbfb520cbde7c1795249f304419fcc39d884bb26e755c700c53c4482ea6802b",
@@ -3152,7 +3188,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "LLM 提示注入漏洞检测",
+      "summary_zh": "检测 LLM 应用中的提示注入漏洞，防止数据泄露和身份盗用",
+      "summary_fingerprint": "5cf776d7b9cfee016b61488c054b9c0aab4185d6adb40736a1cc8881701e60e3"
     },
     "uphiago/recon-skills::redteam/m365-entra-attack": {
       "fingerprint": "c89fed9eea70a394238fec6001ffd6bee36eb18c8ff57a8bdfc238ce1d3a935a",
@@ -3167,7 +3206,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "Microsoft 365/Entra ID 攻击链工具",
+      "summary_zh": "用于探测Microsoft 365/Entra ID的租户和联合模式，辅助进行密码喷洒、用户枚举和条件访问绕过等攻击",
+      "summary_fingerprint": "01ad821933be745b152e25deccbfd79457a9bb1c6f2fc360343fa4238fed3905"
     },
     "uphiago/recon-skills::redteam/meme-coin-audit": {
       "fingerprint": "6319d7fcf29cf147ac83750d0e722a152cb3a7b90317a1cdc804219de88113d8",
@@ -3180,7 +3222,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "代币安全审计",
+      "summary_zh": "检测 rug pull 和分析代币安全，适合投资前审计和安全评估",
+      "summary_fingerprint": "639dc353a1ea7f3439cef70c3012e8b09d506f71f52be90d5b03f40d1f7f19e5"
     },
     "uphiago/recon-skills::redteam/mid-engagement-ir-detection": {
       "fingerprint": "4888546f05c9ca21e60fa600678bfc5fbaea5364ba9a23b38d3ccd6eff3b162a",
@@ -3194,7 +3239,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "红队监控工具",
+      "summary_zh": "检测客户SOC补丁、攻击者活动和安全状态变化，生成可交付的发现报告",
+      "summary_fingerprint": "d4830c1a44d3cf38c26fdcfe27bb7bb566502aad9f78ff507e013288ca025915"
     },
     "uphiago/recon-skills::redteam/offensive-osint": {
       "fingerprint": "72479328a47fc9f7595a847c0e9ab06738da00a7e4d74927818f9b164ea5e858",
@@ -3213,7 +3261,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "外部红队情报收集工具",
+      "summary_zh": "用于授权的外部红队和漏洞赏金狩猎的运营武器库",
+      "summary_fingerprint": "5dbc9c03ca0c15e4a537a891763ae64f5d499381b03155ae7b3853c53cc20fe8"
     },
     "uphiago/recon-skills::redteam/okta-attack": {
       "fingerprint": "ca5b1f3b3e32a040ec6cda4d8a6e6ef54b0d4023f74f6e11d43adc8345b697ae",
@@ -3229,7 +3280,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "Okta身份验证系统攻击链",
+      "summary_zh": "用于发现和枚举Okta身份验证系统中的租户和用户",
+      "summary_fingerprint": "1a7d3d5350e99cf7dc716149ae2e5d2e7acf19f8a70ded80d16bb0e48c0b64ef"
     },
     "uphiago/recon-skills::redteam/ops-proxyns": {
       "fingerprint": "76ab4defe9012f8bd08217a79072c12d31cfd87ccd6af0d05dec0a0e0aee18c0",
@@ -3667,8 +3721,9 @@
     },
     "kajisho5/ffmpeg-skill::skills/ffmpeg-skill": {
       "fingerprint": "6f5676ac1f6661cdc48b10459c059612788b2a75d9d0dc28826347f209165b4f",
-      "details_fingerprint": "ffed9dea33c10b7b9266be4ebe6274dae142c99d9dc7b6e709c7e248268ba318",
+      "details_fingerprint": "2f960a227959e0f7496a607cd322f00c5b3aeeeb522bc44b273ef717e4398947",
       "details_zh_chunks": [
+        "",
         "",
         "",
         "",
