@@ -194,11 +194,11 @@
       ]
     },
     "tt-a1i/archify::archify-pr": {
-      "fingerprint": "7ac6418c6013bf5a02fd1c34f55e612240b1b6bdacccb2b950e4ff577bac33ae",
+      "fingerprint": "d0a404baf32884938a482e155e9ccfdfd5288feccfc0af9993923fa1aacd8173",
       "title_zh": "代码变更可视化",
       "summary_zh": "将代码变更转化为图表，显示变更内容和影响范围",
       "summary_fingerprint": "ff0ec2245e6c059ebc4bb3383bfb7bd44e37894458404f9bb94d3f016be8b4b9",
-      "details_fingerprint": "8087dd6f1edaf41b5764a9f8501c21f3ae102b3cdf57ccb5492d5a5283b4862d",
+      "details_fingerprint": "ee37b6cb35614f18508026d08d6df0ef759e77860522dcd091ce05fb5664f8bd",
       "details_zh_chunks": [
         "",
         "",
@@ -842,7 +842,7 @@
     },
     "othmanadi/planning-with-files::skills/planning-with-files": {
       "fingerprint": "c3a8d0220e9dccc10c719be0057eae3e7285f18a9149b2984ca5f4c4511ade62",
-      "details_fingerprint": "bf44da09e29602b0fd9a435b62664aa4125c2a6cc5438ec36574a6e7d0d3f8e7",
+      "details_fingerprint": "236772bb6936505cb4675066715d66beae7f3261063da8284c531505cf600f75",
       "details_zh_chunks": [
         "",
         "",
@@ -1179,8 +1179,8 @@
       ]
     },
     "google-labs-code/stitch-skills::plugins/stitch-build/skills/react-components": {
-      "fingerprint": "47a869b76d789b3262f9c47b1de9402ebf43a505944e002a79e6b8a2b9e87583",
-      "details_fingerprint": "42269090332e0d1f2d5b8b5de10f9513c8b8d3cf8a10b33de660322ca94ae1a6",
+      "fingerprint": "0a00b6b21ef436d9c0535bb6e832b4f815ddc03337802882edaab0603e0fab48",
+      "details_fingerprint": "8f4dec3d4dd9912c024759ed1458cb3b5957464e0236c0761c2f5e88134f3cb3",
       "details_zh_chunks": [
         "",
         "",
@@ -3293,7 +3293,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "内核级代理保护",
+      "summary_zh": "通过Linux网络命名空间强制所有流量通过Tor，防止DNS泄漏，适合需要匿名和安全的网络操作",
+      "summary_fingerprint": "2f3febeee0ee65d876094e027f4d64ba20ba6ba2ea3ab6488a1405adb0d5daf9"
     },
     "uphiago/recon-skills::redteam/osint-methodology": {
       "fingerprint": "97087e073ed492eea2751bec806a4a4b22cd2658008140ef2f8a881436ecf42d",
@@ -3336,7 +3339,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "外部红队OSINT方法",
+      "summary_zh": "用于外部红队操作和授权攻击面评估的综合OSINT方法",
+      "summary_fingerprint": "41e44e318ef60c575c5a6bff446a205a980fcf48e591fe94aca16ffd334d1754"
     },
     "uphiago/recon-skills::redteam/password-spray-methodology": {
       "fingerprint": "0394e3cf4773ebd6b2bbc9c2f52ba1a57d1870a2a65b79e67edd51a65c9b5c16",
@@ -3351,7 +3357,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "密码喷洒方法",
+      "summary_zh": "一种高效的密码攻击方法，尝试少量密码对多个用户，适合初步获取用户列表和密码的场景",
+      "summary_fingerprint": "5271f29e594529835b4c0d56f9d203244ba8acff34c76f3f238284404791ae59"
     },
     "uphiago/recon-skills::redteam/recon-sector-expansion": {
       "fingerprint": "adcebe8bf4f7fb1c621d7e154d70b562490156d9b4786888594a976844a68c6e",
@@ -3364,7 +3373,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "批量发现新行业领域",
+      "summary_zh": "帮助用户批量发现未测试的行业领域和公司域名",
+      "summary_fingerprint": "457620149aec143278abd85a30a2586c83bb87e809571b28efe4257c2bfc6270"
     },
     "uphiago/recon-skills::redteam/recon-sector": {
       "fingerprint": "3342260476570263bfaa830d8d66a7ac6a661d51821afc6866476dcef888e9fd",
@@ -3373,7 +3385,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "领域侦察",
+      "summary_zh": "对特定领域的目标进行统一的侦察，包括WordPress检测、CORS凭证反射等",
+      "summary_fingerprint": "e88b1807a9449661346432e557dd55e5c829f53b68896fc9513b1167d442a0ec"
     },
     "uphiago/recon-skills::redteam/redteam-mindset": {
       "fingerprint": "6b7d8bdbdaa7e90402481f1b96f75b95ac388c94a093a83e25e08010bbb137d7",
@@ -3391,7 +3406,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "红队测试技能",
+      "summary_zh": "用于红队测试，模拟对手攻击，帮助测试人员发现系统漏洞",
+      "summary_fingerprint": "8de4918a7c952718356eba1a7c7329ebe28cdd3210433af7a95121d330afbd92"
     },
     "uphiago/recon-skills::redteam/redteam-report-template": {
       "fingerprint": "1cac6411740bd5bc00fc23d102e1052d9fa10a4841055207bf352ebe5cca538a",
@@ -3404,7 +3422,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "红队报告生成工具",
+      "summary_zh": "用于生成外部红队客户交付报告，支持DOCX/PDF输出",
+      "summary_fingerprint": "6076ebb7ac05bd0206c360f5555917ea943cd8a8e106bafdec719c8dfe9d2520"
     },
     "uphiago/recon-skills::redteam/report-writing": {
       "fingerprint": "fa47750faec3cf1c42991367efce512da3ccf6a70ba30182b76a1939f8c166d7",
@@ -3420,7 +3441,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "漏洞报告撰写",
+      "summary_zh": "帮助撰写高质量的漏洞报告，包括报告模板、写作指南和评分系统",
+      "summary_fingerprint": "0ce0b23ff62f39de43988b670e16fb51a0a870a1698735ac99aa1721ef50d438"
     },
     "uphiago/recon-skills::redteam/security-arsenal": {
       "fingerprint": "3700d703225377774314e75cbe0b98c1000b49660fac4b0b287d50790b91237e",
@@ -3438,7 +3462,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "安全测试工具包",
+      "summary_zh": "提供XSS、SSRF、SQLi等安全测试的payloads和bypass技巧",
+      "summary_fingerprint": "736353c1d2494999eebcf39254c9c418558ebc07a55b2321eee475cc229dda29"
     },
     "uphiago/recon-skills::redteam/supply-chain-attack-recon": {
       "fingerprint": "cefedf0b28fb011c47d128222d4419af169a51a04c46b86474006691b1974c7c",
@@ -3464,7 +3491,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "软件供应链攻击面识别",
+      "summary_zh": "识别目标组织的软件供应链攻击面，包括GitHub组织、内部包名、依赖关系和Docker镜像等",
+      "summary_fingerprint": "95b58442e5f64035a1e158f131e048504748ae6a2f9b05202e80248ac1995863"
     },
     "uphiago/recon-skills::redteam/triage-validation": {
       "fingerprint": "ee67b96bd440e8d5b502cf762549d4bcd4d9cb853e1336d004ca1f9f7cb40cde",
@@ -3479,7 +3509,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "漏洞验证和过滤",
+      "summary_zh": "帮助验证漏洞报告的有效性，通过7个问题来过滤无效的漏洞报告",
+      "summary_fingerprint": "0404b07c3469e3a1aca24f6a886971acf18d34f5c59d86fdf83f803689cb13d3"
     },
     "uphiago/recon-skills::redteam/vmware-vcenter-attack": {
       "fingerprint": "e0a9f8f50975b7c3ce1e9d18dc7d2254904e9ce79fd9173b29f94f762c9edef6",
@@ -3499,7 +3532,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "VMware vSphere 漏洞扫描",
+      "summary_zh": "用于扫描VMware vSphere和vCenter Server的漏洞，包括版本指纹识别和CVE链分析",
+      "summary_fingerprint": "66c72372a3ee1f8ac23fc2c3062afe21f0791df9e48cd9c50434d16aa23d6b74"
     },
     "uphiago/recon-skills::redteam/web2-recon": {
       "fingerprint": "5b1638735d692030eb2afc04d205220f52e95ef819c96672676c32140ae18e23",
@@ -3531,7 +3567,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "智能合约安全审计",
+      "summary_zh": "用于审计智能合约安全，检测10种常见的DeFi漏洞",
+      "summary_fingerprint": "311fb8a11d3f355c91ad9703ed6a3e003749ba7d561db947d5eacb9536c4eede"
     },
     "uphiago/recon-skills::redteam/wordpress-cors-xmlrpc-rce-chain": {
       "fingerprint": "06a4dbba867ab82edd79cc0df0bb4014285381e8c2a14652267db9d71ea3edf7",
@@ -3539,7 +3578,10 @@
       "details_zh_chunks": [
         "",
         ""
-      ]
+      ],
+      "title_zh": "WordPress 安全评估技能",
+      "summary_zh": "评估 WordPress 中 CORS、XML-RPC 和上传行为是否可形成未经授权的文件执行路径",
+      "summary_fingerprint": "536fe0b7f89a27857256a2347ec03e7467dc3f8c655ab1aa9fa238942f9786d0"
     },
     "uphiago/recon-skills::redteam/wp-plugin-cve-hunt": {
       "fingerprint": "a97f3f549368e8789893e3d852093721893832eddb8fafae26905afdd1ca1470",
@@ -3552,7 +3594,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "WordPress 插件漏洞发现",
+      "summary_zh": "系统化地发现和测试WordPress插件的CVE漏洞",
+      "summary_fingerprint": "4e2db57e74abed002925fac93dddf87b9d46180362f2cca4e931e77f6488991f"
     },
     "uphiago/recon-skills::redteam/wstg-web-pentest": {
       "fingerprint": "09704416791f4235e6df814c3485747323b16f52ca5ec7878145ce2e115f7833",
@@ -3575,7 +3620,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "Web 应用安全测试",
+      "summary_zh": "按照OWASP WSTG标准进行12阶段的Web应用安全测试",
+      "summary_fingerprint": "c11217f42e45aaacd65abb9072dc52feb458cc605dda79cc2687bcf97563ef69"
     },
     "dietrichgebert/ponytail::skills/ponytail": {
       "fingerprint": "b06e694ee7bba6c21fcc51288b23f153a6fb5a11346a57cc41b7d4e6cf97ff68",
@@ -3904,6 +3952,16 @@
       "details_zh_chunks": [
         ""
       ]
+    },
+    "yusufkaraaslan/skill_seekers::skills/skill-seekers": {
+      "fingerprint": "c433c3c26e808597436b0b16ffe5b0cead041bdde3ae55b90a1d1489681bb1a1",
+      "details_fingerprint": "b85e703957b4b7bbf956ef9d2d9f48411323d7991e46270b6c6e4a29ff2787b3",
+      "details_zh_chunks": [
+        ""
+      ],
+      "title_zh": "技能构建器",
+      "summary_zh": "自动检测源类型，使用Skill Seekers构建AI技能",
+      "summary_fingerprint": "6d9d16ab55d13b349524db22134154aba6303a55edd6fa7cf9f74a1d598937ec"
     }
   }
 }

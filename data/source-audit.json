@@ -102,7 +102,11 @@
     {
       "repo": "yikart/aitoearn",
       "path": "README.md"
+    },
+    {
+      "repo": "yusufkaraaslan/skill_seekers",
+      "path": "README.zh-CN.md"
     }
   ],
-  "full_chinese_readmes": 25
+  "full_chinese_readmes": 26
 }
