@@ -1,11 +1,11 @@
 {
   "sources": {
     "https://github.com/mattpocock/skills/tree/main/skills/engineering/ask-matt": {
-      "commit": "58af1d77d729302e277e034758973e42561a63f8",
+      "commit": "3744ea927a04433bce380acf70dcb4e7aa18c217",
       "ids": [
         "github-ask-matt-a629a3fc82"
       ],
-      "checked": "2026-12-04T02:06Z",
+      "checked": "2026-12-07T09:58Z",
       "pinned": false,
       "automatic": true
     },
@@ -14,16 +14,17 @@
       "ids": [
         "github-brainstorming-d5ce24201c"
       ],
-      "checked": "2026-12-04T02:06Z",
+      "checked": "2026-12-07T09:58Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 334158
     },
     "https://github.com/anthropics/skills/tree/main/skills/frontend-design": {
-      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "ids": [
         "github-frontend-design-96d2e2b9cc"
       ],
-      "checked": "2026-12-04T02:06Z",
+      "checked": "2026-12-07T09:58Z",
       "pinned": false,
       "automatic": true
     },
@@ -32,19 +33,20 @@
       "ids": [
         "github-design-taste-frontend-04703c0e78"
       ],
-      "checked": "2026-12-04T02:06Z",
+      "checked": "2026-12-07T09:58Z",
       "pinned": false,
       "automatic": true,
-      "stars": 125219
+      "stars": 126564
     },
     "https://github.com/addyosmani/agent-skills/tree/main/skills/accessibility-engineering": {
       "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
       "ids": [
         "github-accessibility-engineering-490da3b83f"
       ],
-      "checked": "2026-12-04T02:06Z",
+      "checked": "2026-12-07T09:58Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 123174
     },
     "https://github.com/career-ops-hq/career-ops/tree/main/.agents/skills/career-ops": {
       "commit": "e1054ec5ba6c41ae4930c0ba4e21645bd6e660f4",
@@ -140,11 +142,11 @@
       "automatic": true
     },
     "https://github.com/zhayujie/cowagent/tree/master/skills/image-generation": {
-      "commit": "9259b73dde4494f49e57b80b65d649bf2d8b85e4",
+      "commit": "17f386c208843096cb436602c69d1955eaaaec64",
       "ids": [
         "github-image-generation-67e564caea"
       ],
-      "checked": "2026-12-06T08:59Z",
+      "checked": "2026-12-07T09:58Z",
       "pinned": true,
       "automatic": true
     },
@@ -322,44 +324,45 @@
       "ids": [
         "github-baoyu-article-illustrator-f07e0ddc5d"
       ],
-      "checked": "2026-12-06T08:59Z",
+      "checked": "2026-12-07T09:58Z",
       "pinned": true,
       "automatic": true,
-      "stars": 28244
+      "stars": 28266
     },
     "https://github.com/titanwings/distilly/blob/dot-skill/SKILL.md": {
       "commit": "0afc45c29c360ba7bc8260f1bb0bf34e9155f4fa",
       "ids": [
         "github-distilly-17afd3fa08"
       ],
-      "checked": "2026-12-03T13:16Z",
+      "checked": "2026-12-07T09:58Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 27056
     },
     "https://github.com/citrolabs/ego-lite/tree/main/skills/ego-browser": {
-      "commit": "56589ea8b98fd3b17a5d2316bfd8ff7b803d3293",
+      "commit": "1d6c2e61c99f445f97c5ab1e91b47ee86f207ff9",
       "ids": [
         "github-ego-browser-58c32a4d22"
       ],
-      "checked": "2026-12-03T13:16Z",
+      "checked": "2026-12-07T09:58Z",
       "pinned": false,
       "automatic": true
     },
     "https://github.com/google/skills/tree/main/skills/ads/data-manager-api-audience-ingestion": {
-      "commit": "5f494a5e26916fd3084ff1adff149ad08a3fdad2",
+      "commit": "ba7205d96bfaf198fb34e4887bef783aa0df299f",
       "ids": [
         "github-data-manager-api-audience-ingestion-5171d3fbe7"
       ],
-      "checked": "2026-12-03T13:16Z",
+      "checked": "2026-12-07T09:58Z",
       "pinned": false,
       "automatic": true
     },
     "https://github.com/google/elephant-goldfish-model/tree/main/skills/egm-bootstrap": {
-      "commit": "41e31c5b748f8cfabd3a4c8030c2a5c6b8dbffaf",
+      "commit": "e295575105a0877cf5773d315001192d2993b775",
       "ids": [
         "github-egm-bootstrap-e4aa84c2d6"
       ],
-      "checked": "2026-12-03T13:16Z",
+      "checked": "2026-12-07T09:58Z",
       "pinned": false,
       "automatic": true
     },
@@ -368,27 +371,26 @@
       "ids": [
         "github-aihot-7fc080c9a4"
       ],
-      "checked": "2026-12-03T13:16Z",
+      "checked": "2026-12-07T09:58Z",
       "pinned": false,
       "automatic": true,
-      "stars": 22781
+      "stars": 22840
     },
     "https://github.com/eclipse-theia/theia/tree/master/.agents/skills/update-default-models": {
-      "commit": "cc6b386dc4eeab2348ce11da5b82007460eb5918",
+      "commit": "8a9ee7fc739ad8a7e0d7c02d09ff843e1c87ba0b",
       "ids": [
         "github-update-default-models-6cd960e334"
       ],
-      "checked": "2026-12-04T02:06Z",
+      "checked": "2026-12-07T09:58Z",
       "pinned": false,
-      "automatic": true,
-      "stars": 21803
+      "automatic": true
     },
     "https://github.com/teng-lin/notebooklm-py/blob/main/SKILL.md": {
-      "commit": "9c6e085cb5f2371348f008b7e609ed9fdeb59f2b",
+      "commit": "405ce1af903f43d28f4641bd646907caca0c3237",
       "ids": [
         "github-notebooklm-ac63544574"
       ],
-      "checked": "2026-12-04T02:06Z",
+      "checked": "2026-12-07T09:58Z",
       "pinned": false,
       "automatic": true
     },
@@ -545,7 +547,7 @@
       "ids": [
         "github-odyssey-skill-2193abb110"
       ],
-      "checked": "2026-12-06T08:59Z",
+      "checked": "2026-12-07T09:58Z",
       "pinned": true,
       "automatic": false,
       "stars": 45
@@ -555,30 +557,30 @@
       "ids": [
         "github-humanizer-zh-0869d4eb32"
       ],
-      "checked": "2026-12-06T08:59Z",
+      "checked": "2026-12-07T09:58Z",
       "pinned": true,
       "automatic": false,
-      "stars": 24426
+      "stars": 24507
     },
     "https://github.com/kangarooking/cangjie-skill": {
       "commit": "a28de55ba881b9928956a55048f743f7a9e3b23e",
       "ids": [
         "github-cangjie-skill-ec854c467e"
       ],
-      "checked": "2026-12-06T08:59Z",
+      "checked": "2026-12-07T09:58Z",
       "pinned": true,
       "automatic": false,
-      "stars": 13579
+      "stars": 13607
     },
     "https://github.com/op7418/guizang-ppt-skill": {
       "commit": "93d21bf4a73a851907a6eb00acbf30618236667a",
       "ids": [
         "github-guizang-ppt-skill-b843ea430f"
       ],
-      "checked": "2026-12-06T08:59Z",
+      "checked": "2026-12-07T09:58Z",
       "pinned": true,
       "automatic": false,
-      "stars": 30935
+      "stars": 30991
     },
     "https://github.com/garrytan/gstack/blob/main/SKILL.md": {
       "commit": "322312e5630d20cacd126a6c53b7297b943e08c9",
@@ -757,10 +759,10 @@
         "github-youtube-upload-ac6cd7c368",
         "github-zhihu-upload-0a488ca4e3"
       ],
-      "checked": "2026-12-06T08:59Z",
+      "checked": "2026-12-07T09:58Z",
       "pinned": true,
       "automatic": false,
-      "stars": 17296
+      "stars": 17328
     },
     "https://github.com/dietrichgebert/ponytail/tree/main/skills/ponytail": {
       "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
@@ -818,17 +820,17 @@
       "repo": "mattpocock/skills",
       "path": "skills/engineering/ask-matt",
       "ref": "",
-      "commit": "58af1d77d729302e277e034758973e42561a63f8",
+      "commit": "3744ea927a04433bce380acf70dcb4e7aa18c217",
       "license": "MIT",
-      "url": "https://github.com/mattpocock/skills/tree/58af1d77d729302e277e034758973e42561a63f8/skills/engineering/ask-matt",
+      "url": "https://github.com/mattpocock/skills/tree/3744ea927a04433bce380acf70dcb4e7aa18c217/skills/engineering/ask-matt",
       "default_branch": "main",
-      "stars": 338640,
-      "repo_updated_at": "2026-12-03T17:58:20Z",
+      "stars": 341602,
+      "repo_updated_at": "2026-12-07T09:13:57Z",
       "repo_description": "Skills for Real Engineers. Straight from my .agents directory.",
       "repo_intro_zh": "",
       "repo_readme_zh": "",
       "repo_readme_local": "",
-      "details": "You don't remember every skill, so ask.\n\nBefore stating what a skill does or recommending a step be skipped, read that skill's SKILL.md: the summaries here are for orientation only.\n\nA **flow** is a path through the skills. Most paths run along one **main flow**, and two **on-ramps** merge onto it. Everything else is standalone, or a vocabulary layer that runs underneath.\n\n## The main flow: idea → ship\n\nThe route most work travels. You have an idea and want it built.\n\n1. **`/grill-with-docs`** sharpens the idea by interview. Start here whenever you are **working in a working directory**: it's stateful, retaining what it learns in `GLOSSARY.md` and ADRs. (No working directory? Use `/grill-me` instead, covered under Standalone. Both run the same `/grilling` primitive; `grill-with-docs` is the one that leaves a paper trail, which makes it the better of the two whenever a repo is there to leave it in.)\n2. **Branch: can you settle every question in conversation?** If a question needs a runnable answer (state, business logic, a UI you have to see), detour through a prototype, bridged by **`/handoff`** in both directions (a prototype lives in its own directory, which is exactly what `/handoff` is for; see Phase boundaries):\n   - **`/handoff`** out, then open a fresh session against that file,\n   - **`/prototype`** to answer the question with throwaway code,\n   - **`/handoff`** back what you learned, and reference it from the original idea thread.\n3. **Branch: is this a multi-session build?**\n   - **Yes** → **`/to-spec`** (turn the thread into a spec), then **`/to-tickets`** to split it into tracer-bullet tickets, each declaring its **blocking edges**. Then work the tickets one of two ways:\n     - **`/implement`** per ticket, **`/clear`ing context between each one**. On a local tracker that's one file per ticket under `.scratch/<feature>/issues/`, worked blockers-first by hand; on a real tracker the edges become native blocking links, so any ticket whose blockers are done can be grabbed. Each ticket is self-contained, so the last one's context is disposable.\n     - **`/implement-spec`** for the whole spec in one run. It reads the tickets as a **task graph**, runs implementer subagents across the ready **frontier** in parallel, and lands everything on one **integration branch**. Reach for it when you'd rather orchestrate the build than drive each ticket yourself.\n   - **No** → **`/implement`** right here, in the same context window.\n\n   Either way, the code gets built by driving **`/tdd`** (one red-green slice at a time) and closes out with **`/code-review`**, a two-axis review (Standards + Spec) of the diff. `/implement` runs both per ticket; `/implement-spec`'s implementers each drive `/tdd`, and it runs one `/code-review` over the integration branch. Reach for **`/tdd`** on its own when you just want to build a concrete behaviour test-first without a full spec, and **`/code-review`** on its own whenever you want to review a branch or PR against a fixed point.\n\n   When the work goes up as a pull request, **`/pr`** shapes the body: the smallest visual that shows the change, before/after evidence that it works, and a one-way or two-way door call. It's model-invoked, so the agent reaches for it whenever it writes a PR.\n\n4. **`/retro`** closes the loop. After a build, and especially one that went sideways, it looks back over the session and suggests changes to the agent's **environment**, not the code: navigation pointers, automated checks, the coding standards `/code-review` enforces, steering files, tooling. Mechanical mistakes become deterministic checks; judgement calls become coding standards. The next build then starts from a better environment.\n\n### Context hygiene\n\nKeep steps 1–3 in **one unbroken context window** (don't compact or clear until after `/to-tickets`) so the grilling, spec, and tickets all build on the same thinking. Each `/implement` then starts fresh, working from the ticket. Run `/retro` in the session it's looking back on, before you clear; after clearing, point it at that session's log instead.\n\nThe limit on this is the **[smart zone](https://www.aihero.dev/ai-coding-dictionary/smart-zone)**: the window (~150k tokens on state-of-the-art models) within which the model still reasons sharply. If a session approaches it before `/to-tickets`, don't push on degraded; `/compact` at the nearest phase boundary and carry on (see Phase boundaries).\n\n## On-ramps\n\nA starting situation that generates work, then merges onto the main flow.\n\n- **Bugs and requests piling up** → **`/triage`**. It moves issues through triage roles and produces agent-ready issues, which **`/implement`** later picks up.\n\n  Triage is only for issues **you didn't create**: bug reports, incoming feature requests, anything that arrives raw. Tickets that `/to-tickets` produced are already agent-ready, so **don't triage them**.\n\n- **Something's broken** → **`/diagnosing-bugs`**. For the hard ones: the bug that resists a first glance, the intermittent flake, the regression that crept in between two known-good states. It refuses to theorise until it has a **tight feedback loop** (one command that already goes red on *this* bug), then fixes with a regression test. Once the fix is in, run **`/retro`** in the same session to ask what would have prevented the bug; where the real finding is that there's no good seam to lock it down, that's a job for **`/improve-codebase-architecture`**.\n\n- **A huge, foggy effort: a greenfield project or a huge feature build, too big for one session** → **`/wayfinder`**, the most cognitively demanding flow here. When the way from here to the destination isn't visible yet, it charts a **shared map** of **decision tickets** on the issue tracker and resolves them one at a time, producing **decisions, not deliverables**, until the fog is pushed back and the way is clear. Where **`/grill-with-docs`** sharpens an idea you can hold in one session, wayfinder is for the idea you can't, and it's slower and denser, so save it for exactly that, never a well-scoped feature.\n\n  When the map clears, **it hands off, it doesn't build**: merge onto the main flow at **`/to-spec`**, which collapses the map's linked decisions into a buildable plan, then `/to-tickets` and `/implement` as usual. Looping the map straight into `/implement` skips that collapse and throws the linked detail away, so go straight to `/implement` only when the effort turned out genuinely small.\n\n## Codebase health\n\nNot feature work, just upkeep.\n\n- **`/improve-codebase-architecture`** runs whenever you have a spare moment to keep the codebase good for agents to operate in. It surfaces **deepening opportunities**; picking one _generates an idea_ you can take into the main flow at `/grill-with-docs`. It's the survey that finds the candidates; **`/codebase-design`** (below) is the bench you design the chosen one on.\n\n## Vocabulary underneath\n\nTwo model-invoked references that run *beneath* the other skills, each the single source of truth for its vocabulary. Reach for them directly when the **words**, not the process, are the problem; or let the skills above pull them in.\n\n- **`/domain-modeling`**: sharpen the project's *domain* language: challenge a fuzzy term, resolve an overloaded word (\"account\" doing three jobs), record a hard-to-reverse decision as an ADR. It's the active discipline `/grill-with-docs` drives to keep `GLOSSARY.md` a clean glossary.\n- **`/codebase-design`** is the deep-module vocabulary (module, interface, depth, seam, adapter, leverage, locality) for designing a module's *shape*: a lot of behaviour behind a small interface at a clean seam. `/tdd` and `/improve-codebase-architecture` both speak it.\n\n## Phase boundaries\n\nA **phase** is a chunk of work inside a session: the grilling, the implementation, the QA. At the **boundary** between two of them you have five options, and picking between them is the fuzziest decision in this whole map:\n\n- **Continue**: stay put. Costs nothing, loses nothing.\n- **`/clear`**: empty the window, when nothing here matters to what's next.\n- **`/handoff`** writes a portable markdown file. Narrow: only for a **new harness**, a **new directory**, a **colleague**, or forking a side task **mid-phase**. What it buys is portability.\n- **Subagent**: send a tightly-scoped task to its own window and get a report back.\n- **`/compact`** compresses this context and seeds a fresh session with it. The **default**, at the bottom of the tree rather than the first reach.\n\nRead [PHASE-BOUNDARIES.md](PHASE-BOUNDARIES.md) for the ordered tree: the five questions, the reasoning behind each branch, and why the primary-source cost makes **Continue** the one to rule out first. Make the decision **at** a boundary; mid-phase, continue or split the rest into subagents.\n\n## Standalone\n\nOff the main flow entirely.\n\n- **`/grill-me`**: the same relentless interview as `/grill-with-docs`, but **stateless**: it saves nothing locally and builds no `GLOSSARY.md`. Reach for it when you are **not working in a working directory** (sharpening a plan, a design, a piece of writing, anything with no repo under it). If you are in a working directory, use `/grill-with-docs` instead: it runs the same interview and leaves a paper trail, so it is strictly the better one.\n- **`/grilling`** is the interview primitive itself: rounds, the frontier, facts are the agent's job and decisions are yours. `/grill-me` and `/grill-with-docs` are the two named ways in, and `/triage`, `/wayfinder` and `/improve-codebase-architecture` all run it internally. Reach for it directly only when you want the interview with no wrapper around it.\n- **`/prototype`** is a small, throwaway program that answers one design question: does this state model feel right, or what should this UI look like. Throwaway is a constraint on how the code is written, not a promise to destroy it: the answer folds into the real code, and the prototype itself is kept as a **primary source** on a `prototype/<name>` branch out of main, pointed at from the implementation issue. It's the detour in step 2 of the main flow, but reach for it any time a design question is hard to settle on paper.\n- **`/research`**: delegate reading legwork to a **background agent**: it investigates a question against **primary sources**, then leaves a cited Markdown file in the repo. Keep working while it reads. The file it produces is something to take *into* the main flow at `/grill-with-docs`, since research feeds the thinking rather than replacing it.\n- **`/to-questionnaire`** comes in when the thing blocking you isn't in your head or the codebase but in **someone else's**, and it writes them a questionnaire to fill in. It's the inverse of `/grill-me`: instead of interviewing you about the subject, it interviews you about the **send** (who it's going to, what you need back) and aims the questions at the gap. What comes back is material for `/grill-with-docs` or `/to-spec`.\n- **`/wizard`** is for the steps only a **human** can take: provisioning infrastructure, setting up credentials or CI secrets, clicking through an unfamiliar third-party dashboard, running a one-off migration or cutover. It generates an interactive bash script that opens each URL, captures each value, and writes it into `.env` and GitHub secrets, so the procedure stops being something you re-explain to an agent every time. Model-invoked, so the agent reaches for it the moment it hits a wall only you can pass. If the agent could just do it itself, it should; this is for where a human is genuinely in the loop.\n- **`/wait-what`** is the corrective for a message that didn't land. Use it mid-conversation, inside any other skill, and the agent re-pitches what it just said with the context you were missing, in plain English, using the `GLOSSARY.md` vocabulary. It works after the fact; `/grill-with-docs` is the upfront cure, because a shared language agreed early is what stops the jargon arriving at all.\n- **`/teach`**: learn a concept over multiple sessions, using the current directory as a stateful workspace.\n- **`/writing-for-agents`** is the reference for writing documents agents consume: skills, AGENTS.md, pointed-at docs.\n\n## Precondition\n\n**`/setup-matt-pocock-skills`**: run before your first engineering flow to configure the issue tracker, triage labels, and doc layout the other skills assume. Custom issue trackers also work.",
+      "details": "You don't remember every skill, so ask.\n\nBefore stating what a skill does or recommending a step be skipped, read that skill's SKILL.md: the summaries here are for orientation only.\n\nA **flow** is a path through the skills. Most paths run along one **main flow**, and two **on-ramps** merge onto it. Everything else is standalone, or a vocabulary layer that runs underneath.\n\n## The main flow: idea → ship\n\nThe route most work travels. You have an idea and want it built.\n\n1. **`/grill-with-docs`** sharpens the idea by interview. Start here whenever you are **working in a working directory**: it's stateful, retaining what it learns in `GLOSSARY.md` and ADRs. (No working directory? Use `/grill-me` instead, covered under Standalone. Both run the same `/grilling` primitive; `grill-with-docs` is the one that leaves a paper trail, which makes it the better of the two whenever a repo is there to leave it in.)\n2. **Branch: can you settle every question in conversation?** If a question needs a runnable answer (state, business logic, a UI you have to see), detour through a prototype, bridged by **`/handoff`** in both directions (a prototype lives in its own directory, which is exactly what `/handoff` is for; see Phase boundaries):\n   - **`/handoff`** out, then open a fresh session against that file,\n   - **`/prototype`** to answer the question with throwaway code,\n   - **`/handoff`** back what you learned, and reference it from the original idea thread.\n3. **Branch: is this a multi-session build?**\n   - **Yes** → **`/to-spec`** (turn the thread into a spec), then **`/to-tickets`** to split it into tracer-bullet tickets, each declaring its **blocking edges**. Then work the tickets one of two ways:\n     - **`/implement`** per ticket, **`/clear`ing context between each one**. On a local tracker that's one file per ticket under `.scratch/<feature>/issues/`, worked blockers-first by hand; on a real tracker the edges become native blocking links, so any ticket whose blockers are done can be grabbed. Each run needs only its ticket and the spec, so the last one's context is disposable.\n     - **`/implement-spec`** for the whole spec in one run. It reads the tickets as a **task graph**, runs implementer subagents across the ready **frontier** in parallel, and lands everything on one **integration branch**. Reach for it when you'd rather orchestrate the build than drive each ticket yourself.\n   - **No** → **`/implement`** right here, in the same context window.\n\n   Either way, the code gets built by driving **`/tdd`** (one red-green slice at a time) and closes out with **`/code-review`**, a two-axis review (Standards + Spec) of the diff. `/implement` runs both per ticket; `/implement-spec`'s implementers each drive `/tdd`, and it runs one `/code-review` over the integration branch. Reach for **`/tdd`** on its own when you just want to build a concrete behaviour test-first without a full spec, and **`/code-review`** on its own whenever you want to review a branch or PR against a fixed point.\n\n   When the work goes up as a pull request, **`/pr`** shapes the body: the smallest visual that shows the change, before/after evidence that it works, and a one-way or two-way door call. It's model-invoked, so the agent reaches for it whenever it writes a PR.\n\n4. **`/retro`** closes the loop. After a build, and especially one that went sideways, it looks back over the session and suggests changes to the agent's **environment**, not the code: navigation pointers, automated checks, the coding standards `/code-review` enforces, steering files, tooling. Mechanical mistakes become deterministic checks; judgement calls become coding standards. The next build then starts from a better environment.\n\n### Context hygiene\n\nKeep steps 1–3 in **one unbroken context window** (don't compact or clear until after `/to-tickets`) so the grilling, spec, and tickets all build on the same thinking. Each `/implement` then starts fresh, working from the ticket and its spec. Run `/retro` in the session it's looking back on, before you clear; after clearing, point it at that session's log instead.\n\nThe limit on this is the **[smart zone](https://www.aihero.dev/ai-coding-dictionary/smart-zone)**: the window (~150k tokens on state-of-the-art models) within which the model still reasons sharply. If a session approaches it before `/to-tickets`, don't push on degraded; `/compact` at the nearest phase boundary and carry on (see Phase boundaries).\n\n## On-ramps\n\nA starting situation that generates work, then merges onto the main flow.\n\n- **Bugs and requests piling up** → **`/triage`**. It moves issues through triage roles and produces agent-ready issues, which **`/implement`** later picks up.\n\n  Triage is only for issues **you didn't create**: bug reports, incoming feature requests, anything that arrives raw. Tickets that `/to-tickets` produced are already agent-ready, so **don't triage them**.\n\n- **Something's broken** → **`/diagnosing-bugs`**. For the hard ones: the bug that resists a first glance, the intermittent flake, the regression that crept in between two known-good states. It refuses to theorise until it has a **tight feedback loop** (one command that already goes red on *this* bug), then fixes with a regression test. Once the fix is in, run **`/retro`** in the same session to ask what would have prevented the bug; where the real finding is that there's no good seam to lock it down, that's a job for **`/improve-codebase-architecture`**.\n\n- **A huge, foggy effort: a greenfield project or a huge feature build, too big for one session** → **`/wayfinder`**, the most cognitively demanding flow here. When the way from here to the destination isn't visible yet, it charts a **shared map** of **decision tickets** on the issue tracker and resolves them one at a time, producing **decisions, not deliverables**, until the fog is pushed back and the way is clear. Where **`/grill-with-docs`** sharpens an idea you can hold in one session, wayfinder is for the idea you can't, and it's slower and denser, so save it for exactly that, never a well-scoped feature.\n\n  When the map clears, **it hands off, it doesn't build**: merge onto the main flow at **`/to-spec`**, which collapses the map's linked decisions into a buildable plan, then `/to-tickets` and `/implement` as usual. Looping the map straight into `/implement` skips that collapse and throws the linked detail away, so go straight to `/implement` only when the effort turned out genuinely small.\n\n## Codebase health\n\nNot feature work, just upkeep.\n\n- **`/improve-codebase-architecture`** runs whenever you have a spare moment to keep the codebase good for agents to operate in. It surfaces **deepening opportunities**; picking one _generates an idea_ you can take into the main flow at `/grill-with-docs`. It's the survey that finds the candidates; **`/codebase-design`** (below) is the bench you design the chosen one on.\n\n## Vocabulary underneath\n\nTwo model-invoked references that run *beneath* the other skills, each the single source of truth for its vocabulary. Reach for them directly when the **words**, not the process, are the problem; or let the skills above pull them in.\n\n- **`/domain-modeling`**: sharpen the project's *domain* language: challenge a fuzzy term, resolve an overloaded word (\"account\" doing three jobs), record a hard-to-reverse decision as an ADR. It's the active discipline `/grill-with-docs` drives to keep `GLOSSARY.md` a clean glossary.\n- **`/codebase-design`** is the deep-module vocabulary (module, interface, depth, seam, adapter, leverage, locality) for designing a module's *shape*: a lot of behaviour behind a small interface at a clean seam. `/tdd` and `/improve-codebase-architecture` both speak it.\n\n## Phase boundaries\n\nA **phase** is a chunk of work inside a session: the grilling, the implementation, the QA. At the **boundary** between two of them you have five options, and picking between them is the fuzziest decision in this whole map:\n\n- **Continue**: stay put. Costs nothing, loses nothing.\n- **`/clear`**: empty the window, when nothing here matters to what's next.\n- **`/handoff`** writes a portable markdown file. Narrow: only for a **new harness**, a **new directory**, a **colleague**, or forking a side task **mid-phase**. What it buys is portability.\n- **Subagent**: send a tightly-scoped task to its own window and get a report back.\n- **`/compact`** compresses this context and seeds a fresh session with it. The **default**, at the bottom of the tree rather than the first reach.\n\nRead [PHASE-BOUNDARIES.md](PHASE-BOUNDARIES.md) for the ordered tree: the five questions, the reasoning behind each branch, and why the primary-source cost makes **Continue** the one to rule out first. Make the decision **at** a boundary; mid-phase, continue or split the rest into subagents.\n\n## Standalone\n\nOff the main flow entirely.\n\n- **`/grill-me`**: the same relentless interview as `/grill-with-docs`, but **stateless**: it saves nothing locally and builds no `GLOSSARY.md`. Reach for it when you are **not working in a working directory** (sharpening a plan, a design, a piece of writing, anything with no repo under it). If you are in a working directory, use `/grill-with-docs` instead: it runs the same interview and leaves a paper trail, so it is strictly the better one.\n- **`/grilling`** is the interview primitive itself: rounds, the frontier, facts are the agent's job and decisions are yours. `/grill-me` and `/grill-with-docs` are the two named ways in, and `/triage`, `/wayfinder` and `/improve-codebase-architecture` all run it internally. Reach for it directly only when you want the interview with no wrapper around it.\n- **`/prototype`** is a small, throwaway program that answers one design question: does this state model feel right, or what should this UI look like. Throwaway is a constraint on how the code is written, not a promise to destroy it: the answer folds into the real code, and the prototype itself is kept as a **primary source** on a `prototype/<name>` branch out of main, pointed at from the implementation issue. It's the detour in step 2 of the main flow, but reach for it any time a design question is hard to settle on paper.\n- **`/research`**: delegate reading legwork to a **background agent**: it investigates a question against **primary sources**, then leaves a cited Markdown file in the repo. Keep working while it reads. The file it produces is something to take *into* the main flow at `/grill-with-docs`, since research feeds the thinking rather than replacing it.\n- **`/to-questionnaire`** comes in when the thing blocking you isn't in your head or the codebase but in **someone else's**, and it writes them a questionnaire to fill in. It's the inverse of `/grill-me`: instead of interviewing you about the subject, it interviews you about the **send** (who it's going to, what you need back) and aims the questions at the gap. What comes back is material for `/grill-with-docs` or `/to-spec`.\n- **`/wizard`** is for the steps only a **human** can take: provisioning infrastructure, setting up credentials or CI secrets, clicking through an unfamiliar third-party dashboard, running a one-off migration or cutover. It generates an interactive bash script that opens each URL, captures each value, and writes it into `.env` and GitHub secrets, so the procedure stops being something you re-explain to an agent every time. Model-invoked, so the agent reaches for it the moment it hits a wall only you can pass. If the agent could just do it itself, it should; this is for where a human is genuinely in the loop.\n- **`/wait-what`** is the corrective for a message that didn't land. Use it mid-conversation, inside any other skill, and the agent re-pitches what it just said with the context you were missing, in plain English, using the `GLOSSARY.md` vocabulary. It works after the fact; `/grill-with-docs` is the upfront cure, because a shared language agreed early is what stops the jargon arriving at all.\n- **`/teach`**: learn a concept over multiple sessions, using the current directory as a stateful workspace.\n- **`/writing-for-agents`** is the reference for writing documents agents consume: skills, AGENTS.md, pointed-at docs.\n\n## Precondition\n\n**`/setup-matt-pocock-skills`**: run before your first engineering flow to configure the issue tracker, triage labels, and doc layout the other skills assume. Custom issue trackers also work.",
       "skill_file_count": 3,
       "added_at": "2026-12-03T07:08Z",
       "title_zh": "Ask Matt技能导航",
@@ -846,7 +848,7 @@
       "license": "MIT",
       "url": "https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming",
       "default_branch": "main",
-      "stars": 332296,
+      "stars": 334158,
       "repo_updated_at": "2026-11-28T05:13:56Z",
       "repo_description": "An agentic skills framework & software development methodology that works.",
       "repo_intro_zh": "",
@@ -867,12 +869,12 @@
       "repo": "anthropics/skills",
       "path": "skills/frontend-design",
       "ref": "",
-      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "license": "Complete terms in LICENSE.txt",
-      "url": "https://github.com/anthropics/skills/tree/6e83444ffacecd38b93d1be8381967de84a427f6/skills/frontend-design",
+      "url": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design",
       "default_branch": "main",
-      "stars": 204070,
-      "repo_updated_at": "2026-12-03T05:36:07Z",
+      "stars": 205318,
+      "repo_updated_at": "2026-12-04T17:29:03Z",
       "repo_description": "Public repository for Agent Skills",
       "repo_intro_zh": "",
       "repo_readme_zh": "",
@@ -895,8 +897,8 @@
       "license": "MIT",
       "url": "https://github.com/leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill",
       "default_branch": "main",
-      "stars": 125219,
-      "repo_updated_at": "2026-11-26T23:58:12Z",
+      "stars": 126564,
+      "repo_updated_at": "2026-12-04T13:41:16Z",
       "repo_description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
       "repo_intro_zh": "",
       "repo_readme_zh": "",
@@ -916,7 +918,7 @@
       "license": "MIT",
       "url": "https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/accessibility-engineering",
       "default_branch": "main",
-      "stars": 122462,
+      "stars": 123174,
       "repo_updated_at": "2026-12-03T05:46:19Z",
       "repo_description": "Production-grade engineering skills for AI coding agents.",
       "repo_intro_zh": "",
@@ -1173,12 +1175,12 @@
       "repo": "zhayujie/CowAgent",
       "path": "skills/image-generation",
       "ref": "",
-      "commit": "9259b73dde4494f49e57b80b65d649bf2d8b85e4",
+      "commit": "17f386c208843096cb436602c69d1955eaaaec64",
       "license": "MIT",
-      "url": "https://github.com/zhayujie/cowagent/tree/9259b73dde4494f49e57b80b65d649bf2d8b85e4/skills/image-generation",
+      "url": "https://github.com/zhayujie/cowagent/tree/17f386c208843096cb436602c69d1955eaaaec64/skills/image-generation",
       "default_branch": "master",
-      "stars": 48248,
-      "repo_updated_at": "2026-12-06T07:19:52Z",
+      "stars": 48269,
+      "repo_updated_at": "2026-12-07T09:42:58Z",
       "repo_description": "Open-source personal AI assistant & Agent Harness. Plans tasks, runs tools and skills, self-evolves with memory and knowledge. Multi-agent, multi-model, multi-channel. Lightweight, extensible, one-line install.",
       "repo_intro_zh": "",
       "repo_readme_zh": "",
@@ -1505,7 +1507,7 @@
       "license": null,
       "url": "https://github.com/op7418/guizang-ppt-skill/tree/93d21bf4a73a851907a6eb00acbf30618236667a",
       "default_branch": "main",
-      "stars": 30935,
+      "stars": 30991,
       "repo_updated_at": "2026-10-30T12:45:28Z",
       "repo_description": "AI-agent Skill for generating polished HTML slide decks: editorial magazine and Swiss layouts, image prompts, social covers, and a WebGL/low-power presentation runtime.",
       "repo_intro_zh": "一个适配 Claude Code / Codex 等 Agent 环境的网页 PPT 技能,用于生成单文件 HTML 横向翻页 PPT、PPT 配图和多平台封面,并内置完整的排练与演讲者模式。",
@@ -1623,7 +1625,7 @@
       "license": "MIT",
       "url": "https://github.com/jimliu/baoyu-skills/tree/bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c/skills/baoyu-article-illustrator",
       "default_branch": "main",
-      "stars": 28244,
+      "stars": 28266,
       "repo_updated_at": "2026-11-20T05:47:41Z",
       "repo_description": "",
       "repo_intro_zh": "宝玉分享的 AI Agent 技能集（适用于 Claude Code、Codex 等），提升日常工作效率。",
@@ -1647,7 +1649,7 @@
       "license": "MIT",
       "url": "https://github.com/titanwings/distilly/tree/0afc45c29c360ba7bc8260f1bb0bf34e9155f4fa",
       "default_branch": "dot-skill",
-      "stars": 27003,
+      "stars": 27056,
       "repo_updated_at": "2026-10-13T05:57:17Z",
       "repo_description": "Distilly — Distill how they think into reusable Skills for any Agent or Bot. Formerly Colleague Skill（原同事 Skill）.",
       "repo_intro_zh": "",
@@ -1665,18 +1667,18 @@
       "repo": "citrolabs/ego-lite",
       "path": "skills/ego-browser",
       "ref": "",
-      "commit": "56589ea8b98fd3b17a5d2316bfd8ff7b803d3293",
+      "commit": "1d6c2e61c99f445f97c5ab1e91b47ee86f207ff9",
       "license": "MIT",
-      "url": "https://github.com/citrolabs/ego-lite/tree/56589ea8b98fd3b17a5d2316bfd8ff7b803d3293/skills/ego-browser",
+      "url": "https://github.com/citrolabs/ego-lite/tree/1d6c2e61c99f445f97c5ab1e91b47ee86f207ff9/skills/ego-browser",
       "default_branch": "main",
-      "stars": 26055,
-      "repo_updated_at": "2026-12-03T07:05:48Z",
+      "stars": 26612,
+      "repo_updated_at": "2026-12-07T08:21:01Z",
       "repo_description": "The fastest browser for AI agents to run browser automation, built for sharing your logged-in browser state with your AI agents, like Codex or Claude Code, without disturbing you. Zero cost, zero config.",
       "repo_intro_zh": "ego (lite) 是一款能够让你和你的 AI Agent 并行工作的浏览器。你的 Agent 在自己的 Space 里执行多个浏览器任务的同时，你可以在属于自己的 Space 里自由地浏览网页，Agent 再也不会抢走你对浏览器的控制权。与此同时，网页自动化任务完成得更快，Token 消耗也更少。",
       "repo_readme_zh": "README.zh-CN.md",
       "repo_readme_local": "data/project-readmes/5cf3ced4120e5cf52941.md",
       "details": "Before any browser task, run:\n\n```bash\nego-browser skill\n```\n\nand follow its output. It prints the usage guide that matches the installed\nego lite version. Run it again after `ego-browser upgrade`, or when any output\nsays to.\n\nThe guide ends with a line starting `[ego-browser:skill] end of guide`. If that\nline is missing, the output was truncated: save it to a file and read the file\nin parts, for example `ego-browser skill > \"$TMPDIR/ego-browser-skill.md\"`, or\n`ego-browser skill > \"$env:TEMP\\ego-browser-skill.md\"` in PowerShell.\n\n## References\n\n- [Install or upgrade ego lite](references/install.md) — read when\n  `ego-browser` is not found, or `skill` is an unknown command. It links to\n  the steps for your operating system:\n  [macOS](references/install-macos.md) or\n  [Windows](references/install-windows.md).\n- [Clearing cookies, cache, and storage](references/clearing-state.md) — read\n  before clearing any cookie, cache, or storage; some clears reach the whole\n  browser profile.",
-      "skill_file_count": 24,
+      "skill_file_count": 9,
       "added_at": "2026-12-03T08:16Z",
       "title_zh": "自动化浏览器",
       "summary_zh": "用于打开和操作网站、填写表单、点击按钮等浏览器自动化任务"
@@ -1689,12 +1691,12 @@
       "repo": "google/skills",
       "path": "skills/ads/data-manager-api-audience-ingestion",
       "ref": "",
-      "commit": "5f494a5e26916fd3084ff1adff149ad08a3fdad2",
+      "commit": "ba7205d96bfaf198fb34e4887bef783aa0df299f",
       "license": "Apache-2.0",
-      "url": "https://github.com/google/skills/tree/5f494a5e26916fd3084ff1adff149ad08a3fdad2/skills/ads/data-manager-api-audience-ingestion",
+      "url": "https://github.com/google/skills/tree/ba7205d96bfaf198fb34e4887bef783aa0df299f/skills/ads/data-manager-api-audience-ingestion",
       "default_branch": "main",
-      "stars": 25516,
-      "repo_updated_at": "2026-12-03T12:08:01Z",
+      "stars": 25716,
+      "repo_updated_at": "2026-12-07T09:56:56Z",
       "repo_description": "Agent Skills for Google products and technologies",
       "repo_intro_zh": "",
       "repo_readme_zh": "",
@@ -1711,17 +1713,17 @@
       "repo": "google/elephant-goldfish-model",
       "path": "skills/egm-bootstrap",
       "ref": "",
-      "commit": "41e31c5b748f8cfabd3a4c8030c2a5c6b8dbffaf",
+      "commit": "e295575105a0877cf5773d315001192d2993b775",
       "license": "Apache-2.0",
-      "url": "https://github.com/google/elephant-goldfish-model/tree/41e31c5b748f8cfabd3a4c8030c2a5c6b8dbffaf/skills/egm-bootstrap",
+      "url": "https://github.com/google/elephant-goldfish-model/tree/e295575105a0877cf5773d315001192d2993b775/skills/egm-bootstrap",
       "default_branch": "main",
-      "stars": 24670,
-      "repo_updated_at": "2026-12-03T11:14:44Z",
+      "stars": 25658,
+      "repo_updated_at": "2026-12-06T22:05:27Z",
       "repo_description": "Open-source plugin for designing and reviewing software with agents",
       "repo_intro_zh": "",
       "repo_readme_zh": "",
       "repo_readme_local": "",
-      "details": "When running in Codex or ChatGPT Work, first read [Codex integration](../../docs/codex.md).\nIn Claude Code or Cowork, read `${CLAUDE_PLUGIN_ROOT}/docs/claude.md` first.\n\nAutomates creating, updating, and verifying Elephant-and-Goldfish Model (EGM) `README.md` contracts (`Interface`, `Invariants`, `Side Effects`) across a directory tree: **Peanuts** (leaf package contracts) and **Hay** (parent blueprint indexes).\n\n## Inputs\n\n*   **`path`**: Target root directory to bootstrap (Required).\n*   **`is_worker`**: Internal; `true` when running as a Sub-Orchestrator (default: `false`).\n*   **`sub_tree_root`**: Internal; subtree partition root path.\n*   **`target_filename`**: Contract filename to generate or update (default: `\"README.md\"`, or e.g. `\"EGM.md\"` when preserving human-written READMEs).\n\n## Execution Constraints (CRITICAL)\n\n1.  **Delegation & Plugin-Root Paths**: Read the *Plugin-Root Resource Paths* and *Subagent Delegation (Goldfish Isolation)* sections of [execution instructions](../../resources/execution_instructions.md) (Claude Code: `${CLAUDE_PLUGIN_ROOT}/resources/execution_instructions.md`; pathless `<SKILL>`: `~/.gemini/config/plugins/egm/resources/execution_instructions.md`). Do not apply the `egm-brainstorm`/`egm-draft`/`egm-review` or drafting-only sections here. If file tools cannot read it, apply inline delegation: spawn fresh-context subagents (`invoke_subagent` / `Agent` / `spawn_agent`), use direct dispatch if nesting is unsupported (see [harnesses.md](../../docs/harnesses.md)), or run scout steps inline if no subagent tool exists.\n2.  **No Code Generation & VCS Isolation**: Strictly limited to documentation (`README.md` / `target_filename`). Do not write or refactor functional source code, and do not perform version control commits (`git add`, `git commit`). Write all changes locally using standard file-writing tools; tracking and submitting stay with the human user.\n3.  **Temporary File Isolation**: Each worker keeps its status, checkpoint, and log files in its own directory outside the workspace (host scratch or `mktemp -d`), never a fixed, shared path. If neither exists, skip them.\n4.  **Tool Usage & Formatting**: Use shell and file tools for discovery and contract generation following [README templates](references/templates.md) with clean Markdown (headers, tables, fenced blocks; optionally invoke a configured repo formatter like `npx prettier --write`).\n5.  **Subagent Delegation**: Spawn sub-orchestrator workers in parallel (capped at 5).\n6.  **Mandatory Safety Gate (> 15 Subdirectories)**: If BFS discovery finds more than 15 subdirectories, pause immediately and request user approval (via structured single-select question tool if available, or plain chat) before proceeding with full-tree execution or spawning workers.\n\n---\n\n## Workflow\n\n### Step 0: Ecosystem & Verification Discovery\n\nInspect the repo root manifest to record `VerificationCommand`:\n*   Node/TS (`package.json`): `npm test` (or `pnpm test` / `yarn test`)\n*   Rust (`Cargo.toml`): `cargo test` | Go (`go.mod`): `go test ./...` | Python (`pyproject.toml`/`pytest.ini`/`setup.py`): `pytest`\n*   .NET / C# (`*.sln`/`*.slnx`/`*.csproj`): `dotnet test`\n*   Make (`Makefile`): `make test` | Bazel (`BUILD`/`BUILD.bazel`): `bazel test //...` | None: `<test-command>`\n\n### Step 1: Startup Branching\n\nIf `is_worker` is `true`, jump to **Step 4** for `sub_tree_root`. Otherwise run **Step 2**.\n\n### Step 2: Incremental Scoping & Safety Gate (Root Orchestrator)\n\n1.  **BFS Discovery**: Map `path` level-by-level via a queue (never recursive `find` or `ls -R`). Keep intermediate folders and build manifests (`package.json`, `Cargo.toml`, `go.mod`, `pyproject.toml`, `*.sln`, `*.csproj`, `Makefile`, `BUILD`). Ignore symlinks, hidden/system directories (e.g., `.git`, `.antigravity`, `node_modules`, `venv`, `dist`, `build`, `third_party`), and patterns in `.gitignore` / `.egmignore`.\n2.  **Safety Gate & Spawning Approval (> 15)**: When running directory count exceeds **15**, pause and ask via single-select gate (`is_multi_select: false`):\n    *   `question`: `\"The target directory tree contains more than 15 subdirectories. This is a large execution scope: up to 5 parallel workers, and at least one scout per code directory (one per ~1,500 lines of source). Do you want to proceed with full-tree bootstrapping?\"`\n    *   `options`: `[\"Yes, proceed with full tree bootstrapping\", \"No, abort execution\"]`\n    Wait for the user; abort immediately if declined.\n3.  **Bottom-Up Post-Pruning**:\n    *   *Recognized Source / Schema Extensions*: Systems (`.c`, `.cc`, `.cpp`, `.cxx`, `.h`, `.hh`, `.hpp`, `.rs`, `.go`, `.zig`, `.lean`, `.f`, `.f90`, `.f95`, `.f03`, `.f08`, `.hs`), Managed (`.java`, `.kt`, `.scala`, `.cs`, `.razor`, `.cshtml`, `.fs`, `.vb`), Scripting (`.py`, `.rb`, `.php`, `.lua`, `.sh`, `.bash`, `.ps1`, `.psm1`, `.psd1`, `.r`, `.R`, `.ex`, `.exs`), Web/Mobile (`.ts`, `.tsx`, `.js`, `.jsx`, `.mjs`, `.cjs`, `.swift`, `.m`, `.dart`), Schemas/IDLs (`.sql`, `.proto`, `.graphql`, `.gql`, `.thrift`, `.prisma`), Infra (`.tf`, `.hcl`, `.cue`). Exclude manifests, lockfiles, fixtures, docs, and `.csv`/`.tsv`/`.parquet`.\n    *   *Exclude Test-Only Dirs*: Skip `tests`, `testing`, `testdata`, or dirs holding only `*_test.*`, `*Test.*`, `test_*.*`, `*.spec.*`.\n    *   *Non-Code Filtering*: Drop directories with neither direct code nor code-containing subdirectories; keep empty intermediate folders only when descendants hold code.\n4.  Compute pruned directory count and max depth, then run **Step 3**.\n\n### Step 3: Execution Strategy Selection (Root Orchestrator)\n\n1.  **Direct (`<= 5` pruned dirs)**: Run **Step 4** inline on `path`, then **Step 5**.\n2.  **Parallel Subagent Swarm Strategy (`> 5` pruned dirs)**: Verify `> 15` approval first if applicable. Partition via **Adaptive Depth Partitioning**:\n    *   Start at `depth = 1`. Collect nodes at `depth`. If 3-5 nodes, use them as partition roots.\n    *   If `< 3`, increment `depth` (max 3) and re-check. If `> 5`, take the 3-4 largest branches separately and combine smaller ones into one fallback subtree.\n    *   If `depth == 3` and still `< 3`, pick immediate children of root (or run sequentially).\n    *   **Worker Cap**: For each partition subtree root, spawn their Sub-Orchestrators in parallel, never more than 5. Use `egm-bootstrap-orchestrator` (`agents/bootstrap_orchestrator.md`, passing its absolute path if resolved from `<plugin-root>`, or a general-purpose subagent):\n        `Prompt`: `\"Run egm-bootstrap with path=[path], is_worker=true, sub_tree_root=[partition_root], target_filename=[target_filename].\"`\n    *   Wait for all worker JSON `subtree_index` payloads, then proceed to **Step 5**.\n\n### Step 4: Sub-Orchestrator Worker Flow\n\n1.  **Scout Setup (`goldfish-explorer`)**: Register (where runtime subagent definition is supported) or prompt a read-only scout (`enable_write_tools: false`, `enable_subagent_tools: false`) with:\n    > You are a read-only codebase explorer. Analyze source files in the target directory and return a JSON object matching `{\"interface\": string[], \"invariants\": string[], \"side_effects\": string[]}`. Do not write files. Never infer RPC methods, routes, status enums, or invariants from file or directory names alone; cite exact `[file:symbol_or_flag]` for every entry, and output `[\"None\"]` if no explicit invariants or side effects exist in code.\n2.  **Post-Order Traversal (Deepest Leaves First)** across `D`:\n    *   **Correction Policy**: If `target_filename` already exists in `D`, read it (never blindly overwrite), scan code via `goldfish-explorer`, extract legacy public symbols, invariants, and side effects as JSON (`{\"interface\": string[], \"invariants\": string[], \"side_effects\": string[]}`), merge with code-verified scout output, and edit `target_filename` preserving valid developer notes.\n    *   **Scout Reading & Chunking**: No per-directory or per-file byte cap. List top-level definitions with your search tool first, then read every non-test file in full in chunks of ~**1,500 lines** cut at top-level definitions (never mid-body; small files share a chunk). Spawn one `goldfish-explorer` per chunk in parallel, at most 5 at a time (queue the rest), give each chunk the file's imports and top-level definitions to judge visibility, and merge their JSON. Verify build-manifest deps and `import` / `#include` before attributing RPCs, schemas, or message types locally. Read order: (1) contracts, schemas, build manifests (`.h`, `.hh`, `.hpp`, `.proto`, `.graphql`, `.gql`, `.thrift`, `.prisma`, `.sql` DDL, interfaces; extract exact DDL tables and exported targets); (2) entry points (`main.*`, `index.*`, `lib.*`, `mod.*`, `__init__.py`, dir-named files) then source/query files alphabetically; (3) templates/configs <= 200 lines each (800 in config-only dirs), excluding `.css`/`.scss`; (4) ignore test files (`*_test.*`, `*Test.*`, `test_*.*`, `*.spec.*`) everywhere. On scout timeout/failure, log a warning and use `[\"(Details pending/documentation failed)\"]`.\n    *   **Parent Propagation**: Pass merged child `interface` summaries into parent `P`'s scout prompt.\n    *   **Verification Commands**: Use `VerificationCommand` or the manifest in `D` or nearest ancestor (.NET: `dotnet test` on the nearest `*.csproj`). For Bazel, always emit `bazel test` or `bazel build` with valid targets (`//[package_path]/...` or `//[package_path]:all`; NEVER `//[package_path]...`, `//[package_path]:...`, or bare `...`); use `bazel run` for runners.\n    *   **Template & Link Policy**: Read [README templates](references/templates.md) before writing. Use **Component Package (Peanuts)** when `D` has direct code (plus child contract links if any) and **Intermediate Blueprint** when `D` has only child contracts. Use relative links (`./child/${target_filename}`, `../sibling/${target_filename}`) **only** for dirs existing in pruned `subtree_index` with real files (link `./child/SKILL.md` for skill dirs or omit uncreated links), and repo/URL links for external cross-package refs. Format cleanly.\n3.  **Report or Continue**: Compile `subtree_index` (`path`, `summary`, `interface`, `invariants`, `side_effects`). If `is_worker` is `true`, read [Worker Return Interface Schema](references/worker-return.schema.json), return the matching JSON payload, and stop. Otherwise proceed to **Step 5**.\n\n### Step 5: Root Compilation & Termination (Root Orchestrator)\n\n1.  **Collect Worker Payloads**: Merge `subtree_index` JSON results. On worker timeout/failure, insert `[Subtree Root] (Documentation failed / Subagent execution timeout)` in the root index and continue.\n2.  **Intermediate Directories**: Read [README templates](references/templates.md) if not already loaded, and document intermediate folders between `path` and partition roots bottom-up using the **Intermediate Blueprint** template and valid relative links.\n3.  **Root Contract (`path`)**: Always classify `path` as **Repository Root (Blueprint / Hay)** using the **Repository Root Blueprint Template**, rolling up all top-level subdirectory boundaries. Preserve existing top title/metadata/overview via Correction Policy if `target_filename` exists. If `path` has direct source files, scout them via `goldfish-explorer` into `## Local Interface & Invariants`. Ensure root diagrams reflect only verified sync/async boundaries, operations, and stores from `subtree_index`, then write `target_filename`.\n4.  **Final Correctness Verification (CRITICAL)**: Re-read **every** created or modified contract file in `subtree_index` (including all child packages) and verify:\n    *   `Interface`, `Invariants`, and `Side Effects` sections cite verified `[file:symbol_or_flag]` entries (or `None`) without unverified claims.\n    *   Valid Markdown headers, tables, fences, and Bazel/test targets (`/...` or `:all`, never `:...`).\n    *   Every relative link (`./subdir/${target_filename}`, `./subdir/SKILL.md`) points to an existing file on disk (remove or fix broken links).\n5.  **Optional Drift Review**: Present a single-select gate (`is_multi_select: false`):\n    *   `question`: `\"Do you want to run the EGM Drift Report on the generated contract updates to check for consistency with the codebase?\"`\n    *   `options`: `[\"(Recommended) Yes, run drift report on modified contracts\", \"No, skip drift review\"]`\n    If selected, run [egm-drift-report](../egm-drift-report/SKILL.md) over modified contracts to check both missing code coverage and doc-to-code hallucinations (verifying every documented method, route, enum, database table, and invariant against local source files and recording discrepancies in the drift report for human triage).\n6.  Terminate cleanly.",
+      "details": "In Codex or ChatGPT, apply [Codex integration](../../docs/codex.md) preflight\nbefore each phase. Stop and report if unreadable.\nIn Claude Code or Cowork, read `${CLAUDE_PLUGIN_ROOT}/docs/claude.md` first.\n\nAutomates creating, updating, and verifying Elephant-and-Goldfish Model (EGM) `README.md` contracts (`Interface`, `Invariants`, `Side Effects`) across a directory tree: **Peanuts** (leaf package contracts) and **Hay** (parent blueprint indexes).\n\n## Inputs\n\n*   **`path`**: Target root directory to bootstrap (Required).\n*   **`is_worker`**: Internal; `true` when running as a Sub-Orchestrator (default: `false`).\n*   **`sub_tree_root`**: Internal; subtree partition root path.\n*   **`target_filename`**: Contract filename to generate or update (default: `\"README.md\"`, or e.g. `\"EGM.md\"` when preserving human-written READMEs).\n\n## Execution Constraints (CRITICAL)\n\n1.  **Delegation & Plugin-Root Paths**: Read the *Plugin-Root Resource Paths* and *Subagent Delegation (Goldfish Isolation)* sections of [execution instructions](../../resources/execution_instructions.md) (Claude Code: `${CLAUDE_PLUGIN_ROOT}/resources/execution_instructions.md`; pathless `<SKILL>`: `~/.gemini/config/plugins/egm/resources/execution_instructions.md`). Do not apply the `egm-brainstorm`/`egm-draft`/`egm-review` or drafting-only sections here. If file tools cannot read it, apply inline delegation: spawn fresh-context subagents (`invoke_subagent` / `Agent` / `spawn_agent`), use direct dispatch if nesting is unsupported (see [harnesses.md](../../docs/harnesses.md)), or run scout steps inline if no subagent tool exists.\n2.  **No Code Generation & VCS Isolation**: Strictly limited to documentation (`README.md` / `target_filename`). Do not write or refactor functional source code, and do not perform version control commits (`git add`, `git commit`). Write all changes locally using standard file-writing tools; tracking and submitting stay with the human user.\n3.  **Temporary File Isolation**: Each worker keeps its status, checkpoint, and log files in its own directory outside the workspace (host scratch or `mktemp -d`), never a fixed, shared path. If neither exists, skip them.\n4.  **Tool Usage & Formatting**: Use shell and file tools for discovery and contract generation following [README templates](references/templates.md) with clean Markdown (headers, tables, fenced blocks; optionally invoke a configured repo formatter like `npx prettier --write`).\n5.  **Subagent Delegation**: Spawn sub-orchestrator workers in parallel (capped at 5).\n6.  **Mandatory Safety Gate (> 15 Subdirectories)**: If BFS discovery finds more than 15 subdirectories, pause immediately and request user approval (via structured single-select question tool if available, or plain chat) before proceeding with full-tree execution or spawning workers.\n\n---\n\n## Workflow\n\n### Step 0: Ecosystem & Verification Discovery\n\nInspect the repo root manifest to record `VerificationCommand`:\n*   Node/TS (`package.json`): `npm test` (or `pnpm test` / `yarn test`)\n*   Rust (`Cargo.toml`): `cargo test` | Go (`go.mod`): `go test ./...` | Python (`pyproject.toml`/`pytest.ini`/`setup.py`): `pytest`\n*   .NET / C# (`*.sln`/`*.slnx`/`*.csproj`): `dotnet test`\n*   Make (`Makefile`): `make test` | Bazel (`BUILD`/`BUILD.bazel`): `bazel test //...` | None: `<test-command>`\n\n### Step 1: Startup Branching\n\nIf `is_worker` is `true`, jump to **Step 4** for `sub_tree_root`. Otherwise run **Step 2**.\n\n### Step 2: Incremental Scoping & Safety Gate (Root Orchestrator)\n\n1.  **BFS Discovery**: Map `path` level-by-level via a queue (never recursive `find` or `ls -R`). Keep intermediate folders and build manifests (`package.json`, `Cargo.toml`, `go.mod`, `pyproject.toml`, `*.sln`, `*.csproj`, `Makefile`, `BUILD`). Ignore symlinks, hidden/system directories (e.g., `.git`, `.antigravity`, `node_modules`, `venv`, `dist`, `build`, `third_party`), and patterns in `.gitignore` / `.egmignore`.\n2.  **Safety Gate & Spawning Approval (> 15)**: When running directory count exceeds **15**, pause and ask via single-select gate (`is_multi_select: false`):\n    *   `question`: `\"The target directory tree contains more than 15 subdirectories. This is a large execution scope: up to 5 parallel workers, and at least one scout per code directory (one per ~1,500 lines of source). Do you want to proceed with full-tree bootstrapping?\"`\n    *   `options`: `[\"Yes, proceed with full tree bootstrapping\", \"No, abort execution\"]`\n    Wait for the user; abort immediately if declined.\n3.  **Bottom-Up Post-Pruning**:\n    *   *Recognized Source / Schema Extensions*: Systems (`.c`, `.cc`, `.cpp`, `.cxx`, `.h`, `.hh`, `.hpp`, `.rs`, `.go`, `.zig`, `.lean`, `.f`, `.f90`, `.f95`, `.f03`, `.f08`, `.hs`), Managed (`.java`, `.kt`, `.scala`, `.cs`, `.razor`, `.cshtml`, `.fs`, `.vb`), Scripting (`.py`, `.rb`, `.php`, `.lua`, `.sh`, `.bash`, `.ps1`, `.psm1`, `.psd1`, `.r`, `.R`, `.ex`, `.exs`), Web/Mobile (`.ts`, `.tsx`, `.js`, `.jsx`, `.mjs`, `.cjs`, `.swift`, `.m`, `.dart`), Schemas/IDLs (`.sql`, `.proto`, `.graphql`, `.gql`, `.thrift`, `.prisma`), Infra (`.tf`, `.hcl`, `.cue`). Exclude manifests, lockfiles, fixtures, docs, and `.csv`/`.tsv`/`.parquet`.\n    *   *Exclude Test-Only Dirs*: Skip `tests`, `testing`, `testdata`, or dirs holding only `*_test.*`, `*Test.*`, `test_*.*`, `*.spec.*`.\n    *   *Non-Code Filtering*: Drop directories with neither direct code nor code-containing subdirectories; keep empty intermediate folders only when descendants hold code.\n4.  Compute pruned directory count and max depth, then run **Step 3**.\n\n### Step 3: Execution Strategy Selection (Root Orchestrator)\n\n1.  **Direct (`<= 5` pruned dirs)**: Run **Step 4** inline on `path`, then **Step 5**.\n2.  **Parallel Subagent Swarm Strategy (`> 5` pruned dirs)**: Verify `> 15` approval first if applicable. Partition via **Adaptive Depth Partitioning**:\n    *   Start at `depth = 1`. Collect nodes at `depth`. If 3-5 nodes, use them as partition roots.\n    *   If `< 3`, increment `depth` (max 3) and re-check. If `> 5`, take the 3-4 largest branches separately and combine smaller ones into one fallback subtree.\n    *   If `depth == 3` and still `< 3`, pick immediate children of root (or run sequentially).\n    *   **Worker Cap**: For each partition subtree root, spawn their Sub-Orchestrators in parallel, never more than 5. Use `egm-bootstrap-orchestrator` (`agents/bootstrap_orchestrator.md`, passing its absolute path if resolved from `<plugin-root>`, or a general-purpose subagent):\n        `Prompt`: `\"Run egm-bootstrap with path=[path], is_worker=true, sub_tree_root=[partition_root], target_filename=[target_filename].\"`\n    *   Wait for all worker JSON `subtree_index` payloads, then proceed to **Step 5**.\n\n### Step 4: Sub-Orchestrator Worker Flow\n\n1.  **Scout Setup (`goldfish-explorer`)**: Register (where runtime subagent definition is supported) or prompt a read-only scout (`enable_write_tools: false`, `enable_subagent_tools: false`) with:\n    > You are a read-only codebase explorer. Analyze source files in the target directory and return a JSON object matching `{\"interface\": string[], \"invariants\": string[], \"side_effects\": string[]}`. Do not write files. Never infer RPC methods, routes, status enums, or invariants from file or directory names alone; cite exact `[file:symbol_or_flag]` for every entry, and output `[\"None\"]` if no explicit invariants or side effects exist in code.\n2.  **Post-Order Traversal (Deepest Leaves First)** across `D`:\n    *   **Correction Policy**: If `target_filename` already exists in `D`, read it (never blindly overwrite), scan code via `goldfish-explorer`, extract legacy public symbols, invariants, and side effects as JSON (`{\"interface\": string[], \"invariants\": string[], \"side_effects\": string[]}`), merge with code-verified scout output, and edit `target_filename` preserving valid developer notes.\n    *   **Scout Reading & Chunking**: No per-directory or per-file byte cap. List top-level definitions with your search tool first, then read every non-test file in full in chunks of ~**1,500 lines** cut at top-level definitions (never mid-body; small files share a chunk). Spawn one `goldfish-explorer` per chunk in parallel, at most 5 at a time (queue the rest), give each chunk the file's imports and top-level definitions to judge visibility, and merge their JSON. Verify build-manifest deps and `import` / `#include` before attributing RPCs, schemas, or message types locally. Read order: (1) contracts, schemas, build manifests (`.h`, `.hh`, `.hpp`, `.proto`, `.graphql`, `.gql`, `.thrift`, `.prisma`, `.sql` DDL, interfaces; extract exact DDL tables and exported targets); (2) entry points (`main.*`, `index.*`, `lib.*`, `mod.*`, `__init__.py`, dir-named files) then source/query files alphabetically; (3) templates/configs <= 200 lines each (800 in config-only dirs), excluding `.css`/`.scss`; (4) ignore test files (`*_test.*`, `*Test.*`, `test_*.*`, `*.spec.*`) everywhere. On scout timeout/failure, log a warning and use `[\"(Details pending/documentation failed)\"]`.\n    *   **Parent Propagation**: Pass merged child `interface` summaries into parent `P`'s scout prompt.\n    *   **Verification Commands**: Use `VerificationCommand` or the manifest in `D` or nearest ancestor (.NET: `dotnet test` on the nearest `*.csproj`). For Bazel, always emit `bazel test` or `bazel build` with valid targets (`//[package_path]/...` or `//[package_path]:all`; NEVER `//[package_path]...`, `//[package_path]:...`, or bare `...`); use `bazel run` for runners.\n    *   **Template & Link Policy**: Read [README templates](references/templates.md) before writing. Use **Component Package (Peanuts)** when `D` has direct code (plus child contract links if any) and **Intermediate Blueprint** when `D` has only child contracts. Use relative links (`./child/${target_filename}`, `../sibling/${target_filename}`) **only** for dirs existing in pruned `subtree_index` with real files (link `./child/SKILL.md` for skill dirs or omit uncreated links), and repo/URL links for external cross-package refs. Format cleanly.\n3.  **Report or Continue**: Compile `subtree_index` (`path`, `summary`, `interface`, `invariants`, `side_effects`). If `is_worker` is `true`, read [Worker Return Interface Schema](references/worker-return.schema.json), return the matching JSON payload, and stop. Otherwise proceed to **Step 5**.\n\n### Step 5: Root Compilation & Termination (Root Orchestrator)\n\n1.  **Collect Worker Payloads**: Merge `subtree_index` JSON results. On worker timeout/failure, insert `[Subtree Root] (Documentation failed / Subagent execution timeout)` in the root index and continue.\n2.  **Intermediate Directories**: Read [README templates](references/templates.md) if not already loaded, and document intermediate folders between `path` and partition roots bottom-up using the **Intermediate Blueprint** template and valid relative links.\n3.  **Root Contract (`path`)**: Always classify `path` as **Repository Root (Blueprint / Hay)** using the **Repository Root Blueprint Template**, rolling up all top-level subdirectory boundaries. Preserve existing top title/metadata/overview via Correction Policy if `target_filename` exists. If `path` has direct source files, scout them via `goldfish-explorer` into `## Local Interface & Invariants`. Ensure root diagrams reflect only verified sync/async boundaries, operations, and stores from `subtree_index`, then write `target_filename`.\n4.  **Final Correctness Verification (CRITICAL)**: Re-read **every** created or modified contract file in `subtree_index` (including all child packages) and verify:\n    *   `Interface`, `Invariants`, and `Side Effects` sections cite verified `[file:symbol_or_flag]` entries (or `None`) without unverified claims.\n    *   Valid Markdown headers, tables, fences, and Bazel/test targets (`/...` or `:all`, never `:...`).\n    *   Every relative link (`./subdir/${target_filename}`, `./subdir/SKILL.md`) points to an existing file on disk (remove or fix broken links).\n5.  **Optional Drift Review**: Present a single-select gate (`is_multi_select: false`):\n    *   `question`: `\"Do you want to run the EGM Drift Report on the generated contract updates to check for consistency with the codebase?\"`\n    *   `options`: `[\"(Recommended) Yes, run drift report on modified contracts\", \"No, skip drift review\"]`\n    If selected, run [egm-drift-report](../egm-drift-report/SKILL.md) over modified contracts to check both missing code coverage and doc-to-code hallucinations (verifying every documented method, route, enum, database table, and invariant against local source files and recording discrepancies in the drift report for human triage).\n6.  Terminate cleanly.",
       "skill_file_count": 7,
       "added_at": "2026-12-03T07:02Z",
       "title_zh": "自动创建和更新README文件",
@@ -1739,7 +1741,7 @@
       "license": null,
       "url": "https://github.com/kkkkhazix/khazix-skills/tree/76fc0f8e8245b40a809d8eed89b27f04cbcf81bb/aihot",
       "default_branch": "main",
-      "stars": 22781,
+      "stars": 22840,
       "repo_updated_at": "2026-11-18T12:51:25Z",
       "repo_description": "数字生命卡兹克开源的 AI Skills 合集 | Agent Skills: leader（帮你定义目标）, neat-freak 洁癖, hv-analysis, khazix-writer & more — Claude Code, Codex & 40+ agents",
       "repo_intro_zh": "都是在自己项目里跑通了一段时间，确实省事，才搬出来开源的。没什么花活，就是几个挺实用的东西。",
@@ -1758,17 +1760,18 @@
       "repo": "eclipse-theia/theia",
       "path": ".agents/skills/update-default-models",
       "ref": "",
-      "commit": "cc6b386dc4eeab2348ce11da5b82007460eb5918",
-      "license": null,
-      "url": "https://github.com/eclipse-theia/theia/tree/cc6b386dc4eeab2348ce11da5b82007460eb5918/.agents/skills/update-default-models",
+      "commit": "8a9ee7fc739ad8a7e0d7c02d09ff843e1c87ba0b",
+      "license": "EPL-2.0",
+      "url": "https://github.com/eclipse-theia/theia/tree/8a9ee7fc739ad8a7e0d7c02d09ff843e1c87ba0b/.agents/skills/update-default-models",
       "default_branch": "master",
-      "stars": 21803,
-      "repo_updated_at": "2026-12-04T00:27:43Z",
+      "stars": 21808,
+      "repo_updated_at": "2026-12-07T00:33:30Z",
       "repo_description": "Eclipse Theia is an open-source platform for building custom IDEs and tools for browser and desktop. It includes Theia AI, the vendor-neutral AI harness platform, and powers the AI-native Theia IDE.",
       "repo_intro_zh": "",
       "repo_readme_zh": "",
       "repo_readme_local": "",
       "details": "## 1. Know what is auto-discovered (do not touch)\n\n- Anthropic, Google and OpenAI model lists are discovered from the provider `/models` endpoints; there are no curated list preferences anymore.\n- Anthropic reasoning and max tokens come from the API.\n- Google `inputTokenLimit` and the `thinking` flag come from `/v1beta/models`.\n- Leave the Hugging Face defaults (`packages/ai-hugging-face/src/common/huggingface-preferences.ts`) alone unless asked.\n\n## 2. Research the current lineup\n\nUse web search for each provider (official docs first):\n\n- Latest flagship, balanced and fast model per provider, and their exact API ids.\n- Reasoning/thinking levels each new model accepts (which levels it rejects, whether thinking can be turned off).\n- API constraints that break Theia's defaults, e.g. OpenAI models that only support tool calling via the Responses API (check the current default of `ai-features.openAiOfficial.useResponseApi` in `packages/ai-openai/src/common/openai-preferences.ts`).\n\nAlso check the previous model update PR (`gh pr list --search \"default models\" --state merged`) for scope and style.\n\n## 3. Update the aliases\n\n`packages/ai-core/src/browser/frontend-language-model-alias-registry.ts`:\n\n- `default/code`, `default/universal`, `default/summarize`: flagship of each provider.\n- `default/code-completion`: balanced model (e.g. Sonnet) for Anthropic.\n- `default/fast`: fast/cheap tier of each provider.\n\nOrder is Anthropic, OpenAI, Google. Never pick a model that cannot call tools with Theia's default API settings.\n\n## 4. Update the capability tables that are inferred from the model id\n\n- OpenAI: `packages/ai-openai/src/node/openai-model-defaults.ts` (context window, reasoning levels per prefix; more specific prefixes first). Note `openai-reasoning.ts` maps `off` to omitting the effort, it does not send `none`.\n- Google: `packages/ai-google/src/node/google-language-models-manager-impl.ts` (`reasoningApiFromModelId`, `reasoningSupportFromModelId`). Offer only levels the model accepts; invalid levels return HTTP 400.\n- Anthropic: `deriveServerSideCompactionSupport` regex in `packages/ai-anthropic` must still match the new ids.\n\nAdd or extend the matching `*.spec.ts` tests for every changed mapping.\n\n## 5. Validate and document\n\n- Run the `compile`, `lint` and `test` tasks for each changed package (`ai-core`, `ai-google`, `ai-openai`, `ai-anthropic`).\n- Do not add a `CHANGELOG.md` entry: model updates are not breaking (see `doc/pull-requests.md#changelog-entry`).\n- In the PR, list what was deliberately not changed and why (e.g. a model blocked by an API constraint) and ask the maintainers about follow-ups.",
+      "skill_file_count": 1,
       "added_at": "2026-12-03T07:02Z",
       "title_zh": "更新默认模型",
       "summary_zh": "更新Theia语言模型的默认模型和能力表"
@@ -1781,12 +1784,12 @@
       "repo": "teng-lin/notebooklm-py",
       "path": "",
       "ref": "",
-      "commit": "9c6e085cb5f2371348f008b7e609ed9fdeb59f2b",
+      "commit": "405ce1af903f43d28f4641bd646907caca0c3237",
       "license": "MIT",
-      "url": "https://github.com/teng-lin/notebooklm-py/tree/9c6e085cb5f2371348f008b7e609ed9fdeb59f2b",
+      "url": "https://github.com/teng-lin/notebooklm-py/tree/405ce1af903f43d28f4641bd646907caca0c3237",
       "default_branch": "main",
-      "stars": 20468,
-      "repo_updated_at": "2026-12-03T23:24:50Z",
+      "stars": 20513,
+      "repo_updated_at": "2026-12-07T04:33:26Z",
       "repo_description": "Unofficial Python API and agentic skill for Google Gemini Notebook. Full programmatic access to Gemini Notebook's features—including capabilities the web UI doesn't expose—via Python, CLI, and AI agents like Claude Code, Codex, and OpenClaw.",
       "repo_intro_zh": "",
       "repo_readme_zh": "",
@@ -2044,7 +2047,7 @@
       "license": "MIT",
       "url": "https://github.com/kangarooking/cangjie-skill/tree/a28de55ba881b9928956a55048f743f7a9e3b23e",
       "default_branch": "main",
-      "stars": 13579,
+      "stars": 13607,
       "repo_updated_at": "2026-10-02T03:17:52Z",
       "repo_description": "把书、长视频、播客等高价值内容蒸馏成可执行的 Agent Skills（Distill high-value content from books, long-form videos, podcasts, and more into executable Agent Skills）",
       "repo_intro_zh": "官网提供 Skill Packs 可视化浏览、从零开始的使用教程、Skill 详情与生态共建提交入口。GitHub 仓库仍是 cangjie-skill 代码、方法论和模板的唯一来源，官网负责展示、导航与使用指引。",
@@ -2208,7 +2211,7 @@
       "license": "MIT",
       "url": "https://github.com/op7418/humanizer-zh/tree/f4518a8eab97b8bfebc66a89d34320a89bef6930",
       "default_branch": "main",
-      "stars": 24426,
+      "stars": 24507,
       "repo_updated_at": "2026-09-23T02:24:28Z",
       "repo_description": "Humanizer 的汉化版本，Claude Code Skills，旨在消除文本中 AI 生成的痕迹。",
       "repo_intro_zh": "编辑已有文章、评论和文档中的空话、重复及模板化表达，保留事实、确定程度和作者声音。输入是一段文字或一个文件，默认输出最终改写稿；没有问题的句子可以不改。",
@@ -5540,7 +5543,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/alipay-upload",
       "default_branch": "main",
-      "stars": 17296,
+      "stars": 17328,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5563,7 +5566,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/baijiahao-upload",
       "default_branch": "main",
-      "stars": 17296,
+      "stars": 17328,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5586,7 +5589,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/bilibili-upload",
       "default_branch": "main",
-      "stars": 17296,
+      "stars": 17328,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5609,7 +5612,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/dayu-upload",
       "default_branch": "main",
-      "stars": 17296,
+      "stars": 17328,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5632,7 +5635,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/douyin-upload",
       "default_branch": "main",
-      "stars": 17296,
+      "stars": 17328,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5655,7 +5658,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/facebook-upload",
       "default_branch": "main",
-      "stars": 17296,
+      "stars": 17328,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5678,7 +5681,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/hupu-upload",
       "default_branch": "main",
-      "stars": 17296,
+      "stars": 17328,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5701,7 +5704,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/instagram-upload",
       "default_branch": "main",
-      "stars": 17296,
+      "stars": 17328,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5724,7 +5727,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/kuaishou-upload",
       "default_branch": "main",
-      "stars": 17296,
+      "stars": 17328,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5747,7 +5750,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/meta-upload",
       "default_branch": "main",
-      "stars": 17296,
+      "stars": 17328,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5770,7 +5773,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/social-auto-upload",
       "default_branch": "main",
-      "stars": 17296,
+      "stars": 17328,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5793,7 +5796,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/tencent-upload",
       "default_branch": "main",
-      "stars": 17296,
+      "stars": 17328,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5816,7 +5819,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/tiktok-upload",
       "default_branch": "main",
-      "stars": 17296,
+      "stars": 17328,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5839,7 +5842,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/wechat-upload",
       "default_branch": "main",
-      "stars": 17296,
+      "stars": 17328,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5862,7 +5865,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/weibo-upload",
       "default_branch": "main",
-      "stars": 17296,
+      "stars": 17328,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5885,7 +5888,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/xiaohongshu-upload",
       "default_branch": "main",
-      "stars": 17296,
+      "stars": 17328,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5908,7 +5911,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/xueqiu-upload",
       "default_branch": "main",
-      "stars": 17296,
+      "stars": 17328,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5931,7 +5934,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/youtube-upload",
       "default_branch": "main",
-      "stars": 17296,
+      "stars": 17328,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5954,7 +5957,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/zhihu-upload",
       "default_branch": "main",
-      "stars": 17296,
+      "stars": 17328,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",

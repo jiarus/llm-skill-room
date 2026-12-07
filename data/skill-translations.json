@@ -304,7 +304,7 @@
       "title_zh": "图表设计",
       "summary_zh": "创建自包含的HTML图表文件，支持54种视觉类型和编辑设计系统",
       "summary_fingerprint": "bbcdf89d455fb8d5e6af81e4464d98615ec9ad7c6ec126cdc057bbe753bfb2c4",
-      "details_fingerprint": "f7f70f93bfb8304fbec4fa718500432f9b8b5f12505731acad69ee26bbbb3a1b",
+      "details_fingerprint": "7063d07aaceebff8a4b6a1e4f4341627b3c16b761ba72c3809fab06e7ed2a6bc",
       "details_zh_chunks": [
         "",
         "",
@@ -1337,8 +1337,8 @@
       "summary_fingerprint": "96161e27b2879f7a16d10d5feafba2bda9d19b0cb1759415970879a477668eb7"
     },
     "erkamyaman/rust-anything::skills/rust-anything": {
-      "fingerprint": "2f2ea0a1c99af754add3f45b6b684013f96f134a19006192b12e0979a5845277",
-      "details_fingerprint": "5f117a248da4b4cb228a67254828e62f5f4ea6454b0fbd9f74b768f6991582a6",
+      "fingerprint": "349c5f7e816187eb11ffc14224e8f19459773324b8567e6605476da0c9950c6a",
+      "details_fingerprint": "9affca91b9d9ea2db6743e4abecf7bf931126f1550ee3db7dc8ba453481741c9",
       "details_zh_chunks": [
         "",
         "",
