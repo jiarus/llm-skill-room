@@ -593,6 +593,41 @@ def home_recommendations(skills, imported_state, featured_ids):
             break
     return selected
 
+
+def github_trending_recommendations(skills, data, only_skills):
+    """Preserve GitHub's weekly Trending order, linking to a local skill when available."""
+    by_repo = {}
+    for skill in skills:
+        if skill.get("repo"):
+            by_repo.setdefault(skill["repo"].casefold(), []).append(skill)
+    selected = []
+    for item in data.get("items", []):
+        repo = str(item.get("repo") or "")
+        if not repo or (only_skills and not item.get("skill_path")):
+            continue
+        matches = by_repo.get(repo.casefold(), [])
+        folder = item.get("skill_path", "").rsplit("/", 1)[0] if "/" in item.get("skill_path", "") else ""
+        skill = next((value for value in matches if value.get("path", "") == folder), matches[0] if matches else None)
+        if skill:
+            title = localized_title(repo, skill.get("title_zh") or skill.get("title") or skill.get("name", repo))
+            summary = chinese_summary(repo, skill.get("summary_zh"), skill.get("summary"))
+            destination = f'skills/{skill["id"]}/'
+        else:
+            title = repo.split("/", 1)[-1]
+            summary = item.get("description") or repo
+            source = f"https://github.com/{repo}"
+            if item.get("skill_path"):
+                source += f'/blob/{quote(item.get("skill_ref") or "main", safe="")}/{quote(item["skill_path"], safe="/")}'
+            destination = source
+        selected.append({
+            "title": title, "summary": summary, "href": destination,
+            "weekly_stars": item.get("weekly_stars", 0),
+            "external": not bool(skill),
+        })
+        if len(selected) == 4:
+            break
+    return selected
+
 def homepage(skills, trending_data, imported_state, featured_ids):
     updated = trending_data.get("updated", "")
     published = updated[:10].replace("-", ".") if updated else ""
