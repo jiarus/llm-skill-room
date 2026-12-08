@@ -504,7 +504,7 @@ def weekly_picks(trending_data, skills, kind="all"):
         ))
         category = USE_CATEGORY_LABELS.get(use_category(source, skill), "其他")
         stars = source.get("stars") or (skill.get("stars") if skill else None)
-        metric_text = f'仓库 7 天 +{compact_count(source.get("growth", 0))} Star'
+        metric_text = f'近 7 天 +{compact_count(source.get("growth", 0))} Star'
         metric = f'<span class="star-metric">{metric_text}{github_star_icon()}</span>'
         destination = f'skills/{skill["id"]}/' if skill else escape(source.get("url", "#"), quote=True)
         action = f'<a class="pick-action" href="{destination}">查看详情</a>'
@@ -602,7 +602,7 @@ def homepage(skills, trending_data, imported_state, featured_ids):
     if updated:
         week_number = f' · 第 {datetime.strptime(updated, "%Y-%m-%d %H:%M").isocalendar().week} 周'
     if has_weekly_ranking:
-        note = "仅收录含 SKILL.md 的仓库；Star 增长按整个仓库统计。"
+        note = "按 GitHub 仓库近 7 天收藏增长排列。"
     elif trending_data.get("has_baseline"):
         note = "这周暂无进入增长榜的技能，先看看社区近期发现。"
     else:
@@ -634,7 +634,7 @@ def homepage(skills, trending_data, imported_state, featured_ids):
             f'<button id="weekly-tab-{key}" type="button" role="tab" aria-selected="{selected_attr}" '
             f'aria-controls="weekly-panel-{key}" data-weekly-tab="{key}"{tabindex}>{escape(label)}</button>'
         )
-        panel_note = note if key == "all" else f"{label}技能所在仓库近 7 天 Star 增长前 5。"
+        panel_note = note if key == "all" else f"按近 7 天 Star 增量排序，最多展示 5 条{label}技能。"
         panel_items.append(
             f'<section id="weekly-panel-{key}" class="weekly-panel" role="tabpanel" '
             f'aria-labelledby="weekly-tab-{key}" data-weekly-panel="{key}" tabindex="0"{hidden}>'
@@ -659,7 +659,7 @@ def homepage(skills, trending_data, imported_state, featured_ids):
 </section>
 <section class="weekly-section" aria-labelledby="weekly-heading">
 <header class="weekly-heading">
-<div><p class="eyebrow">含技能仓库 · Star 增长</p><h2 id="weekly-heading">近 7 天热门技能</h2></div>
+<div><p class="eyebrow">GitHub Star 增长榜</p><h2 id="weekly-heading">近 7 天增长最快</h2></div>
 <div class="weekly-tools"><a href="trending/">查看近 7 天热榜</a></div>
 </header>
 <div class="weekly-tabs" role="tablist" aria-label="按技能用途筛选">{category_tabs}</div>
@@ -804,10 +804,10 @@ def trend_row(item, rank=None):
     title = escape(localized_title(item["repo"], item.get("title_zh") or item["title"]))
     repo = escape(item["repo"])
     source_url = escape(item["url"], quote=True)
-    change = f'<span class="growth">+{compact_count(item["growth"])} <span>仓库近 7 天 Star</span>{github_star_icon()}</span>' if rank else ""
+    change = f'<span class="growth">+{compact_count(item["growth"])} <span>近 7 天收藏</span>{github_star_icon()}</span>' if rank else ""
     rank_html = f'<span class="rank">{rank:02}</span>' if rank else '<span class="skill-icon blue" aria-hidden="true">⌘</span>'
     desc = escape(chinese_summary(item["repo"], item.get("summary_zh"), item.get("description")))
-    stars = f"仓库 {compact_count(item.get('stars'))} Star {github_star_icon()}"
+    stars = f"{compact_count(item.get('stars'))} 收藏 {github_star_icon()}"
     send_button = ai_copy_button(skill_folder_url(item), "安装", "trend-copy-ai",
                                  folder=skill_folder_url(item), path=item.get("path", ""), source_archive=upstream_zip_url(item))
     return f"""<li class="trend-item">{rank_html}<div class="trend-body">
@@ -832,8 +832,8 @@ def trending(data):
     return f"""<div class="wrap narrow content-page">
 <a class="back" href="../catalog/">返回技能库</a>
 <section class="detail-head trend-head">
-<p class="eyebrow"><span></span> GitHub</p><h1>含技能仓库增长榜</h1>
-<p class="lede">只展示能找到 SKILL.md 的公开仓库。按整个仓库近 7 天新增的 Star 排序，仓库热度不代表单个技能的使用量。</p>{updated}
+<p class="eyebrow"><span></span> GitHub</p><h1>技能周榜</h1>
+<p class="lede">每天发现公开技能，按 GitHub 收藏数的近 7 天增长排序。</p>{updated}
 </section>
 <section class="trend-section"><h2>近 7 天热度</h2>{weekly}</section>
 {discovery}
