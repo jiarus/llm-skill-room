@@ -442,6 +442,8 @@ dialog::backdrop { background: #203a4872; backdrop-filter: blur(2px); }
 .featured-title { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 8px; color: var(--ink); font: 500 .98rem/1.4 var(--serif); }
 .featured-title > span { flex: none; color: #80928c; font: 500 .77rem/1 var(--sans); transition: transform .18s ease, color .18s ease; }
 .featured-summary { overflow: hidden; color: var(--muted); font-size: .78rem; line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }
+.featured-trend-stars { margin-top: 4px; color: #65816f; font-size: .72rem; font-variant-numeric: tabular-nums; }
+.featured-empty { padding: 22px 0 27px; color: var(--muted); font-size: .82rem; line-height: 1.7; }
 .featured-link:hover .featured-title { color: var(--accent-dark); }
 .featured-link:hover .featured-title > span { color: var(--accent-dark); transform: translate(2px, -2px); }
 

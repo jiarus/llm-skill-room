@@ -5,6 +5,7 @@ website changes or cannot be reached during a scheduled update.
 """
 import json
 import re
+from base64 import b64decode
 from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
@@ -20,6 +21,7 @@ OUTPUT = ROOT / "data" / "github-trending.json"
 TRENDING_URL = "https://github.com/trending?since=weekly"
 REPO_PATH = re.compile(r"^/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)$")
 WEEKLY_STARS = re.compile(r"([\d,]+)\s+stars?\s+this\s+week", re.I)
+NON_SKILL_FOLDERS = {"test", "tests", "fixture", "fixtures", "example", "examples", "template", "templates"}
 
 
 class TrendingParser(HTMLParser):
@@ -84,19 +86,63 @@ def parse_trending(html):
     return parser.items
 
 
+def skill_project(repo, paths):
+    """Exclude unrelated apps that happen to ship a developer-only SKILL.md."""
+    if not paths:
+        return False
+    name = repo["name"].casefold()
+    context = " ".join([name, repo.get("description") or "", *(repo.get("topics") or [])]).casefold()
+    dedicated = bool(re.search(r"\b(?:agent[- ]?)?skills?\b", context))
+    repo_folder = name.removesuffix("-skill").removesuffix("-skills")
+    direct_match = any(path == "SKILL.md" or path.rsplit("/", 2)[-2] in {name, repo_folder} for path in paths if "/" in path)
+    return dedicated or len(paths) >= 3 or direct_match or "SKILL.md" in paths
+
+
+def valid_skill_markdown(content):
+    """Require a real Agent Skill declaration and an instruction body."""
+    match = re.match(r"\A\ufeff?---\s*\n(.*?)\n---\s*\n(.*)", content, re.S)
+    if not match:
+        return False
+    frontmatter, body = match.groups()
+    name = re.search(r"(?m)^name:\s*(.+)$", frontmatter)
+    description = re.search(r"(?m)^description:\s*(.+)$", frontmatter)
+    if not name or not description:
+        return False
+    value = description.group(1).strip().strip("\"'")
+    if value in {">", ">-", "|", "|-"}:
+        rest = frontmatter[description.end():]
+        value = next((line.strip() for line in rest.splitlines() if line.startswith("  ") and line.strip()), "")
+    return bool(name.group(1).strip().strip("\"'")) and len(value) >= 8 and len(body.strip()) >= 40
+
+
+def selectable_paths(tree):
+    allowed = {entry["path"] for entry in tree.get("tree", ())
+               if entry.get("type") == "blob" and entry.get("size", 0) <= 120000}
+    return [path for path in skill_files(tree)
+            if path in allowed and not NON_SKILL_FOLDERS.intersection(path.casefold().split("/")[:-1])]
+
+
 def attach_skill_paths(items):
-    """Verify candidates using the same SKILL.md rule as the main catalog."""
+    """Verify a real skill in a skill-focused repository before showing it."""
     for item in items:
         item["skill_path"] = ""
         try:
             repo = github(f"/repos/{item['repo']}")
             branch = repo["default_branch"]
             tree = github(f"/repos/{item['repo']}/git/trees/{quote(branch, safe='')}", recursive=1)
-            paths = skill_files(tree)
-            if paths:
-                selected = min(paths, key=lambda path: (path != "SKILL.md", not path.startswith("skills/"), path.count("/"), path.casefold()))
-                item["skill_path"] = selected
-                item["skill_ref"] = branch
+            paths = selectable_paths(tree)
+            if not skill_project(repo, paths):
+                continue
+            ordered = sorted(paths, key=lambda path: (path != "SKILL.md", not path.startswith("skills/"), path.count("/"), path.casefold()))
+            for selected in ordered[:4]:
+                manifest = github(f"/repos/{item['repo']}/contents/{quote(selected, safe='/')}", ref=branch)
+                if manifest.get("encoding") != "base64":
+                    continue
+                content = b64decode(manifest.get("content") or "").decode("utf-8-sig", errors="replace")
+                if valid_skill_markdown(content):
+                    item["skill_path"] = selected
+                    item["skill_ref"] = branch
+                    break
         except (HTTPError, URLError, TimeoutError, KeyError, ValueError) as error:
             print(f"Could not check {item['repo']} for SKILL.md: {error}")
     return items
