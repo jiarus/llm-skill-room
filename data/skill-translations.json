@@ -81,8 +81,8 @@
       ]
     },
     "garrytan/gstack::": {
-      "fingerprint": "4a21224e627f48f717d083936fdaf2d4bec5b925df17a9fcf4e46a67229c263a",
-      "details_fingerprint": "72eb34bfaeb73ced2a43f59060dfbfb929000c50a97a6c22d22c5902c5073df2",
+      "fingerprint": "e917efc748b1a3647c32a932849036249313093488595e3b169684bf79cd4bf1",
+      "details_fingerprint": "e17b86b5c5042ba36046442d090be804ebbff3483023607352cbaf52c0928635",
       "details_zh_chunks": [
         "",
         "",
@@ -888,8 +888,8 @@
       ]
     },
     "pascalorg/editor::skills/architect": {
-      "fingerprint": "42fe0502cc1776ee54d8dd0f79b0ba089b53e2de4fcbaee3980b7ad1aaa4967a",
-      "details_fingerprint": "3027496f939dda6be901661ed3404eebd754a8b142450f1fa1acde3253fe484b",
+      "fingerprint": "ce70f8a16d88bbe01e446ff9c706013d2a94250454fcd5cc7004500af5c532a3",
+      "details_fingerprint": "0a9c69325ee18d0b7e35c485508f8c0391f68bafdef3c449e0ae7b22c1ae3276",
       "details_zh_chunks": [
         ""
       ],
@@ -898,8 +898,8 @@
       "summary_fingerprint": "f31c6de571a4cb2d3eed9d3c4d953420c6764c3d719d0281cc56388aa21144b0"
     },
     "citrolabs/ego-lite::skills/ego-browser": {
-      "fingerprint": "06c5d48868cbb3567944aa581c2d529722b9df3be9f509c92138c455df2225ae",
-      "details_fingerprint": "e0f23a96b2ebe23ba18805228632377089bd10f48b7ae28127b5c071ccef1256",
+      "fingerprint": "dea0f48c67f50bd2fbc201fd4223004964233297426e37e37fe77ea2906e46a1",
+      "details_fingerprint": "e3210456a1d7bfa23357ba9093ebc8479bf0098db5abe5e2374fdf8a9f4e8955",
       "details_zh_chunks": [
         ""
       ],
@@ -922,7 +922,7 @@
     },
     "google/elephant-goldfish-model::skills/egm-bootstrap": {
       "fingerprint": "daaa8d7bc353c893bb8a8459bf08f55f0edce2cfd4b0be949f294985cdafdbf2",
-      "details_fingerprint": "9e52ff0c69bb53c6a08b2920cf84496a9c72a2c6aa57d11798c00a6fc751189f",
+      "details_fingerprint": "c7e71ac08cd6e440dd39083df7b50adb41be12dce3fe39bca0a6a8d7934e489a",
       "details_zh_chunks": [
         "",
         "",
@@ -1169,7 +1169,7 @@
       "summary_zh": "逆向拆解一条视频是怎么做出来的——逐镜头判断实拍 / 影视片段 / AI 生成 / 3D 渲染 / 2D 动画 / 定格动画 / 代码模板渲染 / 录屏截图 / 静态图推拉 / 静帧，以及实拍是否经过 AI 加工（换脸、对口型、风格化），标出后期叠加层（逐句字幕时间轴、花字、标题、贴纸 / GIF / 表情包、画中画）和用户真实素材，拆解人声、背景音乐、音效（卡在哪个画面事件上）与剪辑节奏，并给出可执行的复刻方案（可用 capsule-",
       "summary_fingerprint": "b20eec86d3557d4ad0d0e78acb5730c97bbc5f8bf544efea6371c41f6b79e534",
       "fingerprint": "b0b2f680f2dae50c0f6522d5f2be6f8cba99a5f1bfa0e53538d2637245dd890c",
-      "details_fingerprint": "090d93349dc1014edb8247fe720010dd2ea90a8dbbdd819a8212e5d6bb120839",
+      "details_fingerprint": "97b4db4f1c0676843d1c434c4163e257800bf84429872110db9e2e53895c27bb",
       "details_zh_chunks": [
         "",
         "",
@@ -3691,7 +3691,7 @@
     },
     "heygen-com/hyperframes::skills/hyperframes": {
       "fingerprint": "6983da3f07a5a2583ddbe5c04fd065be6b6f2412e06303c189c63bcee17023ef",
-      "details_fingerprint": "7288a556afa457b2110f6f05d82a6827777cad9adeeb0c38affe201881ac045c",
+      "details_fingerprint": "6ea8d4a7b69b985d3a6abd1b75502ab84678114b2104ebbcb88e7237de32c100",
       "details_zh_chunks": [
         "",
         "",
@@ -3962,6 +3962,27 @@
       "title_zh": "技能构建器",
       "summary_zh": "自动检测源类型，使用Skill Seekers构建AI技能",
       "summary_fingerprint": "6d9d16ab55d13b349524db22134154aba6303a55edd6fa7cf9f74a1d598937ec"
+    },
+    "egonex-ai/understand-anything::understand-anything-plugin/skills/understand-chat": {
+      "fingerprint": "b4b451efa52885f0f9bc78311c574832b2f9588835ba566ba2a4b7f632967312",
+      "details_fingerprint": "aee5ebe459bd3d133c01c8244bf7109006ac9bc066410e0a7fe66ec6672efc61",
+      "details_zh_chunks": [
+        "",
+        ""
+      ],
+      "title_zh": "代码理解助手",
+      "summary_zh": "帮助用户理解代码库，回答代码相关问题",
+      "summary_fingerprint": "24d50d1f858631262f84c014987359ebe01df6fd478ff83793bbb193d1be88ee"
+    },
+    "yikart/aitoearn::skills/aitoearn": {
+      "title_zh": "全域内容运营助手",
+      "summary_zh": "全域内容运营助手（AiToEarn）：生成文章、短视频、图文与海报，并一键分发到抖音、快手、小红书、微信视频号、Facebook、TikTok 等海内外全平台，覆盖起号、涨粉、带货与变现全链路。当用户想要创作或发布内容、生成/编辑图片、生成/剪辑/续写视频、提取字幕或语音转写、生成配音与音效、多平台一键发布或定时发布、给内容做变现规划时使用此技能。安装或更新 AiToEarn、切换站点、连接器或授权异常时也使用此技能。生成与发布依赖 A",
+      "summary_fingerprint": "50a8194b1ae553bc885065e405e9c78bc1e06d50f1b8742cbc1fcfd0aced7f6b",
+      "fingerprint": "39cb33c9d591ae0c45352329975640d41564d9e6162ab209f6fe57cdbd62de39",
+      "details_fingerprint": "7694c0eb7cf20843d7fd92609cba25e16a3cf19c549ef25f4a585cd97ac723db",
+      "details_zh_chunks": [
+        ""
+      ]
     }
   }
 }
