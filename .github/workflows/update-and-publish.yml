@@ -39,6 +39,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 site/update_trending.py
+      - name: Read GitHub Trending
+        if: github.event_name != 'issues'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 site/update_github_trending.py
       - name: Synchronize submitted GitHub skills
         if: github.event_name != 'issues' || github.event.issue.title != '更新首页精选'
         id: sync
@@ -104,3 +110,4 @@ jobs:
       - name: Publish GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
