@@ -222,7 +222,7 @@
       "title_zh": "职业搜索助手",
       "summary_zh": "帮助用户搜索和申请工作，生成简历和跟踪申请状态",
       "summary_fingerprint": "39ddc29d053d6c3e6d5ae37e73b063ee16347599414226c2a5988c08d9ee3220",
-      "details_fingerprint": "cb8bd95c49050be80e5530a882c06bd00b0602d1ae753f98d735aea74bbde45b",
+      "details_fingerprint": "ee214ea8964d6d21186994dfd4357f326b06e955a098f6d41c6e5f550270955e",
       "details_zh_chunks": [
         "",
         "",
@@ -300,11 +300,11 @@
       "summary_fingerprint": "d52eedb933a88d7f32796c2c7ad36fb3f18a7ed30fecd34862ca02a5ef89bcb2"
     },
     "cathrynlavery/diagram-design::skills/diagram-design": {
-      "fingerprint": "c9197dc651983fa26a5456f9eeab7c4b21eef500956d877845150b7ceae052aa",
+      "fingerprint": "3a176e93ca8e79029d44f53d96528b09f6b2c4d87b3e4d24d799dd8a083e3c89",
       "title_zh": "图表设计",
       "summary_zh": "创建自包含的HTML图表文件，支持54种视觉类型和编辑设计系统",
       "summary_fingerprint": "bbcdf89d455fb8d5e6af81e4464d98615ec9ad7c6ec126cdc057bbe753bfb2c4",
-      "details_fingerprint": "7063d07aaceebff8a4b6a1e4f4341627b3c16b761ba72c3809fab06e7ed2a6bc",
+      "details_fingerprint": "fc3b8107fc2800556c5ce5ec4079caf9d79c04e619e52c040d6aa8d94dbca4cf",
       "details_zh_chunks": [
         "",
         "",
@@ -365,7 +365,7 @@
     },
     "coreyhaines31/marketingskills::skills/ab-testing": {
       "fingerprint": "1ca3ae4a661c81714f73db7fdf088f2c58d3742af7e618f2a7964c54bfe7dac2",
-      "details_fingerprint": "643fd263d26c7ca5085cc046b8d1d2e63d418927d2ddbf0358e6575847e9fb8d",
+      "details_fingerprint": "241bfda08c6e764398ec3ff8ae078ce7cddc204fb7f7c755e90c56f09e504146",
       "details_zh_chunks": [
         "",
         "",
@@ -438,7 +438,10 @@
       "details_fingerprint": "967022e9701b3eb5db60047ea4a2fc693067e7d62478cdf0e653b897a121bc7f",
       "details_zh_chunks": [
         ""
-      ]
+      ],
+      "title_zh": "Defuddle Markdown提取",
+      "summary_zh": "从HTML网页中提取干净的Markdown文本",
+      "summary_fingerprint": "c6016edd136526a58b341ba7b89b265f04d46cc01efc93cf856714e6fe2cca59"
     },
     "cherryhq/cherry-studio::.agents/skills/agent-notes": {
       "fingerprint": "0722a8a462faa46b31f272301687745b40f972c3bed89e1e0fd09a64a56b3a0d",
@@ -921,8 +924,8 @@
       "summary_fingerprint": "b63c16034cc2d3b161cda3522974e042387568695c13a2549db17186b88a1676"
     },
     "google/elephant-goldfish-model::skills/egm-bootstrap": {
-      "fingerprint": "daaa8d7bc353c893bb8a8459bf08f55f0edce2cfd4b0be949f294985cdafdbf2",
-      "details_fingerprint": "c7e71ac08cd6e440dd39083df7b50adb41be12dce3fe39bca0a6a8d7934e489a",
+      "fingerprint": "bc9ccd5884b1e1e8da14705c1cd9f9b58f6b04db7a579a32d0734cde39d540e2",
+      "details_fingerprint": "780baf8963ae3071e13f6fe967bdef25bdcbe01e841dfc15fe6841b14cc0be40",
       "details_zh_chunks": [
         "",
         "",
@@ -1272,8 +1275,9 @@
     },
     "genspark-ai/genoffice::skills/genoffice": {
       "fingerprint": "1a6155129573799bbb7a3a6fdc44da8508567ea02baa5ff7e20dd513c3e83761",
-      "details_fingerprint": "e95cc6b6029231cf165cc5d2fb048f08c36b6abe93f39f5caedb7f058cda6884",
+      "details_fingerprint": "d173574f8d265f4a6aa4a9d36bd51066b3fb8e24e598c64c5bb3ad319fda5940",
       "details_zh_chunks": [
+        "",
         "",
         "",
         "",
@@ -1337,9 +1341,13 @@
       "summary_fingerprint": "96161e27b2879f7a16d10d5feafba2bda9d19b0cb1759415970879a477668eb7"
     },
     "erkamyaman/rust-anything::skills/rust-anything": {
-      "fingerprint": "349c5f7e816187eb11ffc14224e8f19459773324b8567e6605476da0c9950c6a",
-      "details_fingerprint": "9affca91b9d9ea2db6743e4abecf7bf931126f1550ee3db7dc8ba453481741c9",
+      "fingerprint": "fd0b597ec7526fca3d1c209454ef775850a8ccc638871c842468a6fc40e1ad0c",
+      "details_fingerprint": "5bfe20c789491160413a1749799612dac044eea428d3988375ce45e669e61182",
       "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
         "",
         "",
         "",
