@@ -15,11 +15,11 @@
       ]
     },
     "mattpocock/skills::skills/engineering/ask-matt": {
-      "fingerprint": "bc6288610c0b9ef1a11e2c3ffbfe805e27cff06ee0c0ffab24408c6aeb4a5119",
+      "fingerprint": "4dae0c8c1b2840d6030f0a84bcc76e6dcd06de1293cb8b34eeb687a5a37d1eb8",
       "title_zh": "Ask Matt技能导航",
       "summary_zh": "帮助用户选择合适的技能或流程",
       "summary_fingerprint": "2c37433567a4a38b5297da70a2c1c01a7e5b0d46069f0a4c52646c76b6e65531",
-      "details_fingerprint": "0e2c968afd436830137460bdd654404b263af4b72e9a72e2eac2a3493dec640a",
+      "details_fingerprint": "8c1e2204f296aaa272363ba7b5739029b0b52ec4975102457d24c4e2af5c3563",
       "details_zh_chunks": [
         "",
         "",
@@ -251,11 +251,8 @@
       ]
     },
     "cloudflare/security-audit-skill::skills/security-audit": {
-      "fingerprint": "5cdfb3122289da68cc4704b861f53a50472fb4da7638b385c4465b01af7a8b5b",
-      "title_zh": "代码安全审计",
-      "summary_zh": "帮助发现代码漏洞，提供安全审计和漏洞评估",
-      "summary_fingerprint": "b346973823b27359cee7d550a7a174192fcf77550d182b63b33dc4d6e392b187",
-      "details_fingerprint": "3f9b823a108c8e5df9d248f957d627468646d74cf38fc80d72ed87d79c40a047",
+      "fingerprint": "772c8e96be810e30d757d1b31e6d3a29f0d270fe0ee9ba7c73fd4da4dc358c48",
+      "details_fingerprint": "34e88e03b7a514949fcc24b090573dc43079ce111c929a898246ddef57f2e4da",
       "details_zh_chunks": [
         "",
         "",
@@ -265,8 +262,17 @@
         "",
         "",
         "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
         ""
-      ]
+      ],
+      "title_zh": "代码安全审计",
+      "summary_zh": "帮助发现代码库、API、服务等的安全漏洞和违规",
+      "summary_fingerprint": "a111de6324e7baeae1575fbe667f0163b2a4b4149de61528b5d26fe5ad36ee73"
     },
     "composiohq/awesome-claude-skills::artifacts-builder": {
       "fingerprint": "611a7c9e1a3e7c0102c2fd11cb4bcf617edff83823de129f0977b73c645ec1a6",
@@ -279,8 +285,8 @@
       ]
     },
     "mvanhorn/last30days-skill::skills/last30days": {
-      "fingerprint": "d059cb58f5df75be8961372b93f2093f48b57ef895adedb9b094ee2f1a8726b9",
-      "details_fingerprint": "67ec73834fd959646ff144348d82e443286bd34f3fd33057dd890fc206f0c985",
+      "fingerprint": "a7b0ac674afb1d5e68e5fb61c99e6b2746ebb550e4f79dc4d26251d2f4149603",
+      "details_fingerprint": "59a307d0cffa1ba69d1ee3f515188acdf1016c6caca284fb0e7e87d5b72ba2bc",
       "details_zh_chunks": [
         "",
         "",
@@ -295,16 +301,16 @@
         "",
         ""
       ],
-      "title_zh": "最近30天研究工具",
-      "summary_zh": "帮助用户研究最近30天的各种话题和信息",
-      "summary_fingerprint": "d52eedb933a88d7f32796c2c7ad36fb3f18a7ed30fecd34862ca02a5ef89bcb2"
+      "title_zh": "最近30天研究",
+      "summary_zh": "研究最近30天的任何话题，诊断有问题的来源",
+      "summary_fingerprint": "43166f4125343163170dfbdf3cfcbdb325ea30de9e5d3bfc2ce220413402eb1a"
     },
     "cathrynlavery/diagram-design::skills/diagram-design": {
       "fingerprint": "3a176e93ca8e79029d44f53d96528b09f6b2c4d87b3e4d24d799dd8a083e3c89",
       "title_zh": "图表设计",
       "summary_zh": "创建自包含的HTML图表文件，支持54种视觉类型和编辑设计系统",
       "summary_fingerprint": "bbcdf89d455fb8d5e6af81e4464d98615ec9ad7c6ec126cdc057bbe753bfb2c4",
-      "details_fingerprint": "fc3b8107fc2800556c5ce5ec4079caf9d79c04e619e52c040d6aa8d94dbca4cf",
+      "details_fingerprint": "48bb6e24889b874f3995506b266e6a2732fb48a3f91d726892f3cbd51fbd7c04",
       "details_zh_chunks": [
         "",
         "",
@@ -390,8 +396,8 @@
       "summary_fingerprint": "09c7d8126869080dedc6061d8c6cbc46990cedce5bbfe20757d3e6b5c089ec5d"
     },
     "emilkowalski/skills::skills/animate-expo": {
-      "fingerprint": "19dd70af3c326221b9c6b9def59f81e2401b7d85e7a3e28ec92181f044ebf4db",
-      "details_fingerprint": "ca48d02bd97c60474885efede724266c176480144c57db3cb2071544207170f1",
+      "fingerprint": "92482eebd123748a05752199580c13b2e5539cc2b352031c7515a3d7ff253abf",
+      "details_fingerprint": "217ea9d84defa015fde0b752cb2ba02209eb17c1bf1ff52f5970afbe0ca6d803",
       "details_zh_chunks": [
         "",
         "",
@@ -1182,8 +1188,8 @@
       ]
     },
     "google-labs-code/stitch-skills::plugins/stitch-build/skills/react-components": {
-      "fingerprint": "0a00b6b21ef436d9c0535bb6e832b4f815ddc03337802882edaab0603e0fab48",
-      "details_fingerprint": "8f4dec3d4dd9912c024759ed1458cb3b5957464e0236c0761c2f5e88134f3cb3",
+      "fingerprint": "fa170a9ff21d76d78e9379dd5bc6bf14616fec162364acd63ee27978954370bc",
+      "details_fingerprint": "5e83a5678e006ec8332a20421371661bd628e2295abd1b524088f7ecf6d0729e",
       "details_zh_chunks": [
         "",
         "",
@@ -3756,8 +3762,8 @@
       "summary_fingerprint": "2edf37627541d694d5b0a522e501fcd84f30d1c1a557de74bd24c9c061e9e44f"
     },
     "nexu-io/openmotion::skills/openmotion": {
-      "fingerprint": "90891a769fe21f9e620e266b3200749a599746ba037c18fadb49c060c1896b03",
-      "details_fingerprint": "b28256dfcaf803f991bccb130d88ff3b70b2bd0f5a24bc778626d9a3bc35ea3b",
+      "fingerprint": "a1bb2b60173f7e127e8873c8b3662636b9e49099899ee8b217ef9f541fa0724a",
+      "details_fingerprint": "ea5871b9939bb02401221a45afd1819dbf1578c0b7f97831d7d5f6c97bc09bbe",
       "details_zh_chunks": [
         "",
         "",
@@ -3991,6 +3997,16 @@
       "details_zh_chunks": [
         ""
       ]
+    },
+    "kkkkhazix/khazix-skills::agent-cast": {
+      "fingerprint": "0e319a74cc557d01668e9d47614da846da2d359cb78e151bbd1043978e673976",
+      "details_fingerprint": "089b4670fd2aad5dc4c5443e5e9c65e52bfed1d4e6a4096a4c716e0e194679ff",
+      "details_zh_chunks": [
+        ""
+      ],
+      "title_zh": "AI助手协作工具",
+      "summary_zh": "让不同AI助手协作，实现多模型联合工作",
+      "summary_fingerprint": "e49f09175d8a4ad450bec3d643958523157f016e4ef5dd4b6ca34665f68f12c2"
     }
   }
 }
