@@ -143,11 +143,11 @@
       "stars": 57542
     },
     "https://github.com/zhayujie/cowagent/tree/master/skills/image-generation": {
-      "commit": "bbcd9dd88dce1281f6bf4f7170cfcf7329c28ab0",
+      "commit": "7b2d820c3e1b7b1220344555bf714a536a1523d9",
       "ids": [
         "github-image-generation-67e564caea"
       ],
-      "checked": "2026-12-10T15:31Z",
+      "checked": "2026-12-11T16:36Z",
       "pinned": true,
       "automatic": true
     },
@@ -230,36 +230,37 @@
       "ids": [
         "github-seo-agentic-3c090dd093"
       ],
-      "checked": "2026-12-06T08:59Z",
+      "checked": "2026-12-11T16:36Z",
       "pinned": false,
       "automatic": true,
-      "stars": 34846
+      "stars": 35452
     },
     "https://github.com/zarazhangrui/frontend-slides/blob/main/SKILL.md": {
       "commit": "9906a34d640d2111f724544cbc50f7f130569ae1",
       "ids": [
         "github-frontend-slides-f3374f15cc"
       ],
-      "checked": "2026-12-06T08:59Z",
+      "checked": "2026-12-11T16:36Z",
       "pinned": false,
       "automatic": true,
-      "stars": 33872
+      "stars": 34321
     },
     "https://github.com/googleworkspace/cli/tree/main/skills/gws-admin-reports": {
       "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
       "ids": [
         "github-gws-admin-reports-15fbaacdd5"
       ],
-      "checked": "2026-12-06T08:59Z",
+      "checked": "2026-12-11T16:36Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 32735
     },
     "https://github.com/elementalsouls/claude-bughunter/tree/main/skills/apk-redteam-pipeline": {
-      "commit": "3174adf992df1b790f3551b8a530888e38609a7b",
+      "commit": "552974dfb47a9bc7f2911be581e79cb48ef43130",
       "ids": [
         "github-apk-redteam-pipeline-22cfe3d747"
       ],
-      "checked": "2026-12-06T08:59Z",
+      "checked": "2026-12-11T16:36Z",
       "pinned": false,
       "automatic": true
     },
@@ -326,10 +327,10 @@
       "ids": [
         "github-baoyu-article-illustrator-f07e0ddc5d"
       ],
-      "checked": "2026-12-10T15:31Z",
+      "checked": "2026-12-11T16:36Z",
       "pinned": true,
       "automatic": true,
-      "stars": 28344
+      "stars": 28369
     },
     "https://github.com/titanwings/distilly/blob/dot-skill/SKILL.md": {
       "commit": "0afc45c29c360ba7bc8260f1bb0bf34e9155f4fa",
@@ -521,20 +522,20 @@
       "automatic": true
     },
     "https://github.com/nanocoai/nanoclaw/tree/main/.claude/skills/add-anydoc": {
-      "commit": "7189cc58ef24e10c12734b7a466093ebd0bbd22a",
+      "commit": "5867425df1226049876978930ced5246b895c3c9",
       "ids": [
         "github-add-anydoc-5bdf96f116"
       ],
-      "checked": "2026-12-05T09:16Z",
+      "checked": "2026-12-11T16:36Z",
       "pinned": false,
       "automatic": true
     },
     "https://github.com/erkamyaman/rust-anything/tree/main/skills/rust-anything": {
-      "commit": "cb7b27ac465785bd99460202f7d42bde2a254c76",
+      "commit": "f30047fe935e2aabc672bab1b582740322364b7c",
       "ids": [
         "github-rust-anything-618d6d0e4f"
       ],
-      "checked": "2026-12-05T09:16Z",
+      "checked": "2026-12-11T16:36Z",
       "pinned": false,
       "automatic": true
     },
@@ -543,7 +544,7 @@
       "ids": [
         "github-odyssey-skill-2193abb110"
       ],
-      "checked": "2026-12-10T15:31Z",
+      "checked": "2026-12-11T16:36Z",
       "pinned": true,
       "automatic": false,
       "stars": 45
@@ -553,30 +554,30 @@
       "ids": [
         "github-humanizer-zh-0869d4eb32"
       ],
-      "checked": "2026-12-10T15:31Z",
+      "checked": "2026-12-11T16:36Z",
       "pinned": true,
       "automatic": false,
-      "stars": 24742
+      "stars": 24811
     },
     "https://github.com/kangarooking/cangjie-skill": {
       "commit": "a28de55ba881b9928956a55048f743f7a9e3b23e",
       "ids": [
         "github-cangjie-skill-ec854c467e"
       ],
-      "checked": "2026-12-10T15:31Z",
+      "checked": "2026-12-11T16:36Z",
       "pinned": true,
       "automatic": false,
-      "stars": 13688
+      "stars": 13712
     },
     "https://github.com/op7418/guizang-ppt-skill": {
       "commit": "93d21bf4a73a851907a6eb00acbf30618236667a",
       "ids": [
         "github-guizang-ppt-skill-b843ea430f"
       ],
-      "checked": "2026-12-10T15:31Z",
+      "checked": "2026-12-11T16:36Z",
       "pinned": true,
       "automatic": false,
-      "stars": 31177
+      "stars": 31217
     },
     "https://github.com/garrytan/gstack/blob/main/SKILL.md": {
       "commit": "322312e5630d20cacd126a6c53b7297b943e08c9",
@@ -756,35 +757,35 @@
         "github-youtube-upload-ac6cd7c368",
         "github-zhihu-upload-0a488ca4e3"
       ],
-      "checked": "2026-12-10T15:31Z",
+      "checked": "2026-12-11T16:36Z",
       "pinned": true,
       "automatic": false,
-      "stars": 17436
+      "stars": 17458
     },
     "https://github.com/dietrichgebert/ponytail/tree/main/skills/ponytail": {
-      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "commit": "14f133a35df6c6e629faaec19135c0aa79d05665",
       "ids": [
         "github-ponytail-9a388f8576"
       ],
-      "checked": "2026-12-05T09:16Z",
+      "checked": "2026-12-11T16:36Z",
       "pinned": false,
       "automatic": true
     },
     "https://github.com/juliusbrussee/caveman/tree/main/skills/caveman": {
-      "commit": "c1b12c1771c2314a7f2ea0ec7d503f50e323f6c4",
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
       "ids": [
         "github-caveman-b722c3267c"
       ],
-      "checked": "2026-12-05T09:16Z",
+      "checked": "2026-12-11T16:36Z",
       "pinned": false,
       "automatic": true
     },
     "https://github.com/alibaba/open-code-review/tree/main/skills/open-code-review": {
-      "commit": "22cfc246eec3436e19716c3f2af8a3d7a4bbbf38",
+      "commit": "d924178d2637413fbf924d138922a59a778c2c5a",
       "ids": [
         "github-open-code-review-51f1b63777"
       ],
-      "checked": "2026-12-05T09:16Z",
+      "checked": "2026-12-11T16:36Z",
       "pinned": false,
       "automatic": true
     },
@@ -793,10 +794,10 @@
       "ids": [
         "github-pua-bdbf692fd6"
       ],
-      "checked": "2026-12-05T09:16Z",
+      "checked": "2026-12-11T16:36Z",
       "pinned": false,
       "automatic": true,
-      "stars": 19934
+      "stars": 19984
     },
     "https://github.com/yusufkaraaslan/skill_seekers/tree/development/skills/skill-seekers": {
       "commit": "528e5531850cc2358b06e3ebdaab5fc66d809e2d",
@@ -1192,12 +1193,12 @@
       "repo": "zhayujie/CowAgent",
       "path": "skills/image-generation",
       "ref": "",
-      "commit": "bbcd9dd88dce1281f6bf4f7170cfcf7329c28ab0",
+      "commit": "7b2d820c3e1b7b1220344555bf714a536a1523d9",
       "license": "MIT",
-      "url": "https://github.com/zhayujie/cowagent/tree/bbcd9dd88dce1281f6bf4f7170cfcf7329c28ab0/skills/image-generation",
+      "url": "https://github.com/zhayujie/cowagent/tree/7b2d820c3e1b7b1220344555bf714a536a1523d9/skills/image-generation",
       "default_branch": "master",
-      "stars": 48299,
-      "repo_updated_at": "2026-12-10T14:53:35Z",
+      "stars": 48312,
+      "repo_updated_at": "2026-12-11T08:50:54Z",
       "repo_description": "Open-source personal AI assistant & Agent Harness. Plans tasks, runs tools and skills, self-evolves with memory and knowledge. Multi-agent, multi-model, multi-channel. Lightweight, extensible, one-line install.",
       "repo_intro_zh": "",
       "repo_readme_zh": "",
@@ -1408,7 +1409,7 @@
       "license": null,
       "url": "https://github.com/agricidaniel/claude-seo/tree/b209a0976b2bf5b1363c537c2505a53c2680316f/skills/seo-agentic",
       "default_branch": "main",
-      "stars": 34846,
+      "stars": 35452,
       "repo_updated_at": "2026-12-01T02:24:56Z",
       "repo_description": "Universal SEO skill for Claude Code. 29 sub-skills + 20 sub-agents covering technical SEO, E-E-A-T, schema, GEO/AEO, agent readiness (Lighthouse Agentic Browsing, WebMCP, llms.txt), backlinks, local SEO, e-commerce, international SEO, Google APIs, and PDF/HTML/Excel reporting. 11 optional extensions",
       "repo_intro_zh": "",
@@ -1428,7 +1429,7 @@
       "license": "MIT",
       "url": "https://github.com/zarazhangrui/frontend-slides/tree/9906a34d640d2111f724544cbc50f7f130569ae1",
       "default_branch": "main",
-      "stars": 33872,
+      "stars": 34321,
       "repo_updated_at": "2026-06-23T20:08:19Z",
       "repo_description": "Create beautiful slides on the web using a coding agent's frontend skills",
       "repo_intro_zh": "",
@@ -1452,8 +1453,8 @@
       "license": "Apache-2.0",
       "url": "https://github.com/googleworkspace/cli/tree/8e945eed02a8230af122ec6247cc218d28c1f1ce/skills/gws-admin-reports",
       "default_branch": "main",
-      "stars": 32644,
-      "repo_updated_at": "2026-12-05T15:05:50Z",
+      "stars": 32735,
+      "repo_updated_at": "2026-12-11T01:12:50Z",
       "repo_description": "Community CLI for Google Workspace APIs.",
       "repo_intro_zh": "",
       "repo_readme_zh": "",
@@ -1472,12 +1473,12 @@
       "repo": "elementalsouls/Claude-BugHunter",
       "path": "skills/apk-redteam-pipeline",
       "ref": "",
-      "commit": "3174adf992df1b790f3551b8a530888e38609a7b",
+      "commit": "552974dfb47a9bc7f2911be581e79cb48ef43130",
       "license": "MIT",
-      "url": "https://github.com/elementalsouls/claude-bughunter/tree/3174adf992df1b790f3551b8a530888e38609a7b/skills/apk-redteam-pipeline",
+      "url": "https://github.com/elementalsouls/claude-bughunter/tree/552974dfb47a9bc7f2911be581e79cb48ef43130/skills/apk-redteam-pipeline",
       "default_branch": "main",
-      "stars": 35636,
-      "repo_updated_at": "2026-12-06T04:27:17Z",
+      "stars": 37537,
+      "repo_updated_at": "2026-12-11T04:33:51Z",
       "repo_description": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
       "repo_intro_zh": "",
       "repo_readme_zh": "",
@@ -1524,7 +1525,7 @@
       "license": null,
       "url": "https://github.com/op7418/guizang-ppt-skill/tree/93d21bf4a73a851907a6eb00acbf30618236667a",
       "default_branch": "main",
-      "stars": 31177,
+      "stars": 31217,
       "repo_updated_at": "2026-10-30T12:45:28Z",
       "repo_description": "AI-agent Skill for generating polished HTML slide decks: editorial magazine and Swiss layouts, image prompts, social covers, and a WebGL/low-power presentation runtime.",
       "repo_intro_zh": "一个适配 Claude Code / Codex 等 Agent 环境的网页 PPT 技能,用于生成单文件 HTML 横向翻页 PPT、PPT 配图和多平台封面,并内置完整的排练与演讲者模式。",
@@ -1642,7 +1643,7 @@
       "license": "MIT",
       "url": "https://github.com/jimliu/baoyu-skills/tree/bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c/skills/baoyu-article-illustrator",
       "default_branch": "main",
-      "stars": 28344,
+      "stars": 28369,
       "repo_updated_at": "2026-11-20T05:47:41Z",
       "repo_description": "",
       "repo_intro_zh": "宝玉分享的 AI Agent 技能集（适用于 Claude Code、Codex 等），提升日常工作效率。",
@@ -2041,7 +2042,7 @@
       "license": "MIT",
       "url": "https://github.com/kangarooking/cangjie-skill/tree/a28de55ba881b9928956a55048f743f7a9e3b23e",
       "default_branch": "main",
-      "stars": 13688,
+      "stars": 13712,
       "repo_updated_at": "2026-10-02T03:17:52Z",
       "repo_description": "把书、长视频、播客等高价值内容蒸馏成可执行的 Agent Skills（Distill high-value content from books, long-form videos, podcasts, and more into executable Agent Skills）",
       "repo_intro_zh": "官网提供 Skill Packs 可视化浏览、从零开始的使用教程、Skill 详情与生态共建提交入口。GitHub 仓库仍是 cangjie-skill 代码、方法论和模板的唯一来源，官网负责展示、导航与使用指引。",
@@ -2131,12 +2132,12 @@
       "repo": "nanocoai/nanoclaw",
       "path": ".claude/skills/add-anydoc",
       "ref": "",
-      "commit": "7189cc58ef24e10c12734b7a466093ebd0bbd22a",
+      "commit": "5867425df1226049876978930ced5246b895c3c9",
       "license": "MIT",
-      "url": "https://github.com/nanocoai/nanoclaw/tree/7189cc58ef24e10c12734b7a466093ebd0bbd22a/.claude/skills/add-anydoc",
+      "url": "https://github.com/nanocoai/nanoclaw/tree/5867425df1226049876978930ced5246b895c3c9/.claude/skills/add-anydoc",
       "default_branch": "main",
-      "stars": 31215,
-      "repo_updated_at": "2026-12-04T12:28:13Z",
+      "stars": 31256,
+      "repo_updated_at": "2026-12-11T13:12:58Z",
       "repo_description": "Your own always-on AI assistant: self-hosted, open source, lightweight. Each agent runs in its own container on your machine, on the harness you choose (Claude Code, Codex, Cursor, OpenCode). Talk to it from Slack, WhatsApp, Telegram, Discord and more.",
       "repo_intro_zh": "OpenClaw 是一个令人印象深刻的项目，但我无法安心使用一个我不了解、却能访问我个人隐私的复杂软件。OpenClaw 有近 50 万行代码、53 个配置文件和 70+ 个依赖项。其安全性是应用级别的（白名单、配对码），而非真正的操作系统级隔离。所有东西都在一个共享内存的 Node 进程中运行。",
       "repo_readme_zh": "README_zh.md",
@@ -2155,17 +2156,17 @@
       "repo": "erkamyaman/rust-anything",
       "path": "skills/rust-anything",
       "ref": "",
-      "commit": "cb7b27ac465785bd99460202f7d42bde2a254c76",
+      "commit": "f30047fe935e2aabc672bab1b582740322364b7c",
       "license": "MIT",
-      "url": "https://github.com/erkamyaman/rust-anything/tree/cb7b27ac465785bd99460202f7d42bde2a254c76/skills/rust-anything",
+      "url": "https://github.com/erkamyaman/rust-anything/tree/f30047fe935e2aabc672bab1b582740322364b7c/skills/rust-anything",
       "default_branch": "main",
-      "stars": 14160,
-      "repo_updated_at": "2026-12-05T08:58:52Z",
+      "stars": 16097,
+      "repo_updated_at": "2026-12-11T15:36:29Z",
       "repo_description": "Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.",
       "repo_intro_zh": "",
       "repo_readme_zh": "",
       "repo_readme_local": "",
-      "details": "rust-anything gives you ground truth; you write the Rust. Port one unit at a time, even when the\ngoal is the whole app, and call a unit's port done only when `gate` passes. A whole app is done\nonly when `rust-anything obligations <repo> --check` also lists nothing and `app lift` has passed.\n\n**Whole app to a pure Rust app** (the user wants the app rewritten in Rust, with the original kept\nonly as reference): read [whole-app.md](whole-app.md) first and follow it. It grills the user on\nthe decisions, researches the dependencies, records the whole app, puts a Rust front door in front\nof the original, runs the steps below for every unit, then lifts the app to a standalone Rust\nbinary (or, for a library, one pure Rust crate). CLIs, HTTP servers and libraries.\n\n**A new app in Rust** (nothing to port: the user wants a new command-line tool): read\n[new-app.md](new-app.md) and follow it. The user's approved cases stand in for the original:\n`rust-anything new` starts the app with a spec, the user approves its cases, and `spec check`\ndecides when it is done.\n\nThe language is detected; `--lang` overrides it. The steps are the same for every language; the\nbridge and the traps differ, and the original's callers keep their API. **Before writing a port,\nread the file for the unit's language** in [languages/](languages/): how its constructs map to\nRust, and the traps that made recorded cases differ.\n[typescript.md](languages/typescript.md) (TS and JS), [python.md](languages/python.md),\n[go.md](languages/go.md), [ruby.md](languages/ruby.md), [java.md](languages/java.md),\n[kotlin.md](languages/kotlin.md), [c.md](languages/c.md), [php.md](languages/php.md),\n[csharp.md](languages/csharp.md), [powershell.md](languages/powershell.md),\n[swift.md](languages/swift.md).\n\nTools: the `rust-anything` CLI, or the same steps as MCP tools (`rust-anything mcp`): `go`,\n`profile`, `analyze`, `bridge`, `refresh`, `record`, `build`, `diff`, `bench`, `shadow`, `gate`,\n`enable`, `disable`, `report`, `rules`, `fuzz`, `map`, `log`, `package`, `selftest` (checks that `diff` and `gate` refuse planted wrong ports; not part of a port), for a whole app `app_record`, `app_replay`, `app_front_door`, `app_wire`, `app_lift`, `app_drift`, for the obligation registry `obligations`, `obligations_check` and\n`obligations_fallbacks` (the first two only read; the third writes only with `write` or `inputs`;\nnone waives, attests or binds: those are the user's decisions and have no tool, see \"Rules\" in\n[whole-app.md](whole-app.md)), and for a new app `new` and `spec_check`.\nIf the MCP tools are not available, use the CLI; if `rust-anything` is not installed, ask the user\nto install it (`cargo install rust-anything`) and run\n`rust-anything setup`, then restart the agent. When a step fails because a runtime, the agent\nsetup or the MCP server is missing or out of date, run `rust-anything doctor`: it checks each one\nand prints the command that fixes it.\n\n## Only the slow part: `go`\n\nWhen the user wants one slow command faster rather than a migration, `go` runs steps 0 to 5 for\nthe top hot function in one call:\n\n```sh\nrust-anything go -- python3 app.py          # profile, bridge, record, write rust/<fn>-rs/TASK.md\n# port src/port.rs as TASK.md says (build, diff, gate), then the same command again:\nrust-anything go -- python3 app.py          # build, diff, gate, and enable when all pass\n```\n\nIt picks the outermost exported function of a portable unit that takes arguments, batched where\n`profile` advises it (`--function` picks another), and records generated cases plus the calls the\nworkload makes. You are the agent: port only that function, and do not pass `--agent` (that hands\nthe port to another agent process). `go` switches the unit on only when every case matches, gate\npasses and `bench` shows it is not slower as its callers call it; a `slower` stage names the\nbatch class to call from the loop or the caller to port with it. Report its stage and next step\nto the user. `rust-anything report <crate>` then writes\n`report/REPORT.md` and `report/card.svg` with measured numbers for the pull request.\n\n## 0. Profile: find what is worth moving\n\nWhen the goal is speed, measure before choosing anything:\n\n```sh\nrust-anything profile <repo> -- node bench.mjs      # or: python3 bench.py, ruby bench.rb,\n                                                #     java -cp out Main, go test -run X -bench . ./pkg\n```\n\nIt runs a real workload under the runtime's own profiler and lists hot functions with their\ncallers and advice. Go profiles only through `go test`. C, Kotlin, PHP, C#, PowerShell and Swift\nare not supported: `profile` refuses them and names the profiler to use instead (`perf` for C).\n\n- A small function called once per item is **not** worth porting alone: one call into Rust costs\n  more than its work, and JITs (V8, the JVM, Go) run it in nanoseconds. Port it together with its\n  callers, or batch it (step 2b). The advice line says which, with the exact command.\n- Code that is already compiled (numba `@njit`, Cython, `@jax.jit`) runs as machine code: a Rust\n  port gains little speed. `profile` lists it under \"Already compiled\" and says so in the advice of\n  every hot function that calls it; tell the user before porting it for speed.\n- If the user only wants a migration, skip to step 1.\n\n## 1. Plan, then stop\n\n```sh\nrust-anything analyze <repo> -o plan.md        # people\nrust-anything analyze <repo> --json            # you: schema rust-anything/analyze@1\n```\n\n- Present the `start_here` units (best first ports) and the order by package and wave.\n- Call out `keep` units (UI, editor code: they stay in the source language), `blocked` units and\n  their reason, and dependencies with fit `none` or `unknown`. Do not hand-roll a missing crate\n  silently: flag it.\n- Before bridging any unit, ask the user its **end state**, which `bridge --end-state` records:\n  - `replace`: the Rust replaces the original, which is deleted after cut-over.\n  - `bindings`: callers keep importing the unit through the bindings for good, so the binding\n    surface is public API.\n  - `scaffold`: the bindings are temporary and are deleted at cut-over.\n- `record` compares what a function **returns or throws**; for TS/JS, Python, Ruby, Go, Java, Kotlin, PHP and C# functions it also\n  keeps the arguments after the call and what it printed to standard output, and `diff` compares\n  both (the port takes a changed argument as `&mut` and writes its output to `stdout: &mut String`).\n  In PowerShell and Swift, `bridge` keeps an export in the original (and says why) when it returns\n  nothing, prints or changes an argument in place; in every language when it reads the environment or\n  module state, or takes a callback or a class instance: a port that did nothing would pass every case. Tell the user which exports stayed and why; do not try\n  to bridge them with `--force` (it does not apply to them) or by editing the recording.\n- **Wait for the user's approval of the plan, the first unit and its end state.**\n\n## 2. Port one unit\n\n```sh\nrust-anything bridge <repo> <unit-id> --end-state <replace|bindings|scaffold>   # crate in <repo>/rust/<name>; never overwrites\nrust-anything record <crate>                   # the original's behavior on edge-case inputs -> cases.jsonl\n```\n\n- If the original has tests, record their calls too: `record <crate> --from-tests -- npx jest`\n  (TS/JS, any runner) or `-- pytest` (Python). Every call the suite makes to the unit's exported\n  functions becomes a case; the source is restored afterwards.\n- Add real-world inputs with `--inputs inputs.jsonl` (`{\"fn\": name, \"args\": [...]}` per line; a file of your own, not the recording) when\n  the generated ones cannot reach the interesting paths (structured arguments, domain strings).\n  A string argument there that holds JSON or base64 JSON gets cases with its inner values changed\n  (dates in other shapes, numbers, strings), and `fuzz` varies them further.\n- If the original has no tests, `record` is the characterization suite: keep `cases.jsonl`.\n\n**A port keeps behavior, bugs included.** Port a known bug as it is, and fix it in its own change\nonce the port's `gate` passes, with each case the fix changes listed in `known-diffs.jsonl` and its\nreason, but only after the user says yes (step 3): never to turn a red `diff` or `gate` green. A change that ports and fixes at once cannot be told apart from a regression.\n\nWrite the port in `src/port.rs` only; `src/lib.rs` and the wrappers are generated. After changing\na signature in `port.rs`, run `rust-anything refresh <crate>`.\n\nBefore writing code, run `rust-anything rules <repo>` and follow every rule it lists: behavior the\nuser already corrected in an earlier unit. Each time the user corrects how the port behaves, add\nit right away with `rust-anything rules <repo> --add \"<the rule, in one sentence>\"`, so the next\nunit and the next agent keep it.\n\n- Read each risk the plan lists for the unit, at its `file:line`, before writing code.\n- Errors: return `Err(\"TypeName: message\")`; the bindings raise that type in the caller's\n  language (the language file says how names resolve and what `diff` compares). A unit recorded\n  with `record --messages` is held to the original's message as well as its type. Inside\n  `port.rs`, a small error enum is clearer; turn it into that string only in the exported\n  function.\n- Ordered maps and object keys: `indexmap` where order reaches output.\n- Regex lookaround or backreferences: `fancy-regex`, not `regex`. Either way, `\\w`, `\\b`, `\\d`\n  and case-insensitive matching treat non-ASCII text differently from the source language's\n  engine: passing the recorded cases is not enough. `record` adds regex traps (Turkish i, Kelvin\n  sign, joiners, non-ASCII digits and spaces) to functions in files that use regexes; ask the user\n  for real text the patterns see, record it with `--inputs`, and set `unicode(false)` or spell out\n  ASCII classes (`[A-Za-z0-9_]`) where the original's `\\w` is ASCII-only (JS without `u`, Java).\n- No `unsafe`. If truly needed: minimal, isolated, with a `// SAFETY:` comment.\n- Add Rust unit tests in `port.rs` for the cases you reason about. `cargo test` passing with no\n  tests proves nothing: the recorded cases are the proof.\n- To silence a lint, use `#[expect(lint, reason = \"...\")]`, not `#[allow]`, so it is flagged once\n  it no longer applies.\n\n## 2b. Batch a hot loop\n\nFor a function called over many items (search, scoring, formatting a list):\n\n```sh\nrust-anything bridge <repo> <unit> --batch fn:param    # or: rust-anything refresh <crate> --batch fn:param\n```\n\nThis generates a class that takes the `param` values once and keeps them in Rust:\n`new FnBatch(items)` (TS, Python, Java), `Mod::FnBatch.new(items)` (Ruby), `NewFnBatch(items)`\n(Go). Per query, `run(<other args>)` returns every result as one array, and `rank(<other args>,\nmin)` returns the item indexes, best first. It runs on all cores, and errors are the original's.\nClose the batch when done in Go and Java (finalizers are only a fallback).\n\n- Make the caller build the batch once, not per query. Map returned indexes back to items with a\n  plain loop; in JS, `Array.from(order, fn)` costs 20x more.\n- To prepare items once (lowercase, masks, position tables), define `pub struct FnIndex` in\n  `port.rs` with `new(items)` and `run(<other args>) -> Result<Vec<R>, String>`. It must give the\n  same result as the function, item by item: test it against the function over every item.\n- When ranking can skip work, give the index its own `rank(<other args>, min) -> Result<Vec<u32>,\n  String>` (narrowing to the last query's matches as the user types, table lookups). It must\n  match ranking the function's results: score high to low, ties in item order.\n- A batch multiplies the port's per-item speed by the cores. Against compiled originals (Go,\n  Java) the port itself must be fast: handle ASCII without Unicode tables, build each result in one\n  pre-sized `String`, avoid intermediate copies. Keep `diff` passing.\n- Items and other arguments: numbers, booleans and strings (Ruby: any value); results: numbers,\n  booleans or strings. Not for C, PHP, C#, PowerShell or Swift: `bridge --batch` refuses them.\n- Batch crates allocate with mimalloc, which is built from C. Pass `--allocator rusty_alloc` to\n  `bridge` if the target has no C compiler.\n\n## 3. Prove it\n\n```sh\nrust-anything build <crate>\nrust-anything diff <crate>                     # must be N/N\nrust-anything bench <crate>                    # original vs Rust, bridge included, with a verdict\n```\n\n`diff` groups the mismatches into distinct differences (fix the largest group first) and names\nwhere each first differs (`at`: the channel, the JSON path, the character). To hand a failing diff\nto someone else, `diff --redact` shows only shapes and hashes, no arguments or outputs.\n\nA mismatch is a behavior difference: fix the port, never the recording. An intended difference\n(the bug fix that follows a passing `gate`, or a value Rust cannot hold, such as a lone surrogate)\nneeds the user's yes first, then one line per case in `<crate>/known-diffs.jsonl`:\n`{\"fn\", \"args\", \"actual\", \"reason\"}`, with `fn`, `args` and `actual` copied from `diff --json`. That case then passes only with exactly that result,\nand `gate` fails once it no longer differs, so remove the line then. For a Python port that keeps\n`int` as `i64`, `{\"fn\", \"when\": \"int-beyond-i64\", \"reason\"}` covers every mismatch of that function\nwhose original result is an int beyond `i64`, so `gate`'s held-out draws do not keep failing on it.\nIf `gate` says the recording is stale, the original changed: record again before porting further. After pulling upstream\nchanges, run `rust-anything map` (the `map` tool): every port marked changed needs `record`, then\n`diff`, and the new mismatches are what changed upstream.\n\nWhen `diff` says the port is stalled (its `trend.stalled`: three changes to `port.rs` in a row\ngained no matching case), stop editing. Show the user the remaining mismatches and ask: they may\nknow the rule you are missing, or decide to keep those functions in the original for now. Each\nfailed `gate` check carries a `fix`: run that first.\n\nNumeric code (physics, statistics, graphics) rarely gives bit-identical floats once ported:\noperation order, fused multiply-add and the math library differ. When the user accepts that,\nrecord with `--float-tolerance 1e-9` (their number): floats then match within that share of the\nlarger value (absolute below 1), and `diff` and `gate` use it. Integers, strings and the same\nvalue written differently (`3` and `3.0`) still must match exactly. Never widen a tolerance to make\na mismatch go away: a difference beyond it is a bug in the port.\n\nFollow `bench`'s verdict: ship, keep the slower functions in the source language, or port a\nbigger unit (batch or include the callers). Do not ship a port that makes callers slower without\nsaying so.\n\n## 4. Ship it safely\n\n```sh\nrust-anything shadow <crate>                   # drop-in with the original's API\n```\n\nLoad the shadow where the app loaded the original. `RUST_ANYTHING_MODE=shadow` (default) returns the\noriginal's results and reports Rust mismatches; `new` switches to Rust; `old` turns Rust off.\nThe public API does not change. PHP, C#, PowerShell and Swift have no shadow module: `shadow`\nrefuses them and names what to do instead once `diff` passes (require or compile the generated\nwrapper in place of the original; for PowerShell, `enable`).\n\nFor TS/JS, Python and PowerShell, `rust-anything enable <crate>` switches a gated unit on in place instead: one\nmarked block in the original files rebinds its functions to Rust for every caller.\n`rust-anything disable <crate>` removes it byte for byte; `RUST_ANYTHING_UNIT_<NAME>=original`\nruns the original for one run. Ask the user before enabling: it edits their source files.\n\n## 5. Done means gate passes\n\n```sh\nrust-anything gate <crate>\n```\n\nfmt, clippy with warnings as errors, cargo tests, `unsafe` only with SAFETY comments, nothing\n`unimplemented!`, every place the original fails on purpose (`throw`, `raise`, an `error` result)\nreached by a recorded failing case (add one with `record --inputs` when gate names it), no\n`unwrap`, `expect` or `panic!` in a function whose original returns an error (return `Err`; for a\nstate the original also treats as impossible, a `// INFALLIBLE: <why>` comment), the port at most\n3x the original's lines plus 50 for imports and signatures (over that, use the crates `analyze` lists and fold repeated code; if\nmatching the original needs more, such as a parser no crate reproduces, tell the user instead of\ndropping behavior: only they can allow the unit more, with a `[[size]]` decision), the\nmodule builds, every export present, every recorded case matches. A Rust panic never matches a\nrecorded error: return `Err` where the original throws. Gate also fails a port that writes\nrecorded results into its code, has fewer tests or assertions than at its last passing gate, or\nruns on an edited `cases.jsonl`: compute every result, and never weaken a test or the recording.\n\n**Never loosen a verdict to turn it green.** These flags make a pass weaker, and only the user\ndecides to use them, after reading what they cover: `--accept-known-diffs`,\n`--accept-smaller-recording`, `--accept-dropped` and `record --allow-dropped`, `--float-tolerance`\n(above `1e-6` also `--allow-large-tolerance`), `--ignore-key-order`, `record --no-messages`, and\n`enable --force`. Do not\nwrite a `[[size]]` decision, add lines to `known-diffs.jsonl`, delete `recorded-from.json` or a recorded case, or lower\n`go --min-cases` to get a pass. Each loosening is printed on the first line of the verdict; quote\nit in your report. A pass whose `comparison` line lists a tolerance, accepted differences or\ndropped inputs is a weaker pass: say so.\n\nThen report to the user, and **wait for their go-ahead before the next unit**:\n\n- what changed (files, functions, bridge, batches),\n- gate output, diff counts and bench numbers,\n- behavior differences or risks left (e.g. error messages differ, a napi `String` refuses lone\n  surrogates), and what is left in the plan.",
+      "details": "rust-anything gives you ground truth; you write the Rust. Port one unit at a time, even when the\ngoal is the whole app, and call a unit's port done only when `gate` passes. A whole app is done\nonly when `rust-anything obligations <repo> --check` also lists nothing and `app lift` has passed.\n\n**Whole app to a pure Rust app** (the user wants the app rewritten in Rust, with the original kept\nonly as reference): read [whole-app.md](whole-app.md) first and follow it. It grills the user on\nthe decisions, researches the dependencies, records the whole app, puts a Rust front door in front\nof the original, runs the steps below for every unit, then lifts the app to a standalone Rust\nbinary (or, for a library, one pure Rust crate). CLIs, HTTP servers and libraries.\n\n**A new app in Rust** (nothing to port: the user wants a new command-line tool): read\n[new-app.md](new-app.md) and follow it. The user's approved cases stand in for the original:\n`rust-anything new` starts the app with a spec, the user approves its cases, and `spec check`\ndecides when it is done.\n\nThe language is detected; `--lang` overrides it. The steps are the same for every language; the\nbridge and the traps differ, and the original's callers keep their API. **Before writing a port,\nread the file for the unit's language** in [languages/](languages/): how its constructs map to\nRust, and the traps that made recorded cases differ.\n[typescript.md](languages/typescript.md) (TS and JS), [python.md](languages/python.md),\n[go.md](languages/go.md), [ruby.md](languages/ruby.md), [java.md](languages/java.md),\n[kotlin.md](languages/kotlin.md), [c.md](languages/c.md), [php.md](languages/php.md),\n[csharp.md](languages/csharp.md), [powershell.md](languages/powershell.md),\n[swift.md](languages/swift.md).\n\nContext is the scarcest resource of a long port. Before `cat`-ing a unit's source or reading\nrust-anything's own code, ask the CLI: `rust-anything brief <crate>` prints a bridged unit's\nexports, signatures, files, recording and last diff in one screen, and `rust-anything explain\n<topic>` answers from the docs in a few KB (`inputs`: what each type draws; `messages`; `values`:\nthe recording's markers; `types <lang>`; `status <lang>`: what works for one language; `dev`).\n\nTools: the `rust-anything` CLI, or the same steps as MCP tools (`rust-anything mcp`): `go`,\n`profile`, `analyze`, `bridge`, `refresh`, `record`, `explore`, `build`, `diff`, `bench`, `shadow`, `gate`,\n`enable`, `disable`, `report`, `rules`, `fuzz`, `map`, `log`, `cases`, `package`, `selftest` (checks that `diff` and `gate` refuse planted wrong ports; not part of a port), for a whole app `app_record`, `app_replay`, `app_front_door`, `app_wire`, `app_lift`, `app_drift`, for the obligation registry `obligations`, `obligations_check` and\n`obligations_fallbacks` (the first two only read; the third writes only with `write` or `inputs`;\nnone waives, attests or binds: those are the user's decisions and have no tool, see \"Rules\" in\n[whole-app.md](whole-app.md)), and for a new app `new` and `spec_check`. `analyze`, `obligations`\nand `obligations_check` answer with a summary and `delivery` facts when the whole answer is over\nthe delivery budget (32,768 bytes); `result` reads the rest of such an answer by JSON pointer,\n`match` and pages, and `detail: \"complete\"` asks for all of it at once.\nIf the MCP tools are not available, use the CLI; if `rust-anything` is not installed, ask the user\nto install it (`cargo install rust-anything`) and run\n`rust-anything setup`, then restart the agent. In a cloud session (Claude Code on the web, Codex\ncloud) the MCP server starts only if `rust-anything` is on PATH when the session starts: put\n`npm install -g rust-anything` (a prebuilt binary) or `cargo install rust-anything` (in a clone of\nrust-anything, `cargo install --path .`) in the environment's setup script. When a step fails because a runtime, the agent\nsetup or the MCP server is missing or out of date, run `rust-anything doctor`: it checks each one\nand prints the command that fixes it.\n\n## Only the slow part: `go`\n\nWhen the user wants one slow command faster rather than a migration, `go` runs steps 0 to 5 for\nthe top hot function in one call:\n\n```sh\nrust-anything go -- python3 app.py          # profile, bridge, record, write rust/<fn>-rs/TASK.md\n# port src/port.rs as TASK.md says (build, diff, gate), then the same command again:\nrust-anything go -- python3 app.py          # build, diff, gate, and enable when all pass\n```\n\nIt picks the outermost exported function of a portable unit that takes arguments, batched where\n`profile` advises it (`--function` picks another), and records generated cases plus the calls the\nworkload makes. You are the agent: port only that function, and do not pass `--agent` (that hands\nthe port to another agent process). `go` switches the unit on only when every case matches, gate\npasses and `bench` shows it is not slower as its callers call it; a `slower` stage names the\nbatch class to call from the loop or the caller to port with it. Report its stage and next step\nto the user. `rust-anything report <crate>` then writes\n`report/REPORT.md` and `report/card.svg` with measured numbers for the pull request.\n\n## 0. Profile: find what is worth moving\n\nWhen the goal is speed, measure before choosing anything:\n\n```sh\nrust-anything profile <repo> -- node bench.mjs      # or: python3 bench.py, ruby bench.rb,\n                                                #     java -cp out Main, go test -run X -bench . ./pkg\n```\n\nIt runs a real workload under the runtime's own profiler and lists hot functions with their\ncallers and advice. Go profiles only through `go test`. C, Kotlin, PHP, C#, PowerShell and Swift\nare not supported: `profile` refuses them and names the profiler to use instead (`perf` for C).\n\n- A small function called once per item is **not** worth porting alone: one call into Rust costs\n  more than its work, and JITs (V8, the JVM, Go) run it in nanoseconds. Port it together with its\n  callers, or batch it (step 2b). The advice line says which, with the exact command.\n- Code that is already compiled (numba `@njit`, Cython, `@jax.jit`) runs as machine code: a Rust\n  port gains little speed. `profile` lists it under \"Already compiled\" and says so in the advice of\n  every hot function that calls it; tell the user before porting it for speed.\n- If the user only wants a migration, skip to step 1.\n\n## 1. Plan, then stop\n\n```sh\nrust-anything analyze <repo> -o plan.md        # people\nrust-anything analyze <repo> --json            # you: schema rust-anything/analyze@1\n```\n\n- Present the `start_here` units (best first ports) and the order by package and wave.\n- Call out `keep` units (UI, editor code: they stay in the source language), `blocked` units and\n  their reason, and dependencies with fit `none` or `unknown`. Do not hand-roll a missing crate\n  silently: flag it.\n- Before bridging any unit, ask the user its **end state**, which `bridge --end-state` records:\n  - `replace`: the Rust replaces the original, which is deleted after cut-over.\n  - `bindings`: callers keep importing the unit through the bindings for good, so the binding\n    surface is public API.\n  - `scaffold`: the bindings are temporary and are deleted at cut-over.\n- `record` compares what a function **returns or throws**; for TS/JS, Python, Ruby, Go, Java, Kotlin, PHP and C# functions it also\n  keeps the arguments after the call and what it printed to standard output, and `diff` compares\n  both (the port takes a changed argument as `&mut` and writes its output to `stdout: &mut String`).\n  In PowerShell and Swift, `bridge` keeps an export in the original (and says why) when it returns\n  nothing, prints or changes an argument in place; in every language when it reads the environment or\n  module state, or takes a callback or a class instance: a port that did nothing would pass every case. Tell the user which exports stayed and why; do not try\n  to bridge them with `--force` (it does not apply to them) or by editing the recording.\n- **Wait for the user's approval of the plan, the first unit and its end state.**\n\n## 2. Port one unit\n\n```sh\nrust-anything bridge <repo> <unit-id> --end-state <replace|bindings|scaffold>   # crate in <repo>/rust/<name>; never overwrites\nrust-anything record <crate>                   # the original's behavior on edge-case inputs -> cases.jsonl\nrust-anything cases <crate>                    # what the recording holds: kinds per parameter, share that throws\n```\n\n- If the original has tests, record their calls too: `record <crate> --from-tests -- npx jest`\n  (TS/JS, any runner) or `-- pytest` (Python). Every call the suite makes to the unit's exported\n  functions becomes a case; the source is restored afterwards.\n- Add real-world inputs with `--inputs inputs.jsonl` (`{\"fn\": name, \"args\": [...]}` per line; a file of your own, not the recording) when\n  the generated ones cannot reach the interesting paths (structured arguments, domain strings).\n  A string argument there that holds JSON or base64 JSON gets cases with its inner values changed\n  (dates in other shapes, numbers, strings), and `fuzz` varies them further.\n- If the original has no tests, `record` is the characterization suite: keep `cases.jsonl`.\n- Generated inputs, and `gate`'s held-out inputs, are drawn from each parameter's declared type\n  (`rust-anything explain inputs`). When the real domain is smaller (a `string` that reaches a\n  regex or a parser), declare it in the types (a string-literal union, a small adapter type)\n  instead of porting how the original treats every random string, and feed real data with\n  `--inputs` and `fuzz --generator <command>` (your program prints `--inputs` lines from\n  `RUST_ANYTHING_SEED`).\n- `record` prints each function's cases, throws and top errors, and warns when one threw on more than\n  a third of its cases: give it real inputs before porting. `rust-anything cases <crate> --stats`\n  shows argument kinds, array items and codec markers (no scripts over `cases.jsonl`), and\n  `record --again <crate>` repeats the last `record` with its flags (saved in `recorded-from.json`).\n- A class (TS/JS, Python) is explored: `record` calls every method in every state the class\n  reaches (up to `--explore-states`, default 100) and records each transition followed by the calls\n  that tell the state it reaches from every other state, so a port that answers right but keeps the\n  wrong state fails `diff` within those bounds: transitions past `--explore-depth` or the state\n  bound, and checks past 10,000 scenarios a class, are not made. Read the line `record` prints for\n  each class (the bound that stopped it, how many transitions were checked) before relying on it.\n  Before porting a class, read its states with `rust-anything explore\n  <crate>` (each by its shortest call sequence, with its fields): the port must keep what tells them\n  apart. When the small default arguments cannot reach the states that matter, set them in\n  `explore.json` in the crate (`{\"Class\": {\"ctor\": [[..]], \"calls\": {\"method\": [[..]]}}}`).\n  `fuzz` and `gate`'s held-out check explore each class again with values drawn from their seed.\n\n**A port keeps behavior, bugs included.** Port a known bug as it is, and fix it in its own change\nonce the port's `gate` passes, with each case the fix changes listed in `known-diffs.jsonl` and its\nreason, but only after the user says yes (step 3): never to turn a red `diff` or `gate` green. A change that ports and fixes at once cannot be told apart from a regression.\n\nWrite the port in `src/port.rs` only; `src/lib.rs` and the wrappers are generated. After changing\na signature in `port.rs`, run `rust-anything refresh <crate>`.\n\nBefore writing code, run `rust-anything rules <repo>` and follow every rule it lists: behavior the\nuser already corrected in an earlier unit. Each time the user corrects how the port behaves, add\nit right away with `rust-anything rules <repo> --add \"<the rule, in one sentence>\"`, so the next\nunit and the next agent keep it.\n\n- Read each risk the plan lists for the unit, at its `file:line`, before writing code.\n- Errors: return the original's error class and its exact message text, built the same way\n  (same words, quoting and numbers), as the language file says: `Err(\"TypeName: message\")` in\n  most languages. Never reword an error. Go and Swift compare the text on every case, the other\n  languages under `record --messages` and in the shadow module; a case that fails only on the\n  text is labelled `error wording only`. Inside\n  `port.rs`, a small error enum is clearer; turn it into that string only in the exported\n  function. Never replace an error on its way out (a retry helper, a catch-all variant) unless\n  the original does.\n- **No silent defaults.** For each type, port its conversions (to integer, float, string),\n  truthiness, equality and ordering, and iteration from the original's definition, or make the\n  call fail with the original's error. No trait default body, `#[derive(PartialEq)]` or\n  `unwrap_or_default()` that returns a plausible value where the original does something else: a\n  conversion that quietly returns 0 passes every case until one happens to reach it.\n- Ordered maps and object keys: `indexmap` where order reaches output.\n- Regex lookaround or backreferences: `fancy-regex`, not `regex`. Either way, `\\w`, `\\b`, `\\d`\n  and case-insensitive matching treat non-ASCII text differently from the source language's\n  engine: passing the recorded cases is not enough. `record` adds regex traps (Turkish i, Kelvin\n  sign, joiners, non-ASCII digits and spaces) to functions in files that use regexes; ask the user\n  for real text the patterns see, record it with `--inputs`, and set `unicode(false)` or spell out\n  ASCII classes (`[A-Za-z0-9_]`) where the original's `\\w` is ASCII-only (JS without `u`, Java).\n- No `unsafe`. If truly needed: minimal, isolated, with a `// SAFETY:` comment.\n- Add Rust unit tests in `port.rs` for the cases you reason about. `cargo test` passing with no\n  tests proves nothing: the recorded cases are the proof.\n- To silence a lint, use `#[expect(lint, reason = \"...\")]`, not `#[allow]`, so it is flagged once\n  it no longer applies.\n\n## 2b. Batch a hot loop\n\nFor a function called over many items (search, scoring, formatting a list):\n\n```sh\nrust-anything bridge <repo> <unit> --batch fn:param    # or: rust-anything refresh <crate> --batch fn:param\n```\n\nThis generates a class that takes the `param` values once and keeps them in Rust:\n`new FnBatch(items)` (TS, Java), `FnBatch(items)` (Python, Kotlin), `Mod::FnBatch.new(items)`\n(Ruby), `NewFnBatch(items)` (Go). Per query, `run(<other args>)` returns every result as one\narray, and `rank(<other args>, min)` returns the item indexes, best first. It runs on all cores,\nand errors are the original's.\nClose the batch when done in Go and Java (finalizers are only a fallback).\n\n- Make the caller build the batch once, not per query. Map returned indexes back to items with a\n  plain loop; in JS, `Array.from(order, fn)` costs 20x more.\n- To prepare items once (lowercase, masks, position tables), define `pub struct FnIndex` in\n  `port.rs` with `new(items)` and `run(<other args>) -> Result<Vec<R>, String>`. It must give the\n  same result as the function, item by item: test it against the function over every item.\n- When ranking can skip work, give the index its own `rank(<other args>, min) -> Result<Vec<u32>,\n  String>` (narrowing to the last query's matches as the user types, table lookups). It must\n  match ranking the function's results: score high to low, ties in item order.\n- A batch multiplies the port's per-item speed by the cores. Against compiled originals (Go,\n  Java) the port itself must be fast: handle ASCII without Unicode tables, build each result in one\n  pre-sized `String`, avoid intermediate copies. Keep `diff` passing.\n- Items and other arguments: numbers, booleans and strings (Ruby: any value); results: numbers,\n  booleans or strings. Not for C, PHP, C#, PowerShell or Swift: `bridge --batch` refuses them.\n- Crates allocate with mimalloc, batches or not (TS/JS, Python, Ruby, Go, Java, Kotlin), which is\n  built from C. Pass `--allocator rusty_alloc` to `bridge` if the target has no C compiler.\n- To drop a batch the port can no longer serve and keep the rest: `rust-anything refresh <crate>\n  --no-batch fn` (or `fn:param`).\n\n## 3. Prove it\n\n```sh\nrust-anything build <crate>\nrust-anything diff <crate>                     # must be N/N\nrust-anything bench <crate>                    # original vs Rust, bridge included, with a verdict\n```\n\n`bench` prints the port alone and the crossing next to the original, and the machine's load and\nNode version: rerun on a busy machine or the wrong Node. `bench --explain --counts` says which\ndominates per function (allocations per call, and the original's regex, Date, JSON and Intl calls);\n`--instructions` counts instructions with callgrind on Linux. `bench --baseline` times a TS/JS\noriginal before there is a port.\n\n`diff` groups the mismatches into distinct differences (fix the largest group first) and names\nwhere each first differs (`at`: the channel, the JSON path, the character). `diff --group <id>\n--show 5` prints the mismatches of one difference, and `.rust-anything/last-diff.json` keeps a few\nof each. Port leaves first and check each as you go: `diff --fn <name>` compares only that\nfunction's cases and says how many it left out. A group named `engine limit` is a case where the\noriginal ran out of stack or memory; one named `marker not revived` points at the generated glue,\nnot the port. To hand a failing diff to someone else, `diff --redact` shows only shapes and\nhashes, no arguments or outputs. A group can also name a likely cause (float rounding, int vs\nfloat, null vs undefined, -0 vs 0, key order, whitespace, letter case, unicode, error class,\nerror wording only, sentinel error), and a mismatch whose case\ncame from a test, an inputs file or a fuzz find says so on its `from` line: read that test or input\nbefore guessing. `diff --all` lists every mismatch, not only the first 20.\n\nTo land a port a function at a time, the cases it does not match yet can be listed in\n`<crate>/known-failures.txt` (`diff --write-known-failures`). A listed case that fails counts as a\nknown failure; one that starts passing fails `gate` until its line is deleted\n(`diff --prune-known-failures`), so the list only shrinks. Listing cases is the user's call: new\nentries fail `gate` until they pass `--accept-known-failures N`. `gate --history` shows passing,\nknown-failing and failing cases over the last runs.\n\nA mismatch is a behavior difference: fix the port, never the recording. An intended difference\n(the bug fix that follows a passing `gate`, or a value Rust cannot hold, such as a lone surrogate)\nneeds the user's yes first, then one line per case in `<crate>/known-diffs.jsonl`:\n`{\"fn\", \"args\", \"actual\", \"reason\"}`, with `fn`, `args` and `actual` copied from `diff --json`. That case then passes only with exactly that result,\nand `gate` fails once it no longer differs, so remove the line then. For a Python port that keeps\n`int` as `i64`, `{\"fn\", \"when\": \"int-beyond-i64\", \"reason\"}` covers every mismatch of that function\nwhose original result is an int beyond `i64`, so `gate`'s held-out draws do not keep failing on it.\nIf `gate` says the recording is stale, the original changed: record again before porting further. After pulling upstream\nchanges, run `rust-anything map` (the `map` tool): every port marked changed needs `record`, then\n`diff`, and the new mismatches are what changed upstream.\n\nWhen `diff` says the port is stalled (its `trend.stalled`: three changes to `port.rs` in a row\ngained no matching case), stop editing. Show the user the remaining mismatches and ask: they may\nknow the rule you are missing, or decide to keep those functions in the original for now. Each\nfailed `gate` check carries a `fix`: run that first.\n\nNumeric code (physics, statistics, graphics) rarely gives bit-identical floats once ported:\noperation order, fused multiply-add and the math library differ. When the user accepts that,\nrecord with `--float-tolerance 1e-9` (their number): floats then match within that share of the\nlarger value (absolute below 1), and `diff` and `gate` use it. Integers, strings and the same\nvalue written differently (`3` and `3.0`) still must match exactly. Never widen a tolerance to make\na mismatch go away: a difference beyond it is a bug in the port.\n\nFollow `bench`'s verdict: ship, keep the slower functions in the source language, speed up a\nport that is slower on its own, or port a bigger unit (batch or include the callers) where the\ncrossing is the cost. Do not ship a port that makes callers slower without\nsaying so. When the crate has budgets in `gate-settings.json`, run `bench` before `gate`: gate\nchecks them against the last `bench` of the same port version and never runs it itself.\n\nWhere the original calls a standard-library routine (`path.extname`, `File.basename`,\n`strings.TrimSpace`, `urllib.parse.quote`, `int(s, 16)`), use the Rust equivalent that behaves the\nsame, not a hand-written split or loop. `gate` names each hand-written copy it finds with the\ninputs where such copies usually differ (`..png`, `.bashrc`): add those with `record --inputs`.\n\n## 3b. Find new cases: a separate lane\n\nFixing and finding are two lanes. While fixing, work only on the mismatches `diff` lists; do not\nstop to hunt for new inputs. Finding is its own step, after `diff` passes or by another agent:\n\n```sh\nrust-anything fuzz <crate> --time 600 --keep   # inputs where the port differs go into cases.jsonl\n```\n\nAlso `record --from-tests -- <test command>` (TS/JS, Python, and Ruby with\n`-- bundle exec rspec` or any runner), real inputs with `record --inputs`, and the mismatches\n`shadow` reports. In a running app (TS/JS, Python), limit the shadow with `--sample`, `--until` and\n`--side-effects`, and set `RUST_ANYTHING_SHADOW_JOURNAL=<file>`: `fuzz <crate> --journal <file>\n--keep` turns each journaled call the original answers the same twice and the port gets wrong into\na case. Every new mismatch goes back to the fixing lane. Keep an input you add by hand only when\nthe original answers it the same way twice and the port differs. Each case keeps where it came from\n(`cases` counts them by source). When a lane has added many, `cases --minimize` lists the ones that\nadd nothing new; drop them with `--write` only with the user's yes.\n\n## 4. Ship it safely\n\n```sh\nrust-anything shadow <crate>                   # drop-in with the original's API\n```\n\nLoad the shadow where the app loaded the original. `RUST_ANYTHING_MODE=shadow` (default) returns the\noriginal's results and reports Rust mismatches; `new` switches to Rust; `old` turns Rust off.\nThe public API does not change. PHP, C#, PowerShell and Swift have no shadow module: `shadow`\nrefuses them and names what to do instead once `diff` passes (require or compile the generated\nwrapper in place of the original; for PowerShell, `enable`).\n\nFor TS/JS, Python and PowerShell, `rust-anything enable <crate>` switches a gated unit on in place instead: one\nmarked block in the original files rebinds its functions to Rust for every caller.\n`rust-anything disable <crate>` removes it byte for byte; `RUST_ANYTHING_UNIT_<NAME>=original`\nruns the original for one run. Ask the user before enabling: it edits their source files.\n\n## 5. Done means gate passes\n\n```sh\nrust-anything gate <crate>\n```\n\nfmt, clippy with warnings as errors, cargo tests, `unsafe` only with SAFETY comments, nothing\n`unimplemented!`, every place the original fails on purpose (`throw`, `raise`, an `error` result)\nreached by a recorded failing case (add one with `record --inputs` when gate names it), no\n`unwrap`, `expect` or `panic!` in a function whose original returns an error (return `Err`; for a\nstate the original also treats as impossible, a `// INFALLIBLE: <why>` comment), the port at most\n3x the original's lines plus 50 for imports and signatures (over that, use the crates `analyze` lists and fold repeated code; if\nmatching the original needs more, such as a parser no crate reproduces, tell the user instead of\ndropping behavior: only they can allow the unit more, with a `[[size]]` decision), the\nmodule builds, every export present, every recorded case matches. A Rust panic never matches a\nrecorded error: return `Err` where the original throws. In a Swift crate a panic is a trap and\nmatches a recorded trap, and only a trap: see [swift.md](languages/swift.md). Gate also fails a port that writes\nrecorded results into its code, has fewer tests or assertions than at its last passing gate, or\nruns on an edited `cases.jsonl`: compute every result, and never weaken a test or the recording.\n\n**Never loosen a verdict to turn it green.** These flags make a pass weaker, and only the user\ndecides to use them, after reading what they cover: `--accept-known-diffs`,\n`--accept-known-failures`, `--accept-missing-baseline`,\n`--accept-smaller-recording`, `--accept-dropped` and `record --allow-dropped`, `--float-tolerance`\n(above `1e-6` also `--allow-large-tolerance`), `--ignore-key-order`, `record --no-messages`, and\n`enable --force`. Do not\nwrite a `[[size]]` decision, add lines to `known-diffs.jsonl` or `known-failures.txt`, raise a budget in\n`gate-settings.json`, delete `recorded-from.json`, `.rust-anything/tests.json` or a recorded case, or lower\n`go --min-cases` to get a pass. Each loosening is printed on the first line of the verdict; quote\nit in your report. A pass whose `comparison` line lists a tolerance, accepted differences or\ndropped inputs is a weaker pass: say so.\n\n**Review before done.** Before calling a set of cases done, get a review from a different\nmodel, or at least a fresh agent that has not seen your reasoning. Give it the original unit,\n`port.rs`, `rules` and the `gate` output, and ask what the port does differently from the\noriginal that no case checks: silent defaults, replaced errors, hand-written versions of routines\nthe original took from its standard library, inputs no case covers. Turn each finding into a case\n(`record --inputs`) or a fix, never into a comment.\n\n**Several agents on one port.** Each agent claims its work before editing: the unit, the cases it\nmeans to close and the paths it will change, with the time (in `rust/MAP.md` for a whole app, see\n[whole-app.md](whole-app.md)). Read the other claims first and pick work whose paths do not\noverlap. A claim informs, it never locks: renew it at each checkpoint, and treat one not renewed\nfor two hours as lapsed.\n\nThen report to the user, and **wait for their go-ahead before the next unit**:\n\n- what changed (files, functions, bridge, batches),\n- gate output, diff counts and bench numbers,\n- behavior differences or risks left (e.g. a napi `String` refuses lone surrogates), and what\n  is left in the plan.\n\n## When a port needs a change in rust-anything\n\nA port can expose a bug in rust-anything itself (generated glue, a check that counts the wrong\nthing). Fix it in rust-anything with a test that fails without the fix, keep that change apart\nfrom the port, and tell the user. Before relying on it, have it reviewed independently: a separate\nagent or person who reads the rust-anything diff without your reasoning. On the maskito port such a\nreview found seven real bugs in the porting agent's fixes. A debug build of rust-anything is\nenough to run `record`, `diff` and `gate` again (`rust-anything explain dev`).",
       "skill_file_count": 14,
       "added_at": "2026-12-05T09:16Z",
       "title_zh": "Rust迁移工具",
@@ -2205,7 +2206,7 @@
       "license": "MIT",
       "url": "https://github.com/op7418/humanizer-zh/tree/f4518a8eab97b8bfebc66a89d34320a89bef6930",
       "default_branch": "main",
-      "stars": 24742,
+      "stars": 24811,
       "repo_updated_at": "2026-09-23T02:24:28Z",
       "repo_description": "Humanizer 的汉化版本，Claude Code Skills，旨在消除文本中 AI 生成的痕迹。",
       "repo_intro_zh": "编辑已有文章、评论和文档中的空话、重复及模板化表达，保留事实、确定程度和作者声音。输入是一段文字或一个文件，默认输出最终改写稿；没有问题的句子可以不改。",
@@ -5537,7 +5538,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/alipay-upload",
       "default_branch": "main",
-      "stars": 17436,
+      "stars": 17458,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5560,7 +5561,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/baijiahao-upload",
       "default_branch": "main",
-      "stars": 17436,
+      "stars": 17458,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5583,7 +5584,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/bilibili-upload",
       "default_branch": "main",
-      "stars": 17436,
+      "stars": 17458,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5606,7 +5607,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/dayu-upload",
       "default_branch": "main",
-      "stars": 17436,
+      "stars": 17458,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5629,7 +5630,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/douyin-upload",
       "default_branch": "main",
-      "stars": 17436,
+      "stars": 17458,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5652,7 +5653,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/facebook-upload",
       "default_branch": "main",
-      "stars": 17436,
+      "stars": 17458,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5675,7 +5676,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/hupu-upload",
       "default_branch": "main",
-      "stars": 17436,
+      "stars": 17458,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5698,7 +5699,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/instagram-upload",
       "default_branch": "main",
-      "stars": 17436,
+      "stars": 17458,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5721,7 +5722,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/kuaishou-upload",
       "default_branch": "main",
-      "stars": 17436,
+      "stars": 17458,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5744,7 +5745,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/meta-upload",
       "default_branch": "main",
-      "stars": 17436,
+      "stars": 17458,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5767,7 +5768,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/social-auto-upload",
       "default_branch": "main",
-      "stars": 17436,
+      "stars": 17458,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5790,7 +5791,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/tencent-upload",
       "default_branch": "main",
-      "stars": 17436,
+      "stars": 17458,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5813,7 +5814,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/tiktok-upload",
       "default_branch": "main",
-      "stars": 17436,
+      "stars": 17458,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5836,7 +5837,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/wechat-upload",
       "default_branch": "main",
-      "stars": 17436,
+      "stars": 17458,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5859,7 +5860,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/weibo-upload",
       "default_branch": "main",
-      "stars": 17436,
+      "stars": 17458,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5882,7 +5883,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/xiaohongshu-upload",
       "default_branch": "main",
-      "stars": 17436,
+      "stars": 17458,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5905,7 +5906,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/xueqiu-upload",
       "default_branch": "main",
-      "stars": 17436,
+      "stars": 17458,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5928,7 +5929,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/youtube-upload",
       "default_branch": "main",
-      "stars": 17436,
+      "stars": 17458,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5951,7 +5952,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/zhihu-upload",
       "default_branch": "main",
-      "stars": 17436,
+      "stars": 17458,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5970,12 +5971,12 @@
       "repo": "DietrichGebert/ponytail",
       "path": "skills/ponytail",
       "ref": "",
-      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "commit": "14f133a35df6c6e629faaec19135c0aa79d05665",
       "license": "MIT",
-      "url": "https://github.com/dietrichgebert/ponytail/tree/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/skills/ponytail",
+      "url": "https://github.com/dietrichgebert/ponytail/tree/14f133a35df6c6e629faaec19135c0aa79d05665/skills/ponytail",
       "default_branch": "main",
-      "stars": 205057,
-      "repo_updated_at": "2026-11-22T02:31:58Z",
+      "stars": 209074,
+      "repo_updated_at": "2026-12-11T16:02:30Z",
       "repo_description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
       "repo_intro_zh": "",
       "repo_readme_zh": "",
@@ -5992,12 +5993,12 @@
       "repo": "JuliusBrussee/caveman",
       "path": "skills/caveman",
       "ref": "",
-      "commit": "c1b12c1771c2314a7f2ea0ec7d503f50e323f6c4",
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
       "license": "Apache-2.0",
-      "url": "https://github.com/juliusbrussee/caveman/tree/c1b12c1771c2314a7f2ea0ec7d503f50e323f6c4/skills/caveman",
+      "url": "https://github.com/juliusbrussee/caveman/tree/c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97/skills/caveman",
       "default_branch": "main",
-      "stars": 124977,
-      "repo_updated_at": "2026-12-05T04:52:23Z",
+      "stars": 126176,
+      "repo_updated_at": "2026-12-08T21:35:11Z",
       "repo_description": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
       "repo_intro_zh": "",
       "repo_readme_zh": "",
@@ -6014,17 +6015,17 @@
       "repo": "alibaba/open-code-review",
       "path": "skills/open-code-review",
       "ref": "",
-      "commit": "22cfc246eec3436e19716c3f2af8a3d7a4bbbf38",
+      "commit": "d924178d2637413fbf924d138922a59a778c2c5a",
       "license": "Apache-2.0",
-      "url": "https://github.com/alibaba/open-code-review/tree/22cfc246eec3436e19716c3f2af8a3d7a4bbbf38/skills/open-code-review",
+      "url": "https://github.com/alibaba/open-code-review/tree/d924178d2637413fbf924d138922a59a778c2c5a/skills/open-code-review",
       "default_branch": "main",
-      "stars": 58299,
-      "repo_updated_at": "2026-12-04T15:08:47Z",
+      "stars": 59246,
+      "repo_updated_at": "2026-12-11T14:48:37Z",
       "repo_description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
       "repo_intro_zh": "",
       "repo_readme_zh": "",
       "repo_readme_local": "",
-      "details": "## Workflow\n\n### Step 1: Gather Business Context\n\nAnalyze the review target (commits, branch, or changes) to extract concise business context. Pass this context via `--background` to improve review quality.\n\n### Step 2: Run Code Review\n\n**GitHub PR mode:** A bare positive number (e.g. `42`) selects a PR in the GitHub CLI's default repository for this checkout, which can be upstream of a fork. The `pr` prefix is optional. For a PR number or GitHub PR URL, run `python3 \"$SKILL_DIR/scripts/review_pr.py\" <id-or-url>` once, resolving `SKILL_DIR` from this installed skill. Forward an explicit `--repo OWNER/REPO` or `--background`. Read the printed `run.json` and its result file; report the resolved PR URL, reviewed revisions, freshness, and artifact path with Step 3. On failure report the failed step, not a fallback branch review. Only PR mode needs Python 3 and authenticated `gh`.\n\nThe GitHub PR helper requires `OCR_HOME` to be unset or empty. For custom or mounted storage, run the native `ocr review` command directly.\n\nPR mode uses built-in and user review rules, not rules from the PR. It stops if MCP servers are configured or the PR changes Git filtering metadata; do not bypass a policy stop.\n\n**Otherwise run `ocr review` directly.** Do not probe with `command -v ocr` or `ocr --version` first; that adds an unnecessary tool call on the normal path.\n\nFor a workspace review, omit revision flags and `--analysis`. **Pass business context via `--background`** when available:\n\n```bash\nocr review --audience agent --background \"business context here\"\n```\n\n**Argument handling:**\n\n- **Background context** (RECOMMENDED): use `--background \"context\"` or `-b \"context\"` to provide business context for better review quality\n- **Default** (no user arguments): reviews staged, unstaged, and untracked changes (workspace mode)\n- **Specific commit**: use `--commit` or `-c` to review a single commit against its parent\n- **Branch comparison**: use `--from <ref>` and `--to <ref>` to review diff between two refs\n- **Current branch against a base**: `--from <ref>` defaults the target to `HEAD`, equivalent to `--from <ref> --to HEAD`. This reviews committed changes from the merge-base to HEAD, excluding staged, unstaged, and untracked changes. Omit both refs to review workspace changes.\n- **Timeout**: effective timeout per review group = `--timeout` × review rounds. Default `--timeout 15` with default effort `medium` (2 rounds) gives 30 minutes; `low`/`high` give 15/45 minutes.\n- **Concurrency**: default concurrency is 8 file workers; reduce with `--concurrency <n>` if rate limits are hit\n- **Preview mode**: use `--preview` or `-p` to preview which files will be reviewed without running the LLM\n- **Output file**: use `--output <path>` to write the full result to a file instead of stdout.\n\n**Common invocation patterns:**\n\n| User says | Command to run |\n|-----------|---------------|\n| \"review my changes\" / \"review the working copy\" | `ocr review --audience agent -b \"context\"` |\n| \"review feature branch\" | `ocr review --audience agent -b \"context\" --from <base> --to <branch> --analysis --format json` |\n| \"review the current branch against main\" | `ocr review --audience agent -b \"context\" --from main --analysis --format json` |\n| \"review commit abc123\" | `ocr review --audience agent -b \"context\" --commit abc123 --analysis --format json` |\n| \"what would be reviewed?\" (dry-run) | `ocr review --preview` |\n\n**Behavior and impact analysis:**\n\nFor a fresh commit or range review (`--commit` or `--from`), run Review and Analysis together with `--analysis` by default. Use JSON unless the caller requests another format. Preserve the caller's repository, revisions, background, and output path.\n\nOmit `--analysis` for workspace reviews, `--preview`, `--resume`, or `--format sarif`, and when the user explicitly asks to skip analysis. If the user explicitly requests analysis in an unsupported mode, explain the conflict rather than changing the target or format.\n\n**Output mode:**\n\n- Always use `--audience agent` to suppress progress UI and emit only the final summary\n- **Prevent output truncation**: For large reviews or restricted tool environments, pass `--output /tmp/ocr_out.txt` and inspect the file in full via a file reading tool instead of piping stdout through `tail` or `head`, which drops earlier review comments.\n\n**On failure:** If `ocr review` exits non-zero (e.g. an LLM connection error), do not retry blindly — consult the Troubleshooting section below for the matching fix before re-running.\n\n### Step 3: Verify and Report\n\nTreat every OCR Review comment, including low-severity ones, as a claim for the host agent to check against the reviewed workspace or exact revisions. Trace the stated trigger to the claimed effect. For ordinary functional bugs, try the smallest safe, non-destructive check that exercises that path; compare with the base when the claim is a regression. In PR mode, inspect blobs at the recorded SHAs in the retained `worktree` from `run.json`, not the current branch. Do not run PR-supplied code, tests, or builds, bypass a policy stop, or try to exploit a suspected vulnerability.\n\nAfter reporting the PR result and finishing any requested fixes, give the snapshot path and ask whether to discard it, including uncommitted edits and local-only commits. No answer means keep it. Cleanup preserves the report, manifest, and changes already pushed to the PR.\n\nOnly after explicit consent, run `python3 \"$SKILL_DIR/scripts/review_pr.py\" --cleanup <run.json>` for that run. If the user requested a push, first verify the intended commit is on the PR's remote head branch, for example by comparing it with `gh pr view <pr-url> --json headRefOid`. If the push fails or cannot be verified, keep the snapshot and explain why. Report any cleanup warning or refusal; do not bypass it.\n\nFor text and JSON alike, report findings in two groups, keeping OCR order within each. Keep OCR's claim, severity, category, location, and any suggestion distinct from the host's evidence:\n\n- **Reproduced:** give the trigger, the check performed, and the observed result. A source observation can establish a directly inspectable fact; it is not a reproduction of predicted runtime behavior.\n- **Uncertain:** say what was checked, why it did not settle the claim, and what evidence or maintainer decision would settle it. Include claims that could not be checked safely or within the available time. A passing unrelated test or a single unsuccessful attempt does not refute a claim.\n\nOmit a claim from the default findings list only when specific evidence contradicts it. Keep the raw OCR result unchanged and provide its path when saved. If the user asks for the full OCR report, include the original comments separately, without internal fields such as `thinking`. Report Review coverage and gaps from `review_status` and `manifest.coverage` when available, even if neither group contains findings.\n\n**Analysis (combined runs):** render the `analysis` Markdown directly, not `analysis_raw` or a paraphrase. Preserve headings, all table rows, lists, and caveats. Keep Analysis and PR snapshot details separate from host verification. Distinguish `analysis_meta.execution_status` from `analysis_meta.declared_completion`; report skipped, failed, or unverified Analysis without discarding Review. If the report cannot fit, identify what was omitted and give the full artifact path.\n\n### Step 4: Fix\n\nBefore applying fixes, check whether the user requested automatic fixes:\n\n- If the user explicitly requested \"review and fix\" or similar, proceed with automatic fixes\n- If the user only requested \"review\" without fix intent, ask for permission before applying any changes\n\nWhen fixing issues and suggestions:\n\n- Focus on critical, high, and medium severity items\n- Apply fixes only for verified issues when safe and well-defined; flag uncertain items for a decision instead\n- For complex fixes requiring manual intervention, clearly describe what needs to be done\n- Always verify fixes with the user before committing\n\n**Handling mispositioned comments:**\n\nWhen `start_line` and `end_line` are both `0`, the comment failed to locate the exact position in the file. In such cases:\n\n1. Read the comment content to understand the issue\n2. Examine the target file mentioned in the comment\n3. Identify the relevant code section based on the comment's context\n4. Verify the location and report the finding; if the exact position stays uncertain, report it at file level\n5. Apply a fix or suggestion only when the user has authorized edits under Step 4\n\n## Custom Review Rules\n\nIf the user wants project-specific rules, OCR resolves them in this priority order:\n\n1. `--rule <path>` flag (highest)\n2. `<repo>/.opencodereview/rule.json`\n3. `~/.opencodereview/rule.json`\n4. Built-in system defaults (lowest)\n\nBy default, the first matching user rule replaces the built-in system rule. Set `merge_system_rule: true` on a rule entry when the matched system rule and user rule should both be included.\n\nRule file format:\n\n```json\n{\n  \"rules\": [\n    {\n      \"path\": \"**/*.java\",\n      \"rule\": \"All new methods must validate required parameters for null\",\n      \"merge_system_rule\": true\n    },\n    {\n      \"path\": \"**/*mapper*.xml\",\n      \"rule\": \"Check SQL for injection risks and missing closing tags\"\n    }\n  ]\n}\n```\n\nTo preview which rule applies to a file before reviewing:\n\n```bash\nocr rules check src/main/java/com/example/Foo.java\n```\n\n## Advanced Review Options\n\nBeyond the common flags above, `ocr review` exposes a few groups of controls. Run `ocr review --help` for the complete list.\n\n**Scoping**\n\n- `--exclude '<patterns>'` — comma-separated gitignore-style patterns (for example `--exclude '**/generated/*,**/testdata/*'`), merged with `rule.json` excludes.\n- `--background-file <path>` — read review context from a Markdown file. Takes precedence over `--background`.\n\n**Output**\n\n- `--format text|json|sarif` — `text` (default) for humans; `json` for machine-readable findings; `sarif` for code-scanning integrations such as GitHub Code Scanning.\n\n**Model**\n\n- `--provider <name>` / `--model <name>` — override the configured provider/model for this run only (for example, to recheck a diff with a different model; the user names the model, `ocr llm providers` lists the built-ins).\n\n**Budget**\n\n- `--max-tokens <n>` — per-group prompt ceiling; defaults to the configured value or the template default (`200000`).\n- `--max-tokens-budget <n>` — cap total input + output tokens for Review. Checked before every LLM round: a group already over budget gets one final round to submit findings, no further groups are dispatched, partial results are still published, and skipped files are reported as `failed(budget)`.\n- `--analysis-max-tokens-budget <n>` — separate soft token limit for Analysis only (default `0`, unlimited). Its usage is reported in `analysis_meta.usage`, not the Review summary.\n- `--no-filter` — keep all review comments and skip the LLM post-filtering call.\n\n## Gotchas\n\n- **LLM must be configured first** — `ocr review` will fail loudly if no LLM is reachable. See the Troubleshooting section below if this happens.\n- **Working directory matters** — `ocr review` operates on the Git repo at the current directory. Use `--repo /path/to/repo` to run from elsewhere.\n- **Untracked files are reviewed in workspace mode** — running bare `ocr review` includes staged, unstaged, *and* untracked changes. Stage selectively if you want narrower scope.\n- **Large diffs may hit token limits** — `MAX_TOKENS` sets the prompt budget (`200000` in the review template; `ocr scan` uses `58888`); conversation context is compressed to stay within this prompt budget. Model output is capped separately by `MAX_COMPLETION_TOKENS` (`16384`). A file whose diff alone exceeds ~80% of `MAX_TOKENS` is skipped before the LLM is called.\n- **Plan phase triggers on either of two thresholds** — a group runs an extra risk-analysis phase before main review when its largest changed file reaches `PLAN_MODE_LINE_THRESHOLD` (default `50`) **or** it holds 2+ files whose combined changed lines reach `PLAN_MODE_GROUP_LINE_THRESHOLD` (default `100`). This adds latency but improves quality.\n- **Don't pass `--audience human`** — it streams progress UI that pollutes output. Always use `--audience agent`.\n- **Comment language follows config** — the `language` config controls review comment language, defaults to `English`, and accepts any language name (for example `English` or `中文`).\n- **Avoid output truncation** — Large review runs produce verbose output. Never pipe command output to `tail` or `head` as it drops review comments from earlier sections. Use `--output <path>` and read it in full.\n- **Resume an interrupted review** — a failed or interrupted range/commit review can be continued with `ocr review --resume <id>` using the same `--from`/`--to` or `--commit` target (the id is printed as `retry with: --resume <id>` on failure, or find it with `ocr session list`). Workspace resume is not supported.\n\n## Validation\n\nCheck the exit code, output, and stderr for failures or coverage gaps. The exit code reflects Review, not Analysis: use the separate outcomes in Step 3 for combined runs.\n\n## Troubleshooting\n\n**CLI missing or flag not recognized**\n\n- If `ocr` is not found, install the latest CLI with `npm i -g @alibaba-group/open-code-review@latest`.\n- If OCR reports `unknown flag` for an option this skill uses, offer to upgrade with the same command and wait for approval. For a user-supplied option, check the spelling and subcommand first. Do not silently drop the flag.\n- After installation or an approved upgrade succeeds, rerun the original command once. If it still fails, report the error rather than retrying or changing the request.\n\n**`ocr review` fails with LLM connection error**\n\nIf OCR credentials are unavailable, offer `open-code-review-delegate` rather than requiring a new key. If that skill is missing, offer `npx skills add alibaba/open-code-review --skill open-code-review-delegate`. Do not switch modes without user agreement. To continue in native mode, diagnose the provider connection or configure it below; a host-agent login is not an OCR credential.\n\nInteractive setup (recommended):\n\n```bash\nocr config provider\n```\n\nManual setup (alternative):\n\n```bash\nocr config set llm.url https://api.anthropic.com/v1/messages\nocr config set llm.auth_token <api-key>\nocr config set llm.model claude-opus-4-6\nocr config set llm.use_anthropic true\n```\n\nVerify connectivity with `ocr llm test`. If credentials are needed for native mode, ask the user to configure them locally rather than paste secrets into the conversation. Never invent or hardcode API keys.\n\n## References\n\n- Full docs: https://github.com/alibaba/open-code-review\n- NPM package: https://www.npmjs.com/package/@alibaba-group/open-code-review\n- Issue tracker: https://github.com/alibaba/open-code-review/issues",
+      "details": "## Workflow\n\n### Step 1: Gather Business Context\n\nAnalyze the review target (commits, branch, or changes) to extract concise business context. Pass this context via `--background` to improve review quality.\n\n### Step 2: Run Code Review\n\n**GitHub PR mode:** A bare positive number (e.g. `42`) selects a PR in the GitHub CLI's default repository for this checkout, which can be upstream of a fork. The `pr` prefix is optional. For a PR number or GitHub PR URL, run `python3 \"$SKILL_DIR/scripts/review_pr.py\" <id-or-url>` once, resolving `SKILL_DIR` from this installed skill. Forward an explicit `--repo OWNER/REPO` or `--background`. Read the printed `run.json` and its result file; report the resolved PR URL, reviewed revisions, freshness, and artifact path with Step 3. On failure report the failed step, not a fallback branch review. Only PR mode needs Python 3 and authenticated `gh`.\n\nThe GitHub PR helper requires `OCR_HOME` to be unset or empty. For custom or mounted storage, run the native `ocr review` command directly.\n\nPR mode uses built-in and user review rules, not rules from the PR. It stops if MCP servers are configured or the PR changes Git filtering metadata; do not bypass a policy stop.\n\n**Otherwise run `ocr review` directly.** Do not probe with `command -v ocr` or `ocr --version` first; that adds an unnecessary tool call on the normal path.\n\nFor a fresh workspace, commit, or range review, run Review and Analysis together by default. Use `--format json` unless the caller requests another format. For workspace changes, omit revision flags; add `--commit` or `--from` only for committed changes. Pass business context via `--background` when available:\n\n```bash\nocr review --audience agent --analysis --format json --background \"business context here\"\n```\n\n**Argument handling:**\n\n- **Background context** (RECOMMENDED): use `--background \"context\"` or `-b \"context\"` to provide business context for better review quality\n- **Default** (no user arguments): reviews staged, unstaged, and untracked changes (workspace mode)\n- **Specific commit**: use `--commit` or `-c` to review a single commit against its parent\n- **Branch comparison**: use `--from <ref>` and `--to <ref>` to review diff between two refs\n- **Current branch against a base**: `--from <ref>` defaults the target to `HEAD`, equivalent to `--from <ref> --to HEAD`. This reviews committed changes from the merge-base to HEAD, excluding staged, unstaged, and untracked changes. Omit both refs to review workspace changes.\n- **Timeout**: effective timeout per review group = `--timeout` × review rounds. Default `--timeout 15` with default effort `medium` (2 rounds) gives 30 minutes; `low`/`high` give 15/45 minutes.\n- **Concurrency**: default concurrency is 8 file workers; reduce with `--concurrency <n>` if rate limits are hit\n- **Preview mode**: use `--preview` or `-p` to preview which files will be reviewed without running the LLM\n- **Output file**: use `--output <path>` to write the full result to a file instead of stdout.\n\n**Common invocation patterns:**\n\n| User says | Command to run |\n|-----------|---------------|\n| \"review my changes\" / \"review the working copy\" | `ocr review --audience agent -b \"context\" --analysis --format json` |\n| \"review my changes, skip behavior analysis\" | `ocr review --audience agent -b \"context\" --format json` |\n| \"review feature branch\" | `ocr review --audience agent -b \"context\" --from <base> --to <branch> --analysis --format json` |\n| \"review the current branch against main\" | `ocr review --audience agent -b \"context\" --from main --analysis --format json` |\n| \"review commit abc123\" | `ocr review --audience agent -b \"context\" --commit abc123 --analysis --format json` |\n| \"what would be reviewed?\" (dry-run) | `ocr review --preview` |\n\n**Behavior and impact analysis:**\n\nOmit `--analysis` for `--preview`, `--resume`, or `--format sarif`, and when the user explicitly asks to skip analysis. An explicit `--format text` still supports Analysis. If the caller explicitly requests an incompatible combination, explain the conflict instead of changing their target or format. Preserve their repository, revisions, background, and output path.\n\nIn workspace mode, Review and Analysis read the same snapshot taken at startup, not later edits. External MCP tools are not started for snapshot reads. If the CLI cannot capture the snapshot on a fresh run, it continues Review on the live workspace and reports an Analysis diagnostic. Report that result; do not launch a second review.\n\n**Output mode:**\n\n- Always use `--audience agent` to suppress progress UI and emit only the final summary\n- **Prevent output truncation**: For large reviews or restricted tool environments, pass `--output /tmp/ocr_out.txt` and inspect the file in full via a file reading tool instead of piping stdout through `tail` or `head`, which drops earlier review comments.\n\n**On failure:** If `ocr review` exits non-zero (e.g. an LLM connection error), do not retry blindly — consult the Troubleshooting section below for the matching fix before re-running.\n\n### Step 3: Verify and Report\n\nTreat every OCR Review comment, including low-severity ones, as a claim for the host agent to check against the reviewed workspace or exact revisions. Trace the stated trigger to the claimed effect. For ordinary functional bugs, try the smallest safe, non-destructive check that exercises that path; compare with the base when the claim is a regression. In PR mode, inspect blobs at the recorded SHAs in the retained `worktree` from `run.json`, not the current branch. Do not run PR-supplied code, tests, or builds, bypass a policy stop, or try to exploit a suspected vulnerability.\n\nAfter reporting the PR result and finishing any requested fixes, give the snapshot path and ask whether to discard it, including uncommitted edits and local-only commits. No answer means keep it. Cleanup preserves the report, manifest, and changes already pushed to the PR.\n\nOnly after explicit consent, run `python3 \"$SKILL_DIR/scripts/review_pr.py\" --cleanup <run.json>` for that run. If the user requested a push, first verify the intended commit is on the PR's remote head branch, for example by comparing it with `gh pr view <pr-url> --json headRefOid`. If the push fails or cannot be verified, keep the snapshot and explain why. Report any cleanup warning or refusal; do not bypass it.\n\nFor text and JSON alike, report findings in two groups, keeping OCR order within each. Keep OCR's claim, severity, category, location, and any suggestion distinct from the host's evidence:\n\n- **Reproduced:** give the trigger, the check performed, and the observed result. A source observation can establish a directly inspectable fact; it is not a reproduction of predicted runtime behavior.\n- **Uncertain:** say what was checked, why it did not settle the claim, and what evidence or maintainer decision would settle it. Include claims that could not be checked safely or within the available time. A passing unrelated test or a single unsuccessful attempt does not refute a claim.\n\nOmit a claim from the default findings list only when specific evidence contradicts it. Keep the raw OCR result unchanged and provide its path when saved. If the user asks for the full OCR report, include the original comments separately, without internal fields such as `thinking`. Report Review coverage and gaps from `review_status` and `manifest.coverage` when available, even if neither group contains findings.\n\n**Analysis (combined runs):** render the `analysis` Markdown directly, not `analysis_raw` or a paraphrase. Preserve headings, all table rows, lists, and caveats. Keep Analysis and PR snapshot details separate from host verification. Distinguish `analysis_meta.execution_status` from `analysis_meta.declared_completion`; report skipped, failed, or unverified Analysis without discarding Review. If the report cannot fit, identify what was omitted and give the full artifact path.\n\n### Step 4: Fix\n\nBefore applying fixes, check whether the user requested automatic fixes:\n\n- If the user explicitly requested \"review and fix\" or similar, proceed with automatic fixes\n- If the user only requested \"review\" without fix intent, ask for permission before applying any changes\n\nWhen fixing issues and suggestions:\n\n- Focus on critical, high, and medium severity items\n- Apply fixes only for verified issues when safe and well-defined; flag uncertain items for a decision instead\n- For complex fixes requiring manual intervention, clearly describe what needs to be done\n- Always verify fixes with the user before committing\n\n**Handling mispositioned comments:**\n\nWhen `start_line` and `end_line` are both `0`, the comment failed to locate the exact position in the file. In such cases:\n\n1. Read the comment content to understand the issue\n2. Examine the target file mentioned in the comment\n3. Identify the relevant code section based on the comment's context\n4. Verify the location and report the finding; if the exact position stays uncertain, report it at file level\n5. Apply a fix or suggestion only when the user has authorized edits under Step 4\n\n## Custom Review Rules\n\nIf the user wants project-specific rules, OCR resolves them in this priority order:\n\n1. `--rule <path>` flag (highest)\n2. `<repo>/.opencodereview/rule.json`\n3. `~/.opencodereview/rule.json`\n4. Built-in system defaults (lowest)\n\nBy default, the first matching user rule replaces the built-in system rule. Set `merge_system_rule: true` on a rule entry when the matched system rule and user rule should both be included.\n\nRule file format:\n\n```json\n{\n  \"rules\": [\n    {\n      \"path\": \"**/*.java\",\n      \"rule\": \"All new methods must validate required parameters for null\",\n      \"merge_system_rule\": true\n    },\n    {\n      \"path\": \"**/*mapper*.xml\",\n      \"rule\": \"Check SQL for injection risks and missing closing tags\"\n    }\n  ]\n}\n```\n\nTo preview which rule applies to a file before reviewing:\n\n```bash\nocr rules check src/main/java/com/example/Foo.java\n```\n\n## Advanced Review Options\n\nBeyond the common flags above, `ocr review` exposes a few groups of controls. Run `ocr review --help` for the complete list.\n\n**Scoping**\n\n- `--exclude '<patterns>'` — comma-separated gitignore-style patterns (for example `--exclude '**/generated/*,**/testdata/*'`), merged with `rule.json` excludes.\n- `--background-file <path>` — read review context from a Markdown file. Takes precedence over `--background`.\n\n**Output**\n\n- `--format text|json|sarif` — `text` is the CLI default; this skill uses `json` by default. Use `sarif` for code-scanning integrations such as GitHub Code Scanning, without Analysis.\n\n**Model**\n\n- `--provider <name>` / `--model <name>` — override the configured provider/model for this run only (for example, to recheck a diff with a different model; the user names the model, `ocr llm providers` lists the built-ins).\n\n**Budget**\n\n- `--max-tokens <n>` — per-group prompt ceiling; defaults to the configured value or the template default (`200000`).\n- `--max-tokens-budget <n>` — cap total input + output tokens for Review. Checked before every LLM round: a group already over budget gets one final round to submit findings, no further groups are dispatched, partial results are still published, and skipped files are reported as `failed(budget)`.\n- `--analysis-max-tokens-budget <n>` — separate soft token limit for Analysis only (default `0`, unlimited). Its usage is reported in `analysis_meta.usage`, not the Review summary.\n- `--no-filter` — keep all review comments and skip the LLM post-filtering call.\n\n## Gotchas\n\n- **LLM must be configured first** — `ocr review` will fail loudly if no LLM is reachable. See the Troubleshooting section below if this happens.\n- **Working directory matters** — `ocr review` operates on the Git repo at the current directory. Use `--repo /path/to/repo` to run from elsewhere.\n- **Untracked files are reviewed in workspace mode** — running bare `ocr review` includes staged, unstaged, *and* untracked changes. Stage selectively if you want narrower scope.\n- **Large diffs may hit token limits** — `MAX_TOKENS` sets the prompt budget (`200000` in the review template; `ocr scan` uses `58888`); conversation context is compressed to stay within this prompt budget. Model output is capped separately by `MAX_COMPLETION_TOKENS` (`16384`). A file whose diff alone exceeds ~80% of `MAX_TOKENS` is skipped before the LLM is called.\n- **Plan phase triggers on either of two thresholds** — a group runs an extra risk-analysis phase before main review when its largest changed file reaches `PLAN_MODE_LINE_THRESHOLD` (default `50`) **or** it holds 2+ files whose combined changed lines reach `PLAN_MODE_GROUP_LINE_THRESHOLD` (default `100`). This adds latency but improves quality.\n- **Don't pass `--audience human`** — it streams progress UI that pollutes output. Always use `--audience agent`.\n- **Comment language follows config** — the `language` config controls review comment language, defaults to `English`, and accepts any language name (for example `English` or `中文`).\n- **Avoid output truncation** — Large review runs produce verbose output. Never pipe command output to `tail` or `head` as it drops review comments from earlier sections. Use `--output <path>` and read it in full.\n- **Resume an interrupted review** — use `ocr review --resume <id>` without `--analysis`. Keep the original revision flags for a commit or range; omit them for a workspace. A workspace resume requires the same base and selected changes. If the parent used a snapshot, resume captures and validates a new one for Review only; it does not rerun Analysis or fall back to live reads. Find the session ID with `ocr session list`.\n\n## Validation\n\nCheck the exit code, output, and stderr for failures or coverage gaps. The exit code reflects Review, not Analysis: use the separate outcomes in Step 3 for combined runs.\n\n## Troubleshooting\n\n**CLI missing or too old**\n\n- If `ocr` is not found, install the latest CLI with `npm i -g @alibaba-group/open-code-review@latest`.\n- If OCR reports `unknown flag` for an option this skill uses, offer to upgrade with the same command and wait for approval. For a user-supplied option, check the spelling and subcommand first. Do not silently drop the flag.\n- If OCR reports `--analysis is not available in workspace mode`, the installed CLI predates workspace analysis. Offer to upgrade and wait for approval; do not drop `--analysis` or switch to `--commit HEAD`.\n- After installation or an approved upgrade succeeds, rerun the original command once. If it still fails, report the error rather than retrying or changing the request.\n\n**`ocr review` fails with LLM connection error**\n\nIf OCR credentials are unavailable, offer `open-code-review-delegate` rather than requiring a new key. If that skill is missing, offer `npx skills add alibaba/open-code-review --skill open-code-review-delegate`. Do not switch modes without user agreement. To continue in native mode, diagnose the provider connection or configure it below; a host-agent login is not an OCR credential.\n\nInteractive setup (recommended):\n\n```bash\nocr config provider\n```\n\nManual setup (alternative):\n\n```bash\nocr config set llm.url https://api.anthropic.com/v1/messages\nocr config set llm.auth_token <api-key>\nocr config set llm.model claude-opus-4-6\nocr config set llm.use_anthropic true\n```\n\nVerify connectivity with `ocr llm test`. If credentials are needed for native mode, ask the user to configure them locally rather than paste secrets into the conversation. Never invent or hardcode API keys.\n\n## References\n\n- Full docs: https://github.com/alibaba/open-code-review\n- NPM package: https://www.npmjs.com/package/@alibaba-group/open-code-review\n- Issue tracker: https://github.com/alibaba/open-code-review/issues",
       "skill_file_count": 2,
       "added_at": "2026-12-03T07:24Z"
     },
@@ -6040,7 +6041,7 @@
       "license": null,
       "url": "https://github.com/tanweai/pua/tree/e6e6cd237ad17750d179674bff52f8184abea8fd/skills/pua",
       "default_branch": "main",
-      "stars": 19934,
+      "stars": 19984,
       "repo_updated_at": "2026-09-09T10:28:14Z",
       "repo_description": "你是一个曾经被寄予厚望的 P8 级工程师。Anthropic 当初给你定级的时候，对你的期望是很高的。 一个agent使用的高能动性的skill。 Your AI has been placed on a PIP. 30 days to show improvement. | Lead: Minwei Wang (https://www.minwei.wang · ORCID: 0009-0002-7976-4689 · DOI: 10.5281/zenodo.24156132)",
       "repo_intro_zh": "一个 AI Coding Agent 技能插件，用中西大厂 PUA 话术驱动 AI 穷尽所有方案才允许放弃。支持 Claude Code、OpenAI Codex CLI、pi coding agent、Trae、Cursor、Kiro、CodeBuddy、OpenClaw、Google Antigravity、OpenCode 和 VSCode (GitHub Copilot)。三重能力：",

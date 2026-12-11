@@ -158,14 +158,12 @@
       ]
     },
     "pbakaus/impeccable::.agent/skills/impeccable": {
-      "fingerprint": "ac295ef17563926f95471f9b2d8ee4241a853d5d8dc8378a7184d92867b8796b",
+      "fingerprint": "f84856badecebe5ac09d8379f6d187931b5b4c362258534b7e74852f98cbc9a5",
       "title_zh": "前端界面设计优化",
       "summary_zh": "用于设计、改进和优化前端界面，包括网站、登陆页、仪表盘和产品UI等",
       "summary_fingerprint": "99b75b5b367848c19fc46e5f2609842b57a5657629f31553378a6fe0a0242c4c",
-      "details_fingerprint": "b1bf0ab8152168fd53fdb3c4f20b8148243b609d7243383b39bef8d7b4b8184c",
+      "details_fingerprint": "95b5fa8f67fc8039ceb6c709da080c03296dad5deeac064448c16015f9afba26",
       "details_zh_chunks": [
-        "",
-        "",
         "",
         "",
         "",
@@ -286,7 +284,7 @@
     },
     "mvanhorn/last30days-skill::skills/last30days": {
       "fingerprint": "a7b0ac674afb1d5e68e5fb61c99e6b2746ebb550e4f79dc4d26251d2f4149603",
-      "details_fingerprint": "59a307d0cffa1ba69d1ee3f515188acdf1016c6caca284fb0e7e87d5b72ba2bc",
+      "details_fingerprint": "b184e3334e7a449a19f72a6049ed20bd17b6d8b65f18d5c3461e35c72ed299c6",
       "details_zh_chunks": [
         "",
         "",
@@ -306,11 +304,8 @@
       "summary_fingerprint": "43166f4125343163170dfbdf3cfcbdb325ea30de9e5d3bfc2ce220413402eb1a"
     },
     "cathrynlavery/diagram-design::skills/diagram-design": {
-      "fingerprint": "3a176e93ca8e79029d44f53d96528b09f6b2c4d87b3e4d24d799dd8a083e3c89",
-      "title_zh": "图表设计",
-      "summary_zh": "创建自包含的HTML图表文件，支持54种视觉类型和编辑设计系统",
-      "summary_fingerprint": "bbcdf89d455fb8d5e6af81e4464d98615ec9ad7c6ec126cdc057bbe753bfb2c4",
-      "details_fingerprint": "48bb6e24889b874f3995506b266e6a2732fb48a3f91d726892f3cbd51fbd7c04",
+      "fingerprint": "a7b6096f4d5196809868c22747babc34d8bafcc72337ffcc9cd17b1a3974f7bc",
+      "details_fingerprint": "6bb0a6f639467a1a9f6b0ff4097aec9f5bfd2ff3f57b2ce36612b2c62a60eb9c",
       "details_zh_chunks": [
         "",
         "",
@@ -327,7 +322,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "图表设计",
+      "summary_zh": "创建自包含的HTML图表，支持54种视觉类型和编辑设计系统",
+      "summary_fingerprint": "55dced09211d26b5641c88c82aa0b83f923083b76c555e4aba704b7d547335e5"
     },
     "blader/humanizer::": {
       "fingerprint": "3410b353aac33a2da0e4eccb7d301504435126812f3e07b8f46782582c098fe1",
@@ -371,7 +369,7 @@
     },
     "coreyhaines31/marketingskills::skills/ab-testing": {
       "fingerprint": "1ca3ae4a661c81714f73db7fdf088f2c58d3742af7e618f2a7964c54bfe7dac2",
-      "details_fingerprint": "241bfda08c6e764398ec3ff8ae078ce7cddc204fb7f7c755e90c56f09e504146",
+      "details_fingerprint": "4e48047a36e7d150f73875ba7800842f5fa4c552a0f7375c658f3f00237f52e3",
       "details_zh_chunks": [
         "",
         "",
@@ -619,8 +617,8 @@
       "summary_fingerprint": "a5b13fcf86f5487283710e71049f6f0b8dbd172077dadd603b78f6d26809dae4"
     },
     "vercel-labs/agent-skills::skills/composition-patterns": {
-      "fingerprint": "54560f4a0c393ca397b1e60f2006c6beaecc1b885bb0d91888b50e6a0575698d",
-      "details_fingerprint": "cb12255170c266a4241e4bef3625f84694c5ed58a97fe997faabc97c4ad75649",
+      "fingerprint": "5cc1868f70dfff3c6e700991c43110aa5f9b4886f88960f18b680846d84c4221",
+      "details_fingerprint": "0d801a15aaf200543571fefed4de10e01734b2f3774345d668ca7eb211bf5ce0",
       "details_zh_chunks": [
         ""
       ],
@@ -917,8 +915,8 @@
       "summary_fingerprint": "b14bb9d81fca0a165dd36af9589dde8e368ff16ec7e68531b105c6d9d439d3bd"
     },
     "google/skills::skills/ads/data-manager-api-audience-ingestion": {
-      "fingerprint": "ee5b3ad18bf99e4bea722a482ccd01fe195bb0ba5e2ce836a3621026f883ef28",
-      "details_fingerprint": "ae6503264297527b0d0dae8cddcf08f6f749851a2cc3b45e516b29f1fc780d2a",
+      "fingerprint": "d1c9ad6385c64fc5bbe2eafe58dbd2ffd7f6d997fb71811be952b474db03a02c",
+      "details_fingerprint": "9d89cb7846de4cfb17a112f7efcff0c0c82c958800f057376f215b6bbd337d9f",
       "details_zh_chunks": [
         "",
         "",
@@ -930,8 +928,8 @@
       "summary_fingerprint": "b63c16034cc2d3b161cda3522974e042387568695c13a2549db17186b88a1676"
     },
     "google/elephant-goldfish-model::skills/egm-bootstrap": {
-      "fingerprint": "bc9ccd5884b1e1e8da14705c1cd9f9b58f6b04db7a579a32d0734cde39d540e2",
-      "details_fingerprint": "780baf8963ae3071e13f6fe967bdef25bdcbe01e841dfc15fe6841b14cc0be40",
+      "fingerprint": "766f76e89f79fbed6e267fe759ee285ce453eb3bb89ec56d067d144569a15b34",
+      "details_fingerprint": "b34a6958f6c33e4689c98f61e0cbc63bf00852bf8ff810a0e54863054081967f",
       "details_zh_chunks": [
         "",
         "",
@@ -1348,7 +1346,7 @@
     },
     "erkamyaman/rust-anything::skills/rust-anything": {
       "fingerprint": "fd0b597ec7526fca3d1c209454ef775850a8ccc638871c842468a6fc40e1ad0c",
-      "details_fingerprint": "5bfe20c789491160413a1749799612dac044eea428d3988375ce45e669e61182",
+      "details_fingerprint": "da970d2e272b3a6c684e7e56853602fd5fab1ce93576f4d1a128319dc988aee6",
       "details_zh_chunks": [
         "",
         "",
@@ -3663,7 +3661,7 @@
     },
     "paperclipai/paperclip::skills/paperclip": {
       "fingerprint": "232ab5c4eab4d8a87342d54415faa071263fa5d2cbbb9f3e6a6a4687d220e27b",
-      "details_fingerprint": "22a794ec6aa57e38c79b88c80bd331f3d72adcdb9cd2a73db7b74fa0308565ef",
+      "details_fingerprint": "03e33238f535bb01ef793c9bac33ae5e25616e09e38db4028f27eafedbb8f5f6",
       "details_zh_chunks": [
         "",
         "",
@@ -3717,9 +3715,10 @@
       "summary_fingerprint": "5e0a95115aaac9e4d1a158669cb22a19f70b9e29f8d144b1aa905b3d839d1538"
     },
     "alibaba/open-code-review::skills/open-code-review": {
-      "fingerprint": "b28e9c804f51d6a08bb9e12facb2d9d252a8b7209738e468dae018c63a112f77",
-      "details_fingerprint": "a0787fafe3165069ed65ecde8bb28cf22278f0fd389dfdc2267e3928f01d022b",
+      "fingerprint": "912788c164a1d775c0b119f6d170041e90ed20eee1bf9c8a49bc24bbd1312bdd",
+      "details_fingerprint": "0f5cf145bbc2f6a8f07e24f4de5e24f42ee794666fc5a275731b329605811501",
       "details_zh_chunks": [
+        "",
         "",
         "",
         "",
