@@ -308,7 +308,15 @@ def trending_sources(state, curated, requests):
             continue
 
     trending = read("data/trending.json")
-    candidates = [*trending.get("ranking", []), *trending.get("candidates", [])]
+    official_file = ROOT / "data" / "github-trending.json"
+    official = json.loads(official_file.read_text(encoding="utf-8")) if official_file.exists() else {}
+    official_skills = [
+        {"url": f"https://github.com/{item['repo']}", "repo": item["repo"],
+         "path": item["skill_path"].rsplit("/", 1)[0] if "/" in item["skill_path"] else ""}
+        for item in official.get("items", [])
+        if item.get("repo") and item.get("skill_path")
+    ]
+    candidates = [*official_skills, *trending.get("ranking", []), *trending.get("candidates", [])]
     selected = []
     for item in candidates:
         try:
@@ -343,6 +351,13 @@ def sync(report_path, submitted):
         (item.get("repo", "").casefold(), item.get("path", ""))
         for item in trending.get("candidates", [])[:100]
     }
+    official_repos = set()
+    official_file = ROOT / "data" / "github-trending.json"
+    if official_file.exists():
+        for item in json.loads(official_file.read_text(encoding="utf-8")).get("items", []):
+            skill_path = item.get("skill_path", "")
+            if item.get("repo") and skill_path:
+                official_repos.add(item["repo"].casefold())
     for url, source in list(state["sources"].items()):
         if not source.get("automatic"):
             continue
@@ -350,6 +365,10 @@ def sync(report_path, submitted):
         still_trending = any(
             (state["skills"].get(skill_id, {}).get("repo", "").casefold(),
              state["skills"].get(skill_id, {}).get("path", "")) in top_skills
+            for skill_id in ids
+        )
+        still_trending = still_trending or any(
+            state["skills"].get(skill_id, {}).get("repo", "").casefold() in official_repos
             for skill_id in ids
         )
         if not still_trending and not featured_ids.intersection(ids):

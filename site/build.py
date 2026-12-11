@@ -8,6 +8,7 @@ from functools import cache
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
+from zoneinfo import ZoneInfo
 
 from markdown_render import render_skill_details
 from readme_metadata import readable_readme
@@ -64,28 +65,6 @@ USE_CATEGORY_OVERRIDES = {
 }
 
 
-HOME_RECOMMENDATIONS = (
-    {
-        "repo": "yaosiyuuu6/odyssey-skill",
-        "title": "奥德赛 Skill",
-        "summary": "重大选择时，找到相似经历与参考内容",
-    },
-    {
-        "repo": "alchaincyf/nuwa-skill",
-        "title": "女娲 Skill",
-        "summary": "蒸馏一个人的思维方式与表达习惯",
-    },
-    {
-        "repo": "op7418/Humanizer-zh",
-        "title": "Humanizer 中文版",
-        "summary": "让中文表达更自然，减少 AI 腔",
-    },
-    {
-        "repo": "op7418/guizang-ppt-skill",
-        "title": "归藏 PPT",
-        "summary": "把内容整理成适合分享和演讲的演示文稿",
-    },
-)
 NON_TECH_REPOS = {
     "yaosiyuuu6/odyssey-skill",
     "alchaincyf/nuwa-skill",
@@ -546,54 +525,41 @@ def random_skill_data(skills):
     payload = json.dumps(items, ensure_ascii=False, separators=(",", ":"))
     return payload.replace("<", "\\\\u003c").replace(">", "\\\\u003e").replace("&", "\\\\u0026")
 
-def home_recommendations(skills, imported_state, featured_ids):
-    by_id = {skill.get("id"): skill for skill in skills if skill.get("id")}
-    by_repo = {skill.get("repo", "").casefold(): skill for skill in skills if skill.get("repo")}
-    editorial = {item["repo"].casefold(): item for item in HOME_RECOMMENDATIONS}
+def github_trending_recommendations(skills, data, only_skills):
+    """Preserve GitHub's weekly Trending order, linking to a local skill when available."""
+    by_repo = {}
+    for skill in skills:
+        if skill.get("repo"):
+            by_repo.setdefault(skill["repo"].casefold(), []).append(skill)
     selected = []
-    seen = set()
-
-    def add(skill, preset=None):
-        if not skill or skill.get("id") in seen:
-            return
-        preset = preset or {}
-        summary = preset.get("summary") or chinese_summary(skill.get("repo"), skill.get("summary_zh"), skill.get("summary", ""))
+    for item in data.get("items", []):
+        repo = str(item.get("repo") or "")
+        if not repo or (only_skills and not item.get("skill_path")):
+            continue
+        matches = by_repo.get(repo.casefold(), [])
+        folder = item.get("skill_path", "").rsplit("/", 1)[0] if "/" in item.get("skill_path", "") else ""
+        skill = next((value for value in matches if value.get("path", "") == folder), None)
+        if skill:
+            title = localized_title(repo, skill.get("title_zh") or skill.get("title") or skill.get("name", repo))
+            summary = chinese_summary(repo, skill.get("summary_zh"), skill.get("summary"))
+            destination = f'skills/{skill["id"]}/'
+        else:
+            title = repo.split("/", 1)[-1]
+            summary = item.get("description") or repo
+            source = f"https://github.com/{repo}"
+            if item.get("skill_path"):
+                source += f'/blob/{quote(item.get("skill_ref") or "main", safe="")}/{quote(item["skill_path"], safe="/")}'
+            destination = source
         selected.append({
-            "id": skill["id"],
-            "title": preset.get("title") or localized_title(skill.get("repo"), skill.get("title_zh") or skill.get("title", skill.get("name", "AI Skill"))),
-            "summary": summary,
+            "title": title, "summary": summary, "href": destination,
+            "weekly_stars": item.get("weekly_stars", 0),
+            "external": not bool(skill),
         })
-        seen.add(skill["id"])
-
-    pinned_ids = {
-        skill_id
-        for source in imported_state.get("sources", {}).values()
-        if source.get("pinned")
-        for skill_id in source.get("ids", [])
-    }
-    for skill_id in featured_ids[:4]:
-        skill = by_id.get(skill_id)
-        add(skill, editorial.get(skill.get("repo", "").casefold()) if skill else None)
-    if selected:
-        return selected
-
-    pinned_skills = sorted(
-        (by_id[skill_id] for skill_id in pinned_ids if skill_id in by_id),
-        key=lambda skill: skill.get("stars") or 0,
-        reverse=True,
-    )
-    for skill in pinned_skills:
-        add(skill, editorial.get(skill.get("repo", "").casefold()))
-        if len(selected) >= 4:
-            return selected
-
-    for item in HOME_RECOMMENDATIONS:
-        add(by_repo.get(item["repo"].casefold()), item)
-        if len(selected) >= 4:
+        if len(selected) == 4:
             break
     return selected
 
-def homepage(skills, trending_data, imported_state, featured_ids):
+def homepage(skills, trending_data, github_trending_data):
     updated = trending_data.get("updated", "")
     published = updated[:10].replace("-", ".") if updated else ""
     ranking = trending_data.get("ranking", [])
@@ -607,19 +573,30 @@ def homepage(skills, trending_data, imported_state, featured_ids):
         note = "这周暂无进入增长榜的技能，先看看社区近期发现。"
     else:
         note = "近 7 天数据正在积累，本周先展示社区近期发现的技能。"
+    snapshot_time = github_trending_data.get("updated", "")
+    try:
+        snapshot_age = datetime.now(ZoneInfo("Asia/Shanghai")) - datetime.strptime(snapshot_time, "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Shanghai"))
+        fresh_snapshot = 0 <= snapshot_age.days < 7
+    except ValueError:
+        fresh_snapshot = False
     recommendations = []
-    for index, item in enumerate(home_recommendations(skills, imported_state, featured_ids), 1):
-        destination = f'skills/{item["id"]}/'
+    for index, item in enumerate(github_trending_recommendations(skills, github_trending_data, only_skills=True) if fresh_snapshot else [], 1):
+        external = ' target="_blank" rel="noopener noreferrer"' if item["external"] else ""
+        metric = f'本周 +{compact_count(item["weekly_stars"])} Star' if item["weekly_stars"] else "本周上榜"
         recommendations.append(
             f'<li class="featured-row"><span class="featured-index">{index:02}</span>'
-            f'<a class="featured-link" href="{escape(destination, quote=True)}">'
+            f'<a class="featured-link" href="{escape(item["href"], quote=True)}"{external}>'
             f'<span class="featured-title">{escape(item["title"])}<span aria-hidden="true">↗</span></span>'
-            f'<span class="featured-summary">{escape(item["summary"])}</span></a></li>'
+            f'<span class="featured-summary">{escape(item["summary"])}</span>'
+            f'<span class="featured-trend-stars">{escape(metric)}</span></a></li>'
         )
+    if not recommendations:
+        message = "本周暂无通过校验的 Trending 技能。" if fresh_snapshot else "GitHub Trending 技能榜正在采集。"
+        recommendations.append(f'<li class="featured-empty">{message}</li>')
     feature_panel = (
         '<aside class="featured-panel" aria-labelledby="featured-heading">'
-        '<div class="featured-panel-head"><h2 id="featured-heading">小屋精选</h2>'
-        '<a href="catalog/">逛技能库 <span aria-hidden="true">↗</span></a></div>'
+        '<div class="featured-panel-head"><h2 id="featured-heading">GitHub Trending</h2>'
+        '<a href="https://github.com/trending?since=weekly" target="_blank" rel="noopener noreferrer">查看原榜 <span aria-hidden="true">↗</span></a></div>'
         f'<ol class="featured-list">{"".join(recommendations)}</ol></aside>'
     )
     categories = available_weekly_categories(trending_data, skills)
@@ -915,6 +892,8 @@ def main():
     trend = load("data/trending.json")
     imported_state = load("data/imported.json")
     featured_ids = load("data/featured.json").get("ids", [])
+    github_trending_file = ROOT / "data" / "github-trending.json"
+    github_trending = json.loads(github_trending_file.read_text(encoding="utf-8")) if github_trending_file.exists() else {}
     skills = catalog_skills(trend, imported_state, featured_ids)
     for skill in skills:
         skill.pop("archive", None)
@@ -931,7 +910,7 @@ def main():
             except OSError:
                 pass
     write(".nojekyll", "")
-    write("index.html", page(BRAND, "./", homepage(skills, trend, imported_state, featured_ids), "home"))
+    write("index.html", page(BRAND, "./", homepage(skills, trend, github_trending), "home"))
     write("catalog/index.html", page(f"技能库 · {BRAND}", "../", catalog(skills), "catalog"))
     matches = []
     by_repo = {}
