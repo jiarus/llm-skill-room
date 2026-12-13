@@ -397,7 +397,7 @@
     },
     "emilkowalski/skills::skills/animate-expo": {
       "fingerprint": "92482eebd123748a05752199580c13b2e5539cc2b352031c7515a3d7ff253abf",
-      "details_fingerprint": "217ea9d84defa015fde0b752cb2ba02209eb17c1bf1ff52f5970afbe0ca6d803",
+      "details_fingerprint": "4e4a7d30eda75aaa734abb9c62fefc9326cf70a6e082d55071f43ad700642b59",
       "details_zh_chunks": [
         "",
         "",
@@ -650,7 +650,7 @@
     },
     "agricidaniel/claude-seo::skills/seo-agentic": {
       "fingerprint": "92878f5d000c4c223c980f2836da1ad64c471174ac13626ebc7ab804a31ea252",
-      "details_fingerprint": "d5bc3af10c6ea2a9d9328e82d10a7488f87796f8e0d72ac23fff6edfdcb18856",
+      "details_fingerprint": "5c93e6f6334dbcfe39a071d1128443e4ef793258507029a8ca5a5cc20c50d79e",
       "details_zh_chunks": [
         "",
         "",
@@ -934,7 +934,7 @@
     },
     "vincentwei1021/video-shotcraft::": {
       "fingerprint": "4468fce977a4d1aee45b8a482d5a1671d7d641bd83b7804eb555814a34bde2fd",
-      "details_fingerprint": "00cd7b60783b1ce91b25d06505910935f52df898faf2d487ffcf63f3f9b47e79",
+      "details_fingerprint": "3b9c60d848ad383a50f79550aa9bbb0ef59e1827c22320cc1c5e1d43db85dfb2",
       "details_zh_chunks": [
         "",
         "",
@@ -1269,8 +1269,9 @@
     },
     "genspark-ai/genoffice::skills/genoffice": {
       "fingerprint": "1a6155129573799bbb7a3a6fdc44da8508567ea02baa5ff7e20dd513c3e83761",
-      "details_fingerprint": "d173574f8d265f4a6aa4a9d36bd51066b3fb8e24e598c64c5bb3ad319fda5940",
+      "details_fingerprint": "b5003ce7151890d0803ab18b2c9c4d464837fd382be2a0ef7e6a12a91c6ecbaa",
       "details_zh_chunks": [
+        "",
         "",
         "",
         "",
@@ -1321,8 +1322,8 @@
       "summary_fingerprint": "7e4c493772bdb6b600d088761df3a7262dce832e445dc9328f1757c8c470baf4"
     },
     "jakubkrehel/skills::skills/afk": {
-      "fingerprint": "2b4163d4a2040cff60c2a60d8e238e0295fd35f0ab101e963a9d0530f70da634",
-      "details_fingerprint": "0cfbcf6ef87f320dfa65deae7f10130dbcd4f05a87245b7a095cad7e675910e9",
+      "fingerprint": "0a1f491639cfeb0933d18122d7a159e8d66330c52601c2bbbbbcd737da8d8e5d",
+      "details_fingerprint": "6c6999e53f99ba324cca2f036256279ec8a335f5d764b0affeee0c37c73c3d43",
       "details_zh_chunks": [
         "",
         "",
@@ -3997,6 +3998,23 @@
       "title_zh": "AI助手协作工具",
       "summary_zh": "让不同AI助手协作，实现多模型联合工作",
       "summary_fingerprint": "e49f09175d8a4ad450bec3d643958523157f016e4ef5dd4b6ca34665f68f12c2"
+    },
+    "blader/humanizer::skills/humanizer": {
+      "fingerprint": "65f722328304d5234f6cfdd22ba986b37837eafa84ca99d2f9cb46d7a5c4f4b7",
+      "details_fingerprint": "5eba65ffa65c8d8fcd1c66a009b93902c9a96e23e7d178744ae9eed3cdd315be",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "title_zh": "人性化编辑",
+      "summary_zh": "编辑英文文本，使其听起来像原作者写的，保留原意和语气",
+      "summary_fingerprint": "fb4b8e1246841ac474764154c463683e710844c96d82f51812af8aaec3680722"
     }
   }
 }
