@@ -252,8 +252,10 @@
     },
     "cloudflare/security-audit-skill::skills/security-audit": {
       "fingerprint": "772c8e96be810e30d757d1b31e6d3a29f0d270fe0ee9ba7c73fd4da4dc358c48",
-      "details_fingerprint": "34e88e03b7a514949fcc24b090573dc43079ce111c929a898246ddef57f2e4da",
+      "details_fingerprint": "6631ee27dd883e1da84981867920e2cea2d9848aca00ad07bf89be81a4db9413",
       "details_zh_chunks": [
+        "",
+        "",
         "",
         "",
         "",
@@ -1336,9 +1338,10 @@
       "summary_fingerprint": "96161e27b2879f7a16d10d5feafba2bda9d19b0cb1759415970879a477668eb7"
     },
     "erkamyaman/rust-anything::skills/rust-anything": {
-      "fingerprint": "fd0b597ec7526fca3d1c209454ef775850a8ccc638871c842468a6fc40e1ad0c",
-      "details_fingerprint": "da970d2e272b3a6c684e7e56853602fd5fab1ce93576f4d1a128319dc988aee6",
+      "fingerprint": "337634e79de47d6b80eeb6e091c45baee5f19c7d2f271b921553d932d9cac8af",
+      "details_fingerprint": "77fd677546fa1c89220e2a10c1fe8d5277f01790c36000f14b2d4eed80b5ec87",
       "details_zh_chunks": [
+        "",
         "",
         "",
         "",
@@ -3695,7 +3698,7 @@
     },
     "heygen-com/hyperframes::skills/hyperframes": {
       "fingerprint": "6983da3f07a5a2583ddbe5c04fd065be6b6f2412e06303c189c63bcee17023ef",
-      "details_fingerprint": "6ea8d4a7b69b985d3a6abd1b75502ab84678114b2104ebbcb88e7237de32c100",
+      "details_fingerprint": "57c13f890285f0be894b652ac268b38740f073729c0464456cfced171d734cc9",
       "details_zh_chunks": [
         "",
         "",
@@ -3707,8 +3710,8 @@
       "summary_fingerprint": "5e0a95115aaac9e4d1a158669cb22a19f70b9e29f8d144b1aa905b3d839d1538"
     },
     "alibaba/open-code-review::skills/open-code-review": {
-      "fingerprint": "912788c164a1d775c0b119f6d170041e90ed20eee1bf9c8a49bc24bbd1312bdd",
-      "details_fingerprint": "0f5cf145bbc2f6a8f07e24f4de5e24f42ee794666fc5a275731b329605811501",
+      "fingerprint": "f7469b8a5a9759795ec3839012641a8270ee212fee4a87d9dab5855d3882c627",
+      "details_fingerprint": "501a4aefb5053c39453abd9b143756c54e657cacb0f8c09d2e407239fbaaa0d5",
       "details_zh_chunks": [
         "",
         "",
