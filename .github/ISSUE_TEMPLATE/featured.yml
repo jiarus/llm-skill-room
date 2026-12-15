@@ -1,16 +1,17 @@
-name: 更新首页精选
-description: 站长选择首页展示的 1～4 个技能
-title: "更新首页精选"
+name: 固定收录技能
+description: 站长固定保留 1～4 个已收录技能
+title: "固定收录技能"
 body:
   - type: markdown
     attributes:
-      value: "从本站技能库打开详情页，复制浏览器地址，按展示顺序粘贴。只有仓库所有者提交的请求会生效。"
+      value: "从本站技能库打开详情页并复制地址。固定收录的技能即使不在前 100 名，也会保留在技能库。只有仓库所有者提交的请求会生效。"
   - type: textarea
     id: skill-links
     attributes:
       label: 技能详情页链接
-      description: 每行一条，最多 4 条；本次列表会替换当前首页精选。
+      description: 每行一条，最多 4 条；本次列表会替换原有固定收录列表。
       placeholder: |
         https://jiarus.github.io/llm-skill-room/skills/技能ID/
     validations:
       required: true
+

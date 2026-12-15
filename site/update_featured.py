@@ -1,4 +1,4 @@
-"""Update the editor's homepage picks from a repository-owner GitHub Issue."""
+"""Pin the editor's selected skills in the catalog from a GitHub Issue."""
 import argparse
 import json
 import os
@@ -15,22 +15,22 @@ def update(results):
     issue = event["issue"]
     owner = os.environ["GITHUB_REPOSITORY"].split("/", 1)[0]
     if issue["user"]["login"].casefold() != owner.casefold():
-        raise ValueError("Only the repository owner can update featured skills.")
+        raise ValueError("Only the repository owner can pin skills.")
     ids = SITE_LINK.findall(issue.get("body") or "")
-    available = set(json.loads((ROOT / "data/imported.json").read_text(encoding="utf-8"))["skills"])
+    available = {item["id"] for item in json.loads((ROOT / "docs/skills-index.json").read_text(encoding="utf-8"))}
     if not 1 <= len(ids) <= 4:
-        message = "请按展示顺序粘贴 1～4 条本站技能详情页链接，每行一条。"
+        message = "请粘贴 1～4 条本站技能详情页链接，每行一条。"
         accepted = False
     elif len(set(ids)) != len(ids):
         message = "有重复的技能链接，请每个技能只填一次。"
         accepted = False
     elif any(skill_id not in available for skill_id in ids):
-        message = "有链接尚未同步为可长期保留的技能。请先在技能库提交收录，成功后再加入精选。"
+        message = "有链接尚未收录在技能库。请先打开详情页确认，或者先提交技能收录。"
         accepted = False
     else:
         target = ROOT / "data/featured.json"
         target.write_text(json.dumps({"ids": ids}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        message = f"已设置首页精选 {len(ids)} 条，页面发布后生效。"
+        message = f"已固定收录 {len(ids)} 个技能，页面发布后生效。"
         accepted = True
     results.write_text(json.dumps({"number": issue["number"], "message": message, "close": accepted}, ensure_ascii=False), encoding="utf-8")
     print(message)
@@ -60,3 +60,4 @@ if __name__ == "__main__":
     parser.add_argument("results", type=Path)
     args = parser.parse_args()
     report(args.results) if args.report else update(args.results)
+

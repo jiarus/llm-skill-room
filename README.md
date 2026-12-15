@@ -31,9 +31,11 @@ python3 -m http.server 8000 --directory docs
 
 维护者可在工作流 **Update skills and publish Pages** 中填写 `skill_url`，或将固定来源写入 `site/sync-sources.json`。自动导入的目录和来源记录保存在 `data/imported.json`。定时运行会检查已收录来源有无新版本。
 
-## 管理首页精选
+## GitHub Trending 技能
 
-首页“小屋精选”由站长手动挑选，与自动计算的近 7 天 Star 增长榜分开。仓库所有者打开 [更新首页精选](https://github.com/jiarus/llm-skill-room/issues/new?template=featured.yml)，从已收录技能的详情页复制 1～4 个本站链接，每行一个并按展示顺序填写，提交 Issue 后工作流会自动更新、发布并回复结果。每次提交会整体替换当前精选，无须后台或修改代码。其他人的同名请求不会改动精选。
+首页 GitHub Trending 区域读取 GitHub 官方近一周 Trending 页面，按原榜顺序展示最多 4 个技能项目。仓库需要有真实的 `SKILL.md`（包含名称、用途和正文），同时以技能为主要用途或包含多个技能；测试样例目录不计入。普通开源项目即使顺带附有一个技能文件，也不会进入这块区域。GitHub 没有公开的 Trending API；页面结构变化或暂时不可访问时继续使用上次成功的快照，快照超过 7 天时首页不展示旧榜。已经收录的项目链接到本站技能详情，未收录的链接到 GitHub 技能原文；它与本站依据每日 Star 快照计算的「近 7 天热门技能」是两份不同的榜单。
+
+仓库所有者可用 [固定收录技能](https://github.com/jiarus/llm-skill-room/issues/new?template=featured.yml) 从已收录的技能中保留最多 4 个，即使不在自动收录前 100 名仍留在技能库；该设置不改变 GitHub Trending 榜。其他人的同名请求不会修改固定列表。
 
 本站尚未采集可核实的下载计数，因此不使用“下载最多”作为排行。
 
