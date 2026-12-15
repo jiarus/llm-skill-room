@@ -83,7 +83,7 @@
     },
     "garrytan/gstack::": {
       "fingerprint": "e917efc748b1a3647c32a932849036249313093488595e3b169684bf79cd4bf1",
-      "details_fingerprint": "6d8fe539dbfc20ce58330b9f16f2942e85ac5cf44a33648fb31ce8056e1a4fca",
+      "details_fingerprint": "f305b155e72069064928d850a29fc73b297be251ff1f47ef172c4088e018c6da",
       "details_zh_chunks": [
         "",
         "",
@@ -159,11 +159,11 @@
       ]
     },
     "pbakaus/impeccable::.agent/skills/impeccable": {
-      "fingerprint": "f84856badecebe5ac09d8379f6d187931b5b4c362258534b7e74852f98cbc9a5",
+      "fingerprint": "2ff11234db98293baa3758d0046b5211351b79664e7d40405d743f902c3a669e",
       "title_zh": "前端界面设计优化",
       "summary_zh": "用于设计、改进和优化前端界面，包括网站、登陆页、仪表盘和产品UI等",
       "summary_fingerprint": "99b75b5b367848c19fc46e5f2609842b57a5657629f31553378a6fe0a0242c4c",
-      "details_fingerprint": "95b5fa8f67fc8039ceb6c709da080c03296dad5deeac064448c16015f9afba26",
+      "details_fingerprint": "38164c011c303f6399adf90376f2a501f62a42bd6072923d17a1f3d023e0a180",
       "details_zh_chunks": [
         "",
         "",
@@ -252,7 +252,7 @@
     },
     "cloudflare/security-audit-skill::skills/security-audit": {
       "fingerprint": "772c8e96be810e30d757d1b31e6d3a29f0d270fe0ee9ba7c73fd4da4dc358c48",
-      "details_fingerprint": "6631ee27dd883e1da84981867920e2cea2d9848aca00ad07bf89be81a4db9413",
+      "details_fingerprint": "adbc24ec957ff4592cc148a212613cc110856746d2093daf5bbad56691ef1611",
       "details_zh_chunks": [
         "",
         "",
@@ -528,15 +528,15 @@
       ]
     },
     "vercel-labs/skills::skills/find-skills": {
-      "fingerprint": "e5b9cfbb6dda5c5f72222198963d78e29cab70ab1c2efd6af9e777420ef946cf",
-      "details_fingerprint": "434b11d8a1362618b1a7c98dcdcc3a8ab6c6824988e1d80a1b5c54756632b031",
+      "fingerprint": "7a114b4f32e5126dcfb9ac4bf3583924ab71e1e4a1b83a21bff78924ec3f847f",
+      "details_fingerprint": "f6925dab5e6a750a69ae06a8e2bf7b5af585f80a90e8a22a24029beb57806a1b",
       "details_zh_chunks": [
         "",
         ""
       ],
-      "title_zh": "发现技能",
-      "summary_zh": "帮助用户发现和安装智能代理技能，扩展代理能力",
-      "summary_fingerprint": "3084d03d9c9669f4f16efdbb37dd7a556f7411792f14145466f89872784f5557"
+      "title_zh": "发现和安装技能",
+      "summary_zh": "帮助用户发现和安装技能，扩展代理能力",
+      "summary_fingerprint": "93a6eced4411510c3c9f338b695aa4d2dd3149ba29e37956050cc85ba25896c3"
     },
     "github/awesome-copilot::skills/acquire-codebase-knowledge": {
       "fingerprint": "5217d5ec7818f945820a46627ca9ecd3788d3e7d2db2257ecba4d1b60c9fbe4e",
@@ -907,8 +907,8 @@
       "summary_fingerprint": "b14bb9d81fca0a165dd36af9589dde8e368ff16ec7e68531b105c6d9d439d3bd"
     },
     "google/skills::skills/ads/data-manager-api-audience-ingestion": {
-      "fingerprint": "d1c9ad6385c64fc5bbe2eafe58dbd2ffd7f6d997fb71811be952b474db03a02c",
-      "details_fingerprint": "9d89cb7846de4cfb17a112f7efcff0c0c82c958800f057376f215b6bbd337d9f",
+      "fingerprint": "c8bfbc789d7482a45fc800e07ccc62d9e6a7413f830ccc48ccf11596c2f4234c",
+      "details_fingerprint": "06cfcc5cbe3b06200be97e755f27000f20eb5d32da9d09d53611d4e1198a1d43",
       "details_zh_chunks": [
         "",
         "",
@@ -1179,7 +1179,7 @@
     },
     "google-labs-code/stitch-skills::plugins/stitch-build/skills/react-components": {
       "fingerprint": "fa170a9ff21d76d78e9379dd5bc6bf14616fec162364acd63ee27978954370bc",
-      "details_fingerprint": "5e83a5678e006ec8332a20421371661bd628e2295abd1b524088f7ecf6d0729e",
+      "details_fingerprint": "bc73eb5a54c5f97dac077896b5c9c8403d5d5946d048d1f8611a067df9bffdf7",
       "details_zh_chunks": [
         "",
         "",
@@ -1338,8 +1338,8 @@
       "summary_fingerprint": "96161e27b2879f7a16d10d5feafba2bda9d19b0cb1759415970879a477668eb7"
     },
     "erkamyaman/rust-anything::skills/rust-anything": {
-      "fingerprint": "337634e79de47d6b80eeb6e091c45baee5f19c7d2f271b921553d932d9cac8af",
-      "details_fingerprint": "77fd677546fa1c89220e2a10c1fe8d5277f01790c36000f14b2d4eed80b5ec87",
+      "fingerprint": "e6c4528af8119d4adab439a4c92f5fc2a1df45a199a18ca17e03f066458655ad",
+      "details_fingerprint": "3bdf0c7ea850d8527df17a828f0c510411f6673e205949e1b605f3fbcf8565b8",
       "details_zh_chunks": [
         "",
         "",
@@ -3962,14 +3962,15 @@
       ]
     },
     "yusufkaraaslan/skill_seekers::skills/skill-seekers": {
-      "fingerprint": "c433c3c26e808597436b0b16ffe5b0cead041bdde3ae55b90a1d1489681bb1a1",
-      "details_fingerprint": "b85e703957b4b7bbf956ef9d2d9f48411323d7991e46270b6c6e4a29ff2787b3",
+      "fingerprint": "26757bdfcc9a45e2ca3f3dd317e4389a644c436f8fb969e059146792bf43761b",
+      "details_fingerprint": "95cb8a860ea3dbbc03d9a55d38e727ec0db7a75cc5b88de5dc83a2cd3ec14860",
       "details_zh_chunks": [
+        "",
         ""
       ],
-      "title_zh": "技能构建器",
-      "summary_zh": "自动检测源类型，使用Skill Seekers构建AI技能",
-      "summary_fingerprint": "6d9d16ab55d13b349524db22134154aba6303a55edd6fa7cf9f74a1d598937ec"
+      "title_zh": "技能搜索器",
+      "summary_zh": "用于查找本地文档、构建可重用技能和安装验证技能",
+      "summary_fingerprint": "e4832932e54a761afdd466a59a3f2c2c82db150d8782dbe65d305e1b67d03e3f"
     },
     "egonex-ai/understand-anything::understand-anything-plugin/skills/understand-chat": {
       "fingerprint": "b4b451efa52885f0f9bc78311c574832b2f9588835ba566ba2a4b7f632967312",
@@ -4018,6 +4019,17 @@
       "title_zh": "人性化编辑",
       "summary_zh": "编辑英文文本，使其听起来像原作者写的，保留原意和语气",
       "summary_fingerprint": "fb4b8e1246841ac474764154c463683e710844c96d82f51812af8aaec3680722"
+    },
+    "knowifylab/understand-anything::understand-anything-plugin/skills/understand-chat": {
+      "fingerprint": "b4b451efa52885f0f9bc78311c574832b2f9588835ba566ba2a4b7f632967312",
+      "details_fingerprint": "aee5ebe459bd3d133c01c8244bf7109006ac9bc066410e0a7fe66ec6672efc61",
+      "details_zh_chunks": [
+        "",
+        ""
+      ],
+      "title_zh": "代码理解助手",
+      "summary_zh": "帮助用户理解代码库，回答代码相关问题",
+      "summary_fingerprint": "24d50d1f858631262f84c014987359ebe01df6fd478ff83793bbb193d1be88ee"
     }
   }
 }
