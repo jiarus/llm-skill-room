@@ -217,11 +217,11 @@
       ]
     },
     "career-ops-hq/career-ops::.agents/skills/career-ops": {
-      "fingerprint": "9298429f9e082026e34a28b1b41a02d766e6445a2d30fdcf576d2d177248fa76",
+      "fingerprint": "b27952909f674ac05ee623fb8e49bd20195ff143729a4d786a8bdb1d01c50caa",
       "title_zh": "职业搜索助手",
       "summary_zh": "帮助用户搜索和申请工作，生成简历和跟踪申请状态",
       "summary_fingerprint": "39ddc29d053d6c3e6d5ae37e73b063ee16347599414226c2a5988c08d9ee3220",
-      "details_fingerprint": "ee214ea8964d6d21186994dfd4357f326b06e955a098f6d41c6e5f550270955e",
+      "details_fingerprint": "be5a42fb5abc44744047ae3e099a9202ffe007c7fc2241db0590c8adf4ce9a38",
       "details_zh_chunks": [
         "",
         "",
@@ -308,9 +308,10 @@
       "summary_fingerprint": "43166f4125343163170dfbdf3cfcbdb325ea30de9e5d3bfc2ce220413402eb1a"
     },
     "cathrynlavery/diagram-design::skills/diagram-design": {
-      "fingerprint": "a7b6096f4d5196809868c22747babc34d8bafcc72337ffcc9cd17b1a3974f7bc",
-      "details_fingerprint": "81e0ab1840de62d58da1e79c5820a3acc0606faee86bdee06544f04fd41dcf85",
+      "fingerprint": "e550883a107c295fe8e3398257f6ac1d736e7fc5ed7c4fe08f7c830d85b25f4e",
+      "details_fingerprint": "5cd25aab7af25743d338fc53cab84a05b9b199fc85ce7d16ccd89574c25150c0",
       "details_zh_chunks": [
+        "",
         "",
         "",
         "",
@@ -519,9 +520,10 @@
       "summary_fingerprint": "1fd97f6573329024ebae304974ab851af4286f560783fad33993eaede348d050"
     },
     "volcengine/openviking::agent-plugins/skills/openviking-memory": {
-      "fingerprint": "ae33031a3372152f199bbf345c34437196c8ff94ed9774467929a5680cb998c0",
-      "details_fingerprint": "4a07f9da4abc1886d2d03e18993366ef0ed726d8f34cf79c7e80599395ad91b1",
+      "fingerprint": "abeefa05c654d07f44f4cec82c8b2d07030f555a9627b7622deaa53fcf9b9568",
+      "details_fingerprint": "5e9e7862a0c65a57c01836adc3091194b9e7713566c122bf055ec8fd27cb2a96",
       "details_zh_chunks": [
+        "",
         "",
         "",
         ""
@@ -3697,8 +3699,8 @@
       "summary_fingerprint": "0bd711877e46dbecef026f1a5e7db25bd2bf4c82d8567ab4b9fbfb5163a9fb01"
     },
     "heygen-com/hyperframes::skills/hyperframes": {
-      "fingerprint": "6983da3f07a5a2583ddbe5c04fd065be6b6f2412e06303c189c63bcee17023ef",
-      "details_fingerprint": "57c13f890285f0be894b652ac268b38740f073729c0464456cfced171d734cc9",
+      "fingerprint": "09eb6eb86cb3fa1432bcec66c359d02e8a1d785904164b75defe1ca123c412ca",
+      "details_fingerprint": "5ba30734e88e0b5d2a0371e385377c0badc7798363ca5a750abb928d9c2c2fe6",
       "details_zh_chunks": [
         "",
         "",
@@ -3726,8 +3728,8 @@
       "summary_fingerprint": "285069068aaf76f4ef23bc0001c7ee9339aa120eba9e763e9d145ed7dd6ac6da"
     },
     "latent-spaces/brag::skills/brag": {
-      "fingerprint": "aeb960d74a996a701700d212c1b0fa06efb18415185c0e0936ab5ae393c9dc3e",
-      "details_fingerprint": "ab671ef3bfe58065c1bb281f1220ed4c69b20426306545d130d0c5425ddbe354",
+      "fingerprint": "739f551f1b7cef3e0ae99a6eaae84db71784d922f5abd7ce72e876468b22939f",
+      "details_fingerprint": "8f071a256b005277c4e0e8320a0b079e68ae4560539ad8292791297250588c74",
       "details_zh_chunks": [
         "",
         "",
@@ -4021,8 +4023,8 @@
       "summary_fingerprint": "fb4b8e1246841ac474764154c463683e710844c96d82f51812af8aaec3680722"
     },
     "knowifylab/understand-anything::understand-anything-plugin/skills/understand-chat": {
-      "fingerprint": "b4b451efa52885f0f9bc78311c574832b2f9588835ba566ba2a4b7f632967312",
-      "details_fingerprint": "aee5ebe459bd3d133c01c8244bf7109006ac9bc066410e0a7fe66ec6672efc61",
+      "fingerprint": "5411d1d2006694e801ff902b6ac93b690dd8e5496785329163f8989c4805e1f0",
+      "details_fingerprint": "ab89c1e9fc99957c1b4a856ba67a3541a531794d9656a88030fa0292ced7edab",
       "details_zh_chunks": [
         "",
         ""
