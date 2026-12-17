@@ -82,8 +82,8 @@
       ]
     },
     "garrytan/gstack::": {
-      "fingerprint": "e917efc748b1a3647c32a932849036249313093488595e3b169684bf79cd4bf1",
-      "details_fingerprint": "f305b155e72069064928d850a29fc73b297be251ff1f47ef172c4088e018c6da",
+      "fingerprint": "a2ba95e3e83bf544fed16b755e5a7621e6b49c4de7237be21fd6a6342ede396d",
+      "details_fingerprint": "fd02fa2676ae9493551e30c0e8a683950358881420127b403c7119df729d6991",
       "details_zh_chunks": [
         "",
         "",
@@ -909,8 +909,8 @@
       "summary_fingerprint": "b14bb9d81fca0a165dd36af9589dde8e368ff16ec7e68531b105c6d9d439d3bd"
     },
     "google/skills::skills/ads/data-manager-api-audience-ingestion": {
-      "fingerprint": "c8bfbc789d7482a45fc800e07ccc62d9e6a7413f830ccc48ccf11596c2f4234c",
-      "details_fingerprint": "06cfcc5cbe3b06200be97e755f27000f20eb5d32da9d09d53611d4e1198a1d43",
+      "fingerprint": "636033e8f6a0301cb24658320288a7ed01bd8bbc217de4ccd84d97726e1ce187",
+      "details_fingerprint": "a72c5c3f983e15ce920effbbdc4bb1176f2ee965338e5c3245e205231e57b6dd",
       "details_zh_chunks": [
         "",
         "",
@@ -1273,8 +1273,9 @@
     },
     "genspark-ai/genoffice::skills/genoffice": {
       "fingerprint": "1a6155129573799bbb7a3a6fdc44da8508567ea02baa5ff7e20dd513c3e83761",
-      "details_fingerprint": "b5003ce7151890d0803ab18b2c9c4d464837fd382be2a0ef7e6a12a91c6ecbaa",
+      "details_fingerprint": "912d938e56af6c4e6c5820d2992c26a1edd4bff7aee3915e13d2c56b775fa459",
       "details_zh_chunks": [
+        "",
         "",
         "",
         "",
@@ -3657,7 +3658,7 @@
     },
     "paperclipai/paperclip::skills/paperclip": {
       "fingerprint": "232ab5c4eab4d8a87342d54415faa071263fa5d2cbbb9f3e6a6a4687d220e27b",
-      "details_fingerprint": "82aac572aeeb9fdc75b3cfbef0268d7a82e1702f4f1f4c7c186aad5bf6d72a8d",
+      "details_fingerprint": "77a4489007e640983e052094c8e212ff0c26958e5c4331d74d39ceb4964ae004",
       "details_zh_chunks": [
         "",
         "",
@@ -3728,8 +3729,8 @@
       "summary_fingerprint": "285069068aaf76f4ef23bc0001c7ee9339aa120eba9e763e9d145ed7dd6ac6da"
     },
     "latent-spaces/brag::skills/brag": {
-      "fingerprint": "739f551f1b7cef3e0ae99a6eaae84db71784d922f5abd7ce72e876468b22939f",
-      "details_fingerprint": "8f071a256b005277c4e0e8320a0b079e68ae4560539ad8292791297250588c74",
+      "fingerprint": "85f35509f175695758443e1a485891ad6098705a0f3ea4a3b6fdec70f24eb021",
+      "details_fingerprint": "cbaf9941bfd7150ec6a110b1355426b277aac753bb819a6a40fe2a8e394d32f4",
       "details_zh_chunks": [
         "",
         "",
@@ -3964,8 +3965,8 @@
       ]
     },
     "yusufkaraaslan/skill_seekers::skills/skill-seekers": {
-      "fingerprint": "26757bdfcc9a45e2ca3f3dd317e4389a644c436f8fb969e059146792bf43761b",
-      "details_fingerprint": "95cb8a860ea3dbbc03d9a55d38e727ec0db7a75cc5b88de5dc83a2cd3ec14860",
+      "fingerprint": "1fb3277cd4b856e3ecdfb420910e98573ee4b7c03f57398e70ce932e9fefabd0",
+      "details_fingerprint": "79ec3fdc6173a6f50c9a3bdb67f9f5c2202091c21aef19503b0eff466b7bb12e",
       "details_zh_chunks": [
         "",
         ""
@@ -4023,8 +4024,8 @@
       "summary_fingerprint": "fb4b8e1246841ac474764154c463683e710844c96d82f51812af8aaec3680722"
     },
     "knowifylab/understand-anything::understand-anything-plugin/skills/understand-chat": {
-      "fingerprint": "5411d1d2006694e801ff902b6ac93b690dd8e5496785329163f8989c4805e1f0",
-      "details_fingerprint": "ab89c1e9fc99957c1b4a856ba67a3541a531794d9656a88030fa0292ced7edab",
+      "fingerprint": "83ead23795294c90133da5a3ad45ac0fcd8ac7cebc4969e9cbb52ff09e2a6169",
+      "details_fingerprint": "45d720bc241af7a0f4363324ac692c4738151b4b2e5d0f92a7e13359410a3b46",
       "details_zh_chunks": [
         "",
         ""
