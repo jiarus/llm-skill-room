@@ -83,7 +83,7 @@
     },
     "garrytan/gstack::": {
       "fingerprint": "a2ba95e3e83bf544fed16b755e5a7621e6b49c4de7237be21fd6a6342ede396d",
-      "details_fingerprint": "fd02fa2676ae9493551e30c0e8a683950358881420127b403c7119df729d6991",
+      "details_fingerprint": "703df0b38bfdb9ef3b5a49040f19394da184a5d070588d954f0bad56b93ba4d7",
       "details_zh_chunks": [
         "",
         "",
@@ -98,25 +98,15 @@
       "summary_fingerprint": "a41df45e2da5238625ee09645b800449040e14647f93cff05e92e2e81c331624"
     },
     "leonxlnx/taste-skill::skills/taste-skill": {
-      "fingerprint": "b17e2192a20a1c9cbbef2686d5790c7f39bb314fbc6eb2ca28e285172d62b928",
-      "title_zh": "网站设计技能",
-      "summary_zh": "帮助创建高质量网站，遵循特定设计规则和标准",
-      "summary_fingerprint": "f812ac131b71c31b1a323330598c8fa01bf4bf1b470b8f2a0b891dc33934a110",
-      "details_fingerprint": "0be7225987f27fbe6e4648a966b8df096bb1b363e8b7e8c2de62e0970313fddf",
+      "fingerprint": "ea042bbdfd296fbcf2c41b4a92451ae625298b6dd65baa12bb89c9e78d1e938a",
+      "details_fingerprint": "8d5d25dbf90d6f64d568e4f4c0840364efd7bae91c6459d1540bbd332ef5117f",
       "details_zh_chunks": [
         "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
         ""
-      ]
+      ],
+      "title_zh": "设计技能2.6",
+      "summary_zh": "用于创建网站、页面和作品集的设计技能，提供布局、样式和交互设计功能",
+      "summary_fingerprint": "768f9c534d6fd4d1f18313d53d8f7a00a926c0ac6644befdc46830d4dd98577c"
     },
     "juliusbrussee/caveman::skills/cavecrew": {
       "fingerprint": "a9b907f8af2be1dbaaaef3247aeac63b8944227cb8e09d2beffd1d92813e0db2",
@@ -288,7 +278,7 @@
     },
     "mvanhorn/last30days-skill::skills/last30days": {
       "fingerprint": "a7b0ac674afb1d5e68e5fb61c99e6b2746ebb550e4f79dc4d26251d2f4149603",
-      "details_fingerprint": "b184e3334e7a449a19f72a6049ed20bd17b6d8b65f18d5c3461e35c72ed299c6",
+      "details_fingerprint": "0051c005c20c3f5278cad38fd5e06a663fd3e293e1e3d848569faeb212b00256",
       "details_zh_chunks": [
         "",
         "",
@@ -1272,31 +1262,9 @@
       ]
     },
     "genspark-ai/genoffice::skills/genoffice": {
-      "fingerprint": "1a6155129573799bbb7a3a6fdc44da8508567ea02baa5ff7e20dd513c3e83761",
-      "details_fingerprint": "912d938e56af6c4e6c5820d2992c26a1edd4bff7aee3915e13d2c56b775fa459",
+      "fingerprint": "551f67c946598ade093208a22c26708fea8feaf8cb38a6f00cfc49b9ba1152bc",
+      "details_fingerprint": "aefd3980f9a0c2c83ef4f3ffc1270c098eda7c31bd52cc96a3d6a6fc49693c11",
       "details_zh_chunks": [
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
         "",
         "",
         "",
@@ -3658,7 +3626,7 @@
     },
     "paperclipai/paperclip::skills/paperclip": {
       "fingerprint": "232ab5c4eab4d8a87342d54415faa071263fa5d2cbbb9f3e6a6a4687d220e27b",
-      "details_fingerprint": "77a4489007e640983e052094c8e212ff0c26958e5c4331d74d39ceb4964ae004",
+      "details_fingerprint": "81dedf27e9ad0996ef2fa6e2cd3407093d6c5f8f3ee3586adf393f99462d0799",
       "details_zh_chunks": [
         "",
         "",
@@ -3779,8 +3747,8 @@
       ]
     },
     "kajisho5/ffmpeg-skill::skills/ffmpeg-skill": {
-      "fingerprint": "6f5676ac1f6661cdc48b10459c059612788b2a75d9d0dc28826347f209165b4f",
-      "details_fingerprint": "2f960a227959e0f7496a607cd322f00c5b3aeeeb522bc44b273ef717e4398947",
+      "fingerprint": "76a3d96393bde98d36d5c1cb4681ec6f28fdbe8d13ca67259d3b4a1caddb4562",
+      "details_fingerprint": "970cfaa5674797b3281408cc08acfbb956131007ec8fd24fbcfcfcd9ec362e41",
       "details_zh_chunks": [
         "",
         "",

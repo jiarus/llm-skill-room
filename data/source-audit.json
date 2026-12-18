@@ -60,6 +60,10 @@
       "path": "README.zh-CN.md"
     },
     {
+      "repo": "leonxlnx/taste-skill",
+      "path": "README.zh-CN.md"
+    },
+    {
       "repo": "librechat-ai/librechat",
       "path": "README.zh.md"
     },
@@ -108,5 +112,5 @@
       "path": "README.zh-CN.md"
     }
   ],
-  "full_chinese_readmes": 26
+  "full_chinese_readmes": 27
 }
