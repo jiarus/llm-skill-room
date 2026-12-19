@@ -183,11 +183,8 @@
       ]
     },
     "tt-a1i/archify::archify-pr": {
-      "fingerprint": "8c4c4577cef53935e35f478dd916313ecd2c536249a2af85f98d0e3274432942",
-      "title_zh": "代码变更可视化",
-      "summary_zh": "将代码变更转化为图表，显示变更内容和影响范围",
-      "summary_fingerprint": "ff0ec2245e6c059ebc4bb3383bfb7bd44e37894458404f9bb94d3f016be8b4b9",
-      "details_fingerprint": "b3149f7d40dddf6419109747b82afb21b26b175effc848e8a254cb18a3944c62",
+      "fingerprint": "0e28fa4bf2d543111e781a510ee40d46bfe91425da567bf43701a0bded2cc379",
+      "details_fingerprint": "e6e720e170fbd482c947495b36d7f9d4bf51167f4060680738f0f82ff07ecb9f",
       "details_zh_chunks": [
         "",
         "",
@@ -277,8 +274,8 @@
       ]
     },
     "mvanhorn/last30days-skill::skills/last30days": {
-      "fingerprint": "a7b0ac674afb1d5e68e5fb61c99e6b2746ebb550e4f79dc4d26251d2f4149603",
-      "details_fingerprint": "0051c005c20c3f5278cad38fd5e06a663fd3e293e1e3d848569faeb212b00256",
+      "fingerprint": "bcf057f2c037744d66f82528c62d251879fae761305f0fc559eace01976adcc0",
+      "details_fingerprint": "2c0b51f58f549a6e1120d77828360dc90a7089d57ca875a80b5e264d345ff1ac",
       "details_zh_chunks": [
         "",
         "",
@@ -293,13 +290,13 @@
         "",
         ""
       ],
-      "title_zh": "最近30天研究",
-      "summary_zh": "研究最近30天的任何话题，诊断有问题的来源",
-      "summary_fingerprint": "43166f4125343163170dfbdf3cfcbdb325ea30de9e5d3bfc2ce220413402eb1a"
+      "title_zh": "最近30天研究工具",
+      "summary_zh": "用于研究最近30天的各种话题和事件",
+      "summary_fingerprint": "1cf95dcd18cbadb7821970c0b705711011e462d86d15139dd1a9eafbc696b660"
     },
     "cathrynlavery/diagram-design::skills/diagram-design": {
       "fingerprint": "e550883a107c295fe8e3398257f6ac1d736e7fc5ed7c4fe08f7c830d85b25f4e",
-      "details_fingerprint": "5cd25aab7af25743d338fc53cab84a05b9b199fc85ce7d16ccd89574c25150c0",
+      "details_fingerprint": "ab6864f2fc15a7aef464a8953958c378096a081ea89358a8571301cbb06f1285",
       "details_zh_chunks": [
         "",
         "",
@@ -844,9 +841,10 @@
       "summary_fingerprint": "9b67feb0835813495f309bbd580585c7816ef6ea5a046bc06dd224f7ee61adf1"
     },
     "othmanadi/planning-with-files::skills/planning-with-files": {
-      "fingerprint": "2f1e69bf8a56054d9267b999a72a6b49431aacf1fafa605134f7e7e22c9919c5",
-      "details_fingerprint": "08d5e770b4e909de7e6c0d90bd4123f22fac8be425786a20ffdcd4ea027d36cb",
+      "fingerprint": "c50892aa602a00974f2c70741e0904c2e3b0f2f76d7b4fdd7509ac6508951bfd",
+      "details_fingerprint": "6aa11215f9b5ed921cb6b137b9e6ae6973dd0f0e843e05717382e7fe90a25566",
       "details_zh_chunks": [
+        "",
         "",
         "",
         "",
@@ -3626,8 +3624,9 @@
     },
     "paperclipai/paperclip::skills/paperclip": {
       "fingerprint": "232ab5c4eab4d8a87342d54415faa071263fa5d2cbbb9f3e6a6a4687d220e27b",
-      "details_fingerprint": "81dedf27e9ad0996ef2fa6e2cd3407093d6c5f8f3ee3586adf393f99462d0799",
+      "details_fingerprint": "f32ba4e89237f138a55d9a780c6122949931d682f52069cb19f9e82bd9769a49",
       "details_zh_chunks": [
+        "",
         "",
         "",
         "",
@@ -3669,7 +3668,7 @@
     },
     "heygen-com/hyperframes::skills/hyperframes": {
       "fingerprint": "09eb6eb86cb3fa1432bcec66c359d02e8a1d785904164b75defe1ca123c412ca",
-      "details_fingerprint": "5ba30734e88e0b5d2a0371e385377c0badc7798363ca5a750abb928d9c2c2fe6",
+      "details_fingerprint": "a17a23fd02ed923ca950f1669eec1150edbdedef7b9ebd6b8c860a51d7068565",
       "details_zh_chunks": [
         "",
         "",
@@ -4001,6 +4000,14 @@
       "title_zh": "代码理解助手",
       "summary_zh": "帮助用户理解代码库，回答代码相关问题",
       "summary_fingerprint": "24d50d1f858631262f84c014987359ebe01df6fd478ff83793bbb193d1be88ee"
+    },
+    "qwenlm/qwen-code::.qwen/skills/agent-reproduce-align": {
+      "fingerprint": "4d91a0a9d5d99ebe1418d75b5d8b6b8e1f357504a0167c544b520fa45f998491",
+      "details_fingerprint": "6291ba261b3a1fa0b87d40a4fb8a0f5c80929d281130fa46232239ba0537008c",
+      "details_zh_chunks": [
+        "",
+        ""
+      ]
     }
   }
 }
