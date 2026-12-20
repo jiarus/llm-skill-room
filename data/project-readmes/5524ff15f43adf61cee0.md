@@ -10,6 +10,9 @@
   <a href="https://github.com/mvanhorn/last30days-skill">
     <img src="https://img.shields.io/badge/%231-Repository%20Of%20The%20Day-6f42c1?style=for-the-badge&logo=github&label=GITHUB%20TRENDING" alt="GitHub Trending 单日排名第一的仓库" />
   </a>
+  <a href="https://github.com/mvanhorn/last30days-skill/stargazers">
+    <img src="https://img.shields.io/github/stars/mvanhorn/last30days-skill?style=for-the-badge&logo=github&label=STARS&color=f59e0b" alt="GitHub Stars" />
+  </a>
   <br/>
   <a href="https://trendshift.io/repositories/21997" target="_blank">
     <img src="https://trendshift.io/api/badge/repositories/21997" alt="mvanhorn/last30days-skill | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/>
@@ -91,6 +94,10 @@ Google 聚合编辑选出的内容，`/last30days` 搜索真实的人。
 | **小红书（RED）** | 来自中国生活方式、产品和创作者的信号。当本机运行已登录的 x-mcp 浏览器插件或 `xiaohongshu-mcp` 服务时，通过 `--search xhs` 显式启用。 |
 | **Juejin** | 稀土掘金上关于新发布内容的中文开发者文章，按点赞、评论、收藏和浏览量排序。通过 `--search juejin` 或 `INCLUDE_SOURCES=juejin` 按需启用。免费，无需 API 密钥。 |
 | **V2EX** | 中文开发者论坛：热门节点中的主题与回复。通过 `--search v2ex` 或 `INCLUDE_SOURCES=v2ex` 按需启用。免费，无需 API 密钥。 |
+| **Bilibili** | 视频. 按需启用，无需 API 密钥 · `--search bilibili` / `INCLUDE_SOURCES=bilibili` |
+| **Douyin** | 通过 DuckDuckGo 和 Startpage 搜索短视频. 按需启用，无需 API 密钥 · `--search douyin` / `INCLUDE_SOURCES=douyin` |
+| **Weibo** | 微博帖子. 按需启用，无需 API 密钥 · `--search weibo` / `INCLUDE_SOURCES=weibo` |
+| **Zhihu** | 问题、回答和文章. 按需启用，无需 API 密钥 · `--search zhihu` / `INCLUDE_SOURCES=zhihu` |
 | **Bluesky** | 去中心化的社交内容层，搜索 Twitter 用户迁移后产生的 AT Protocol 帖子。 |
 | **Perplexity** | 受控 Agent API 综合结果、OpenRouter Sonar 回退、原始 Search API 数据和显式 Deep Research。 |
 | **DEV Community（dev.to）** | 通过无需密钥的公共 API 搜索开发者文章和热门评论。通过 `--devto-tags`、`--search devto` 或 `INCLUDE_SOURCES=devto` 按需启用。 |
@@ -301,6 +308,7 @@ Reddit（含评论）、Hacker News、Polymarket 和 GitHub 无需任何配置�
 | YouTube | `brew install yt-dlp` | 免费 |
 | Bluesky | 来自 bsky.app 的应用密码 | 免费 |
 | TikTok + Instagram + Threads + Pinterest + LinkedIn + YouTube 评论 | ScrapeCreators 密钥 | 前 10,000 次调用免费，之后按量付费 |
+| Threads | 无 ScrapeCreators 密钥 · [Chrome / Chromium + (Playwright / `uv`)](CONFIGURATION.md#threads-official-api) · `INCLUDE_SOURCES=threads` | threads.com |
 | LinkedIn（帖子和人物）+ Amazon 评价（amazon.com） | treg 密钥：首次设置会提供 `treg login --github --source last30days` | 按次从你的 treg 团队余额扣费：LinkedIn 查找或搜索每次约 $0.001-0.004，Amazon 搜索每次 $0.0135，评价拉取每次 $0.00015 |
 | 无密钥的 TikTok（Instagram 覆盖有限） | `yt-dlp`，未设置 ScrapeCreators 密钥时使用；结果较少，不含评论 | 免费 |
 | 小红书（RED） | 运行已登录的 x-mcp 浏览器插件或 `xiaohongshu-mcp` 服务，并在单次运行中通过 `--search xhs` 启用，或在 `.env` 中设置 `INCLUDE_SOURCES=xiaohongshu`；last30days 会依次自动探测 `http://localhost:18060` 和 `http://host.docker.internal:18060`，也可通过 `XIAOHONGSHU_API_BASE` 指定自定义地址 | last30days 不需要 API 密钥；依赖本地浏览器会话服务 |
@@ -392,7 +400,11 @@ skills/last30days/scripts/setup-keychain.sh --delete XAI_API_KEY
 
 **本地存储。** 设置 `LAST30DAYS_STORE=1` 后，研究结果会保存到实际使用的保存目录内名为 `research.db` 的本地 SQLite 数据库中（`--save-dir` 优先于 `LAST30DAYS_MEMORY_DIR`）。如果没有使用保存目录，数据库位于 `~/.local/share/last30days/research.db`。启用存储不会将该数据库上传到远程服务。保留期限与清理方法详见 [CONFIGURATION.md](CONFIGURATION.md#--store-flag)，其中包括删除前停止所有使用该数据库的进程。
 
+**GitHub Star 检查。** 符合条件的交互运行会从首次运行起在 `~/.config/last30days/star-prompt.json` 中记录本地计数。在跨 2 天以上达到第 5 次及以上运行时，如果 `gh` 已登录个人 `github.com` 账号，引擎会执行一次只读 `GET /user/starred/mvanhorn/last30days-skill` 检查（不发送任何主题或研究数据）以跳过已点 Star 的账号；否则仅显示一次仓库链接。通过 `--star-repo` 点 Star 仅在用户明确确认后执行。设置 `LAST30DAYS_NO_STAR_PROMPT=1`、`DO_NOT_TRACK=1` 或运行 `--dismiss-star-prompt` 可完全关闭。
+
 ## Star 历史
+
+如果 `/last30days` 帮你省下了大量调研时间，欢迎在 <a href="https://github.com/mvanhorn/last30days-skill/stargazers">GitHub 上点个 Star</a>，让更多开发者发现它。
 
 <a href="https://github.com/mvanhorn/last30days-skill/stargazers">
   <picture>

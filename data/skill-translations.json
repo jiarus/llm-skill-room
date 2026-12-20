@@ -189,7 +189,10 @@
         "",
         "",
         ""
-      ]
+      ],
+      "title_zh": "代码变更可视化",
+      "summary_zh": "将Git分支变更、Pull Request和Merge Request转化为架构、工作流、序列或ERD图",
+      "summary_fingerprint": "425146e652eb28b25da32a36da2451590dc2d102695c7d80c793cbfc8547d7d2"
     },
     "heygen-com/hyperframes::skills/figma": {
       "fingerprint": "e082c37c6728f9dad0a8e8af7644297a8bbf1db57e3b0c493e1ef6efb96dec30",
@@ -274,8 +277,8 @@
       ]
     },
     "mvanhorn/last30days-skill::skills/last30days": {
-      "fingerprint": "bcf057f2c037744d66f82528c62d251879fae761305f0fc559eace01976adcc0",
-      "details_fingerprint": "2c0b51f58f549a6e1120d77828360dc90a7089d57ca875a80b5e264d345ff1ac",
+      "fingerprint": "911bf541d92a3c01732d3a2a3fcbdf70a2c885d8cb4eca0605cc7e5ee143ba33",
+      "details_fingerprint": "68c876a7d4f9545a5993566456251791f6bbd48252ff3df36d056341f8d765e0",
       "details_zh_chunks": [
         "",
         "",
@@ -290,9 +293,9 @@
         "",
         ""
       ],
-      "title_zh": "最近30天研究工具",
-      "summary_zh": "用于研究最近30天的各种话题和事件",
-      "summary_fingerprint": "1cf95dcd18cbadb7821970c0b705711011e462d86d15139dd1a9eafbc696b660"
+      "title_zh": "最近30天研究",
+      "summary_zh": "研究最近30天的任何话题",
+      "summary_fingerprint": "113f84ff9a560bb8e5c6642483ac1e8a30459ea09b0944e8391b5e923d012c5d"
     },
     "cathrynlavery/diagram-design::skills/diagram-design": {
       "fingerprint": "e550883a107c295fe8e3398257f6ac1d736e7fc5ed7c4fe08f7c830d85b25f4e",
@@ -565,7 +568,7 @@
     },
     "virgiliojr94/book-to-skill::": {
       "fingerprint": "75d0d46523eaed7b74167476091a135cba761ee3cf86321814359c78fb87cc31",
-      "details_fingerprint": "daf8d81f9818167e544b2e634472b5e501deebe630176040b8a75c1c43e8b9c3",
+      "details_fingerprint": "2dcfd5c0e8c2d7f4a90de6becd344f6315ad45e34be57914d9431601ce665933",
       "details_zh_chunks": [
         "",
         "",
@@ -841,8 +844,8 @@
       "summary_fingerprint": "9b67feb0835813495f309bbd580585c7816ef6ea5a046bc06dd224f7ee61adf1"
     },
     "othmanadi/planning-with-files::skills/planning-with-files": {
-      "fingerprint": "c50892aa602a00974f2c70741e0904c2e3b0f2f76d7b4fdd7509ac6508951bfd",
-      "details_fingerprint": "6aa11215f9b5ed921cb6b137b9e6ae6973dd0f0e843e05717382e7fe90a25566",
+      "fingerprint": "60ce527123d8cf6c0dd0c565a691930d0d448cc464087b2035511e88e2342176",
+      "details_fingerprint": "2201b761e2a3ed35a853bf17a9d5581eae30e47cf24a1606f48bfa0ad86fc4b2",
       "details_zh_chunks": [
         "",
         "",
@@ -1307,9 +1310,11 @@
       "summary_fingerprint": "96161e27b2879f7a16d10d5feafba2bda9d19b0cb1759415970879a477668eb7"
     },
     "erkamyaman/rust-anything::skills/rust-anything": {
-      "fingerprint": "e6c4528af8119d4adab439a4c92f5fc2a1df45a199a18ca17e03f066458655ad",
-      "details_fingerprint": "3bdf0c7ea850d8527df17a828f0c510411f6673e205949e1b605f3fbcf8565b8",
+      "fingerprint": "56e58906b0636d0cd0bd653d0dc87efbcd9a09913e565d0984b432b48c60393e",
+      "details_fingerprint": "b1dd10672e89869b4f363a14ff00ba52837f13638b1d21900a2717b009c66cf4",
       "details_zh_chunks": [
+        "",
+        "",
         "",
         "",
         "",
@@ -3624,8 +3629,9 @@
     },
     "paperclipai/paperclip::skills/paperclip": {
       "fingerprint": "232ab5c4eab4d8a87342d54415faa071263fa5d2cbbb9f3e6a6a4687d220e27b",
-      "details_fingerprint": "f32ba4e89237f138a55d9a780c6122949931d682f52069cb19f9e82bd9769a49",
+      "details_fingerprint": "20375a67e64a6af7eea0744062a345c40570251c5013de49dbf957dac7bed372",
       "details_zh_chunks": [
+        "",
         "",
         "",
         "",
@@ -3974,8 +3980,8 @@
       "summary_fingerprint": "e49f09175d8a4ad450bec3d643958523157f016e4ef5dd4b6ca34665f68f12c2"
     },
     "blader/humanizer::skills/humanizer": {
-      "fingerprint": "65f722328304d5234f6cfdd22ba986b37837eafa84ca99d2f9cb46d7a5c4f4b7",
-      "details_fingerprint": "5eba65ffa65c8d8fcd1c66a009b93902c9a96e23e7d178744ae9eed3cdd315be",
+      "fingerprint": "48bbab5ac56876febc7e3a2c465c1a783aff10de0899123304c2ac4a64a23998",
+      "details_fingerprint": "3c61fee31df02f2b1c09a16d95c85df536f2d74f5580fb6bf0974ba1ce651fd8",
       "details_zh_chunks": [
         "",
         "",
