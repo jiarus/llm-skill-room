@@ -211,7 +211,7 @@
       "title_zh": "职业搜索助手",
       "summary_zh": "帮助用户搜索和申请工作，生成简历和跟踪申请状态",
       "summary_fingerprint": "39ddc29d053d6c3e6d5ae37e73b063ee16347599414226c2a5988c08d9ee3220",
-      "details_fingerprint": "be5a42fb5abc44744047ae3e099a9202ffe007c7fc2241db0590c8adf4ce9a38",
+      "details_fingerprint": "24192f290bafefc040ecd4ab8e58e5f82dc6287b0aef2bbe160bca8b85c6b873",
       "details_zh_chunks": [
         "",
         "",
@@ -520,9 +520,10 @@
       ]
     },
     "vercel-labs/skills::skills/find-skills": {
-      "fingerprint": "7a114b4f32e5126dcfb9ac4bf3583924ab71e1e4a1b83a21bff78924ec3f847f",
-      "details_fingerprint": "f6925dab5e6a750a69ae06a8e2bf7b5af585f80a90e8a22a24029beb57806a1b",
+      "fingerprint": "426ea9fc9aecd43dda3763ed7b1ede142d369e18d4fb2a2956f846a1da9cf167",
+      "details_fingerprint": "49cf5fe4a528bbdb1cbbdffb1a8a8e91782d0ce5b5a2f9a6a8ea787822d33811",
       "details_zh_chunks": [
+        "",
         "",
         ""
       ],
@@ -1310,8 +1311,8 @@
       "summary_fingerprint": "96161e27b2879f7a16d10d5feafba2bda9d19b0cb1759415970879a477668eb7"
     },
     "erkamyaman/rust-anything::skills/rust-anything": {
-      "fingerprint": "56e58906b0636d0cd0bd653d0dc87efbcd9a09913e565d0984b432b48c60393e",
-      "details_fingerprint": "b1dd10672e89869b4f363a14ff00ba52837f13638b1d21900a2717b009c66cf4",
+      "fingerprint": "6b0c78e95ba4f5032f4a585f62ded229a9fc0bb41fad2b0f49cb4d9cb18a4354",
+      "details_fingerprint": "305210c39b11baa11d6564d96b3839fd012c98f236813497bd0a2e3a45f699a3",
       "details_zh_chunks": [
         "",
         "",
@@ -4008,12 +4009,39 @@
       "summary_fingerprint": "24d50d1f858631262f84c014987359ebe01df6fd478ff83793bbb193d1be88ee"
     },
     "qwenlm/qwen-code::.qwen/skills/agent-reproduce-align": {
-      "fingerprint": "4d91a0a9d5d99ebe1418d75b5d8b6b8e1f357504a0167c544b520fa45f998491",
+      "fingerprint": "48e9b1ecd63472afb61d20aba89b082a900969757268852898b78b0833ec5d9d",
       "details_fingerprint": "6291ba261b3a1fa0b87d40a4fb8a0f5c80929d281130fa46232239ba0537008c",
       "details_zh_chunks": [
         "",
         ""
-      ]
+      ],
+      "title_zh": "对齐特性实现",
+      "summary_zh": "比较HTTP和终端跟踪以确保特性与Codex或Claude Code的一致性",
+      "summary_fingerprint": "5e15869d719038b2ee08fc3ad4c39671398ef8ceaacca649fb851342a7f02d05"
+    },
+    "github/awesome-copilot::skills/3d-printing": {
+      "fingerprint": "b3859ad666f040bdf7e63ad9660685cdd38daf4a6ae8441be00c49bec73a0d74",
+      "details_fingerprint": "18c174aa5a7ef85ed130415d57529a41802215b191952a6e116086f725aba01e",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "title_zh": "3D 打印设计",
+      "summary_zh": "设计和模型化 3D 打印零件和组装，确保尺寸准确和打印兼容",
+      "summary_fingerprint": "81adefd530bed98c10835152c94a5ddec78e9ee5e7897beedaacb62e26606216"
     }
   }
 }
