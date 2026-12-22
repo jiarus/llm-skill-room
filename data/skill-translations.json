@@ -149,11 +149,11 @@
       ]
     },
     "pbakaus/impeccable::.agent/skills/impeccable": {
-      "fingerprint": "2ff11234db98293baa3758d0046b5211351b79664e7d40405d743f902c3a669e",
+      "fingerprint": "81b8dbb478cb715bd46949fc16661c49506bd104ac31c17a65170cde78181b45",
       "title_zh": "前端界面设计优化",
       "summary_zh": "用于设计、改进和优化前端界面，包括网站、登陆页、仪表盘和产品UI等",
       "summary_fingerprint": "99b75b5b367848c19fc46e5f2609842b57a5657629f31553378a6fe0a0242c4c",
-      "details_fingerprint": "38164c011c303f6399adf90376f2a501f62a42bd6072923d17a1f3d023e0a180",
+      "details_fingerprint": "61c2535524d3b9f0651a3073cc0e0ec22d6cab056a8e690a27d4d6e288280d76",
       "details_zh_chunks": [
         "",
         "",
@@ -277,7 +277,7 @@
       ]
     },
     "mvanhorn/last30days-skill::skills/last30days": {
-      "fingerprint": "911bf541d92a3c01732d3a2a3fcbdf70a2c885d8cb4eca0605cc7e5ee143ba33",
+      "fingerprint": "8264b8abc8bc0e944add1af4b844c018e207ec9c8fcd5456031176491b03fc26",
       "details_fingerprint": "68c876a7d4f9545a5993566456251791f6bbd48252ff3df36d056341f8d765e0",
       "details_zh_chunks": [
         "",
@@ -294,12 +294,12 @@
         ""
       ],
       "title_zh": "最近30天研究",
-      "summary_zh": "研究最近30天的任何话题",
-      "summary_fingerprint": "113f84ff9a560bb8e5c6642483ac1e8a30459ea09b0944e8391b5e923d012c5d"
+      "summary_zh": "研究最近30天的任何话题，诊断断开的来源",
+      "summary_fingerprint": "1feb3a5ae70a1779ed7106b5df89a26812e8a75698b59cd55953fb785e10a092"
     },
     "cathrynlavery/diagram-design::skills/diagram-design": {
       "fingerprint": "e550883a107c295fe8e3398257f6ac1d736e7fc5ed7c4fe08f7c830d85b25f4e",
-      "details_fingerprint": "ab6864f2fc15a7aef464a8953958c378096a081ea89358a8571301cbb06f1285",
+      "details_fingerprint": "ae439c3d08aa884b01a4ecc91c8e4bd69237a650eb0b80e74f62869fe8a35f44",
       "details_zh_chunks": [
         "",
         "",
@@ -498,8 +498,8 @@
       "summary_fingerprint": "2d201002b1b72f75bbd3ea2abde6d0cf84e9ea0fbb05966796a53377d84f9460"
     },
     "wshobson/agents::plugins/accessibility-compliance/skills/screen-reader-testing": {
-      "fingerprint": "df9f67a3cabfc71931b643f8b17da1ef2d51a82b0debf035833b6d9b0ab06f45",
-      "details_fingerprint": "f8098d44ae1282e627aebaa569851ece60bba2ac432999b3835ff60f50712382",
+      "fingerprint": "06bc8c90e8952d327873346cc0a3b7a6bbf6999fd9a35494443ff98f6607f43e",
+      "details_fingerprint": "cc380e298e577661a553424e922c2647b1160a810e28902b76816e61cc31324d",
       "details_zh_chunks": [
         "",
         "",
@@ -520,8 +520,8 @@
       ]
     },
     "vercel-labs/skills::skills/find-skills": {
-      "fingerprint": "426ea9fc9aecd43dda3763ed7b1ede142d369e18d4fb2a2956f846a1da9cf167",
-      "details_fingerprint": "49cf5fe4a528bbdb1cbbdffb1a8a8e91782d0ce5b5a2f9a6a8ea787822d33811",
+      "fingerprint": "be55312612bd0f77df6697a409e31ee884e61296092a970907e98460c4dd3412",
+      "details_fingerprint": "115309d1dde0854cb27a8fcd4243dd921f354939ac5de794e079000acff02e0e",
       "details_zh_chunks": [
         "",
         "",
@@ -1312,7 +1312,7 @@
     },
     "erkamyaman/rust-anything::skills/rust-anything": {
       "fingerprint": "6b0c78e95ba4f5032f4a585f62ded229a9fc0bb41fad2b0f49cb4d9cb18a4354",
-      "details_fingerprint": "305210c39b11baa11d6564d96b3839fd012c98f236813497bd0a2e3a45f699a3",
+      "details_fingerprint": "f5ca1e56c74c457fc19b3211c70013e20d4815a7f78ae5d75bfdab48877d8ee7",
       "details_zh_chunks": [
         "",
         "",
@@ -3688,7 +3688,7 @@
     },
     "alibaba/open-code-review::skills/open-code-review": {
       "fingerprint": "f7469b8a5a9759795ec3839012641a8270ee212fee4a87d9dab5855d3882c627",
-      "details_fingerprint": "501a4aefb5053c39453abd9b143756c54e657cacb0f8c09d2e407239fbaaa0d5",
+      "details_fingerprint": "81ff64a65e3c97a0c68c1fe1def0331427c77c521c8d41ac2421c0f0708d69f6",
       "details_zh_chunks": [
         "",
         "",
@@ -3703,8 +3703,8 @@
       "summary_fingerprint": "285069068aaf76f4ef23bc0001c7ee9339aa120eba9e763e9d145ed7dd6ac6da"
     },
     "latent-spaces/brag::skills/brag": {
-      "fingerprint": "85f35509f175695758443e1a485891ad6098705a0f3ea4a3b6fdec70f24eb021",
-      "details_fingerprint": "cbaf9941bfd7150ec6a110b1355426b277aac753bb819a6a40fe2a8e394d32f4",
+      "fingerprint": "989f8331885b485b9c609c50738647f2d1268ae7061237bbd0706092c41def24",
+      "details_fingerprint": "8a54c9322574977208f89f302a9fe66dbb059318b2cfb609c0b97ff0efed4d72",
       "details_zh_chunks": [
         "",
         "",
