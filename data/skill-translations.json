@@ -298,14 +298,9 @@
       "summary_fingerprint": "1feb3a5ae70a1779ed7106b5df89a26812e8a75698b59cd55953fb785e10a092"
     },
     "cathrynlavery/diagram-design::skills/diagram-design": {
-      "fingerprint": "e550883a107c295fe8e3398257f6ac1d736e7fc5ed7c4fe08f7c830d85b25f4e",
-      "details_fingerprint": "ae439c3d08aa884b01a4ecc91c8e4bd69237a650eb0b80e74f62869fe8a35f44",
+      "fingerprint": "0c28f8055bb89f0cb8322a9142cd266fc8ec6925c10e99b0f79d6ced8b22b974",
+      "details_fingerprint": "ada73c3e71835f709a01235530aad2874c8c65208b2d4cdb8c78d2403242208e",
       "details_zh_chunks": [
-        "",
-        "",
-        "",
-        "",
-        "",
         "",
         "",
         "",
@@ -3630,7 +3625,7 @@
     },
     "paperclipai/paperclip::skills/paperclip": {
       "fingerprint": "232ab5c4eab4d8a87342d54415faa071263fa5d2cbbb9f3e6a6a4687d220e27b",
-      "details_fingerprint": "20375a67e64a6af7eea0744062a345c40570251c5013de49dbf957dac7bed372",
+      "details_fingerprint": "25b180513ac84226e9b236ed019ee029d225253d7540860686d3c8394c270dc4",
       "details_zh_chunks": [
         "",
         "",
@@ -3674,8 +3669,8 @@
       "summary_fingerprint": "0bd711877e46dbecef026f1a5e7db25bd2bf4c82d8567ab4b9fbfb5163a9fb01"
     },
     "heygen-com/hyperframes::skills/hyperframes": {
-      "fingerprint": "09eb6eb86cb3fa1432bcec66c359d02e8a1d785904164b75defe1ca123c412ca",
-      "details_fingerprint": "a17a23fd02ed923ca950f1669eec1150edbdedef7b9ebd6b8c860a51d7068565",
+      "fingerprint": "3c35386aef12e24ae0fef590fcf3f0120421ea451cf2a096241ec50d55910ecf",
+      "details_fingerprint": "fa9c2f876282daa72830c9fa0bc411eeb5101d09efaa0c57e8c04d3301382a25",
       "details_zh_chunks": [
         "",
         "",
@@ -3687,8 +3682,8 @@
       "summary_fingerprint": "5e0a95115aaac9e4d1a158669cb22a19f70b9e29f8d144b1aa905b3d839d1538"
     },
     "alibaba/open-code-review::skills/open-code-review": {
-      "fingerprint": "f7469b8a5a9759795ec3839012641a8270ee212fee4a87d9dab5855d3882c627",
-      "details_fingerprint": "81ff64a65e3c97a0c68c1fe1def0331427c77c521c8d41ac2421c0f0708d69f6",
+      "fingerprint": "eac926b90beda231b3c3c0f78a9a978f05d656cb91c516b300f5a743d796b6e6",
+      "details_fingerprint": "0d310a0ebcb1481cfd0bd57ca60cbd44c1a604aa57637754fb7c8c9dc4130865",
       "details_zh_chunks": [
         "",
         "",
@@ -4042,6 +4037,20 @@
       "title_zh": "3D 打印设计",
       "summary_zh": "设计和模型化 3D 打印零件和组装，确保尺寸准确和打印兼容",
       "summary_fingerprint": "81adefd530bed98c10835152c94a5ddec78e9ee5e7897beedaacb62e26606216"
+    },
+    "rindig/icm-architect::": {
+      "fingerprint": "c116ff1b2cfcad6096f9b76824add60d11e22c3c3603a8931f303fb6600c4e50",
+      "details_fingerprint": "86ea84f71daf13c76997f10425260ce0b0662e1b03eafacb3541a79404c43c25",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "title_zh": "ICM 架构师",
+      "summary_zh": "设计和重构文件夹结构以实现可解释的上下文方法",
+      "summary_fingerprint": "d93289cdc06fd265cc0763f0c1c6ee73b38c91c4ec235a86cce3468651f8fa62"
     }
   }
 }
