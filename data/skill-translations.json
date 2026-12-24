@@ -82,8 +82,8 @@
       ]
     },
     "garrytan/gstack::": {
-      "fingerprint": "a2ba95e3e83bf544fed16b755e5a7621e6b49c4de7237be21fd6a6342ede396d",
-      "details_fingerprint": "703df0b38bfdb9ef3b5a49040f19394da184a5d070588d954f0bad56b93ba4d7",
+      "fingerprint": "28689a8767f2521e573e22ae17218d6a9c6a80d19d7d005fc7f82daadfb4f52c",
+      "details_fingerprint": "4d397712d673adaa52b56dfd5ec8939642c6d39a083bdf8b8cbe09832fcdd667",
       "details_zh_chunks": [
         "",
         "",
@@ -564,7 +564,7 @@
     },
     "virgiliojr94/book-to-skill::": {
       "fingerprint": "75d0d46523eaed7b74167476091a135cba761ee3cf86321814359c78fb87cc31",
-      "details_fingerprint": "2dcfd5c0e8c2d7f4a90de6becd344f6315ad45e34be57914d9431601ce665933",
+      "details_fingerprint": "38ef230b0572ad261865f00e1021cdc11717ad1c5e87bcc66d92adf254b44e47",
       "details_zh_chunks": [
         "",
         "",
@@ -1055,18 +1055,15 @@
       "summary_fingerprint": "99bd4b4b4eaaf07a16f8dcb70d3868558fe727b6cd0b4ec5024d1bf480384517"
     },
     "muratcankoylan/agent-skills-for-context-engineering::": {
-      "fingerprint": "823161961b2f56bd5dc74780415156174d5c28fb3d0e6c4a352cfbf71a0073f9",
-      "details_fingerprint": "8d0702435d13774bc462334b39641e18f5f624823e5b5eb14e4c21f3639d4a96",
+      "fingerprint": "ae764c9888f91ddadf52a2656dd929e371cfc35c9ab3b383ed32b3130c153fec",
+      "details_fingerprint": "ef03ccfe2e3d4ee21b81106abea84ce42bec6fcb01d2f3e56b1bc13438f9f3a9",
       "details_zh_chunks": [
-        "",
-        "",
-        "",
         "",
         ""
       ],
-      "title_zh": "上下文工程技能",
-      "summary_zh": "用于构建和优化生产级AI代理系统的上下文工程技能集合",
-      "summary_fingerprint": "f0ab5b4373cc17b8ca37c90d20c0334e9939e4ef8095d7d3b91fdd1d87520831"
+      "title_zh": "上下文工程技能选择",
+      "summary_zh": "选择适合解决具体代理问题的上下文工程技能",
+      "summary_fingerprint": "14292f80c3e7be19337a585f07439bdc9001661f29da42512c112f1754cc04d2"
     },
     "larksuite/cli::skills/lark-approval": {
       "fingerprint": "4692b3fe466a3e0b628dcb4f62340671b25d180c24a2d185c7c8245dc0d9ad6e",
@@ -1156,8 +1153,8 @@
       "title_zh": "rea-video：视频制作方式逆向拆解",
       "summary_zh": "逆向拆解一条视频是怎么做出来的——逐镜头判断实拍 / 影视片段 / AI 生成 / 3D 渲染 / 2D 动画 / 定格动画 / 代码模板渲染 / 录屏截图 / 静态图推拉 / 静帧，以及实拍是否经过 AI 加工（换脸、对口型、风格化），标出后期叠加层（逐句字幕时间轴、花字、标题、贴纸 / GIF / 表情包、画中画）和用户真实素材，拆解人声、背景音乐、音效（卡在哪个画面事件上）与剪辑节奏，并给出可执行的复刻方案（可用 capsule-",
       "summary_fingerprint": "b20eec86d3557d4ad0d0e78acb5730c97bbc5f8bf544efea6371c41f6b79e534",
-      "fingerprint": "b0b2f680f2dae50c0f6522d5f2be6f8cba99a5f1bfa0e53538d2637245dd890c",
-      "details_fingerprint": "97b4db4f1c0676843d1c434c4163e257800bf84429872110db9e2e53895c27bb",
+      "fingerprint": "47a446a29cd0884d3236c59e93994e62b735486dfa6bf88dff9e995e27f90efc",
+      "details_fingerprint": "d374a22ca44e7837f6886e50eaa14615aa43ba3a3a81ad08e521535ad3b46f4c",
       "details_zh_chunks": [
         "",
         "",
@@ -1307,7 +1304,7 @@
     },
     "erkamyaman/rust-anything::skills/rust-anything": {
       "fingerprint": "6b0c78e95ba4f5032f4a585f62ded229a9fc0bb41fad2b0f49cb4d9cb18a4354",
-      "details_fingerprint": "f5ca1e56c74c457fc19b3211c70013e20d4815a7f78ae5d75bfdab48877d8ee7",
+      "details_fingerprint": "19812ff32da1877e05806efde20df9baeddd5335ce00f844aec9b672e3cd1739",
       "details_zh_chunks": [
         "",
         "",
