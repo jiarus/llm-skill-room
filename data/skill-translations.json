@@ -82,8 +82,8 @@
       ]
     },
     "garrytan/gstack::": {
-      "fingerprint": "28689a8767f2521e573e22ae17218d6a9c6a80d19d7d005fc7f82daadfb4f52c",
-      "details_fingerprint": "4d397712d673adaa52b56dfd5ec8939642c6d39a083bdf8b8cbe09832fcdd667",
+      "fingerprint": "b1c10f68fd97c39394169c21d261281919a1330e63eb3039c3f6219aaff11ef3",
+      "details_fingerprint": "f383e0bc8ef5f6cb5a10561162aaf7eaf8e72393ab0d587716cff27e92a9a5ce",
       "details_zh_chunks": [
         "",
         "",
@@ -211,7 +211,7 @@
       "title_zh": "职业搜索助手",
       "summary_zh": "帮助用户搜索和申请工作，生成简历和跟踪申请状态",
       "summary_fingerprint": "39ddc29d053d6c3e6d5ae37e73b063ee16347599414226c2a5988c08d9ee3220",
-      "details_fingerprint": "24192f290bafefc040ecd4ab8e58e5f82dc6287b0aef2bbe160bca8b85c6b873",
+      "details_fingerprint": "eb146a312673bd799c86e772501c9b85e6a7f0504f11dfd31f02ad33e54b2ff0",
       "details_zh_chunks": [
         "",
         "",
@@ -713,10 +713,10 @@
     },
     "alchaincyf/huashu-design::": {
       "title_zh": "花叔Design · Huashu-Design",
-      "summary_zh": "花叔Design——用HTML做高保真原型、幻灯片、动画、可视化与专家评审。任何新设计100%先出三个方向初稿给用户选（指定风格/品牌也不豁免），选定后才执行。触发词：做原型、App原型、微信小程序、App Store宣传图/商店截图、PPT、幻灯片、动画、设计风格、评审、做个HTML页面、UI mockup、导出MP4/GIF、做个好看的。生产级Web App/需后端的系统不适用。",
-      "summary_fingerprint": "26f368ce780a42a93faf894bb9f0a2eb8a8ac732d10622ed1b768ae1e640783b",
-      "fingerprint": "59cc142f3befcbe1243325a264e76725e3363e03dcdd75684ba96c21a3e9893e",
-      "details_fingerprint": "deb3adefa3dcd15afde91fd819c7124239731d15efff49255b10f8258e0e7226",
+      "summary_zh": "花叔Design——做高保真原型、落地页、PPT、动画、信息图与设计评审，产出HTML、可编辑PPTX、PDF、MP4。新设计先出三个方向的初稿给用户选，选定后一口气做完。触发词：做原型、App原型、微信小程序、App Store宣传图/商店截图、PPT、幻灯片、动画、设计风格、评审、做个HTML页面、UI mockup、导出MP4/GIF、做个好看的。生产级Web App/需后端的系统不适用。",
+      "summary_fingerprint": "04a4d5728deba030f0a0c156983ac134a1f2018c3aeab3a068a45011d3dc9f66",
+      "fingerprint": "bb69d9523a53644a8c5458b1163f3c373fc3c986a646a81076154180eb4421dd",
+      "details_fingerprint": "3a7fda15501fc75d1afca49b1360b28975d0cf63067b564569e694a92e7334bc",
       "details_zh_chunks": [
         "",
         "",
@@ -1257,7 +1257,7 @@
     },
     "genspark-ai/genoffice::skills/genoffice": {
       "fingerprint": "551f67c946598ade093208a22c26708fea8feaf8cb38a6f00cfc49b9ba1152bc",
-      "details_fingerprint": "aefd3980f9a0c2c83ef4f3ffc1270c098eda7c31bd52cc96a3d6a6fc49693c11",
+      "details_fingerprint": "d7263280567d96785127095724ef67371a40cf03c8ce14a9e212d83f9570f653",
       "details_zh_chunks": [
         "",
         "",
@@ -3622,7 +3622,7 @@
     },
     "paperclipai/paperclip::skills/paperclip": {
       "fingerprint": "232ab5c4eab4d8a87342d54415faa071263fa5d2cbbb9f3e6a6a4687d220e27b",
-      "details_fingerprint": "25b180513ac84226e9b236ed019ee029d225253d7540860686d3c8394c270dc4",
+      "details_fingerprint": "61db4e8743f41cfde1ff970993a0a10e8f030f7d045493844e56caaa70d434dc",
       "details_zh_chunks": [
         "",
         "",
