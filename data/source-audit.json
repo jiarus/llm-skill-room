@@ -40,6 +40,10 @@
       "path": "README.zh.md"
     },
     {
+      "repo": "kajisho5/ffmpeg-skill",
+      "path": "README.zh-CN.md"
+    },
+    {
       "repo": "kangarooking/cangjie-skill",
       "path": "README.zh-CN.md"
     },
@@ -116,5 +120,5 @@
       "path": "README.zh-CN.md"
     }
   ],
-  "full_chinese_readmes": 28
+  "full_chinese_readmes": 29
 }

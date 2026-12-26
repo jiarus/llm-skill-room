@@ -438,8 +438,8 @@
       "summary_fingerprint": "c6016edd136526a58b341ba7b89b265f04d46cc01efc93cf856714e6fe2cca59"
     },
     "cherryhq/cherry-studio::.agents/skills/agent-notes": {
-      "fingerprint": "0722a8a462faa46b31f272301687745b40f972c3bed89e1e0fd09a64a56b3a0d",
-      "details_fingerprint": "811a746644f69df2d3083c5759033a389c604c93fd4c74bccf1865eb78b60eae",
+      "fingerprint": "4b606fe6db9d5e365cf613372426a810221e4c470e4f66fac3f0a7b3c54fc9af",
+      "details_fingerprint": "702db25682e21e84120336436fb7c7243684132ecfaae3881c7604807465c0ec",
       "details_zh_chunks": [
         "",
         ""
@@ -457,8 +457,8 @@
       "summary_fingerprint": "3e6be016c264df63c46915ef3b2ea15aac1bd4a182c60cea262c586dcb64a7ba"
     },
     "zhayujie/cowagent::skills/image-generation": {
-      "fingerprint": "5fde46fece8192c011bcdaa8b8716520f417990c9aee0a3e5e7c380026e5c3ef",
-      "details_fingerprint": "9b18ad519d0d56e7b9eecff465392cdd2d9f32bddc98dc1c11ff02744d94cde8",
+      "fingerprint": "67fb1da1fe91e1bb2ac7a2a5a8f090f840dfc9fa56cd342e90e96bd0d684439c",
+      "details_fingerprint": "d533401dcacefb0d217afab364f350d5a91dde908c33283b8efd5d610dbf812b",
       "details_zh_chunks": [
         "",
         ""
@@ -563,7 +563,7 @@
       "summary_fingerprint": "7703a7beb48e16bac02385186d849ff8f92862d5c6ca25d38f4293af28a1d97a"
     },
     "virgiliojr94/book-to-skill::": {
-      "fingerprint": "75d0d46523eaed7b74167476091a135cba761ee3cf86321814359c78fb87cc31",
+      "fingerprint": "d6be27f609f275b751921848f48f4e1533b464f31c7c9665975fbeb9a58a10d8",
       "details_fingerprint": "38ef230b0572ad261865f00e1021cdc11717ad1c5e87bcc66d92adf254b44e47",
       "details_zh_chunks": [
         "",
@@ -582,7 +582,7 @@
       ],
       "title_zh": "书籍转技能工具",
       "summary_zh": "将书籍和文档转换为结构化的代理技能",
-      "summary_fingerprint": "8ef9de1a69e30307ad94e315d975c08a0c6812a41a39ef12f7af6072b69040f0"
+      "summary_fingerprint": "989343ac2f6ecef466bde40b221a8243a6da92a75f217e89a47a3932c0fabc76"
     },
     "langfuse/langfuse::.agents/skills/add-model-price": {
       "fingerprint": "1ce685456a0353aa784b297212c63628fc66f59283879a9a9fe55371ae082c8d",
@@ -3666,8 +3666,8 @@
       "summary_fingerprint": "0bd711877e46dbecef026f1a5e7db25bd2bf4c82d8567ab4b9fbfb5163a9fb01"
     },
     "heygen-com/hyperframes::skills/hyperframes": {
-      "fingerprint": "3c35386aef12e24ae0fef590fcf3f0120421ea451cf2a096241ec50d55910ecf",
-      "details_fingerprint": "fa9c2f876282daa72830c9fa0bc411eeb5101d09efaa0c57e8c04d3301382a25",
+      "fingerprint": "20805e944b8351602e5e0add326934931360835c466ed62ade2d8a8a53292047",
+      "details_fingerprint": "697fc1a6e25e7b8f8298a0ebba26f0fad8cc613237b83783970085fe18b485a8",
       "details_zh_chunks": [
         "",
         "",
@@ -3745,20 +3745,16 @@
       ]
     },
     "kajisho5/ffmpeg-skill::skills/ffmpeg-skill": {
-      "fingerprint": "76a3d96393bde98d36d5c1cb4681ec6f28fdbe8d13ca67259d3b4a1caddb4562",
-      "details_fingerprint": "970cfaa5674797b3281408cc08acfbb956131007ec8fd24fbcfcfcd9ec362e41",
+      "fingerprint": "4b55a0484ac971c02b24354e777a27e81f7d64f0d73ae2ff30d92c43a0fe8627",
+      "details_fingerprint": "71ff689bb52adb2bb285c19d63d2baa8769d3e39a6c8e91dab5db4f8a8e17a2c",
       "details_zh_chunks": [
-        "",
-        "",
-        "",
-        "",
         "",
         "",
         ""
       ],
-      "title_zh": "视频音频编辑",
-      "summary_zh": "使用FFmpeg编辑视频和音频，支持剪切、合并、加速、字幕、水印等功能",
-      "summary_fingerprint": "5e85410505fad5e66271b541fc3357d38067e24a1a0231a22c1b21a24c43b383"
+      "title_zh": "视频音频编辑工具",
+      "summary_zh": "一行命令编辑视频和音频，支持剪切、拼接、字幕、音乐等功能",
+      "summary_fingerprint": "eabcce731805b70880af35c4d1f07167b7a8313b1674e5ac92b6803d13a6064b"
     },
     "dreammis/social-auto-upload::skills/baijiahao-upload": {
       "title_zh": "百家号视频发布",

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="description" content="一行命令编辑视频和音频，支持剪切、拼接、字幕、音乐等功能">
+<meta name="theme-color" content="#f8fafb">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>视频音频编辑工具 · 大模型技能合集</title>
+<link rel="stylesheet" href="../../assets/styles.css?v=309b97f1f901">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<script defer src="../../assets/app.js?v=0e2bb6d6bf48"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div class="wrap header-inner">
+<a class="brand" href="../../"><span class="logo" aria-hidden="true"><i></i></span>大模型技能合集</a>
+<nav class="site-nav" aria-label="主导航"><a href="../../">本周精选</a><a href="../../catalog/">技能库</a><a href="../../guide/">使用方法</a></nav>
+</div></header>
+<main id="main"><p id="copy-status" class="sr-only" aria-live="polite"></p>
+<div class="wrap narrow content-page">
+<a class="back" href="../../catalog/?repo=kajisho5%2Fffmpeg-skill">浏览同仓库技能</a>
+<section class="detail-head">
+<h1>视频音频编辑工具</h1>
+<p class="lede">一行命令编辑视频和音频，支持剪切、拼接、字幕、音乐等功能</p>
+<p>请保留技能目录中的全部脚本、资料和素材。</p>
+<div class="detail-actions"><button class="button button-primary" type="button" data-copy-skill-url="https://jiarus.github.io/llm-skill-room/skills/github-ffmpeg-skill-11f2f56135/"  data-skill-folder-url="https://github.com/kajisho5/ffmpeg-skill/tree/e3ea42ad32f6b98b40909dd3da7af0f8a619c6c2/skills/ffmpeg-skill" data-skill-path="skills/ffmpeg-skill" data-source-archive-url="https://codeload.github.com/kajisho5/ffmpeg-skill/zip/e3ea42ad32f6b98b40909dd3da7af0f8a619c6c2" data-copy-success="已复制完整技能的安装说明，粘贴给 AI 即可。">安装</button><a class="button button-outline" href="https://codeload.github.com/kajisho5/ffmpeg-skill/zip/e3ea42ad32f6b98b40909dd3da7af0f8a619c6c2" target="_blank" rel="noopener noreferrer">下载原仓库 ZIP</a><button class="copy-link" type="button" data-copy-skill-url="https://github.com/kajisho5/ffmpeg-skill/tree/e3ea42ad32f6b98b40909dd3da7af0f8a619c6c2/skills/ffmpeg-skill"  data-skill-folder-url="https://github.com/kajisho5/ffmpeg-skill/tree/e3ea42ad32f6b98b40909dd3da7af0f8a619c6c2/skills/ffmpeg-skill" data-skill-path="skills/ffmpeg-skill" data-source-archive-url="https://codeload.github.com/kajisho5/ffmpeg-skill/zip/e3ea42ad32f6b98b40909dd3da7af0f8a619c6c2" data-copy-success="已复制完整技能的 GitHub 安装说明。">复制 GitHub 地址</button></div>
+
+</section>
+<section class="panel detail-trend"><div class="pick-chart star-chart-detail" data-star-history="kajisho5/ffmpeg-skill" data-star-count="18757" data-chart-mode="detail">
+<header class="star-chart-head"><div><h2>星标增长趋势</h2><p data-period-growth>近 30 周累计新增 Star</p></div><p class="star-chart-current"><span>当前 Star</span><strong data-current-stars>1.9万</strong></p></header><svg viewBox="0 0 760 300" role="img" aria-label="kajisho5/ffmpeg-skill GitHub 星标增长曲线">
+<defs><linearGradient id="star-area-0c9aa778" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d9285" stop-opacity=".22"/><stop offset="100%" stop-color="#4d9285" stop-opacity="0"/></linearGradient></defs>
+<path class="pick-chart-track" d="M78 238H742"/>
+</svg></div></section>
+<section class="panel skill-docs project-readme" aria-labelledby="project-readme-title">
+<header><div><p class="eyebrow">作者提供 · 中文 README</p><h2 id="project-readme-title">项目介绍</h2></div><a href="https://github.com/kajisho5/ffmpeg-skill/blob/e3ea42ad32f6b98b40909dd3da7af0f8a619c6c2/README.zh-CN.md" target="_blank" rel="noopener noreferrer">查看作者原文 ↗</a></header>
+<div class="skill-doc-body"><p>这条命令会把 skill 放到你电脑上的智能体（Claude Code、Cursor、Codex、Gemini CLI、GitHub Copilot、OpenCode、Muse Code）查找的位置；如果没有 FFmpeg，也会一并安装。然后直接告诉你的智能体：</p><blockquote><p>把 talk.mp4 做成一条 Short，标题是“说出要改什么”。</p></blockquote><p>智能体只需要调用一次：</p><pre><code class="language-bash">ffmpeg-skill make short talk.mp4 --title &quot;说出要改什么&quot;</code></pre><h4>三个命令</h4><ul><li><strong><code>edit</code></strong>：说出要改的地方，想提多少要求都可以。<br><code>ffmpeg-skill edit talk.mp4 -o out.mp4 --from 0:15 --to 0:25 --frame 9:16 --captions auto --lufs -14</code></li><li><strong><code>make short</code></strong>：把一段讲话变成竖屏短视频：去掉停顿，让人脸保持在画面内，并加上逐词显示的字幕。</li><li><strong><code>review</code></strong>：在浏览器里自己动手：划掉一个词，视频就在那里剪掉。</li></ul><p>要根据讲话内容生成字幕，或去掉“嗯”“呃”这类口头语，需要先选好由谁来听，只需选一次：</p><ul><li><strong>Whisper small</strong>：程序自己运行，不需要 Python。<code>npx ffmpeg-skill setup speech</code>（250 MB）</li><li><strong>你喜欢的语音识别程序</strong>：例如 whisper.cpp、faster-whisper 或 Parakeet，<a href="https://github.com/kajisho5/ffmpeg-skill/blob/e3ea42ad32f6b98b40909dd3da7af0f8a619c6c2/docs/listeners.md" target="_blank" rel="noopener noreferrer">只需一项设置</a></li></ul><p>其他功能不需要它也能使用。</p><h4>为什么不让智能体自己写 FFmpeg 命令？</h4><p>同样的 24 个日常请求，每种方式各做三遍，结果以实际测量生成的文件为准：</p><div class="markdown-table-wrap"><table><thead><tr><th scope="col" style="text-align:left"></th><th scope="col" style="text-align:left">正确</th><th scope="col" style="text-align:left">智能体写出的内容</th><th scope="col" style="text-align:left">用时</th></tr></thead><tbody><tr><td style="text-align:left">只用 FFmpeg</td><td style="text-align:left">72 次中 70 次</td><td style="text-align:left">20,129 tokens</td><td style="text-align:left">3 分 32 秒</td></tr><tr><td style="text-align:left">ffmpeg-skill 4.40</td><td style="text-align:left">72 次中 67 次</td><td style="text-align:left">24,666 tokens</td><td style="text-align:left">5 分 30 秒</td></tr><tr><td style="text-align:left"><strong>ffmpeg-skill 5.0</strong></td><td style="text-align:left"><strong>72 次全部正确</strong></td><td style="text-align:left"><strong>6,157 tokens</strong></td><td style="text-align:left"><strong>2 分 16 秒</strong></td></tr></tbody></table></div><p><a href="https://github.com/kajisho5/ffmpeg-skill/blob/e3ea42ad32f6b98b40909dd3da7af0f8a619c6c2/README.md#why-not-let-the-agent-write-ffmpeg-itself" target="_blank" rel="noopener noreferrer">测量方法</a></p><p>完整文档请看<a href="https://github.com/kajisho5/ffmpeg-skill/blob/e3ea42ad32f6b98b40909dd3da7af0f8a619c6c2/README.md" target="_blank" rel="noopener noreferrer">英文版</a>。这份翻译还没有经过母语者校对，如果发现不自然或错误的地方，欢迎指正。</p><p><a href="https://github.com/kajisho5/ffmpeg-skill/blob/e3ea42ad32f6b98b40909dd3da7af0f8a619c6c2/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a></p></div>
+</section>
+
+<details class="panel source-panel" id="skill-source">
+<summary>技能来源</summary>
+<dl class="metadata"><dt>来源仓库</dt><dd><a href="https://github.com/kajisho5/ffmpeg-skill/tree/e3ea42ad32f6b98b40909dd3da7af0f8a619c6c2/skills/ffmpeg-skill">kajisho5/ffmpeg-skill</a></dd>
+<dt>技能名称</dt><dd><code>ffmpeg-skill</code></dd>
+<dt>完整仓库</dt><dd><a href="https://codeload.github.com/kajisho5/ffmpeg-skill/zip/e3ea42ad32f6b98b40909dd3da7af0f8a619c6c2" target="_blank" rel="noopener noreferrer">下载作者 ZIP ↗</a></dd>
+<dt>GitHub About</dt><dd>Video editing for AI agents: say what should change, one call makes it with FFmpeg on your machine and checks the file. Captions, vertical, pauses out, loudness. For Claude Code, Cursor and Codex. No cloud, no API keys.</dd>
+<dt>源版本</dt><dd><code>e3ea42ad32f6</code></dd>
+<dt>许可</dt><dd>MIT</dd></dl>
+</details></div></main>
+<div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
+<footer class="footer"><div class="wrap footer-inner">
+<span>大模型技能合集</span>
+<div class="footer-links"><a href="../../trending/">热门榜</a><a href="https://github.com/jiarus/llm-skill-room">源码</a></div>
+</div></footer>
+
+
+</body></html>
