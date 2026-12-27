@@ -211,7 +211,7 @@
       "title_zh": "职业搜索助手",
       "summary_zh": "帮助用户搜索和申请工作，生成简历和跟踪申请状态",
       "summary_fingerprint": "39ddc29d053d6c3e6d5ae37e73b063ee16347599414226c2a5988c08d9ee3220",
-      "details_fingerprint": "eb146a312673bd799c86e772501c9b85e6a7f0504f11dfd31f02ad33e54b2ff0",
+      "details_fingerprint": "764ebfe2e042b59b56675e834e1bd23cf383d08b0f36530b20e37da8948f5a67",
       "details_zh_chunks": [
         "",
         "",
@@ -438,12 +438,17 @@
       "summary_fingerprint": "c6016edd136526a58b341ba7b89b265f04d46cc01efc93cf856714e6fe2cca59"
     },
     "cherryhq/cherry-studio::.agents/skills/agent-notes": {
-      "fingerprint": "4b606fe6db9d5e365cf613372426a810221e4c470e4f66fac3f0a7b3c54fc9af",
-      "details_fingerprint": "702db25682e21e84120336436fb7c7243684132ecfaae3881c7604807465c0ec",
+      "fingerprint": "e4e3141edaf0a4298e3b00c3f5db6b9a4aded7743cf5124e840956026053e9a6",
+      "details_fingerprint": "63da946f40f2da10e1070cf1d5dd3ba2f6acf91ba159650b62254193f77f6f34",
       "details_zh_chunks": [
         "",
+        "",
+        "",
         ""
-      ]
+      ],
+      "title_zh": "Agent Notes 指南",
+      "summary_zh": "用于记录和管理 Cherry Studio 的变更决策和规则",
+      "summary_fingerprint": "8003c13f9d12c6febb29cbc96955a08c103cde464c606da8bdc39fc84e5a7156"
     },
     "sickn33/agentic-awesome-skills::skills/00-andruia-consultant": {
       "fingerprint": "52cf624124d75c4be7d795a43d2cbd2c427cbaaa8c8d34cc5de21457f54b0817",
@@ -840,8 +845,8 @@
       "summary_fingerprint": "9b67feb0835813495f309bbd580585c7816ef6ea5a046bc06dd224f7ee61adf1"
     },
     "othmanadi/planning-with-files::skills/planning-with-files": {
-      "fingerprint": "60ce527123d8cf6c0dd0c565a691930d0d448cc464087b2035511e88e2342176",
-      "details_fingerprint": "2201b761e2a3ed35a853bf17a9d5581eae30e47cf24a1606f48bfa0ad86fc4b2",
+      "fingerprint": "95d825bd93e946dac9f5c8e680d73d28edb61cc4a7c5bd95a34b994a7afe1f25",
+      "details_fingerprint": "1b12047da2fb358dd44a2fb97b42ebc41a8aa1ec001bbd066f3e099cf5a330d6",
       "details_zh_chunks": [
         "",
         "",
@@ -1153,8 +1158,8 @@
       "title_zh": "rea-video：视频制作方式逆向拆解",
       "summary_zh": "逆向拆解一条视频是怎么做出来的——逐镜头判断实拍 / 影视片段 / AI 生成 / 3D 渲染 / 2D 动画 / 定格动画 / 代码模板渲染 / 录屏截图 / 静态图推拉 / 静帧，以及实拍是否经过 AI 加工（换脸、对口型、风格化），标出后期叠加层（逐句字幕时间轴、花字、标题、贴纸 / GIF / 表情包、画中画）和用户真实素材，拆解人声、背景音乐、音效（卡在哪个画面事件上）与剪辑节奏，并给出可执行的复刻方案（可用 capsule-",
       "summary_fingerprint": "b20eec86d3557d4ad0d0e78acb5730c97bbc5f8bf544efea6371c41f6b79e534",
-      "fingerprint": "47a446a29cd0884d3236c59e93994e62b735486dfa6bf88dff9e995e27f90efc",
-      "details_fingerprint": "d374a22ca44e7837f6886e50eaa14615aa43ba3a3a81ad08e521535ad3b46f4c",
+      "fingerprint": "430ec1df32fe4fd46549728fc892f81465e485b717fd368bc2510c37a92800f9",
+      "details_fingerprint": "b2f51ead05cc7134601c703cc69aeb01ed637fc365f103ac8061001e99ccc0bf",
       "details_zh_chunks": [
         "",
         "",
@@ -1304,7 +1309,7 @@
     },
     "erkamyaman/rust-anything::skills/rust-anything": {
       "fingerprint": "6b0c78e95ba4f5032f4a585f62ded229a9fc0bb41fad2b0f49cb4d9cb18a4354",
-      "details_fingerprint": "19812ff32da1877e05806efde20df9baeddd5335ce00f844aec9b672e3cd1739",
+      "details_fingerprint": "2b45885e52e1a2bd5a3724f983c49c29e4621fa3658c4337c02955519b2beecc",
       "details_zh_chunks": [
         "",
         "",
@@ -3745,8 +3750,8 @@
       ]
     },
     "kajisho5/ffmpeg-skill::skills/ffmpeg-skill": {
-      "fingerprint": "4b55a0484ac971c02b24354e777a27e81f7d64f0d73ae2ff30d92c43a0fe8627",
-      "details_fingerprint": "71ff689bb52adb2bb285c19d63d2baa8769d3e39a6c8e91dab5db4f8a8e17a2c",
+      "fingerprint": "a27abd33a62abc3d6965f81fb64c7154f3910c365e2e648be2aed4cabb19aba8",
+      "details_fingerprint": "912a8c784a4cb8f98209bdf86df82f8071febf80a5579a71711ba0af01c4dcdc",
       "details_zh_chunks": [
         "",
         "",
