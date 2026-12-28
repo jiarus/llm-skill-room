@@ -183,8 +183,8 @@
       ]
     },
     "tt-a1i/archify::archify-pr": {
-      "fingerprint": "0e28fa4bf2d543111e781a510ee40d46bfe91425da567bf43701a0bded2cc379",
-      "details_fingerprint": "e6e720e170fbd482c947495b36d7f9d4bf51167f4060680738f0f82ff07ecb9f",
+      "fingerprint": "09662b91b4e5bc20102da3aa83f2fcb4f53beebf420b1683977df28fc3685966",
+      "details_fingerprint": "e183da169861fa3363da0492a0bd9d47ac357d7b036f3b5521d4a505af54956e",
       "details_zh_chunks": [
         "",
         "",
@@ -845,10 +845,9 @@
       "summary_fingerprint": "9b67feb0835813495f309bbd580585c7816ef6ea5a046bc06dd224f7ee61adf1"
     },
     "othmanadi/planning-with-files::skills/planning-with-files": {
-      "fingerprint": "95d825bd93e946dac9f5c8e680d73d28edb61cc4a7c5bd95a34b994a7afe1f25",
-      "details_fingerprint": "1b12047da2fb358dd44a2fb97b42ebc41a8aa1ec001bbd066f3e099cf5a330d6",
+      "fingerprint": "c2e5032555d715a99b6b23e1bef822e8303686c95ab621506abe068fc67d1d35",
+      "details_fingerprint": "c859a20cc3b62b2f019cb80c1cb22bbc4a2ad6e9ab78f6df50012e0bee07a5d1",
       "details_zh_chunks": [
-        "",
         "",
         "",
         "",
@@ -1158,8 +1157,8 @@
       "title_zh": "rea-video：视频制作方式逆向拆解",
       "summary_zh": "逆向拆解一条视频是怎么做出来的——逐镜头判断实拍 / 影视片段 / AI 生成 / 3D 渲染 / 2D 动画 / 定格动画 / 代码模板渲染 / 录屏截图 / 静态图推拉 / 静帧，以及实拍是否经过 AI 加工（换脸、对口型、风格化），标出后期叠加层（逐句字幕时间轴、花字、标题、贴纸 / GIF / 表情包、画中画）和用户真实素材，拆解人声、背景音乐、音效（卡在哪个画面事件上）与剪辑节奏，并给出可执行的复刻方案（可用 capsule-",
       "summary_fingerprint": "b20eec86d3557d4ad0d0e78acb5730c97bbc5f8bf544efea6371c41f6b79e534",
-      "fingerprint": "430ec1df32fe4fd46549728fc892f81465e485b717fd368bc2510c37a92800f9",
-      "details_fingerprint": "b2f51ead05cc7134601c703cc69aeb01ed637fc365f103ac8061001e99ccc0bf",
+      "fingerprint": "d11d10306c7521594602047cf06974380ad06aa3905df0977fe81869abd72cc9",
+      "details_fingerprint": "c27e01cdf0cd757a5a68d1a02f9ab47fda80102a596e668b39b85909b6acbacc",
       "details_zh_chunks": [
         "",
         "",
