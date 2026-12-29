@@ -149,11 +149,11 @@
       ]
     },
     "pbakaus/impeccable::.agent/skills/impeccable": {
-      "fingerprint": "81b8dbb478cb715bd46949fc16661c49506bd104ac31c17a65170cde78181b45",
+      "fingerprint": "ae6e246a88638d177025d9860ab027e19583816b87da0f03637aa509c35cc2a3",
       "title_zh": "前端界面设计优化",
       "summary_zh": "用于设计、改进和优化前端界面，包括网站、登陆页、仪表盘和产品UI等",
       "summary_fingerprint": "99b75b5b367848c19fc46e5f2609842b57a5657629f31553378a6fe0a0242c4c",
-      "details_fingerprint": "61c2535524d3b9f0651a3073cc0e0ec22d6cab056a8e690a27d4d6e288280d76",
+      "details_fingerprint": "ba6edc26d8ff8f22883b12542e9844c08c70010b1d75e826771ef078c32d2a83",
       "details_zh_chunks": [
         "",
         "",
@@ -207,11 +207,11 @@
       ]
     },
     "career-ops-hq/career-ops::.agents/skills/career-ops": {
-      "fingerprint": "b27952909f674ac05ee623fb8e49bd20195ff143729a4d786a8bdb1d01c50caa",
+      "fingerprint": "11dcde9c821170a28970155d3e06b94264edad5a86c5aba40a202bea647de518",
       "title_zh": "职业搜索助手",
       "summary_zh": "帮助用户搜索和申请工作，生成简历和跟踪申请状态",
       "summary_fingerprint": "39ddc29d053d6c3e6d5ae37e73b063ee16347599414226c2a5988c08d9ee3220",
-      "details_fingerprint": "764ebfe2e042b59b56675e834e1bd23cf383d08b0f36530b20e37da8948f5a67",
+      "details_fingerprint": "097ccb757778933bf99ab609aa89cd795640e373eb505276284d08f4b43754d2",
       "details_zh_chunks": [
         "",
         "",
@@ -299,7 +299,7 @@
     },
     "cathrynlavery/diagram-design::skills/diagram-design": {
       "fingerprint": "0c28f8055bb89f0cb8322a9142cd266fc8ec6925c10e99b0f79d6ced8b22b974",
-      "details_fingerprint": "ada73c3e71835f709a01235530aad2874c8c65208b2d4cdb8c78d2403242208e",
+      "details_fingerprint": "e71f19471b225d414ab136d752c578903fa806638145540eec4a4eda622019fc",
       "details_zh_chunks": [
         "",
         "",
@@ -520,8 +520,8 @@
       ]
     },
     "vercel-labs/skills::skills/find-skills": {
-      "fingerprint": "be55312612bd0f77df6697a409e31ee884e61296092a970907e98460c4dd3412",
-      "details_fingerprint": "115309d1dde0854cb27a8fcd4243dd921f354939ac5de794e079000acff02e0e",
+      "fingerprint": "de62eb32bd834cb0e1bd169162ab4a5818c263d8f073dce165ea3cfe1e691352",
+      "details_fingerprint": "7998e8b4a12da031c7003839a9598daa53db8589cd6fc03a7ae2b1cd510def67",
       "details_zh_chunks": [
         "",
         "",
@@ -821,8 +821,8 @@
       "summary_fingerprint": "0c242bfc4ea4ca5532b1de9444075ff3035f13ed2fd93125dd474d8e5ad19374"
     },
     "nvidia/skillspector::skills/skill-inspector": {
-      "fingerprint": "1fbb17f2296d038634b256819b6c0e8603657b85c1483e472aa322e1655bc8a2",
-      "details_fingerprint": "6868f7d2ab6893a0aea4b6489a99f20f9d8c527f7d8975aad2256b76416a65b5",
+      "fingerprint": "f943b1535ff8c65e4cb3437bafd50f2e8a6afeaa8abdd4f25748fc4c8f2ed6ca",
+      "details_fingerprint": "09e81e758f02c191c91207764a70f8f1c36aa6fd1cd860f38a9f638cf3b04211",
       "details_zh_chunks": [
         "",
         "",
@@ -1308,7 +1308,7 @@
     },
     "erkamyaman/rust-anything::skills/rust-anything": {
       "fingerprint": "6b0c78e95ba4f5032f4a585f62ded229a9fc0bb41fad2b0f49cb4d9cb18a4354",
-      "details_fingerprint": "2b45885e52e1a2bd5a3724f983c49c29e4621fa3658c4337c02955519b2beecc",
+      "details_fingerprint": "8c3613190699551726fb5bbf74d4c59852753444a33c109da076f360860d2f7f",
       "details_zh_chunks": [
         "",
         "",
@@ -3626,7 +3626,7 @@
     },
     "paperclipai/paperclip::skills/paperclip": {
       "fingerprint": "232ab5c4eab4d8a87342d54415faa071263fa5d2cbbb9f3e6a6a4687d220e27b",
-      "details_fingerprint": "61db4e8743f41cfde1ff970993a0a10e8f030f7d045493844e56caaa70d434dc",
+      "details_fingerprint": "258a3d6f35795ab1853ec2f193748397583edc5d33154bb6c07cff8565034558",
       "details_zh_chunks": [
         "",
         "",
@@ -3749,9 +3749,10 @@
       ]
     },
     "kajisho5/ffmpeg-skill::skills/ffmpeg-skill": {
-      "fingerprint": "a27abd33a62abc3d6965f81fb64c7154f3910c365e2e648be2aed4cabb19aba8",
-      "details_fingerprint": "912a8c784a4cb8f98209bdf86df82f8071febf80a5579a71711ba0af01c4dcdc",
+      "fingerprint": "b73bd61fee9ad23e4b11505076d325d14029927977585c691f2c61ac07ec9c79",
+      "details_fingerprint": "8bfe0c0049fc456a97509355cc53b9ab691d66cba642127b3a9226acc0d45202",
       "details_zh_chunks": [
+        "",
         "",
         "",
         ""
@@ -4048,6 +4049,24 @@
       "title_zh": "ICM 架构师",
       "summary_zh": "设计和重构文件夹结构以实现可解释的上下文方法",
       "summary_fingerprint": "d93289cdc06fd265cc0763f0c1c6ee73b38c91c4ec235a86cce3468651f8fa62"
+    },
+    "leonxlnx/cinetic::skills/cinetic": {
+      "fingerprint": "d067e5398dc7cdfcc0b80e7f2d36da0417178881759ce7ad6e71c242199a4615",
+      "details_fingerprint": "69eb53d02be8ccc84ddb7ace3f8e47d4a5d3ab7d93734cf73042894cae170208",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "title_zh": "Cinetic 视频制作",
+      "summary_zh": "使用 Cinetic Remotion 工具包创建、动画和评审视频",
+      "summary_fingerprint": "9a7271b70c3ddf56592cf584f03a58a718025f165081688747b6c70d5c8134ab"
     }
   }
 }
