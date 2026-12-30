@@ -83,7 +83,7 @@
     },
     "garrytan/gstack::": {
       "fingerprint": "b1c10f68fd97c39394169c21d261281919a1330e63eb3039c3f6219aaff11ef3",
-      "details_fingerprint": "f383e0bc8ef5f6cb5a10561162aaf7eaf8e72393ab0d587716cff27e92a9a5ce",
+      "details_fingerprint": "7919bcddb2485f58b787d1ff3dac62162aa8934bd0c59c6505757dde7e8b52f6",
       "details_zh_chunks": [
         "",
         "",
@@ -438,8 +438,8 @@
       "summary_fingerprint": "c6016edd136526a58b341ba7b89b265f04d46cc01efc93cf856714e6fe2cca59"
     },
     "cherryhq/cherry-studio::.agents/skills/agent-notes": {
-      "fingerprint": "e4e3141edaf0a4298e3b00c3f5db6b9a4aded7743cf5124e840956026053e9a6",
-      "details_fingerprint": "63da946f40f2da10e1070cf1d5dd3ba2f6acf91ba159650b62254193f77f6f34",
+      "fingerprint": "a4134330d0d9da847e2555d0b09d47f9fc6e65d93851f0d0681fff5c5a152506",
+      "details_fingerprint": "dc26e77dd7c60f690b95e5cb1208b638f8254d419476af7febc4a37d0c5b9b86",
       "details_zh_chunks": [
         "",
         "",
@@ -1012,8 +1012,8 @@
       "summary_fingerprint": "9d9eb170c696b5e72e4fd9a70cdf87c1c74f068dceffc4860ed46c70575c53d6"
     },
     "wanshuiyin/auto-claude-code-research-in-sleep::skills/ablation-planner": {
-      "fingerprint": "0d04d074b294a8caf7b52032af539c1f9035535a01de9fabac4f3f36ff8e9af4",
-      "details_fingerprint": "bc2374288c2995a4581eae0036923b3012367e482f546c21eab9f1f6c128a602",
+      "fingerprint": "86fec0bdf095b8e4768a2042d43ef9a36c0bd9c7603cf2c681b2f13a68985043",
+      "details_fingerprint": "25daaa314e707ab5a708594dd14a15678eceaf100d2f2ea5626f3cb1764e32ea",
       "details_zh_chunks": [
         "",
         ""
@@ -1260,8 +1260,8 @@
       ]
     },
     "genspark-ai/genoffice::skills/genoffice": {
-      "fingerprint": "551f67c946598ade093208a22c26708fea8feaf8cb38a6f00cfc49b9ba1152bc",
-      "details_fingerprint": "d7263280567d96785127095724ef67371a40cf03c8ce14a9e212d83f9570f653",
+      "fingerprint": "f2a4b40b870f2828821c7a4a4cf6027b46274c92c95f5ec5fbb89a7610f5943e",
+      "details_fingerprint": "feae51d8c73ca130efb4294521c1e3bf551db1cb36ae638aa6f12b58d4772aed",
       "details_zh_chunks": [
         "",
         "",
@@ -3671,7 +3671,7 @@
     },
     "heygen-com/hyperframes::skills/hyperframes": {
       "fingerprint": "20805e944b8351602e5e0add326934931360835c466ed62ade2d8a8a53292047",
-      "details_fingerprint": "697fc1a6e25e7b8f8298a0ebba26f0fad8cc613237b83783970085fe18b485a8",
+      "details_fingerprint": "5c5f363f22294d22e103d05f83074050daa499f71c36fa7c0be412b206296ea0",
       "details_zh_chunks": [
         "",
         "",
@@ -3749,9 +3749,10 @@
       ]
     },
     "kajisho5/ffmpeg-skill::skills/ffmpeg-skill": {
-      "fingerprint": "b73bd61fee9ad23e4b11505076d325d14029927977585c691f2c61ac07ec9c79",
-      "details_fingerprint": "8bfe0c0049fc456a97509355cc53b9ab691d66cba642127b3a9226acc0d45202",
+      "fingerprint": "eceb1974a5486e76ad9cb1ba8d0ebe100fe31dfb38dd1822e4652cebb966c302",
+      "details_fingerprint": "b352c9713dae0fe3767bf72d63d2973fdc62b7d739be8689b4b9172d990f5f5e",
       "details_zh_chunks": [
+        "",
         "",
         "",
         "",

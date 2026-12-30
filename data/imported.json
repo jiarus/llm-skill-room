@@ -133,11 +133,11 @@
       "stars": 60195
     },
     "https://github.com/zhayujie/cowagent/tree/master/skills/image-generation": {
-      "commit": "579d5295513ac9ab8f3828d6da21de545ea641b8",
+      "commit": "27f8da63e8fc3952c7ceb543705825ee9bc53d1b",
       "ids": [
         "github-image-generation-67e564caea"
       ],
-      "checked": "2026-12-29T08:29Z",
+      "checked": "2026-12-30T08:03Z",
       "pinned": true,
       "automatic": true
     },
@@ -188,53 +188,51 @@
       "automatic": true
     },
     "https://github.com/langfuse/langfuse/tree/main/.agents/skills/add-model-price": {
-      "commit": "3ffdca491e891faa981e9f47d85cef536a2d5398",
+      "commit": "576e5774f31e5256317d462ccfa7fe531fab77a0",
       "ids": [
         "github-add-model-price-1c4428d013"
       ],
-      "checked": "2026-12-23T07:24Z",
+      "checked": "2026-12-30T08:03Z",
       "pinned": false,
       "automatic": true
     },
     "https://github.com/mukul975/anthropic-cybersecurity-skills/tree/main/skills/abusing-dpapi-for-credential-access": {
-      "commit": "87435c9b130524649ac81fbc06a886d074600ba5",
+      "commit": "80a9124e68d28cf604bf14972b7f9a6691253e73",
       "ids": [
         "github-abusing-dpapi-for-credential-access-9c5d29f4ee"
       ],
-      "checked": "2026-12-23T07:24Z",
+      "checked": "2026-12-30T08:03Z",
       "pinned": false,
-      "automatic": true,
-      "stars": 38023
+      "automatic": true
     },
     "https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns": {
       "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
       "ids": [
         "github-vercel-composition-patterns-732bc226fa"
       ],
-      "checked": "2026-12-23T07:24Z",
+      "checked": "2026-12-30T08:03Z",
       "pinned": false,
       "automatic": true,
-      "stars": 36251
+      "stars": 36532
     },
     "https://github.com/agricidaniel/claude-seo/tree/main/skills/seo-agentic": {
-      "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
+      "commit": "63e1a5905c709e2149f0143d6c29b67892baa140",
       "ids": [
         "github-seo-agentic-3c090dd093"
       ],
-      "checked": "2026-12-23T07:24Z",
+      "checked": "2026-12-30T08:03Z",
       "pinned": false,
-      "automatic": true,
-      "stars": 36642
+      "automatic": true
     },
     "https://github.com/zarazhangrui/frontend-slides/blob/main/SKILL.md": {
       "commit": "9906a34d640d2111f724544cbc50f7f130569ae1",
       "ids": [
         "github-frontend-slides-f3374f15cc"
       ],
-      "checked": "2026-12-24T07:32Z",
+      "checked": "2026-12-30T08:03Z",
       "pinned": false,
       "automatic": true,
-      "stars": 35046
+      "stars": 35297
     },
     "https://github.com/googleworkspace/cli/tree/main/skills/gws-admin-reports": {
       "commit": "a03c82b813732736e64d62910fd98f48b01a40c7",
@@ -318,10 +316,10 @@
       "ids": [
         "github-baoyu-article-illustrator-f07e0ddc5d"
       ],
-      "checked": "2026-12-29T08:29Z",
+      "checked": "2026-12-30T08:03Z",
       "pinned": true,
       "automatic": true,
-      "stars": 28814
+      "stars": 28836
     },
     "https://github.com/titanwings/distilly/blob/dot-skill/SKILL.md": {
       "commit": "0afc45c29c360ba7bc8260f1bb0bf34e9155f4fa",
@@ -435,11 +433,11 @@
       "stars": 17386
     },
     "https://github.com/eigent-ai/eigent/tree/main/resources/example-skills/docx": {
-      "commit": "aad2a191899caf9c2e65dcaa6d7011297981f72d",
+      "commit": "c00dcb63d64fd34004ad7f2024de69f04c098625",
       "ids": [
         "github-docx-baf772994f"
       ],
-      "checked": "2026-12-23T07:24Z",
+      "checked": "2026-12-30T08:03Z",
       "pinned": false,
       "automatic": true
     },
@@ -448,19 +446,20 @@
       "ids": [
         "github-react-components-e0eb24d73f"
       ],
-      "checked": "2026-12-23T07:24Z",
+      "checked": "2026-12-30T08:03Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 19172
     },
     "https://github.com/orchestra-research/ai-research-skills/tree/main/0-autoresearch-skill": {
       "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
       "ids": [
         "github-autoresearch-efa61f3393"
       ],
-      "checked": "2026-12-23T07:24Z",
+      "checked": "2026-12-30T08:03Z",
       "pinned": false,
       "automatic": true,
-      "stars": 15396
+      "stars": 15538
     },
     "https://github.com/kangarooking/cangjie-skill/blob/main/SKILL.md": {
       "commit": "9ebc23b8733eca03b62d61e455a0dd1493828d1c",
@@ -513,7 +512,7 @@
       "ids": [
         "github-odyssey-skill-2193abb110"
       ],
-      "checked": "2026-12-29T08:29Z",
+      "checked": "2026-12-30T08:03Z",
       "pinned": true,
       "automatic": false,
       "stars": 42
@@ -523,30 +522,30 @@
       "ids": [
         "github-humanizer-zh-0869d4eb32"
       ],
-      "checked": "2026-12-29T08:29Z",
+      "checked": "2026-12-30T08:03Z",
       "pinned": true,
       "automatic": false,
-      "stars": 25860
+      "stars": 25936
     },
     "https://github.com/kangarooking/cangjie-skill": {
       "commit": "9ebc23b8733eca03b62d61e455a0dd1493828d1c",
       "ids": [
         "github-cangjie-skill-ec854c467e"
       ],
-      "checked": "2026-12-29T08:29Z",
+      "checked": "2026-12-30T08:03Z",
       "pinned": true,
       "automatic": false,
-      "stars": 14018
+      "stars": 14041
     },
     "https://github.com/op7418/guizang-ppt-skill": {
       "commit": "93d21bf4a73a851907a6eb00acbf30618236667a",
       "ids": [
         "github-guizang-ppt-skill-b843ea430f"
       ],
-      "checked": "2026-12-29T08:29Z",
+      "checked": "2026-12-30T08:03Z",
       "pinned": true,
       "automatic": false,
-      "stars": 31854
+      "stars": 31889
     },
     "https://github.com/garrytan/gstack/blob/main/SKILL.md": {
       "commit": "e5d29ccd21d36e8a71e18755bb15015ebf4d8794",
@@ -726,10 +725,10 @@
         "github-youtube-upload-ac6cd7c368",
         "github-zhihu-upload-0a488ca4e3"
       ],
-      "checked": "2026-12-29T08:29Z",
+      "checked": "2026-12-30T08:03Z",
       "pinned": true,
       "automatic": false,
-      "stars": 17904
+      "stars": 17930
     },
     "https://github.com/dietrichgebert/ponytail/tree/main/skills/ponytail": {
       "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
@@ -803,18 +802,20 @@
       "ids": [
         "github-icm-architect-1f821061a6"
       ],
-      "checked": "2026-12-23T07:24Z",
+      "checked": "2026-12-30T08:03Z",
       "pinned": false,
-      "automatic": true
+      "automatic": true,
+      "stars": 16201
     },
     "https://github.com/alchaincyf/nuwa-skill": {
       "commit": "9ea3fb2512db53860639acce36ac04873073a720",
       "ids": [
         "github-huashu-nuwa-35c7a1b500"
       ],
-      "checked": "2026-12-29T08:29Z",
+      "checked": "2026-12-30T08:03Z",
       "pinned": true,
-      "automatic": false
+      "automatic": false,
+      "stars": 41623
     },
     "https://github.com/alchaincyf/huashu-design/blob/master/SKILL.md": {
       "commit": "7dbb8799f0efe46c97f0845505eef3ec6baee3ec",
@@ -1196,12 +1197,12 @@
       "repo": "zhayujie/CowAgent",
       "path": "skills/image-generation",
       "ref": "",
-      "commit": "579d5295513ac9ab8f3828d6da21de545ea641b8",
+      "commit": "27f8da63e8fc3952c7ceb543705825ee9bc53d1b",
       "license": "MIT",
-      "url": "https://github.com/zhayujie/cowagent/tree/579d5295513ac9ab8f3828d6da21de545ea641b8/skills/image-generation",
+      "url": "https://github.com/zhayujie/cowagent/tree/27f8da63e8fc3952c7ceb543705825ee9bc53d1b/skills/image-generation",
       "default_branch": "master",
-      "stars": 48575,
-      "repo_updated_at": "2026-12-29T08:22:25Z",
+      "stars": 48600,
+      "repo_updated_at": "2026-12-30T06:59:21Z",
       "repo_description": "Open-source personal AI assistant & Agent Harness. Plans tasks, runs tools and skills, self-evolves with memory and knowledge. Multi-agent, multi-model, multi-channel. Lightweight, extensible, one-line install.",
       "repo_intro_zh": "",
       "repo_readme_zh": "",
@@ -1340,12 +1341,12 @@
       "repo": "langfuse/langfuse",
       "path": ".agents/skills/add-model-price",
       "ref": "",
-      "commit": "3ffdca491e891faa981e9f47d85cef536a2d5398",
+      "commit": "576e5774f31e5256317d462ccfa7fe531fab77a0",
       "license": "NOASSERTION",
-      "url": "https://github.com/langfuse/langfuse/tree/3ffdca491e891faa981e9f47d85cef536a2d5398/.agents/skills/add-model-price",
+      "url": "https://github.com/langfuse/langfuse/tree/576e5774f31e5256317d462ccfa7fe531fab77a0/.agents/skills/add-model-price",
       "default_branch": "main",
-      "stars": 38962,
-      "repo_updated_at": "2026-12-23T05:21:19Z",
+      "stars": 39210,
+      "repo_updated_at": "2026-12-30T08:03:13Z",
       "repo_description": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.",
       "repo_intro_zh": "Langfuse 是一个 开源 AI 工程平台，专注于 AI 代理评估与可观测性。它是一个开放平台，覆盖你公司发起的每一次 AI 调用和团队构建的每一个代理：跟踪用量和成本，追踪并评估 代理，并利用生产数据打造更好的 AI。你可以使用 Langfuse Cloud，也可以在几分钟内 自托管；Langfuse 已在大规模场景中经过 实战考验。",
       "repo_readme_zh": "README.cn.md",
@@ -1364,12 +1365,12 @@
       "repo": "mukul975/Anthropic-Cybersecurity-Skills",
       "path": "skills/abusing-dpapi-for-credential-access",
       "ref": "",
-      "commit": "87435c9b130524649ac81fbc06a886d074600ba5",
+      "commit": "80a9124e68d28cf604bf14972b7f9a6691253e73",
       "license": "Apache-2.0",
-      "url": "https://github.com/mukul975/anthropic-cybersecurity-skills/tree/87435c9b130524649ac81fbc06a886d074600ba5/skills/abusing-dpapi-for-credential-access",
+      "url": "https://github.com/mukul975/anthropic-cybersecurity-skills/tree/80a9124e68d28cf604bf14972b7f9a6691253e73/skills/abusing-dpapi-for-credential-access",
       "default_branch": "main",
-      "stars": 38023,
-      "repo_updated_at": "2026-12-10T04:50:04Z",
+      "stars": 38367,
+      "repo_updated_at": "2026-12-28T04:24:47Z",
       "repo_description": "817 structured cybersecurity skills for AI agents · Mapped to 6 frameworks: MITRE ATT&CK, NIST CSF 2.0, MITRE ATLAS, D3FEND, NIST AI RMF & MITRE F3 (Fight Fraud) · agentskills.io standard · Works with Claude Code, GitHub Copilot, Codex CLI, Cursor, Gemini CLI & 20+ platforms · 29 security domains · ",
       "repo_intro_zh": "",
       "repo_readme_zh": "",
@@ -1392,8 +1393,8 @@
       "license": "MIT",
       "url": "https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns",
       "default_branch": "main",
-      "stars": 36251,
-      "repo_updated_at": "2026-12-11T12:34:38Z",
+      "stars": 36532,
+      "repo_updated_at": "2026-12-28T20:39:10Z",
       "repo_description": "Vercel's official collection of agent skills",
       "repo_intro_zh": "",
       "repo_readme_zh": "",
@@ -1410,12 +1411,12 @@
       "repo": "AgriciDaniel/claude-seo",
       "path": "skills/seo-agentic",
       "ref": "",
-      "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
+      "commit": "63e1a5905c709e2149f0143d6c29b67892baa140",
       "license": "MIT",
-      "url": "https://github.com/agricidaniel/claude-seo/tree/f599db7b1f4dbc3208ae0991792fc4b52181290a/skills/seo-agentic",
+      "url": "https://github.com/agricidaniel/claude-seo/tree/63e1a5905c709e2149f0143d6c29b67892baa140/skills/seo-agentic",
       "default_branch": "main",
-      "stars": 36642,
-      "repo_updated_at": "2026-12-23T00:39:01Z",
+      "stars": 37292,
+      "repo_updated_at": "2026-12-28T23:53:44Z",
       "repo_description": "Universal SEO skill for Claude Code. 30 sub-skills + 20 sub-agents covering technical SEO, E-E-A-T, schema, GEO/AEO, agent readiness (Lighthouse Agentic Browsing, WebMCP, llms.txt), backlinks, local SEO, e-commerce, international SEO, Google APIs, and PDF/HTML/Excel reporting. 8 optional extensions ",
       "repo_intro_zh": "",
       "repo_readme_zh": "",
@@ -1436,7 +1437,7 @@
       "license": "MIT",
       "url": "https://github.com/zarazhangrui/frontend-slides/tree/9906a34d640d2111f724544cbc50f7f130569ae1",
       "default_branch": "main",
-      "stars": 35046,
+      "stars": 35297,
       "repo_updated_at": "2026-06-23T20:08:19Z",
       "repo_description": "Create beautiful slides on the web using a coding agent's frontend skills",
       "repo_intro_zh": "",
@@ -1532,7 +1533,7 @@
       "license": null,
       "url": "https://github.com/op7418/guizang-ppt-skill/tree/93d21bf4a73a851907a6eb00acbf30618236667a",
       "default_branch": "main",
-      "stars": 31854,
+      "stars": 31889,
       "repo_updated_at": "2026-10-30T12:45:28Z",
       "repo_description": "AI-agent Skill for generating polished HTML slide decks: editorial magazine and Swiss layouts, image prompts, social covers, and a WebGL/low-power presentation runtime.",
       "repo_intro_zh": "一个适配 Claude Code / Codex 等 Agent 环境的网页 PPT 技能,用于生成单文件 HTML 横向翻页 PPT、PPT 配图和多平台封面,并内置完整的排练与演讲者模式。",
@@ -1650,7 +1651,7 @@
       "license": "MIT",
       "url": "https://github.com/jimliu/baoyu-skills/tree/bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c/skills/baoyu-article-illustrator",
       "default_branch": "main",
-      "stars": 28814,
+      "stars": 28836,
       "repo_updated_at": "2026-11-20T05:47:41Z",
       "repo_description": "",
       "repo_intro_zh": "宝玉分享的 AI Agent 技能集（适用于 Claude Code、Codex 等），提升日常工作效率。",
@@ -1952,12 +1953,12 @@
       "repo": "eigent-ai/eigent",
       "path": "resources/example-skills/docx",
       "ref": "",
-      "commit": "aad2a191899caf9c2e65dcaa6d7011297981f72d",
+      "commit": "c00dcb63d64fd34004ad7f2024de69f04c098625",
       "license": "Apache-2.0",
-      "url": "https://github.com/eigent-ai/eigent/tree/aad2a191899caf9c2e65dcaa6d7011297981f72d/resources/example-skills/docx",
+      "url": "https://github.com/eigent-ai/eigent/tree/c00dcb63d64fd34004ad7f2024de69f04c098625/resources/example-skills/docx",
       "default_branch": "main",
-      "stars": 16061,
-      "repo_updated_at": "2026-12-23T07:08:49Z",
+      "stars": 16094,
+      "repo_updated_at": "2026-12-30T07:54:07Z",
       "repo_description": "Eigent: The Open Source and Free Alternative to Claude Cowork",
       "repo_intro_zh": "",
       "repo_readme_zh": "",
@@ -1980,7 +1981,7 @@
       "license": "Apache-2.0",
       "url": "https://github.com/google-labs-code/stitch-skills/tree/5f0a59a4b58fd4e1eac60b95447bfb8005412902/plugins/stitch-build/skills/react-components",
       "default_branch": "main",
-      "stars": 18780,
+      "stars": 19172,
       "repo_updated_at": "2026-12-22T04:53:56Z",
       "repo_description": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
       "repo_intro_zh": "",
@@ -2002,7 +2003,7 @@
       "license": "MIT",
       "url": "https://github.com/orchestra-research/ai-research-skills/tree/773a52944ba4747a18bd4ae9ade53fff041adcbc/0-autoresearch-skill",
       "default_branch": "main",
-      "stars": 15396,
+      "stars": 15538,
       "repo_updated_at": "2026-10-11T02:56:34Z",
       "repo_description": "Comprehensive open-source library of AI research and engineering skills for any AI model. Package the skills and your claude code/codex/gemini agent will be an AI research agent with full horsepower. Maintained by Orchestra Research.",
       "repo_intro_zh": "",
@@ -2026,7 +2027,7 @@
       "license": "MIT",
       "url": "https://github.com/kangarooking/cangjie-skill/tree/9ebc23b8733eca03b62d61e455a0dd1493828d1c",
       "default_branch": "main",
-      "stars": 14018,
+      "stars": 14041,
       "repo_updated_at": "2026-12-20T04:59:46Z",
       "repo_description": "把书、长视频、播客等高价值内容蒸馏成可执行的 Agent Skills（Distill high-value content from books, long-form videos, podcasts, and more into executable Agent Skills）",
       "repo_intro_zh": "官网提供 Skill Packs 可视化浏览、从零开始的使用教程、Skill 详情与生态共建提交入口。GitHub 仓库仍是 cangjie-skill 代码、方法论和模板的唯一来源，官网负责展示、导航与使用指引。",
@@ -2166,7 +2167,7 @@
       "license": "MIT",
       "url": "https://github.com/op7418/humanizer-zh/tree/f4518a8eab97b8bfebc66a89d34320a89bef6930",
       "default_branch": "main",
-      "stars": 25860,
+      "stars": 25936,
       "repo_updated_at": "2026-09-23T02:24:28Z",
       "repo_description": "Humanizer 的汉化版本，Claude Code Skills，旨在消除文本中 AI 生成的痕迹。",
       "repo_intro_zh": "编辑已有文章、评论和文档中的空话、重复及模板化表达，保留事实、确定程度和作者声音。输入是一段文字或一个文件，默认输出最终改写稿；没有问题的句子可以不改。",
@@ -5498,7 +5499,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/alipay-upload",
       "default_branch": "main",
-      "stars": 17904,
+      "stars": 17930,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5521,7 +5522,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/baijiahao-upload",
       "default_branch": "main",
-      "stars": 17904,
+      "stars": 17930,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5544,7 +5545,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/bilibili-upload",
       "default_branch": "main",
-      "stars": 17904,
+      "stars": 17930,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5567,7 +5568,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/dayu-upload",
       "default_branch": "main",
-      "stars": 17904,
+      "stars": 17930,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5590,7 +5591,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/douyin-upload",
       "default_branch": "main",
-      "stars": 17904,
+      "stars": 17930,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5613,7 +5614,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/facebook-upload",
       "default_branch": "main",
-      "stars": 17904,
+      "stars": 17930,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5636,7 +5637,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/hupu-upload",
       "default_branch": "main",
-      "stars": 17904,
+      "stars": 17930,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5659,7 +5660,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/instagram-upload",
       "default_branch": "main",
-      "stars": 17904,
+      "stars": 17930,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5682,7 +5683,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/kuaishou-upload",
       "default_branch": "main",
-      "stars": 17904,
+      "stars": 17930,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5705,7 +5706,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/meta-upload",
       "default_branch": "main",
-      "stars": 17904,
+      "stars": 17930,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5728,7 +5729,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/social-auto-upload",
       "default_branch": "main",
-      "stars": 17904,
+      "stars": 17930,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5751,7 +5752,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/tencent-upload",
       "default_branch": "main",
-      "stars": 17904,
+      "stars": 17930,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5774,7 +5775,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/tiktok-upload",
       "default_branch": "main",
-      "stars": 17904,
+      "stars": 17930,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5797,7 +5798,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/wechat-upload",
       "default_branch": "main",
-      "stars": 17904,
+      "stars": 17930,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5820,7 +5821,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/weibo-upload",
       "default_branch": "main",
-      "stars": 17904,
+      "stars": 17930,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5843,7 +5844,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/xiaohongshu-upload",
       "default_branch": "main",
-      "stars": 17904,
+      "stars": 17930,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5866,7 +5867,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/xueqiu-upload",
       "default_branch": "main",
-      "stars": 17904,
+      "stars": 17930,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5889,7 +5890,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/youtube-upload",
       "default_branch": "main",
-      "stars": 17904,
+      "stars": 17930,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -5912,7 +5913,7 @@
       "license": "MIT",
       "url": "https://github.com/dreammis/social-auto-upload/tree/ea113097bd14956975129f0008ecccd221d02218/skills/zhihu-upload",
       "default_branch": "main",
-      "stars": 17904,
+      "stars": 17930,
       "repo_updated_at": "2026-11-27T03:07:43Z",
       "repo_description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
       "repo_intro_zh": "social-auto-upload 是一个面向内容创作者和运营者的多平台发布工具，提供统一 CLI 和供 Codex、OpenClaw、Claude Code 等 Agent 使用的 Skill。",
@@ -6095,7 +6096,7 @@
       "license": "MIT",
       "url": "https://github.com/rindig/icm-architect/tree/8bc2f5610d3843b3ffa31a142effe6b6337fef3c",
       "default_branch": "main",
-      "stars": 14790,
+      "stars": 16201,
       "repo_updated_at": "2026-10-24T02:19:43Z",
       "repo_description": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",
       "repo_intro_zh": "",
@@ -6119,7 +6120,7 @@
       "license": "MIT",
       "url": "https://github.com/alchaincyf/nuwa-skill/tree/9ea3fb2512db53860639acce36ac04873073a720",
       "default_branch": "main",
-      "stars": 41543,
+      "stars": 41623,
       "repo_updated_at": "2026-12-28T09:14:10Z",
       "repo_description": "你想蒸馏的下一个员工，何必是同事。蒸馏任何人的思维方式——心智模型、决策启发式、表达DNA。Distill how anyone thinks.",
       "repo_intro_zh": "马斯克 ❯ 先别想怎么降。先算物理极限。 获客的最小必要动作是什么？用户从知道你到付费， 信息传递的理论最短路径是什么？",
