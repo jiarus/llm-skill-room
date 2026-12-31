@@ -278,7 +278,7 @@
     },
     "mvanhorn/last30days-skill::skills/last30days": {
       "fingerprint": "8264b8abc8bc0e944add1af4b844c018e207ec9c8fcd5456031176491b03fc26",
-      "details_fingerprint": "68c876a7d4f9545a5993566456251791f6bbd48252ff3df36d056341f8d765e0",
+      "details_fingerprint": "6334c2ba08f6ddbf02e1a76c333790ceabd59a7f9a0f076dab924af477430209",
       "details_zh_chunks": [
         "",
         "",
@@ -998,7 +998,7 @@
     },
     "teng-lin/notebooklm-py::": {
       "fingerprint": "3ca2db3d98312c5eca50f941f501a03d37ad77fbdfd26cdf25da1563559698df",
-      "details_fingerprint": "6c0336823f3af9a5b5942e6361b1425e19b17674966529655585cb5ee167dd73",
+      "details_fingerprint": "e2c6bc828db68fbbd12c5985e3504cff6a18a858105aee287ccb202c9542cddb",
       "details_zh_chunks": [
         "",
         "",
@@ -1260,9 +1260,11 @@
       ]
     },
     "genspark-ai/genoffice::skills/genoffice": {
-      "fingerprint": "f2a4b40b870f2828821c7a4a4cf6027b46274c92c95f5ec5fbb89a7610f5943e",
-      "details_fingerprint": "feae51d8c73ca130efb4294521c1e3bf551db1cb36ae638aa6f12b58d4772aed",
+      "fingerprint": "3ecebec896b402a17203627263e8192faf39a81952e8e849cd507662fca199ce",
+      "details_fingerprint": "1146be9b4bb76b76997f8374c4394185f302d70f7f0ae4ff8ac03fd95a660f23",
       "details_zh_chunks": [
+        "",
+        "",
         "",
         "",
         "",
@@ -1307,8 +1309,8 @@
       "summary_fingerprint": "96161e27b2879f7a16d10d5feafba2bda9d19b0cb1759415970879a477668eb7"
     },
     "erkamyaman/rust-anything::skills/rust-anything": {
-      "fingerprint": "6b0c78e95ba4f5032f4a585f62ded229a9fc0bb41fad2b0f49cb4d9cb18a4354",
-      "details_fingerprint": "8c3613190699551726fb5bbf74d4c59852753444a33c109da076f360860d2f7f",
+      "fingerprint": "b4f95191239830567467997b03d6c3aba40fa5cc421bb4dd9fdcca07d9c7b702",
+      "details_fingerprint": "904df22db90e6b1b73972bf00d04690ae49de66f75c47c25a3e50d7cf1613a62",
       "details_zh_chunks": [
         "",
         "",
@@ -3749,9 +3751,10 @@
       ]
     },
     "kajisho5/ffmpeg-skill::skills/ffmpeg-skill": {
-      "fingerprint": "eceb1974a5486e76ad9cb1ba8d0ebe100fe31dfb38dd1822e4652cebb966c302",
-      "details_fingerprint": "b352c9713dae0fe3767bf72d63d2973fdc62b7d739be8689b4b9172d990f5f5e",
+      "fingerprint": "158159497c0f3cd71f379dd47897aa252c38043ad23245ffd2ce8f515db63cb9",
+      "details_fingerprint": "de19a9c507b07b0d3061e8e7e8931e2a73e4f76d43ef3a7900d3f96b5d1dfd3c",
       "details_zh_chunks": [
+        "",
         "",
         "",
         "",
@@ -3976,7 +3979,7 @@
     },
     "blader/humanizer::skills/humanizer": {
       "fingerprint": "48bbab5ac56876febc7e3a2c465c1a783aff10de0899123304c2ac4a64a23998",
-      "details_fingerprint": "3c61fee31df02f2b1c09a16d95c85df536f2d74f5580fb6bf0974ba1ce651fd8",
+      "details_fingerprint": "b309bc990394e47a9585d813fb3dffaf7df8ef32eeaf7ff84a24da0f24ae1fc5",
       "details_zh_chunks": [
         "",
         "",
@@ -4014,8 +4017,8 @@
       "summary_fingerprint": "5e15869d719038b2ee08fc3ad4c39671398ef8ceaacca649fb851342a7f02d05"
     },
     "github/awesome-copilot::skills/3d-printing": {
-      "fingerprint": "b3859ad666f040bdf7e63ad9660685cdd38daf4a6ae8441be00c49bec73a0d74",
-      "details_fingerprint": "18c174aa5a7ef85ed130415d57529a41802215b191952a6e116086f725aba01e",
+      "fingerprint": "fe4e79bbd65479f3054d4e0a70f3e24a974ab2c5ba46749d66d290a6351fa868",
+      "details_fingerprint": "e2815606e69ac8662504286defda96aefa8b4f8ace488c1f4d552879381980b0",
       "details_zh_chunks": [
         "",
         "",
@@ -4068,6 +4071,23 @@
       "title_zh": "Cinetic 视频制作",
       "summary_zh": "使用 Cinetic Remotion 工具包创建、动画和评审视频",
       "summary_fingerprint": "9a7271b70c3ddf56592cf584f03a58a718025f165081688747b6c70d5c8134ab"
+    },
+    "doorlessai/stickman-video-director::skills/directing-stickman-videos": {
+      "fingerprint": "89c2647b68ba423b05ece08f96a77e8abb1a6e2a7d945ffebbf44e9e0b890c35",
+      "details_fingerprint": "43f8a8b24b9d573482e5ef0a303f5a71c0739f3fbd78b83d5d4d344298f8bdb0",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "title_zh": "生成2D动画视频",
+      "summary_zh": "将文本转换为2D动画视频，适合解释、短故事等",
+      "summary_fingerprint": "a5f7275dd6053cbed495f96dcac3630ad5c97b6dea71873a780c032129c5db14"
     }
   }
 }
