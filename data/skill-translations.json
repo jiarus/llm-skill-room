@@ -83,7 +83,7 @@
     },
     "garrytan/gstack::": {
       "fingerprint": "b1c10f68fd97c39394169c21d261281919a1330e63eb3039c3f6219aaff11ef3",
-      "details_fingerprint": "7919bcddb2485f58b787d1ff3dac62162aa8934bd0c59c6505757dde7e8b52f6",
+      "details_fingerprint": "52170d0c9d3a4417597d3e7c98894f38c352ac45ba314898e2ce615ad58b0f4f",
       "details_zh_chunks": [
         "",
         "",
@@ -298,8 +298,8 @@
       "summary_fingerprint": "1feb3a5ae70a1779ed7106b5df89a26812e8a75698b59cd55953fb785e10a092"
     },
     "cathrynlavery/diagram-design::skills/diagram-design": {
-      "fingerprint": "0c28f8055bb89f0cb8322a9142cd266fc8ec6925c10e99b0f79d6ced8b22b974",
-      "details_fingerprint": "e71f19471b225d414ab136d752c578903fa806638145540eec4a4eda622019fc",
+      "fingerprint": "d8951d89fddb5746352ce4b87c710459d84c9e13fd55717ff3b50063fe7d7068",
+      "details_fingerprint": "0ccac218b78c20544bd4478cb31b07d71c5ecc9c01949c0de9c1be9eeec66fa3",
       "details_zh_chunks": [
         "",
         "",
@@ -3628,7 +3628,7 @@
     },
     "paperclipai/paperclip::skills/paperclip": {
       "fingerprint": "232ab5c4eab4d8a87342d54415faa071263fa5d2cbbb9f3e6a6a4687d220e27b",
-      "details_fingerprint": "258a3d6f35795ab1853ec2f193748397583edc5d33154bb6c07cff8565034558",
+      "details_fingerprint": "f5c3adbc3dbfe71954d27110a8e0d2f7a5b2673136029f6da70eff3a4fa92136",
       "details_zh_chunks": [
         "",
         "",
@@ -3751,9 +3751,10 @@
       ]
     },
     "kajisho5/ffmpeg-skill::skills/ffmpeg-skill": {
-      "fingerprint": "158159497c0f3cd71f379dd47897aa252c38043ad23245ffd2ce8f515db63cb9",
-      "details_fingerprint": "de19a9c507b07b0d3061e8e7e8931e2a73e4f76d43ef3a7900d3f96b5d1dfd3c",
+      "fingerprint": "aa5bce7ba671c0acd70a124d4990e9b214b7bc889d9a9ef632eac796d69bd5ff",
+      "details_fingerprint": "db96cdec98528e75ce2b7c3c91c34e6789ab0eee3df331378160b7b203bcd5e5",
       "details_zh_chunks": [
+        "",
         "",
         "",
         "",
@@ -4088,6 +4089,19 @@
       "title_zh": "生成2D动画视频",
       "summary_zh": "将文本转换为2D动画视频，适合解释、短故事等",
       "summary_fingerprint": "a5f7275dd6053cbed495f96dcac3630ad5c97b6dea71873a780c032129c5db14"
+    },
+    "0x0funky/agent-sprite-forge::skills/codeart2d": {
+      "fingerprint": "4acf667bf10784c8bb1ed9b302e96c0aaa60fd1152729e38c6375e8cb5d298c3",
+      "details_fingerprint": "bb0a539407d1fd15ff8c27354a47f3592f5640c22864a8ccec097c08e152a289",
+      "details_zh_chunks": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "title_zh": "代码艺术2D",
+      "summary_zh": "从代码中绘制游戏艺术，支持像素精灵、矢量道具、UI和图标等",
+      "summary_fingerprint": "15154e67d0b545a7632bedc8fa3d23acce009b42d776ac6e55448644db4512df"
     }
   }
 }
